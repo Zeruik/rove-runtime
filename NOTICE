@@ -1,0 +1,22 @@
+Rove Runtime 0.1.0-alpha.1
+Original project materials copyright (c) 2026 TechABJ
+Public contact: zeruik@qq.com
+
+Independent, AI-assisted software for civilian simulation and education.
+Original source, documentation and project artwork are provided under the
+accompanying MIT license. No rights in other parties' software, trademarks
+or service marks are claimed.
+
+The runtime implements its own graph, queues, simulation clock, private
+wire format and recording reader. No ROS, DDS, Zenoh, Nav2 or RViz code or
+generated ROS types are included. Names are used to document compatibility
+targets. Their authors retain their own rights and licenses.
+
+Compiler and platform libraries retain their respective terms. The Windows
+portable build includes MinGW-w64 runtime notices, winpthreads notices, GPLv3
+and GCC Runtime Library Exception 3.1 in its licenses directory. The Linux
+build uses system libraries on its host. See docs/DEPENDENCIES.md and the
+software bill of materials for the versions used to test this release.
+
+本项目原创内容由 TechABJ 个人持有。保留第三方许可和署名。项目采用
+AI 辅助开发。仅限软件仿真验证，未声明设备接入或生产安全认证。

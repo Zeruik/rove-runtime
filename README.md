@@ -1,0 +1,99 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/rove-dark.svg">
+  <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
+</picture>
+
+[简体中文](README.zh-CN.md) · [SDK](docs/SDK.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/Zeruik/rove-runtime/releases)
+
+# A local robotics middleware for simulation
+
+**0.1.0-alpha.1** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
+
+Watch a slow reader fall behind, find the missing samples and replay the original stream. Rove Runtime gives a virtual sensor, a bounded message queue and a monitor an independent native runtime. It runs offline without a daemon, network listener, ROS installation or device connection.
+
+![The offline viewer at sample 112 of an actual 180-sample simulated greenhouse recording](docs/images/replay-en.png)
+
+The screenshot shows **24.28 °C at 112 seconds** in a deterministic teaching model. Open [site/index.html](site/index.html) locally from the extracted project, then choose **English**. Drag the timeline, step one frame or open an RVR1 recording. The viewer checks the entire input before replacing the current trace. No server or upload is needed.
+
+## First run
+
+For a portable release, verify the archive against the published SHA-256 list, extract into a new folder and run the commands below from that folder. A source checkout needs the [build step](#build-from-source) first. Use a fresh recording filename. Existing files are protected.
+
+**Windows PowerShell**
+
+```powershell
+.\bin\rove-runtime.exe about
+.\bin\rove-runtime.exe demo --scene greenhouse --record room.rvr
+.\bin\rove-runtime.exe replay --input room.rvr
+.\bin\rove-runtime.exe graph --count 6 --depth 2 --every 3 --pace-ms 150
+```
+
+**Linux**
+
+```sh
+./bin/rove-runtime about
+./bin/rove-runtime demo --scene greenhouse --record room.rvr
+./bin/rove-runtime replay --input room.rvr
+./bin/rove-runtime graph --count 6 --depth 2 --every 3 --pace-ms 150
+```
+
+The graph should end with `produced=6  delivered=3  dropped=3  rejected=0  high_water=2`. Add `--policy reject` to preserve the older queued samples and refuse three new writes. Add `--json` for newline-delimited events. In the viewer, **Open .rvr** loads your own recording.
+
+## Build from source
+
+Use a trusted GCC-compatible C++17 compiler and Python 3.10+ for the helper. On Windows use x64 MinGW-w64 with windres. Python is optional for the native CLI. No dependency manager, elevation or system-wide install is required.
+
+```powershell
+py -3 -I -B tools/build.py --test
+.\build\windows\rove-runtime.exe demo --count 4
+py -3 -I -B tools/link.py --exe build/windows/rove-runtime.exe --count 32 --lose-ack 5 --restart-at 12
+```
+
+```sh
+python3 -I -B tools/build.py --test
+./build/linux-native/rove-runtime demo --count 4
+python3 -I -B tools/link.py --exe build/linux-native/rove-runtime --count 32 --lose-ack 5 --restart-at 12
+```
+
+The last command creates a private worker, discards one acknowledgement and stops that worker before sample 12. The replacement resumes from the confirmed checkpoint. Look for `confirmed=32` and `restarts=1` in JSON. See [installation, source builds, removal and rollback](docs/INSTALL.md).
+
+## What runs
+
+![Native architecture and supported boundaries](brand/architecture.svg)
+
+- A single-owner graph with namespaced nodes, discovery, lifecycle, round-robin reads, typed immutable temperature messages and bounded per-reader queues.
+- A read-only health service, validated tick parameters and a cancellable simulation job. Two local scenes, a simple room and a virtual greenhouse.
+- Private two-process communication using a Python supervisor, a native worker, checksummed 48-byte frames, acknowledgement checks and bounded retries. A crash can still duplicate an unconfirmed sample.
+- A terminal graph, recorded input, deterministic data replay and a bilingual browser viewer. [Try the C++ example](examples/room.cpp) or inspect the [wire contract](docs/PROTOCOL.md).
+
+![Input, fan-out, queue and replay data flow](brand/flow.svg)
+
+## What the measurements show
+
+Five trials per path on a shared i7-12700H laptop. Values below are medians of trial summaries. Local timing spans publish through take. Pipe timing is a complete Python ↔ native round trip. Rates include checks. The Windows timer is coarse at these scales.
+
+|Platform|Path|p50 / p95 / p99 µs|Messages/s|
+|---|---|---:|---:|
+|Windows 11|Local|0.100 / 0.200 / 0.200|5,384,287|
+|Windows 11|Pipe graph|34.800 / 68.600 / 105.300|26,593|
+|Ubuntu on WSL 2|Local|0.085 / 0.110 / 0.140|3,404,676|
+|Ubuntu on WSL 2|Pipe graph|56.877 / 137.490 / 209.800|13,792|
+
+WSL 2 pipe graph p99 ranged from 100.635 to 2,263.771 µs across trials. Read the [full report with CPU, memory, controls and reliability](docs/RESULTS.md) and [40 trial summaries](evidence/trials.jsonl) before drawing conclusions. There is **no matched ROS baseline**.
+
+## Compatibility and limits
+
+|Target|Current evidence|
+|---|---|
+|SDK v0 · RVF 1.0 · RVR1|Native builds, cross-platform recordings and black-box tests|
+|ROS 1 Noetic / ROS 2 Jazzy|Offline field conversion for a restricted Temperature subset and positive Trigger mapping|
+|ROS wire, native plugins, source or ABI compatibility|Unverified and unsupported. No untrusted plugins are loaded|
+|Hardware, hard real time, macOS, mobile, multi-host networking|Outside this alpha|
+
+[Compatibility matrix and live test plan](docs/COMPATIBILITY.md) · [Security](docs/SECURITY.md) · [Project decisions](docs/DECISIONS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+## Ownership
+
+An independent personal project by **TechABJ** · [zeruik@qq.com](mailto:zeruik@qq.com). [MIT](LICENSE) for original work. [Notices](NOTICE) · [Dependency review](docs/DEPENDENCIES.md) · [SBOM](SBOM.cdx.json).
+
+Rove Runtime is unaffiliated with ÉTS Capra's Rove robot and Path Robotics' Rove system. Use the qualified project name and the `rove-runtime` executable. [Name screening and artwork](docs/BRAND.md).

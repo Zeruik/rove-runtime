@@ -1,0 +1,12 @@
+// Rove schema documentation. The RVF codec explicitly defines byte order and padding.
+// This file is not a ROS type support generator or a DDS wire declaration.
+module rove {
+  module v1 {
+    struct Temperature {
+      unsigned long long sequence;
+      unsigned long long stamp_ns;
+      double celsius;
+      double variance;
+    };
+  };
+};

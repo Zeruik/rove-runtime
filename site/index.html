@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Rove Runtime · TechABJ</title>
+  <link rel="icon" href="../brand/icon-32.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="sample.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="width header-inner">
+    <a class="brand" href="#lab"><img src="../brand/mark-dark.svg" width="40" height="40" alt="">Rove <span>Runtime</span></a>
+    <nav><a href="#lab" data-en="Replay">回放</a><a href="#system" data-en="Architecture">架构</a>
+      <a href="#numbers" data-en="Performance">实测</a><a href="#start" data-en="Quick start">快速开始</a></nav>
+    <div class="utility"><span class="ver">0.1.0-alpha.1</span><button id="lang" type="button">English</button></div>
+  </div>
+</header>
+<main class="width">
+  <section id="lab">
+    <div class="headline">
+      <div><p class="overline"><i></i> <span data-en="LOCAL SIMULATION">本地仿真</span> <b>/</b> RVF 1.0</p>
+        <h1 data-en="Temperature replay">温度回放</h1>
+        <p class="summary" data-en="Inspect simulated sensor readings one sample at a time. Files stay in this browser.">逐帧查看虚拟传感器读数。文件只在当前浏览器中处理。</p></div>
+      <div class="actions"><button id="reset" class="subtle" data-en="Load example">载入示例</button>
+        <button class="primary" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h9v11H3Zm0 0 3-8h16l-3 8"/></svg><span data-en="Open .rvr">打开 .rvr</span></button>
+        <input hidden type="file" id="file" accept=".rvr"></div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="panels">
+      <article class="card plotting">
+        <div class="plot-head"><div>
+            <div class="source-label"><span class="signal"></span><span id="name"></span>
+              <span class="divider">/</span> <span class="mono">lab_probe</span></div>
+            <div class="value"><span id="temperature">—</span><span>°C</span></div>
+          </div>
+          <div class="meta">
+            <div><span data-en="Minimum">最低</span><strong id="minimum"></strong></div>
+            <div><span data-en="Maximum">最高</span><strong id="maximum"></strong></div>
+          </div>
+        </div>
+        <svg id="chart" viewBox="0 0 800 264" role="img" aria-label="Temperature · °C">
+          <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#88da77" stop-opacity="0.25"/><stop offset="1" stop-color="#88da77" stop-opacity="0.012"/>
+          </linearGradient></defs>
+          <g id="grid"></g><path id="area" fill="url(#fill)"/><path id="curve" stroke="#88DA77" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+          <g id="cursor"><line id="guide" y1="12" y2="226" stroke="#c4e9d3" stroke-dasharray="4 5" opacity=".65"/>
+            <circle id="halo" r="12" fill="#88da77" opacity=".18"/><circle id="point" r="5.2" fill="#88da77" stroke="#eaffed" stroke-width="2"/></g>
+        </svg>
+        <div class="transport">
+          <button id="play" class="round" type="button" aria-label="播放" title="播放">
+            <svg id="triangle" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>
+            <svg id="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <button id="step" class="step" type="button" title="下一帧" aria-label="下一帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7-10-7ZM18 5v14"/></svg></button>
+          <span id="time" class="mono">—</span>
+          <input id="seek" type="range" min="0" value="0" max="0" aria-label="进度">
+          <span id="duration" class="mono">—</span>
+          <select id="speed" aria-label="速度"><option>0.5×</option><option>1×</option><option selected>4×</option><option>10×</option></select>
+        </div>
+      </article>
+      <aside class="card inspect">
+        <div class="aside-head"><h2 data-en="Replay path">回放路径</h2><span class="pill">RVR1</span></div>
+        <ol class="nodes">
+          <li><div class="node-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM8 10h8M8 14h4"/></svg></div><div><small data-en="Source">数据源</small><strong id="source"></strong></div></li>
+          <li><div class="node-icon teal"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div><small data-en="Topic">话题</small><strong>/lab/temperature</strong></div></li>
+          <li><div class="node-icon"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM12 17v3M7 20h10M7 13l4-4 3 3 3-4"/></svg></div><div><small data-en="Reader">读端</small><strong>/lab/monitor</strong></div></li>
+        </ol>
+        <dl>
+          <div><dt data-en="Sample">样本序号</dt><dd id="sequence"></dd></div>
+          <div><dt data-en="Sim time">仿真时间</dt><dd id="stamp"></dd></div>
+          <div><dt data-en="Variance">方差</dt><dd id="variance"></dd></div>
+          <div><dt data-en="Integrity">完整性</dt><dd class="ok" id="verified"></dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="lab-footer"><span data-en="Recorded input · No hardware or live connection">录制输入 · 不连接设备或实时网络</span><span class="mono" id="byteCount"></span></div>
+  </section>
+  <section id="system" class="section">
+    <p class="overline">01 <b>/</b> ROVE SDK</p>
+    <h2 data-en="How a sample moves">一条消息如何流转</h2>
+    <p data-en="The native graph shares immutable samples. A separate process receives a 48-byte frame and confirms the full sample. Each recording preserves the input before queue pressure.">原生节点图共享只读样本。独立进程接收 48 字节的消息帧并确认完整样本。录制保存队列背压发生之前的输入。</p>
+    <img src="../brand/flow.svg" alt="Rove Runtime data flow · 数据流图" class="diagram">
+    <a class="doc" href="../brand/architecture.svg" data-en="Architecture map ↗">查看架构图 ↗</a>
+    <a class="doc" href="../docs/COMPATIBILITY.md" data-en="Compatibility and limits ↗">兼容范围与限制 ↗</a>
+  </section>
+  <section id="numbers" class="section">
+    <p class="overline">02 <b>/</b> BENCHMARK</p>
+    <h2 data-en="Measured on one laptop">同一台笔记本上的实测</h2>
+    <p data-en="Medians of trial summaries. Local means native publish through take. Pipe measures a full Python ↔ C++ round trip. Linux ran under WSL 2. ROS was unavailable, so there is no ROS comparison.">各轮结果的中位数。进程内测量原生发布到取出，管道测量 Python 与 C++ 的完整往返。Linux 在 WSL 2 中运行。没有可配对的 ROS 数据。</p>
+    <div class="table-scroll"><table><thead><tr><th data-en="Platform">平台</th><th data-en="Path">路径</th>
+      <th>p50 µs</th><th>p95 µs</th><th>p99 µs</th><th data-en="Messages/s">条/秒</th><th>CPU %</th><th>MiB</th></tr></thead><tbody id="results"></tbody></table></div>
+    <a class="doc" href="../docs/RESULTS.md" data-en="Workloads, memory and reliability ↗">负载、内存与可靠性 ↗</a>
+  </section>
+  <section class="section" id="start">
+    <p class="overline">03 <b>/</b> CLI</p>
+    <h2 data-en="Make a recording">亲手生成一份记录</h2>
+    <p data-en="From the portable package, run these commands in the binary directory. Use ./rove-runtime on Linux. Pick a new file name for each recording.">在便携包的二进制目录里运行以下命令。Linux 使用 ./rove-runtime 命令。每次录制需指定新文件名。</p>
+    <pre><code>.\rove-runtime.exe demo --scene greenhouse --record room.rvr
+.\rove-runtime.exe replay --input room.rvr
+.\rove-runtime.exe graph --depth 2 --every 3 --count 12</code></pre>
+    <a class="doc" href="../README.zh-CN.md">中文指南 ↗</a><a class="doc" href="../README.md">English guide ↗</a>
+  </section>
+</main>
+<footer><div class="width"><span>Rove Runtime · 0.1.0-alpha.1</span><span>© 2026 TechABJ · <a href="mailto:zeruik@qq.com">zeruik@qq.com</a></span></div></footer>
+<noscript>请启用本地 JavaScript 进行回放。Enable JavaScript for local replay.</noscript>
+</body>
+</html>

@@ -1,0 +1,70 @@
+# Compatibility ledger · 兼容性矩阵
+
+Rove Runtime 0.1.0-alpha.1 · reviewed 2026-12-27. The native runtime has no ROS, DDS or Zenoh dependency. **No live ROS bridge, wire interoperability, source drop-in support or binary plugin compatibility is claimed.** 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
+
+## Evidence levels / 证据分级
+
+|Evidence|Gate / 验收门槛|
+|---|---|
+|Reviewed / 已研究|Read named upstream contract. List fields, expected behavior and losses|
+|Mapped / 映射已测|Offline values, errors, bounds and explicit loss tests in both directions|
+|Bridged / 真桥接|Real independently started endpoints via a versioned adapter, pinned distro, RMW, type, QoS, direction and failure tests|
+|Native wire / 原生协议|Direct discovery, negotiation, serialization and error recovery without adapter|
+|Source / 源码|Named upstream source compiles unchanged and behavior passes|
+|ABI / 二进制|A prebuilt plugin loads and unloads safely for a specified host, toolchain and ABI|
+|Semantic / 行为|Independent timing, ordering, retry, cancellation, late join, side effects and resource bounds tests|
+
+These are separate axes. A field conversion earns no source, ABI, protocol or full behavioral credit. Each result applies only to its listed version and direction. 各列互不推导。没有发行版、主机、方向与复现记录的结果不升级。
+
+|Interface / 接口|Actual support in this alpha|Route and missing behavior / 下一步|
+|---|---|---|
+|Rove SDK v0, RVF 1.0, RVR1|Native demo, C++ header SDK, private worker and recordings tested on Windows x64 and Ubuntu x86_64 under WSL 2|Single-owner graph, point-to-point pipes. No distributed broker or stable C++ ABI|
+|ROS 1 Noetic sensor_msgs/Temperature|Mapped ↔ offline, frame lab_probe, positive uint32 seq, unsigned secs/nsecs|Isolated ROS 1 client. No Master, XML-RPC, TCPROS, MD5 negotiation or ROS wire endpoint|
+|ROS 2 Jazzy sensor_msgs/msg/Temperature|Mapped ↔ offline, sec/nanosec, side channel for sequence|Isolated rclcpp or rclpy adapter. No DDS/Zenoh discovery, ROS type support or CDR|
+|ROS 1 / ROS 2 std_srvs/Trigger|Mapped empty request → RVF Health and validated Health OK → success + active. Real local worker tested|Only positive local status. No native ROS call, error-channel mapping, late reply handling or remote cancellation|
+|ROS 1 nodelet, ROS 2 pluginlib / components|Reviewed. Source, wire and ABI unavailable|Port reviewed code under its own license or use a separate native host. No foreign library loading|
+|Nav2 GlobalPlanner, RViz Display|Reviewed. No runtime support|Lifecycle, TF, costmaps, rendering, Qt and Ogre contracts need separate hosts. Excluded from alpha|
+|Actions, parameters, clocks|Local finite sampling task, progress, cancellation, tick interval and simulation clock only|No ROS actions, parameter event propagation, clock synchronization or service-level parity|
+|ROS 1 ↔ ROS 2 ros1_bridge|Reference only|Connects the two ROS stacks. A separate Rove endpoint is still necessary|
+
+## Field contract / 字段约束
+
+- [Temperature](https://raw.githubusercontent.com/ros2/common_interfaces/jazzy/sensor_msgs/msg/Temperature.msg) keeps degrees Celsius, variance (0 means unknown), measurement timestamp and a fixed sensor frame. The mapper rejects unknown keys, negative time, unrecognized frames, nonfinite values and out-of-range values. Do not remap a steady-clock measurement to an epoch. Simulation timestamps must be explicitly selected at both ends.
+- [Noetic Header](https://raw.githubusercontent.com/ros/std_msgs/noetic-devel/msg/Header.msg) has a sequence field. Noetic [time](https://raw.githubusercontent.com/ros/roscpp_core/noetic-devel/rostime/include/ros/time.h) uses unsigned seconds. This limited mapper refuses zero sequence rather than inventing continuity. A fresh stream must explicitly assign a session and handle resets.
+- [Jazzy Header](https://raw.githubusercontent.com/ros2/common_interfaces/jazzy/std_msgs/msg/Header.msg) lacks sequence. [Time](https://raw.githubusercontent.com/ros2/rcl_interfaces/jazzy/builtin_interfaces/msg/Time.msg) uses signed 32-bit seconds and nanoseconds below one billion. Require an explicit sequence on import and reject negative seconds in this nonnegative simulation domain. Without side data this conversion loses sequence.
+- [Trigger](https://raw.githubusercontent.com/ros2/common_interfaces/jazzy/std_srvs/srv/Trigger.srv) carries an empty request and a success flag with text. A missing or mismatched reply raises an error. Failure, timeout and a negative application response must remain distinct.
+
+Run `python tools/ros_fields.py --ros 1` or `--ros 2` for a local example, then `python tests/adapters.py --exe <native-binary>`. No ROS software is loaded. 映射器只处理本地数据结构。ROS 2 序号必须额外传入，ROS 1 序号零值与超宽值不可自动转换。
+
+## Architectural differences / 架构差异与来源
+
+ROS 1 uses [Master registration and lookup](https://raw.githubusercontent.com/ros/ros_comm/noetic-devel/tools/rosmaster/src/rosmaster/master_api.py), with separate [TCPROS topic](https://raw.githubusercontent.com/ros/ros_comm/noetic-devel/clients/rospy/src/rospy/impl/tcpros_pubsub.py) and [service](https://raw.githubusercontent.com/ros/ros_comm/noetic-devel/clients/rospy/src/rospy/impl/tcpros_service.py) handshakes. [REP 3](https://www.ros.org/reps/rep-0003.html) records the end of Noetic support in May 2025. Use only an isolated, disposable legacy environment. The [ros1_bridge documentation](https://github.com/ros2/ros1_bridge) describes build-time mappings and the lack of official Ubuntu 24.04 support. Its [conversion rules](https://github.com/ros2/ros1_bridge/blob/master/doc/index.rst) can lose one-sided fields.
+
+ROS 2 Jazzy is the first target for a future bridge, based on [REP 2000](https://www.ros.org/reps/rep-2000.html). Client libraries use [rcl](https://github.com/ros2/rcl/blob/jazzy/rcl/src/rcl/publisher.c), the [rmw abstraction](https://github.com/ros2/rmw/tree/jazzy/rmw) and [rosidl](https://github.com/ros2/rosidl/tree/jazzy/rosidl_adapter) type generation. An independent implementation would need [name mapping](https://design.ros2.org/articles/topic_and_service_names.html), participant discovery, endpoint matching, serialized representation, [RTPS](https://www.omg.org/spec/DDSI-RTPS/2.5/About-DDSI-RTPS), [XTypes](https://www.omg.org/spec/DDS-XTypes/1.3/About-DDS-XTypes), QoS and request correlation. [rmw_zenoh](https://github.com/ros2/rmw_zenoh/blob/jazzy/docs/design.md) has its own keys, liveliness and router behavior. Shared data concepts alone cannot establish compatibility.
+
+[pluginlib](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Pluginlib.html) uses base classes, declarations and build exports. [Components](https://github.com/ros2/rclcpp/blob/jazzy/rclcpp_components/include/rclcpp_components/register_node_macro.hpp) require node options and interfaces. See [composition](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Composition.html), [Nav2](https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_core/include/nav2_core/global_planner.hpp) and [RViz](https://github.com/ros2/rviz/blob/jazzy/rviz_common/include/rviz_common/display.hpp). The planned plugin protocol is a separately supervised process with a signed manifest, version and capability allowlist. This design has no implementation or compatibility level yet.
+
+## Live acceptance plan / 真实互通验收方案
+
+1. Use a disposable, network-isolated VM without hardware, credentials, external peers or private files. Pin Ubuntu 24.04, ROS 2 Jazzy and rmw_fastrtps_cpp. Restrict DDS discovery to localhost, clear static peers, select a dedicated domain and verify traffic confinement before testing. The domain is not authentication. [Discovery controls](https://docs.ros.org/en/jazzy/Tutorials/Advanced/Improved-Dynamic-Discovery.html) do not cover rmw_zenoh. Leave its [router](https://github.com/ros2/rmw_zenoh/blob/jazzy/rmw_zenoh_cpp/config/DEFAULT_RMW_ZENOH_ROUTER_CONFIG.json5) disabled.
+2. In distinct processes run synthetic Rove → adapter → ROS subscriber, then independent ROS publisher → adapter → Rove monitor. Use 1,000 known samples per direction at 10 Hz. Verify sequence side data, time, frame, temperature, variance, duplicates, order, limits and restart. Do not connect to physical topics. Repeat on a separately isolated Noetic installation.
+3. Exercise the Jazzy [sensor QoS and service QoS](https://github.com/ros2/rmw/blob/jazzy/rmw/include/rmw/qos_profiles.h) separately. Sensor data uses keep-last 5, best effort, volatile. Services use keep-last 10, reliable, volatile. Test a best-effort publisher against a reliable subscriber as a negative match. Local queue policy is independent of DDS reliability.
+4. Issue 100 read-only health requests, inject unavailable service, timeout, late reply and restart. Require correct correlation, no fabricated success and no stale state. Save versioned, synthetic, anonymized evidence for each direction and negative case. Measure matching workloads per [benchmark plan](BENCHMARK.md) before any comparison.
+5. 未运行这组实验前，不把任何 ROS 项标为已桥接。每个插件另查来源、许可证、签名和权限。若无法安全隔离，保留未支持状态。
+
+## Explicit axes / 六维逐项矩阵
+
+“—” means unsupported or untested in this alpha. “Fields” includes only the restrictions above. A separately hosted adapter will never imply direct binary compatibility.
+
+|Target|Source / 源码|Protocol / 协议|Message / 消息|Semantics / 行为|Runtime / 运行时|ABI / 二进制|
+|---|---|---|---|---|---|---|
+|Rove 0.1.0-alpha.1|SDK v0 example|RVF 1.0|Temperature v1|Queue, time, cancellation, recovery tests|Windows and WSL 2|No public binary ABI|
+|ROS 1 Noetic Temperature|—|—|Fields ↔|Restricted time and frame|—|—|
+|ROS 2 Jazzy Temperature|—|—|Fields ↔|External sequence required|—|—|
+|Noetic / Jazzy Trigger|—|—|Empty request and positive reply|Local status only|—|—|
+|Jazzy [Imu](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Imu.msg)|—|—|Planned|Validate angular velocity, acceleration, quaternion, frame and covariance sentinels before use|—|—|
+|ROS 1 nodelet|—|—|—|—|—|—|
+|ROS 2 pluginlib, rclcpp components|—|—|—|—|—|—|
+|Nav2, RViz|—|—|—|—|—|—|
+
+A future IMU sample must stay synthetic. Verify rad/s, m/s², orientation conventions, 3×3 covariance ordering, zero for unknown covariance and −1 in the first element for unavailable fields against the pinned interface definition. No pose controller or real sensor is included.

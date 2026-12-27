@@ -1,0 +1,43 @@
+# Decisions · 架构决策
+
+## ADR 001 · Own the runtime / 内核边界
+
+Accepted for alpha. Keep node registry, scheduling, typed data, wire codec, queue policy, simulated time, observability and replay inside Rove. No ROS dependency, fork or discovery traffic. ROS integration is a separately reviewed adapter. A private format improves isolation at the cost of requiring explicit conversions.
+
+## ADR 002 · C++17 and offline builds / 语言选择
+
+The build host has x86_64 MinGW GCC 16.2 and no Rust toolchain on PATH. Use portable C++17 with a single-job build and no fetched libraries. The public source SDK and binary format have independent evolution rules. Use checked lengths, fixed-width integers, bounded queues, RAII, negative tests and a Linux sanitizer pass where available. Reconsider Rust if memory safety or build measurements justify the extra toolchain.
+
+## ADR 003 · Deterministic local graph / 确定性图
+
+Single owner, explicit ticks, typed immutable samples, bounded per-reader history. No callback under a scheduler lock. Observable queue pressure and explicit cancellation take priority over hidden retries. Simulation time never drives wall-clock benchmark results. No hard real-time or general multithreaded guarantee.
+
+## ADR 004 · No listening port / 进程边界
+
+Inherited pipes provide point-to-point IPC scoped to launched processes without a host-wide listener. Define versioned frames and explicit acknowledgement/retry behavior. Restarting a process cannot by itself guarantee exactly once. Future networking requires separate authentication, revocation, limits, discovery and deployment review.
+
+## ADR 005 · Qualified brand / 有限定的工作名
+
+Use the working name Rove Runtime, with rove-runtime for the repository and executable. Retain an original three-node R motif, green #88DA77, graphite #10151B and cyan #38B8C1. A public search already found unrelated robotics projects using Rove. A name search is not legal clearance.
+
+## ADR 006 · Personal ownership / 个人归属 · 2026-12-27
+
+The owner corrected the initial studio attribution before the first commit. Original work belongs to TechABJ personally. The designated public contact is zeruik@qq.com. Retain third-party provenance, distinguish assisted implementation from personal authorship and never fabricate signatures. Keep the working directory unchanged and private. Remove prior studio branding throughout documentation, packages, visuals and metadata.
+
+The linked GitHub profile has login Zeruik, display name TechABJ and numeric ID 126167075. Check the actual publishing identity and target again before any upload. A display name alone is insufficient. The contact address is explicitly supplied by the owner, independent of the profile's email settings.
+
+## ADR 007 · Native and portable deployment / 部署边界
+
+Freeze an independently verified portable artifact for both platforms first. Add opt-in user installation with explicit version directories, local data separation and a rollback record. No machine-level settings or login components by default. Separate Windows path, link and association semantics from XDG and Linux permissions. No genuine signing identity was supplied. Use integrity lists, state their limits and never impersonate a signer.
+
+## ADR 008 · Graphics and compute / 图形与计算分离
+
+This workload passes small typed messages and plots recorded scalar values. A display upscaler cannot improve serialization, IPC acknowledgement or queue semantics. Keep the core independent of graphics APIs. Measure actual startup, scheduling, memory, fan-out and I/O. Consider vendor acceleration only for a proven visualization bottleneck after testing a software fallback, accuracy, licensing, SDK distribution size and the actual device. Unsupported GPU, hardware and display combinations remain pending.
+
+## ADR 009 · Operational evidence / 持续验收
+
+Adopt the continuous improvement cycle in the construction plan. Keep a failure ledger, independent readers and golden records. A prior release is a rollback anchor. Verification at released interfaces outranks implementation counts. Compare matched conditions and publish negative evidence. A source-compatible API, binary ABI, file format and remote protocol each need separate gates.
+
+## ADR 010 · Simulation model and event boundary / 仿真与事件边界
+
+Use a deterministic, explicitly synthetic temperature exercise for interoperability. Isolate optional adapters from the runtime. Future event readers may consume documented records without linking another project's code. A visualizer and verifier need identical data provenance, explicit units and sequence, and must remain independently deployable.

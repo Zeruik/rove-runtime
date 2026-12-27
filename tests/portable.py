@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Exercise only an explicitly trusted, locally built archive in a fresh test root."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import subprocess
+import sys
+import tarfile
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--archive",type=Path,required=True)
+    args = p.parse_args()
+    archive = args.archive.resolve(strict=True)
+    if not archive.is_relative_to(ROOT/"build") and not archive.is_relative_to(ROOT/"dist"):
+        p.error("use the project's reviewed build or dist folder")
+    version = (ROOT/"VERSION").read_text().strip()
+    win = os.name == "nt"
+    stem = "rove-runtime-"+version+("-windows-x86_64" if win else "-linux-x86_64")
+    if archive.name != stem+(".zip" if win else ".tar.gz"):
+        raise ValueError("archive name or platform")
+    if win:
+        with zipfile.ZipFile(archive) as z:
+            entries = [(f.filename,z.read(f)) for f in z.infolist()]
+    else:
+        with tarfile.open(archive) as tar:
+            entries = []
+            for m in tar:
+                if not m.isfile():
+                    raise ValueError("non-file member")
+                if m.name.endswith("/bin/rove-runtime") and m.mode != 0o755:
+                    raise ValueError("unexpected executable mode")
+                entries.append((m.name,tar.extractfile(m).read()))
+    binary = "bin/rove-runtime"+(".exe" if win else "")
+    contents = {}
+    for full,data in entries:
+        parts = PurePosixPath(full).parts
+        if len(parts)<2 or parts[0]!=stem or ".." in parts or "\\" in full or ":" in full:
+            raise ValueError("unsafe relative member")
+        name = "/".join(parts[1:])
+        if name in contents:
+            raise ValueError("duplicate")
+        contents[name] = data
+    source = {s.split("  ",1)[1]:s.split("  ",1)[0]
+              for s in (ROOT/"SHA256SUMS").read_text().splitlines()}
+    if set(contents) != set(source)|{binary,"SHA256SUMS"}:
+        raise ValueError("unexpected package files")
+    for name,digest in source.items():
+        if hashlib.sha256(contents[name]).hexdigest() != digest:
+            raise ValueError("source and package differ: "+name)
+    temp_root = (ROOT/"build").resolve(strict=True)
+    if temp_root.parent != ROOT:
+        raise ValueError("test root")
+    with tempfile.TemporaryDirectory(dir=temp_root,prefix="install-") as folder:
+        root = Path(folder)
+        project = root/"独立项目 data"
+        project.mkdir()
+        capture = project/"温室 模拟.rvr"
+        marker = project/"keep.txt"
+        marker.write_bytes(b"user-owned")
+        def enter(label):
+            app = root/label
+            app.mkdir()
+            for path,data in contents.items():
+                item = app/path
+                item.parent.mkdir(parents=True,exist_ok=True)
+                item.write_bytes(data)
+            exe = app/binary
+            if not win and not os.access(exe,os.X_OK):
+                exe.chmod(0o755)
+            verify = [sys.executable,"-I","-B",app/"tools/verify.py"]
+            subprocess.run(verify,check=True,cwd=app,timeout=30)
+            if subprocess.check_output([exe,"version"],cwd=app,timeout=15).decode().strip()!=version:
+                raise ValueError("wrong version")
+            return app,exe,verify
+        def uninstall(app):
+            for name in contents:
+                item = app/name
+                if item.read_bytes()!=contents[name]:
+                    raise ValueError("modified package file")
+                item.unlink()
+            for d in sorted((d for d in app.rglob("*") if d.is_dir()),
+                            key=lambda p:len(p.parts),reverse=True):
+                d.rmdir()
+            app.rmdir()
+        first,exe,verify = enter("初次 安装")
+        subprocess.run([exe,"demo","--scene","greenhouse","--record",capture,"--json"],
+                       cwd=first,check=True,stdout=subprocess.DEVNULL,timeout=20)
+        before = capture.read_bytes()
+        second,other,verify2 = enter("并行 路径 B")
+        guide = second/"README.md"
+        guide.write_bytes(b"simulated partial update")
+        trial = subprocess.run(verify2,stdout=subprocess.PIPE,stderr=subprocess.PIPE,cwd=second,timeout=30)
+        if trial.returncode != 1:
+            raise ValueError("damaged package not detected")
+        guide.write_bytes(contents["README.md"])
+        for image in (other,exe):
+            raw = subprocess.check_output([image,"replay","--input",capture,"--json"],cwd=root,timeout=20)
+            if json.loads(raw.splitlines()[-1])["delivered"] != 180:
+                raise ValueError("restart replay")
+        uninstall(second)
+        subprocess.run(verify,check=True,cwd=first,timeout=30)
+        uninstall(first)
+        if capture.read_bytes()!=before or marker.read_bytes()!=b"user-owned":
+            raise ValueError("user data changed")
+        print(json.dumps({"portable":sys.platform,"files":len(contents),"relaunch":True,
+                          "separate_paths":True,"integrity_failure_detected":True,
+                          "saved_samples":180,"program_files_removed":True,"data_preserved":True}))
+
+
+if __name__=="__main__":
+    main()

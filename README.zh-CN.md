@@ -1,0 +1,99 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/rove-dark.svg">
+  <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
+</picture>
+
+[English](README.md) · [SDK](docs/SDK.md) · [兼容矩阵](docs/COMPATIBILITY.md) · [实测报告](docs/RESULTS.md) · [下载版本](https://github.com/Zeruik/rove-runtime/releases)
+
+# 用本地仿真理解机器人消息传递
+
+**0.1.0-alpha.1** · 原创 C++17 内核 · Windows x64 与 WSL 2 中的 Ubuntu x86_64 已运行
+
+让订阅者慢一点，观察消息何时被丢弃，再回放完整输入。Rove Runtime 把虚拟传感器、有限队列和读端放在一个可观察的原生节点图中。默认离线运行，无需 ROS、后台服务或硬件连接。
+
+![实际录制的虚拟温室曲线，当前定位在第 112 帧](docs/images/replay-zh.png)
+
+截图取自真实运行的离线回放页。内置虚拟温室共有 180 条数据，第 112 秒的读数为 **24.28 °C**。解压后直接用浏览器打开 [site/index.html](site/index.html)，可拖动时间线、逐帧前进、切换语言或载入自己的记录。载入前会校验完整文件，数据留在本地。
+
+## 第一次运行
+
+下载对应平台的便携包，与发布页上的 SHA-256 清单核对，解压到新目录。下列命令在解压目录运行。源码包先执行[源码构建](#源码构建)。每次录制都用新的文件名，以免覆盖已有数据。
+
+**Windows PowerShell**
+
+```powershell
+.\bin\rove-runtime.exe about
+.\bin\rove-runtime.exe demo --scene greenhouse --record room.rvr
+.\bin\rove-runtime.exe replay --input room.rvr
+.\bin\rove-runtime.exe graph --count 6 --depth 2 --every 3 --pace-ms 150
+```
+
+**Linux**
+
+```sh
+./bin/rove-runtime about
+./bin/rove-runtime demo --scene greenhouse --record room.rvr
+./bin/rove-runtime replay --input room.rvr
+./bin/rove-runtime graph --count 6 --depth 2 --every 3 --pace-ms 150
+```
+
+最后一条命令应显示 `produced=6  delivered=3  dropped=3  rejected=0  high_water=2`。加上 `--policy reject` 后，队列保留原有样本，拒绝 3 次新写入。加上 `--json` 可得到逐行 JSON 事件。在回放页点击“打开 .rvr”，选择刚录制的文件。
+
+## 源码构建
+
+准备可信的 C++17 GCC 兼容编译器和 Python 3.10 以上版本。Windows 使用带 windres 的 x64 MinGW-w64。原生 CLI 独立运行，无需 Python。构建脚本串行工作，不下载依赖，不写全局配置。
+
+```powershell
+py -3 -I -B tools/build.py --test
+.\build\windows\rove-runtime.exe demo --count 4
+py -3 -I -B tools/link.py --exe build/windows/rove-runtime.exe --count 32 --lose-ack 5 --restart-at 12
+```
+
+```sh
+python3 -I -B tools/build.py --test
+./build/linux-native/rove-runtime demo --count 4
+python3 -I -B tools/link.py --exe build/linux-native/rove-runtime --count 32 --lose-ack 5 --restart-at 12
+```
+
+最后一条命令会启动专属子进程，丢弃一次确认，并在第 12 条消息发送前停止测试子进程。新进程从确认点恢复，最终 JSON 中应看到 32 条确认和 1 次重启。[安装、卸载与回滚指南](docs/INSTALL.md)
+
+## 已实现的范围
+
+![原生架构思维导图与支持边界](brand/architecture.svg)
+
+- 单线程调度，支持节点命名空间、发现、生命周期、轮询、只读温度消息、每个读端独立的有界队列。
+- 只读健康检查、带校验的时间参数、可取消的采样任务。提供房间与虚拟温室两种仿真。
+- Python 父进程与 C++ 工作进程通过私有管道通信，使用 48 字节帧、校验和、确认与有限重试。崩溃前未确认的样本可能重复投递。
+- 终端节点图、输入记录、确定性数据回放与双语浏览器诊断页。可直接阅读 [C++ 示例](examples/room.cpp)和[协议说明](docs/PROTOCOL.md)。
+
+![原始输入、投递、背压与回放数据流](brand/flow.svg)
+
+## 性能实测
+
+同一台 i7-12700H 笔记本，每条路径五轮。下表按列取各轮统计量的中位数。进程内从发布计到取出，跨进程为 Python 与原生程序的完整往返。吞吐包含校验开销。Windows 计时精度限制了对亚微秒差异的判断。
+
+|平台|路径|p50 / p95 / p99 微秒|条/秒|
+|---|---|---:|---:|
+|Windows 11|进程内|0.100 / 0.200 / 0.200|5,384,287|
+|Windows 11|管道往返|34.800 / 68.600 / 105.300|26,593|
+|Ubuntu · WSL 2|进程内|0.085 / 0.110 / 0.140|3,404,676|
+|Ubuntu · WSL 2|管道往返|56.877 / 137.490 / 209.800|13,792|
+
+WSL 2 管道往返的单轮 p99 在 100.635–2263.771 微秒间变化。请结合[完整报告中的 CPU、内存、对照与可靠性口径](docs/RESULTS.md)和 [40 轮记录](evidence/trials.jsonl)解读。缺少同等负载的真实 ROS 基线，不能据此判断是否优于 ROS。
+
+## 兼容边界
+
+|对象|本版证据|
+|---|---|
+|SDK v0、RVF 1.0、RVR1|双端原生构建、文件互读与独立黑盒测试|
+|ROS 1 Noetic、ROS 2 Jazzy|温度消息的有限字段映射与 Trigger 正向成功回复，均为离线验证|
+|ROS 原生协议、外部插件、源码与 ABI 兼容|未支持，未验证真实互通，不加载外来插件|
+|真实硬件、硬实时、macOS、移动端、跨机传输|本版未验收|
+
+[兼容矩阵与真实验收方案](docs/COMPATIBILITY.md) · [安全边界](docs/SECURITY.md) · [决策记录](docs/DECISIONS.md) · [更新记录](CHANGELOG.md) · [贡献规范](CONTRIBUTING.md)
+
+## 项目归属
+
+**TechABJ** 个人项目 · [zeruik@qq.com](mailto:zeruik@qq.com)。原创部分采用 [MIT](LICENSE) 许可证。[声明](NOTICE) · [依赖许可](docs/DEPENDENCIES.md) · [SBOM](SBOM.cdx.json)
+
+项目与 ÉTS Capra 的 Rove 机器人及 Path Robotics 的 Rove 系统无关联。请使用完整项目名称和 `rove-runtime` 命令。详见[名称初查与品牌规范](docs/BRAND.md)。

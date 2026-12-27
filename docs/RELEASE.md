@@ -1,0 +1,16 @@
+# Release gate · 发布检查表
+
+Only checked items with reproducible evidence can ship. 每次候选版本重新执行。
+
+- [x] Original work credited to TechABJ personally, authorized public contact zeruik@qq.com. No previous studio name, namespace, private project path, unrelated identity or fabricated signature.
+- [x] Confirm GitHub login, profile display name and numeric ID. Confirm fresh target or this project's known remote and exact revision. Never force push. Block on ambiguity. This project started with no remote. Use a new standalone rove-runtime repository only. Never alter, repurpose or rename any other project. A future rename requires matching local root, remote identity and commit ancestry.
+- [x] Repeat repository, package index and trademark checks. Document collisions, unresolved territories and lack of clearance. No package registration in this alpha.
+- [x] Inspect source list, license, notices, dependency versions, SBOM, private files, credentials, screenshots and commit metadata. Keep local instructions local.
+- [x] Match CLI, SDK, installer metadata, screenshots, release notes, version file and tag. Validate old vectors and fail-closed unknown versions.
+- [x] Rebuild from a clean staged export on Windows and Linux. Run CLI, SDK, recovery, malformed input, simulated data, independent review and performance with documented workload.
+- [x] Check README links, screenshots, offline installation, rollback, uninstallation and checksums. Identify unsupported integrations and platforms.
+- [ ] Publish only reviewed files, verify remote commit, tag, release and artifact hashes independently. Record any pending steps separately.
+
+## 0.1.0-alpha.1 · Candidate evidence
+
+Pre-publication checks apply to the candidate. The final remote gate is verified after publication against the hosted tag, repository ID and asset hashes. No local checklist can pre-certify an upload. Both launchers are unsigned. Do not describe SHA-256 integrity checks as code signing. See [validation](VALIDATION.md).

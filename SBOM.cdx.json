@@ -1,0 +1,178 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "rove-runtime",
+      "name": "rove-runtime",
+      "version": "0.1.0-alpha.1",
+      "author": "TechABJ",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "gcc-msys",
+      "name": "MinGW GCC runtime",
+      "version": "16.2.0-3",
+      "scope": "required",
+      "description": "Windows x64 portable · static libgcc and libstdc++",
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "mingw-crt",
+      "name": "MinGW-w64 CRT",
+      "version": "14.0.0.r302.gd7f3c5201-1",
+      "scope": "required",
+      "description": "Windows x64 · mixed notices in licenses/MinGW-runtime.txt",
+      "licenses": [
+        {
+          "license": {
+            "name": "MinGW-w64 mixed runtime notices"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "winthreads",
+      "name": "winpthreads",
+      "version": "14.0.0.r302.gd7f3c5201-1",
+      "scope": "required",
+      "description": "Windows x64 · static",
+      "licenses": [
+        {
+          "expression": "MIT AND BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "gcc-linux",
+      "name": "GNU libstdc++6 and libgcc-s1",
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "scope": "required",
+      "description": "Ubuntu 24.04 x86_64 · dynamic host libraries",
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "glibc",
+      "name": "GNU C Library",
+      "version": "2.39-0ubuntu8.9",
+      "scope": "required",
+      "description": "Ubuntu 24.04 x86_64 · host libc and libm",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-or-later"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "win-os",
+      "name": "Windows system libraries",
+      "version": "10.0.26300",
+      "scope": "required",
+      "description": "Windows x64 · KERNEL32 and msvcrt provided by OS",
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft Windows system terms"
+          }
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "python-win",
+      "name": "CPython",
+      "version": "3.12.10",
+      "scope": "optional",
+      "description": "Optional Windows tooling, not redistributed",
+      "licenses": [
+        {
+          "expression": "Python-2.0"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "python-linux",
+      "name": "CPython",
+      "version": "3.12.3",
+      "scope": "optional",
+      "description": "Optional Linux tooling, not redistributed",
+      "licenses": [
+        {
+          "expression": "Python-2.0"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "rove-runtime",
+      "dependsOn": [
+        "gcc-msys",
+        "mingw-crt",
+        "winthreads",
+        "gcc-linux",
+        "glibc",
+        "win-os",
+        "python-win",
+        "python-linux"
+      ]
+    },
+    {
+      "ref": "gcc-msys",
+      "dependsOn": []
+    },
+    {
+      "ref": "mingw-crt",
+      "dependsOn": []
+    },
+    {
+      "ref": "winthreads",
+      "dependsOn": []
+    },
+    {
+      "ref": "gcc-linux",
+      "dependsOn": []
+    },
+    {
+      "ref": "glibc",
+      "dependsOn": []
+    },
+    {
+      "ref": "win-os",
+      "dependsOn": []
+    },
+    {
+      "ref": "python-win",
+      "dependsOn": []
+    },
+    {
+      "ref": "python-linux",
+      "dependsOn": []
+    }
+  ]
+}

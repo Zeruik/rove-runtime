@@ -1,0 +1,55 @@
+# Rove Runtime · TechABJ · 施工书 / Build plan
+
+Goal · An original offline-first robotics middleware for civilian research, education and software simulation. The first target is a reproducible alpha. These are gates, not completion claims. See [STATUS](STATUS.md) and [DECISIONS](DECISIONS.md).
+
+目标是让开发者从干净源码运行合成温度传感器、识别丢包及背压、在隔离的进程间传递同一消息、记录并复现结果。所有实测均为纯软件。不得接设备、发执行器命令或加入武器功能。核心由本项目原创，禁止把 ROS 内核、分支或重命名组件当成自有实现。只在明确许可和审核后采用基础依赖、开放标准和隔离适配器。
+
+|编号 / Target|依赖|实现与现场验收 / Acceptance|风险与备用方案 / Fallback|
+|---|---|---|---|
+|D1 范围与研究|无|读任务书，确认名称、官方接口、许可、威胁、基准口径及决策记录|同名须限定品牌。未核实项保留未知|
+|D2 内核|D1|原生 C++ 节点、命名空间、类型、注册与发现、调度、发布订阅。验证生命周期和队列满时的可重复行为|先单线程确定性调度，拒绝未定义并发|
+|D3 进程边界|D2|本地隔离 IPC、独立协议、确认与重连、CLI 实时图。启动两个真实进程，验证截断、乱序、断开恢复与取消|首版使用继承管道，无可访问控制端口。独立网络与共享内存另测|
+|D4 开发者路径|D2|服务、校验参数、模拟时钟、简化 QoS、可取消任务与 SDK。独立编译示例并验证边界|明确支持子集，无硬实时承诺|
+|D5 可观测与桥接|D3,D4|记录与回放、图形诊断、合成样例，验证 ROS 2 温度消息与查询的映射|无 ROS 时仅报告离线契约测试，单列实机验收步骤，禁止替代真实 ROS 结果|
+|D6 验证|D3–D5|Windows 与独立 Linux 原生构建、实际入口、跨端字节互读、失效恢复、版本回归、负载和独立复核|同机同进程数、负载、暖机、批次、QoS 才对比。缺基线标为未测|
+|D7 发布|D6|双语 SDK、安装和卸载、真实截图、架构与数据流图、品牌、变更、隐私、安全、版权、SBOM、校验清单、干净重建，核对仓库后发布 alpha|无权限则保留本地可复现候选和明确阻塞，禁止覆盖已有仓库或公开私有材料|
+|R1 互操作|D7|隔离 ROS 2 发行版/RMW 逐项测 topic、服务、QoS。ROS 1 在另一隔离环境复测。记录差异与降级|不加载未知二进制，按许可源级移植或重写，不将映射等同协议或 ABI|
+|R2 演进|D7|按实测优化复制、排队、内存与安装。扩展共享内存、跨机认证传输、动作、SDK 与插件隔离|每项独立可关闭，测量退化即停止推广，保留可用旧版本|
+|R3 稳定线|R1,R2|分离稳定分支、冻结 API/协议/记录样本，测试旧读新、新读旧、迁移和回滚|不兼容先复现、记录最小输入及指标，默认拒绝危险降级，保留前版与原始记录|
+
+## Release discipline · 交付约束
+
+- 每次恢复先读本文件、STATUS、DECISIONS 和 git status。每阶段保存真实命令、环境、成功和失败证据。用独立解析器与干净导出交叉验证，记录未覆盖项。
+- 临时品牌 Rove Runtime，由 TechABJ 个人持有，公开联系 zeruik@qq.com。仓库、二进制及包名优先 rove-runtime。发布前复查 GitHub、包索引与商标，同领域已有同名产品，不主张排他或已获法律许可。
+- API、线协议、记录格式与插件契约分别编号。发布门槛包括版本对齐、前一格式固定向量、未知版本拒收、可验证回滚和依赖清单。稳定分支仅在达到稳定门槛时建立。
+- 默认离线，仅使用合成数据。Windows/Linux 均从源代码编译。单作业、限制迭代与内存，不更改全局环境。首周不覆盖 macOS、移动端、真实硬件或整个 ROS 生态。
+
+## After the initial acceptance / 独立 alpha 验收之后
+
+|Track|Dependencies and executable exit criteria / 依赖和验收|
+|---|---|
+|R4 · Ordinary sensors|First prove real ROS 2 Temperature in both directions with an independent native endpoint. Then add synthetic IMU using documented units, frame, quaternion and covariance handling. No entity control. Separate ROS 1, ROS 2, RMW and release baselines.|
+|R5 · Event interchange|Publish a versioned, read-only event envelope for independent visualization and verification. Use sequence, simulation time, schema, source digest and record position. Reject unknown versions and test replay equivalence. No cross-project imports, writes, coupled release schedule or shared state.|
+|R6 · Latency and pressure|Retain per-platform matched local and IPC baselines. Measure fan-out and memory allocations before adopting pools, optional low-copy shared memory or scheduling changes. Test burst and sustained rates, backpressure, deadlines, loss, duplicates and restart-to-first-delivery.|
+|R7 · Multi-host|Only after opt-in security review and authorization. Pin host hardware, link, clocks, payload, QoS and process count. Report RTT without halving, or one-way with clock error bounds. Include CPU, memory, p50/p95/p99, useful throughput, drops, reordering and recovery windows. Dispatch no control traffic to external devices.|
+|R8 · Compatibility lines|Maintain old-reader and new-reader fixture suites, typed errors, source and runtime version matrix. Write migrations into new files, verify field equivalence and rollback using original readers. Keep release tags immutable.|
+|R9 · Diagnostics and install|Audit event provenance, isolation, anonymous local operation and byte-level evidence. Test update, rollback and removal on clean Windows and Linux installations. Publish measured regressions and known unsupported combinations.|
+
+跨项目协作只通过明确版本的只读事件接口开展。未经授权不得读取其他项目工作树。先保证温度互通的独立证据，再扩展合成 IMU 与其他民用传感器。涉及网络或设备必须有单独评估和授权。
+
+## Continuous work / 持续改进 · 2026-12-27
+
+The product owner requested an ongoing engineering cycle. Keep the verified independent alpha, preserve history, then discover the next high-impact problem from real use. For each change record observation → hypothesis → matched experiment → decision → implementation → regression → independent check → rollback. A release is a checkpoint. Never infer completion from a schedule or a test count.
+
+|Priority / release track|Scope and release gate|Fallback and stop condition|
+|---|---|---|
+|P0 · 0.1.0-alpha.1|Reproducible native kernel, SDK, CLI, both portable archives, bilingual offline inspection, safety and source release. Verify real startup, failed output, restart, cancellation and records from clean paths|Leave unsupported features explicit. No account ambiguity, private files, unverified assets or unmatched claims|
+|P0 · next alpha|Separate Windows and Linux user installation. Select destination including non-system drives, distinguish program, configuration, cache, recordings and projects. Verify checksums, first run, preexisting files, interrupted upgrade, restart, rollback, removal and data preservation in fresh test roots|Keep portable path. Do not alter the development host's global settings. No implicit login items, driver or privileged install|
+|P0 · integration evidence|Cross-platform CI. Pin official ROS 2 distribution and RMW in a disposable offline execution environment, verify both directions with a read-only simulation. Keep native and ROS artifacts distinct|Refuse network exposure, untrusted builds and paid capacity. Report absent runtimes separately|
+|P1 · measured runtime|Experiment with allocation, immutable payload reuse, batching, depth, scheduling, wakeups and IPC. Compare p50/95/99, throughput, recovery, CPU, peak RAM, startup and offered-load loss with integrity checks|No regression hidden behind averages. Retain the existing implementation and golden vectors until gates pass|
+|P1 · desktop experience|Windows x64, Win10/11, ARM64 as available. DPI, Chinese, spaces, long paths, relocations, concurrent versions, no GPU and offline launch. Optional desktop and menu shortcuts, login start off, protocol and file handlers opt-in only. Inspect real UI and rollback failure injection|Only change explicitly selected user integration. Only remove app-owned, unmodified files. Require specific informed choice for any personal data deletion|
+|P1 · Linux native|Test headless and X11/Wayland separately. XDG per-user paths, launcher, desktop integration and optional login startup. Evaluate tar.gz, deb, rpm and AppImage by distribution and ABI. Record Ubuntu, Debian, Fedora and Chinese Linux derivatives separately for x86_64 and ARM64|No unverified platform claims. Avoid adding package-manager or graphics dependencies to the core|
+|P2 · updates|Stable and prerelease channels, explicit check/update feedback, no hidden transfer of secrets, validate source and checksum or authorized signature, retain previous version. Rehearse failed update, offline, restart, migration and uninstall with an external user file|No fake signatures. No signing keys requested. Never run a command from a remote manifest|
+|P2 · diagnostics|Measure startup, CPU, memory, frame timing and p95 interaction under high DPI, large records and software rendering. GPU, VRAM and power only with actual instrumentation. Evaluate vendor technologies under license, size, API, OS and quality constraints|Native SVG first. DLSS, FSR and XeSS stay out of message processing. Never alter sensor values, timing evidence or protocol bytes for display|
+
+历史缺陷和失败复现不得因修复而删除。验收以真实入口、可解释结果与回退为准。每次恢复先看进度、历史与工作树，再自行决定下一项高收益工作。发行后继续测量、复核和修正，避免无依据地加入复杂依赖。

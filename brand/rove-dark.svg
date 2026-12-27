@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="132" viewBox="0 0 560 132" role="img" aria-label="Rove Runtime by TechABJ">
+  <title>Rove Runtime · TechABJ</title>
+  <rect width="560" height="132" rx="18" fill="#10151B"/>
+  <g transform="translate(16 16)"><path d="M21 64V18H58L67 27M67 45L58 54H42L62 72" fill="none" stroke="#88DA77" stroke-width="9" stroke-linecap="butt" stroke-linejoin="round"/>
+  <circle cx="21" cy="78" r="8" fill="#88DA77"/>
+  <circle cx="76" cy="36" r="8" fill="#E8EFF2"/>
+  <circle cx="74" cy="80" r="8" fill="#38B8C1"/>
+</g>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#E8EFF2">
+    <text x="133" y="72" font-size="52" font-weight="700" letter-spacing="-2">Rove <tspan font-weight="400">Runtime</tspan></text>
+    <text x="136" y="102" font-size="16" font-weight="600" letter-spacing="3" fill="#88DA77">TechABJ</text>
+  </g>
+</svg>

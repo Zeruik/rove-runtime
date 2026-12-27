@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 552" width="1280" height="552" role="img" aria-label="Rove · Data flow / 核心数据流">
+  <title>Rove · Data flow / 核心数据流</title>
+  <defs>
+    <pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#283540"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#88da77"/></marker>
+    <style>text{font-family:'Segoe UI','Microsoft YaHei',Arial,sans-serif;fill:#e8eff2} .hint{fill:#aec0ce;font-size:16px} .tag{font-family:Consolas,monospace;fill:#88da77;font-size:15px;letter-spacing:1.5px} .title{font-size:25px;font-weight:600} .teal{fill:#56c9d2} .wire{fill:none;stroke:#88da77;stroke-width:2.5;marker-end:url(#arrow)} .box{fill:#182129;stroke:#34444f;stroke-width:1.6}</style>
+  </defs>
+  <rect width="100%" height="100%" fill="#10151b" rx="18"/>
+  <rect width="100%" height="100%" fill="url(#dot)"/>
+  <text x="42" y="45" class="tag">ROVE  /  02   DATA FLOW</text><text x="42" y="86" class="title">From a virtual probe to replay   ·   从虚拟传感器到回放</text><text x="1230" y="45" text-anchor="end" class="hint">TechABJ   ·   0.1.0-alpha.1</text><path class="wire" d="M289 194H346"/><path class="wire" d="M601 194H658"/><path class="wire" d="M921 194H978"/>
+  <path fill="none" stroke="#38b8c1" stroke-width="2.5" d="M164 262V388Q164 403 181 403H349"/>
+  <path fill="none" stroke="#38b8c1" stroke-width="2.5" d="M602 403H666M918 403H980"/>
+  <circle cx="164" cy="262" r="5" fill="#38b8c1"/><circle cx="350" cy="403" r="5" fill="#38b8c1"/><circle cx="666" cy="403" r="5" fill="#38b8c1"/><circle cx="980" cy="403" r="5" fill="#38b8c1"/>
+  <text x="190" y="347" class="tag teal">PRE-QUEUE</text>
+  <text x="190" y="372" class="hint">入队前录制</text>
+  <g transform="translate(40 126)">
+  <rect width="249" height="136" rx="14" class="box"/>
+  <text x="22" y="29" class="tag">01   SOURCE</text>
+  <text x="22" y="64" font-size="23" font-weight="600">Virtual probe</text>
+  <text x="22" y="91" font-size="17">虚拟温度传感器</text>
+  <text x="22" y="117" class="hint">/lab/probe</text></g>
+  <g transform="translate(352 126)">
+  <rect width="249" height="136" rx="14" class="box"/>
+  <text x="22" y="29" class="tag">02   PUBLISH</text>
+  <text x="22" y="64" font-size="23" font-weight="600">Typed topic</text>
+  <text x="22" y="91" font-size="17">只读样本与扇出</text>
+  <text x="22" y="117" class="hint">/lab/temperature</text></g>
+  <g transform="translate(664 126)">
+  <rect width="257" height="136" rx="14" class="box"/>
+  <text x="22" y="29" class="tag">03   QUEUE</text>
+  <text x="22" y="64" font-size="23" font-weight="600">Bounded history</text>
+  <text x="22" y="91" font-size="17">保留最新或拒收</text>
+  <text x="22" y="117" class="hint">Latest  /  Reject</text></g>
+  <g transform="translate(984 126)">
+  <rect width="253" height="136" rx="14" class="box"/>
+  <text x="22" y="29" class="tag">04   TAKE</text>
+  <text x="22" y="64" font-size="23" font-weight="600">Monitor</text>
+  <text x="22" y="91" font-size="17">轮询调度与计数</text>
+  <text x="22" y="117" class="hint">/lab/monitor</text></g>
+  <g transform="translate(352 335)">
+  <rect width="249" height="136" rx="14" class="box"/>
+  <text x="22" y="29" class="tag teal">A   RECORD</text>
+  <text x="22" y="64" font-size="23" font-weight="600">RVR1 file</text>
+  <text x="22" y="91" font-size="17">校验每帧与记录头</text>
+  <text x="22" y="117" class="hint">16 B + n × 48 B</text></g>
+  <g transform="translate(664 335)">
+  <rect width="257" height="136" rx="14" class="box"/>
+  <text x="22" y="29" class="tag teal">B   VALIDATE</text>
+  <text x="22" y="64" font-size="23" font-weight="600">Reader</text>
+  <text x="22" y="91" font-size="17">全量验证后才回放</text>
+  <text x="22" y="117" class="hint">CRC  /  Order  /  Range</text></g>
+  <g transform="translate(984 335)">
+  <rect width="253" height="136" rx="14" class="box"/>
+  <text x="22" y="29" class="tag teal">C   INSPECT</text>
+  <text x="22" y="64" font-size="23" font-weight="600">Replay</text>
+  <text x="22" y="91" font-size="17">逐帧检查与定位</text>
+  <text x="22" y="117" class="hint">CLI  /  Offline viewer</text></g>
+  <text x="42" y="521" class="hint">IPC variant   ·   Python parent ↔ 48 B RVF request / ACK ↔ C++ graph worker   ·   继承管道，无监听端口</text>
+</svg>

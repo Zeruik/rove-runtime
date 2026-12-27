@@ -1,0 +1,59 @@
+# Validation ledger · 测试与缺陷记录
+
+Scope 0.1.0-alpha.1 · software-only tests, 2026-12-27. Test counts are supporting details. The main evidence is the behavior at public entry points. No test contacts a device.
+
+|Exercise|Observed result / 结果|
+|---|---|
+|Independent SDK consumer|Four writes with depth two retained sequence 3 at 750 ms and sequence 4 at 1 s. Two drops on both builds|
+|Public CLI|demo, graph, replay, help, version, about, benchmark and worker run in real processes. Depth two and slow consumption reproduce deterministic losses and rejections|
+|Independent reader|[Black-box oracle](../tests/conformance.py) uses Python struct and zlib with no production codec imports. Both systems passed 214 checks across 102 normal harness launches plus a split-write worker|
+|Native suite|[601 checks](../tests/runtime.cpp) include queue fan-out, state transitions, simulated time, invalid names, all 384 one-bit corruptions, all shortened prefixes of a two-frame recording and lexical reserved paths|
+|Recording compatibility|Actual Windows → Linux and Linux → Windows replay. A six-frame file has SHA-256 d16a0fdda8a396a48eb2ae9e552be216035cd78f19037dfd234112c03780c314. The exact 100,000-frame limit succeeds and one trailing byte is rejected. No data is emitted from an invalid recording|
+|IPC|[Adapter and process checks](../tests/adapters.py) include lost ACK, restart, wrong ACK, exhausted retry budget, cancellation and an actual worker health response. Offline ROS fields only. Both systems passed 132 checks|
+|Faults|[Process tests](../tests/faults.py) close stdout mid-run and observe exit 2 without recording on both systems. Idle workers remain usable. Linux additionally handled SIGINT with exit 130 and a stalled dedicated child with the watchdog|
+|Offline viewer|Edge 158 headless, GPU disabled, real local files. 19 checks each at 320, 390, 768 and 1440 CSS px, including viewport assertions, seek, pause, select, speed, English/Chinese, invalid file, recovery, single sample and no external fetch. [Narrow capture](images/replay-narrow.png)|
+|Performance|See [40-trial report](RESULTS.md). Synthetic values and private processes only|
+
+## Reproduce / 复现
+
+Run the [build helper](INSTALL.md) with --test, then use the native binary path below. The browser test requires a locally installed, trusted Edge or Chromium executable, uses a temporary profile and makes no changes to the user's existing profile.
+
+```powershell
+py -3 -I -B tools/sample.py --exe build/windows/rove-runtime.exe
+py -3 -I -B tests/viewer.py --browser "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+py -3 -I -B tools/report.py
+```
+
+```sh
+python3 -I -B tools/sample.py --exe build/linux-native/rove-runtime
+python3 -I -B tools/report.py
+```
+
+## Failures kept for regression / 已修复问题与证据
+
+- MinGW already supplied NOMINMAX. Strict compilation rejected the duplicate. Guarded the definition and retained warnings-as-errors.
+- The Windows CRT returned EINVAL after the test reader exited. Treat that result as broken pipe only if the dedicated worker has actually exited. Both platforms resumed after sample 11 and confirmed all 32 despite an injected lost ACK at 5.
+- Independent review found that negative retry budgets could spin, incomplete checkpoints could regress time and special Windows paths could select devices. Validate arguments before execution, require sequence plus time and reject explicit network or device names lexically. Tests never open such endpoints.
+- A first attempt to catch failed output with exceptions caused abnormal termination on Linux and a timeout on Windows. Untie error reporting, check flush results and verify no new file on broken output.
+- The initial watchdog could expire between requests. It now runs against active I/O only. A real idle gap beyond its timeout and subsequent health request pass.
+- Linux process peak accounting inherited a launcher's earlier peak. Read the current program's VmHWM instead. The benchmark table exporter failed on a legacy Windows console with a micro symbol. Restrict console output to ASCII and preserve UTF-8 documents.
+- An initial narrow screenshot used a requested window size without verifying inner width. The browser imposed a larger layout width. Fixed-size frame tests now assert the actual width and check for overflow.
+- The existing WSL distribution reports a configuration warning at startup. No host settings were changed. Tests ran successfully in the specified Linux project directory.
+
+测试局限包括共享主机、虚拟化、未完整模拟断电和实际签名环境。既有 Windows 与 WSL 的外部配置均保持原样。
+
+## Clean export and installation / 干净导出与安装
+
+Both native builds from a fresh Git index export matched the binaries from the original tree byte for byte. This verifies repeatability for the two tested toolchains on this machine, not reproducibility on arbitrary hosts.
+
+|Artifact|SHA-256|
+|---|---|
+|Windows x86_64 executable|f11e821b75d40511178d24671b096839f60185c39c71c9ca3fa3ee3f1c2a4076|
+|Linux x86_64 executable|236c02d4d0208b026be46ad1f284e06aae8a9ce66e0365c27baf5c7e97cfbde4|
+
+- Windows ran without elevation. WSL 2 ran the archive acceptance under a separate network namespace, UID/GID 65534, no supplementary groups and no-new-privileges. Both used temporary project folders containing Chinese characters and spaces. Two parallel extractions of the same version launched independently. Altering a packaged guide made verification fail. Reopening both applications read the 180-sample recording. Removing only the extracted files preserved the separate recording and a user-owned marker.
+- A first non-root WSL 2 attempt could not chmod a file on the shared mount. The test now checks the tar executable bit and sets local permission only where needed. No mount settings were modified. See [portable checks](../tests/portable.py).
+- A clean alternate Linux CMake build passed all three CTest entries. Installation to a private, versioned prefix launched successfully and a freshly compiled consumer used the installed headers. GCC AddressSanitizer and UndefinedBehaviorSanitizer passed the 601-check native suite.
+- The published measurement set preceded the final broken-output error handling fix. The hot publish, codec, queue and ACK paths were unchanged. No later rerun was substituted into those measurements.
+
+未验证旧版到新版的实际迁移、机器重启、系统级安装、自启、关联注册或签名。当前测试覆盖同版双目录、程序重启和保留用户数据的便携卸载。
