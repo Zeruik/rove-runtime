@@ -9,8 +9,10 @@ Only checked items with reproducible evidence can ship. 每次候选版本重新
 - [x] Match CLI, SDK, installer metadata, screenshots, release notes, version file and tag. Validate old vectors and fail-closed unknown versions.
 - [x] Rebuild from a clean staged export on Windows and Linux. Run CLI, SDK, recovery, malformed input, simulated data, independent review and performance with documented workload.
 - [x] Check README links, screenshots, offline installation, rollback, uninstallation and checksums. Identify unsupported integrations and platforms.
-- [ ] Publish only reviewed files, verify remote commit, tag, release and artifact hashes independently. Record any pending steps separately.
+- [x] Publish only reviewed files, verify remote commit, tag, release and artifact hashes independently. Record any pending steps separately.
 
 ## 0.1.0-alpha.1 · Candidate evidence
 
 Pre-publication checks apply to the candidate. The final remote gate is verified after publication against the hosted tag, repository ID and asset hashes. No local checklist can pre-certify an upload. Both launchers are unsigned. Do not describe SHA-256 integrity checks as code signing. See [validation](VALIDATION.md).
+
+Remote evidence · [v0.1.0-alpha.1](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.1), repository ID 1513782751, hosted release ID 499579082. The tag matched the tested commit 8aa4f8688347f49dcf10f5167b99da9c68aac054. The unauthenticated downloads of the Linux and Windows packages, source archive and SHA256SUMS.txt matched all local bytes.

@@ -1,0 +1,83 @@
+name: Native and ROS simulation
+on:
+  workflow_dispatch:
+    inputs:
+      sensor_count:
+        description: "Temperature samples per direction"
+        type: choice
+        options: ["30", "1000"]
+        default: "1000"
+permissions: {}
+jobs:
+  windows:
+    if: github.repository == 'Zeruik/rove-runtime' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the public commit with no stored credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git config --local core.autocrlf false
+          git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify the release manifest and build with MSVC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -I -B tools/verify.py
+          cmake -S . -B build/ci -A x64
+          cmake --build build/ci --config Release --parallel 1
+          ctest --test-dir build/ci -C Release --output-on-failure
+          $exe = 'build/ci/Release/rove-runtime.exe'
+          python -I -B tests/conformance.py --exe $exe
+          python -I -B tests/adapters.py --exe $exe
+          python -I -B tests/faults.py --exe $exe
+          python -I -B tools/sample.py --exe $exe
+  ubuntu:
+    if: github.repository == 'Zeruik/rove-runtime' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Fetch the public commit with no stored credentials
+        run: |
+          set -euo pipefail
+          git init -q .
+          git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Build and test on a separate Linux VM
+        run: |
+          set -euo pipefail
+          python3 -I -B tools/verify.py
+          python3 -I -B tools/build.py --test
+          python3 -I -B tools/sample.py --exe build/linux-native/rove-runtime
+          python3 -I -B tools/report.py
+      - name: Isolated Jazzy sensor and health test
+        env:
+          SENSOR_COUNT: ${{ inputs.sensor_count }}
+        run: |
+          set -euo pipefail
+          case "$SENSOR_COUNT" in 30|1000) ;; *) exit 2 ;; esac
+          image='docker.io/library/ros@sha256:5d9ea0b0c69ebbedb74ca51a841bbbfdcbae373bf3f6721480c56004606499aa'
+          docker pull --platform linux/amd64 "$image"
+          mkdir -p build/lab/{tools,adapters,tests}
+          cp tools/{link,ros_fields}.py build/lab/tools/
+          cp adapters/jazzy.py build/lab/adapters/
+          cp tests/jazzy.py build/lab/tests/
+          cp build/linux-native/rove-runtime build/lab/
+          docker run --rm --pull never --user 65534:65534 --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 768m --cpus 1 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=80m,mode=1777 --shm-size=64m \
+            --mount "type=bind,source=$PWD/build/lab,target=/lab,readonly" \
+            -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 \
+            -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e ROS_STATIC_PEERS= \
+            -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
+            -e SENSOR_COUNT="$SENSOR_COUNT" --entrypoint /bin/bash "$image" -ec '
+              source /opt/ros/jazzy/setup.bash
+              dpkg-query -W ros-jazzy-rclpy ros-jazzy-rmw-fastrtps-cpp ros-jazzy-sensor-msgs ros-jazzy-std-srvs
+              exec timeout 210 python3 -s -B -u /lab/tests/jazzy.py --exe /lab/rove-runtime --count "$SENSOR_COUNT"
+            '

@@ -24,8 +24,8 @@ LICENSES = {
     "licenses/GCC-exception-3.1.txt":"9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
     "licenses/GPL-3.0.txt":"8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
 }
-ROOTS = {"brand","docs","evidence","examples","include","interfaces","licenses","site","src","tests","tools"}
-FILES = set(".gitattributes .gitignore CMakeLists.txt CHANGELOG.md CONTRIBUTING.md LICENSE NOTICE "
+ROOTS = {"adapters","brand","docs","evidence","examples","include","interfaces","licenses","site","src","tests","tools"}
+FILES = set(".github/workflows/verify.yml .gitattributes .gitignore CMakeLists.txt CHANGELOG.md CONTRIBUTING.md LICENSE NOTICE "
             "README.md README.zh-CN.md SBOM.cdx.json VERSION SHA256SUMS".split())
 SUFFIXES = set(".hpp .cpp .py .md .svg .png .ico .rc .txt .idl .css .js .json .jsonl .html".split())
 CHECKS = {

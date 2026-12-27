@@ -1,6 +1,6 @@
 # State · 进度
 
-2026-12-27 UTC · 0.1.0-alpha.1 · D6 verified, D7 release checkpoint
+2026-12-27 UTC · 0.1.0-alpha.1 released · R1 integration underway
 
 ## Evidence / 已验证
 
@@ -11,7 +11,7 @@
 
 ## Open / 待办
 
-1. Source and privacy checks, clean rebuild, portable install/relaunch/removal and hash review completed locally. The remote publication gate requires a live tag and downloaded asset verification. See [hosted releases](https://github.com/Zeruik/rove-runtime/releases).
+1. Source and privacy checks, clean rebuild, portable install/relaunch/removal and hash review completed locally. [Public prerelease](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.1) verified at 8aa4f8688347f49dcf10f5167b99da9c68aac054. Downloaded all four hosted assets anonymously and confirmed exact local bytes. The tag is immutable. Main now contains experimental isolated integration tests.
 2. Run the next installation, compatibility, CI and optimization cycles from the [construction plan](MASTER-PLAN.md). Verify failure, interruption, rollback, removal and retained user data before advertising an installer. Keep optional integrations off.
 3. No live ROS 1/2, independent physical Linux host, macOS, ARM64, Windows 10, mobile, GPU-specific optimization, hardware actuation or production network validation. The current Linux path uses Ubuntu 24.04 on WSL 2. The host has no tested ROS installation. Real adapter work remains isolated from local field mapping.
 
