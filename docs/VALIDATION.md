@@ -57,3 +57,7 @@ Both native builds from a fresh Git index export matched the binaries from the o
 - The published measurement set preceded the final broken-output error handling fix. The hot publish, codec, queue and ACK paths were unchanged. No later rerun was substituted into those measurements.
 
 未验证旧版到新版的实际迁移、机器重启、系统级安装、自启、关联注册或签名。当前测试覆盖同版双目录、程序重启和保留用户数据的便携卸载。
+
+## Post-release checks / 发布后复验
+
+The [cross-platform workflow](https://github.com/Zeruik/rove-runtime/actions/runs/52115710156) passed on independent GitHub-hosted Windows Server 2025 x64 and Ubuntu 24.04 x86_64. The [isolated ROS 2 result](ROS2.md) covers the exact client, distribution, service subset and negative channel listed there. The original tag remains unchanged.

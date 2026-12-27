@@ -41,3 +41,11 @@ Adopt the continuous improvement cycle in the construction plan. Keep a failure 
 ## ADR 010 · Simulation model and event boundary / 仿真与事件边界
 
 Use a deterministic, explicitly synthetic temperature exercise for interoperability. Isolate optional adapters from the runtime. Future event readers may consume documented records without linking another project's code. A visualizer and verifier need identical data provenance, explicit units and sequence, and must remain independently deployable.
+
+## ADR 011 · Pinned integration tests / 固定互通测试
+
+Accept the [isolated Jazzy subset](ROS2.md) as runtime evidence for the documented test only. Keep ROS client dependencies outside the core and distributable binaries. Use independently generated reverse values and an incompatible QoS channel. Guard test entry points against non-isolated use. Treat a response arriving after a deadline separately from a negative application response. No inferred ROS 1, ABI or cross-host parity.
+
+## ADR 012 · Advisory predictions / 独立预测流
+
+Investigate [RFC 001](RFC-001.md) as an opt-in consumer extension after the native release. Keep the baseline publisher and recording independent. Use bounded, typed estimates, explicit uncertainty and expiry, matched observations for correction and enforced display-only scope. Never send fewer observations to make a bandwidth chart look better. Retain negative results and keep the feature disabled unless reproducible benefits and fallback behavior justify promotion.

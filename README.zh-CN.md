@@ -86,8 +86,8 @@ WSL 2 管道往返的单轮 p99 在 100.635–2263.771 微秒间变化。请结�
 |对象|本版证据|
 |---|---|
 |SDK v0、RVF 1.0、RVR1|双端原生构建、文件互读与独立黑盒测试|
-|ROS 1 Noetic、ROS 2 Jazzy|温度消息的有限字段映射与 Trigger 正向成功回复，均为离线验证|
-|ROS 原生协议、外部插件、源码与 ABI 兼容|未支持，未验证真实互通，不加载外来插件|
+|ROS 1 Noetic、ROS 2 Jazzy|alpha.1 的映射为离线验证。发布后 [独立 Jazzy 环境](docs/ROS2.md) 收发合成温度各 1,000 条，100 次 Trigger 查询成功|
+|ROS 原生协议、外部插件、源码与 ABI 兼容|不支持直连或加载外来插件，适配器能力单列|
 |真实硬件、硬实时、macOS、移动端、跨机传输|本版未验收|
 
 [兼容矩阵与真实验收方案](docs/COMPATIBILITY.md) · [安全边界](docs/SECURITY.md) · [决策记录](docs/DECISIONS.md) · [更新记录](CHANGELOG.md) · [贡献规范](CONTRIBUTING.md)

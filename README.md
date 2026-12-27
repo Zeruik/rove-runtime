@@ -86,7 +86,7 @@ WSL 2 pipe graph p99 ranged from 100.635 to 2,263.771 µs across trials. Read th
 |Target|Current evidence|
 |---|---|
 |SDK v0 · RVF 1.0 · RVR1|Native builds, cross-platform recordings and black-box tests|
-|ROS 1 Noetic / ROS 2 Jazzy|Offline field conversion for a restricted Temperature subset and positive Trigger mapping|
+|ROS 1 Noetic / ROS 2 Jazzy|Offline field mapping in alpha.1. [Independent Jazzy test](docs/ROS2.md) after release verified 1,000 synthetic temperatures each way and 100 positive Trigger calls|
 |ROS wire, native plugins, source or ABI compatibility|Unverified and unsupported. No untrusted plugins are loaded|
 |Hardware, hard real time, macOS, mobile, multi-host networking|Outside this alpha|
 

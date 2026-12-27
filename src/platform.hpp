@@ -18,6 +18,9 @@
 #include <windows.h>
 #include <psapi.h>
 #include <io.h>
+#ifdef _MSC_VER
+#include <share.h>
+#endif
 #include <fcntl.h>
 #include <sys/stat.h>
 #else
@@ -90,8 +93,14 @@ inline void write_record(const std::string& path, const std::vector<Temperature>
     // an invalid, detectable partial file for the caller to inspect.
 #ifdef _WIN32
     const auto name = std::filesystem::u8path(path).wstring();
+#ifdef _MSC_VER
+    int fd = -1;
+    if (_wsopen_s(&fd, name.c_str(), _O_CREAT | _O_EXCL | _O_WRONLY | _O_BINARY | _O_NOINHERIT,
+                  _SH_DENYRW, _S_IREAD | _S_IWRITE)) fd = -1;
+#else
     const int fd = _wopen(name.c_str(), _O_CREAT | _O_EXCL | _O_WRONLY | _O_BINARY | _O_NOINHERIT,
                          _S_IREAD | _S_IWRITE);
+#endif
 #else
     const int fd = ::open(path.c_str(), O_CREAT | O_EXCL | O_WRONLY | O_CLOEXEC, 0600);
 #endif

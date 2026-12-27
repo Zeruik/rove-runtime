@@ -81,3 +81,25 @@ jobs:
               dpkg-query -W ros-jazzy-rclpy ros-jazzy-rmw-fastrtps-cpp ros-jazzy-sensor-msgs ros-jazzy-std-srvs
               exec timeout 210 python3 -s -B -u /lab/tests/jazzy.py --exe /lab/rove-runtime --count "$SENSOR_COUNT"
             '
+      - name: Paired same-message local execution benchmark
+        run: |
+          set -euo pipefail
+          image='docker.io/library/ros@sha256:5d9ea0b0c69ebbedb74ca51a841bbbfdcbae373bf3f6721480c56004606499aa'
+          mkdir -p build/compare/{include/rove,adapters/compare,tests}
+          cp include/rove/runtime.hpp build/compare/include/rove/
+          cp adapters/compare/{CMakeLists.txt,compare.cpp} build/compare/adapters/compare/
+          cp tests/compare.py build/compare/tests/
+          docker run --rm --pull never --user 65534:65534 --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 1536m --cpus 1 \
+            --tmpfs /tmp:rw,exec,nosuid,nodev,size=192m,mode=1777 --shm-size=64m \
+            --mount "type=bind,source=$PWD/build/compare,target=/lab,readonly" \
+            -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 \
+            -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e ROS_STATIC_PEERS= \
+            -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
+            --entrypoint /bin/bash "$image" -ec '
+              source /opt/ros/jazzy/setup.bash
+              dpkg-query -W ros-jazzy-rclcpp ros-jazzy-rmw-fastrtps-cpp ros-jazzy-sensor-msgs g++ cmake
+              cmake -S /lab/adapters/compare -B /tmp/build -DCMAKE_BUILD_TYPE=Release
+              cmake --build /tmp/build --parallel 1
+              exec timeout 180 python3 -I -B -u /lab/tests/compare.py /tmp/build/compare
+            '

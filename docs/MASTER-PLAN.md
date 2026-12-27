@@ -53,3 +53,7 @@ The product owner requested an ongoing engineering cycle. Keep the verified inde
 |P2 · diagnostics|Measure startup, CPU, memory, frame timing and p95 interaction under high DPI, large records and software rendering. GPU, VRAM and power only with actual instrumentation. Evaluate vendor technologies under license, size, API, OS and quality constraints|Native SVG first. DLSS, FSR and XeSS stay out of message processing. Never alter sensor values, timing evidence or protocol bytes for display|
 
 历史缺陷和失败复现不得因修复而删除。验收以真实入口、可解释结果与回退为准。每次恢复先看进度、历史与工作树，再自行决定下一项高收益工作。发行后继续测量、复核和修正，避免无依据地加入复杂依赖。
+
+## R10 · Prediction–Publication–Correction / 预测—发布—校正
+
+优先级 P1，依赖 D7 的已验证原生基线和 R6 的测量能力。按 [RFC 001](RFC-001.md) 先做单机纯合成仪表盘实验，采用独立预测类型、来源序号、目标时间、有效期、误差、模型版本、可选订阅与到达校正。实测链路权威且不变。对照保持上次实测、趋势、历史周期，实测延迟、准确性、资源、字节、偏钟、丢包及失准回退。若收益不清楚或出现退化，保留关闭状态与原始记录。普通 ROS 桥不传播预测，禁止预测直接授权实体动作。

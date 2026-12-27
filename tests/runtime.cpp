@@ -120,6 +120,97 @@ void bounds_test() {
     rejects([]{SamplingJob bad(100001);});
 }
 
+template<class Graph>
+void batch_test() {
+    Graph r;
+    auto tx = r.add_node("/simulation/source");
+    auto a = r.add_node("/simulation/reader_a");
+    auto b = r.add_node("/simulation/reader_b");
+    auto path = r.advertise(tx,"/simulation/temp");
+    auto left = r.subscribe(a,"/simulation/temp",3,Overflow::reject);
+    auto right = r.subscribe(b,"/simulation/temp",2,Overflow::latest);
+    for (auto id : {tx,a,b}) r.transition(id,State::active);
+    std::array<typename Graph::Delivery,3> out{};
+    CHECK(r.next_batch(out) == 0);
+    for (std::uint64_t i=1; i<=3; ++i) {
+        Temperature src{i,100*i,21.0,0.04};
+        CHECK(r.publish(path,src) == Result::accepted);
+        src.celsius = -300;
+    }
+    CHECK(r.publish(path,{4,400,22,0.04}) == Result::full);
+    CHECK(r.inbox(right).metrics().dropped == 1);
+    CHECK(r.next_batch(out) == 3);
+    CHECK(out[0].reader == left && out[0].sample->sequence == 1 && out[0].sample->celsius == 21);
+    CHECK(out[1].reader == right && out[1].sample->sequence == 2);
+    CHECK(out[2].reader == left && out[2].sample->sequence == 2);
+    CHECK(r.publish(path,{4,400,22,0.04}) == Result::accepted);
+    CHECK(r.next_batch(out) == 3);
+    CHECK(out[0].reader == right && out[0].sample->sequence == 3);
+    CHECK(out[1].reader == left && out[1].sample->sequence == 3);
+    CHECK(out[2].reader == right && out[2].sample->sequence == 4);
+    CHECK(r.next_batch(out) == 1 && out[0].reader == left && out[0].sample->sequence == 4);
+    CHECK(r.next_batch(out) == 0);
+    CHECK(r.topic(path).accepted == 4 && r.topic(path).rejected == 1);
+    CHECK(r.inbox(left).metrics().delivered == 4 && r.inbox(right).metrics().delivered == 3);
+    r.transition(b,State::paused);
+    CHECK(r.publish(path,{5,500,23,0}) == Result::accepted);
+    CHECK(r.inbox(right).queued() == 0);
+    r.transition(a,State::closed);
+    CHECK(r.inbox(left).metrics().dropped == 1 && r.next_batch(out) == 0);
+}
+
+struct External {
+    std::uint64_t index, ns;
+    std::string label;
+};
+struct ExternalTraits {
+    static bool valid(const External& x) { return x.label == "sim"; }
+    static std::uint64_t sequence(const External& x) { return x.index; }
+    static std::uint64_t stamp_ns(const External& x) { return x.ns; }
+};
+struct ThrowOnFirst : SharedStorage<External> {
+    static Sample capture(const External& x) {
+        static bool fail = true;
+        if (fail) { fail = false; throw std::bad_alloc(); }
+        return std::make_shared<const External>(x);
+    }
+};
+void extension_test() {
+    TypedRuntime<External,ExternalTraits,ThrowOnFirst> r;
+    auto tx = r.add_node("/test"), rx = r.add_node("/rx");
+    auto path = r.advertise(tx,"/t");
+    auto a = r.subscribe(rx,"/t",1,Overflow::latest);
+    auto b = r.subscribe(rx,"/t",1,Overflow::reject);
+    r.transition(tx,State::active);
+    r.transition(rx,State::active);
+    CHECK(r.publish(path,{0,1,"sim"}) == Result::invalid);
+    CHECK(r.publish(path,{max_sequence+1,1,"sim"}) == Result::invalid);
+    CHECK(r.publish(path,{1,max_time+1,"sim"}) == Result::invalid);
+    CHECK(r.publish(path,{1,1,"other"}) == Result::invalid);
+    rejects([&]{r.publish(path,{1,1,"sim"});});
+    CHECK(!r.topic(path).accepted && !r.inbox(a).queued() && !r.inbox(b).queued());
+    External x{1,1,"sim"};
+    CHECK(r.publish(path,x) == Result::accepted);
+    x.label = "changed";
+    auto one = r.take(a);
+    auto two = r.take(b);
+    CHECK(one == two && one->label == "sim");
+    CHECK(r.publish(path,{1,1,"sim"}) == Result::out_of_order);
+    CHECK(r.publish(path,{2,0,"sim"}) == Result::out_of_order);
+    CHECK(r.publish(path,{3,2,"sim"}) == Result::accepted && r.topic(path).gaps == 1);
+
+    InlineRuntime fast;
+    auto n = fast.add_node("/room");
+    auto t = fast.advertise(n,"/test");
+    auto l = fast.subscribe(n,"/test",1,Overflow::reject);
+    auto rr = fast.subscribe(n,"/test",1,Overflow::reject);
+    fast.transition(n,State::active);
+    CHECK(fast.publish(t,{1,1,20,0}) == Result::accepted);
+    auto copy = fast.take(l);
+    copy->celsius = 144;
+    CHECK(fast.take(rr)->celsius == 20 && copy->celsius == 144);
+}
+
 void wire_test() {
     using namespace wire;
     const auto* check = reinterpret_cast<const Byte*>("123456789");
@@ -168,6 +259,9 @@ void wire_test() {
 int main() {
     try {
         graph_test();
+        batch_test<Runtime>();
+        batch_test<InlineRuntime>();
+        extension_test();
         bounds_test();
         wire_test();
         std::cout << "PASS native checks=" << checked << "\n";
