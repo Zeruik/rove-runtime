@@ -21,6 +21,7 @@ def sample(n, peer):
     msg.header.frame_id = "peer_imu" if peer else "bench_imu"
     ns = 7993000456 + n*9000000 if peer else 2997000123 + n*4000000
     msg.header.stamp.sec, msg.header.stamp.nanosec = divmod(ns, 10**9)
+    msg.orientation.w = 0.0  # ROS Quaternion defaults to identity, unavailable uses all zeros.
     fields = ("orientation", "angular_velocity", "linear_acceleration")
     vectors = ((-0.4, 0.4, 0.8, 0.2), (-n/2048, n/256, -0.125), (-0.125, n/64, 9.875)) if peer else (
         (0.2, 0.4, -0.4, 0.8), (n/1024, -n/512, 0.03125), (0.375, -n/128, 9.75))
@@ -48,7 +49,9 @@ def receive(msg):
     global count
     count += 1
     if count > 1000 or msg != sample(count, False):
-        raise ValueError("outbound IMU mismatch at " + str(count))
+        expected = sample(count, False)
+        diff = [k for k in msg.get_fields_and_field_types() if getattr(msg, k) != getattr(expected, k)]
+        raise ValueError(("outbound IMU mismatch", count, diff))
     writer.publish(sample(count, True))
 
 

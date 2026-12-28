@@ -79,8 +79,9 @@ def exercise(work, mode):
         m.check(scratch.read_bytes() == pending, "unidentified stage preserved")
 
 
-for case in ("cancel", "missing", "after"):
-    with tempfile.TemporaryDirectory(dir=build, prefix="journal-") as folder:
-        exercise(Path(folder), case)
-        print(case, "passed", flush=True)
-print("journal checks", m.checks)
+if __name__ == "__main__":
+    for case in ("cancel", "missing", "after"):
+        with tempfile.TemporaryDirectory(dir=build, prefix="journal-") as folder:
+            exercise(Path(folder), case)
+            print(case, "passed", flush=True)
+    print("journal checks", m.checks)
