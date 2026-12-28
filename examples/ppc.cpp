@@ -78,6 +78,16 @@ void counterexample() {
     reordered.visible_ns=300*ms;
     check(!d.receive(d.session(),reordered).accepted && !d.view(300*ms,true).hint &&
           d.view(300*ms).observed->sample.sequence==2);
+    d.reset();
+    d.receive(d.session(),observation(1,20));
+    auto jitter=observation(2,20);
+    ++jitter.sample.stamp_ns;
+    check(!d.receive(d.session(),jitter).issued);
+    check(!d.receive(d.session(),observation(3,21)).issued);
+    check(d.receive(d.session(),observation(4,21)).issued.has_value());
+    auto gap=d.receive(d.session(),observation(7,20));
+    check(gap.accepted && !gap.correction && !gap.issued);
+    check(d.receive(d.session(),observation(8,20)).issued.has_value());
     Dashboard ordinary;
     ordinary.receive(1,observation(1,20));
     check(!ordinary.receive(1,observation(2,21)).issued && !ordinary.view(300*ms,true).hint);

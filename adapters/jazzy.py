@@ -86,6 +86,13 @@ def main():
 
         output = node.create_publisher(Temperature,"/rove_lab/out",qos_profile_sensor_data)
         incoming = node.create_subscription(Temperature,"/rove_lab/in",accept,qos_profile_sensor_data)
+        # Humble lacks the per-subscription method. Graph discovery only
+        # gates startup on this isolated topic. Require every actual reply.
+        if os.environ["ROS_DISTRO"] == "humble":
+            def publishers():
+                return node.count_publishers("/rove_lab/in")
+        else:
+            publishers = incoming.get_publisher_count
         node.create_service(Trigger,"/rove_lab/health",health)
         end = time.monotonic()+args.count/10+55
         due = None
@@ -93,7 +100,7 @@ def main():
         while time.monotonic() < end:
             rclpy.spin_once(node,timeout_sec=0.005)
             now = time.monotonic()
-            if due is None and output.get_subscription_count() and incoming.get_publisher_count():
+            if due is None and output.get_subscription_count() and publishers():
                 started = due = now+0.6
             if due is not None and sent < args.count and now >= due:
                 off = 16+48*sent
