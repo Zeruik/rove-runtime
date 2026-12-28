@@ -37,4 +37,4 @@ jobs:
             -e ROS_ROOT=/opt/ros/noetic/share/ros -e ROS_PACKAGE_PATH=/opt/ros/noetic/share \
             -e PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages -e LD_LIBRARY_PATH=/opt/ros/noetic/lib \
             -e ROS_VERSION=1 -e ROS_PYTHON_VERSION=3 -e PYTHONDONTWRITEBYTECODE=1 \
-            --entrypoint /usr/bin/timeout "$image" --kill-after=5s 115 /usr/bin/python3 -s -B -u /lab/adapters/noetic_lab.py
+            --entrypoint /usr/bin/timeout "$image" --kill-after=5s 115 /usr/bin/python3 -s -B -u /lab/adapters/noetic_lab.py --interrupt

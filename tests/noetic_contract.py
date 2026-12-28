@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "adapters"))
-from noetic_lab import rebind, Session, fixture, check, require_isolation
+from noetic_lab import MaskedAckChannel, rebind, Session, fixture, check, require_isolation
 from link import Channel, frame
 from ros_fields import to_ros, from_ros
 
@@ -74,7 +74,50 @@ def registry_faults():
     print("offline registry ownership, partial recovery and endpoint mismatch passed")
 
 
+def interrupted(exe):
+    def sample(epoch, i):
+        return to_ros(frame(1, i+epoch-1, (100*epoch+i)*10**9+250000000, 18+i/8, 0), 1)
+
+    live = Session(exe)
+    live.start()
+    try:
+        for i in range(1, 5):
+            check(live.accept(1, sample(1, i)), "initial ACK")
+        for i in (5, 6):
+            live.channel.process.kill()
+            live.channel.process.wait(timeout=5)
+            if i == 5:
+                check(live.accept(1, sample(1, i)) and live.resumed["last_confirmed"] == 4,
+                      "failed pre-write recovery")
+            else:
+                refuse(lambda: live.accept(1, sample(1, i)), BrokenPipeError)
+                check(live.stopped["status"] == "not_sent" and len(live.bound) == 5, "budget")
+                refuse(lambda: live.accept(1, sample(1, i)), RuntimeError)
+    finally:
+        if live.channel:
+            live.channel.close(abort=True)
+
+    uncertain = Session(exe)
+    uncertain.start(MaskedAckChannel)
+    try:
+        for i in range(1, 6):
+            check(uncertain.accept(2, sample(2, i)), "initial ACK")
+        refuse(lambda: uncertain.accept(2, sample(2, 6)), BrokenPipeError)
+        check(len(uncertain.bound) == 5 and uncertain.stopped["status"] == "unconfirmed"
+              and uncertain.last_ns == 205250000000 and uncertain.resumed is None, "ACK loss")
+        refuse(lambda: uncertain.accept(2, sample(2, 6)), RuntimeError)
+        refuse(lambda: uncertain.accept(2, sample(2, 7)), RuntimeError)
+        refuse(lambda: uncertain.health("empty"), RuntimeError)
+        report = uncertain.channel.close()
+        check(report["delivered"] == 6 and report["retries"] == 0, "ambiguous replay")
+    finally:
+        if not uncertain.channel.done.is_set():
+            uncertain.channel.close(abort=True)
+    print("confirmed pre-write resume, exhausted budget and no ambiguous retry")
+
+
 def main(exe):
+    interrupted(exe)
     registry_faults()
     refuse(require_isolation, SystemExit)
     check(len(fixture(exe)) == 20, "fixture")

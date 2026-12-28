@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import queue
+import select
 import signal
 import sys
 import threading
@@ -33,7 +34,23 @@ def reply(seconds, value):
     return msg
 
 
-def exchange(epoch):
+def check_cut():
+    # Only the bridge owning this child can release the barrier. No services
+    # are polled while the last publication is still crossing the queue.
+    ready, _, _ = select.select([sys.stdin.buffer], [], [], 5)
+    check(ready and sys.stdin.buffer.read(1) == b"!", "cut_barrier")
+    health = rospy.ServiceProxy("/rove_lab/health", Trigger)()
+    check(not health.success and health.message == "unavailable", "false_health")
+    try:
+        rospy.ServiceProxy("/rove_lab/ping", Empty)()
+    except rospy.ServiceException as exc:
+        check("service cannot process request: unavailable" in str(exc),
+              "unexpected_empty_transport_failure")
+    else:
+        raise RuntimeError("false_empty_success")
+
+
+def exchange(epoch, cut=False):
     inbox = queue.Queue(maxsize=12)
     overflow = threading.Event()
 
@@ -60,7 +77,8 @@ def exchange(epoch):
         pong = rospy.ServiceProxy("/rove_lab/ping", Empty)()
         check(isinstance(pong, EmptyResponse) and not pong.__slots__, "bad_ping")
 
-        for i in range(1, 11):
+        count = 6 if cut else 10
+        for i in range(1, count + 1):
             try:
                 msg = inbox.get(timeout=5)
             except queue.Empty:
@@ -75,23 +93,29 @@ def exchange(epoch):
             if epoch == 2 and i == 1:
                 pub.publish(reply(110, 19.25))
             pub.publish(reply(100 * epoch + i, 18 + i / 8))
+        if cut:
+            check_cut()
         time.sleep(0.4)
         check(not rospy.is_shutdown(), "early_shutdown")
     finally:
         sub.unregister()
         pub.unregister()
     check(not overflow.is_set() and inbox.empty(), "unexpected_extra_sample")
-    print(json.dumps(dict(epoch=epoch, received=10, replies=10, stale_sent=int(epoch == 2),
-                          health="active", ping=True)), flush=True)
+    result = dict(epoch=epoch, received=count, replies=count, stale_sent=int(epoch == 2),
+                  health="active", ping=True)
+    if cut:
+        result.update(cut_at=16, after_health="unavailable", after_ping="unavailable")
+    print(json.dumps(result), flush=True)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("1", "2"):
-        raise SystemExit("usage: noetic_peer.py 1|2")
+    cut = sys.argv[1:] == ["2", "--cut"]
+    if not cut and sys.argv[1:] not in (["1"], ["2"]):
+        raise SystemExit("usage: noetic_peer.py 1 | 2 [--cut]")
     # Linux wall-time backstop also bounds node registration and synchronous RPC.
     signal.alarm(45)
     try:
-        exchange(int(sys.argv[1]))
+        exchange(int(sys.argv[1]), cut)
     except Exception as exc:
         reason = str(exc) if type(exc) is RuntimeError else type(exc).__name__
         raise SystemExit("Noetic peer failed: " + reason) from None

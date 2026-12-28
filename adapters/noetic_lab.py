@@ -51,27 +51,74 @@ def fixture(exe):
     return [to_ros(raw[i:i+48], 1) for i in range(16, len(raw), 48)]
 
 
+class MaskedAckChannel(Channel):
+    """Test-only fault between the real child's response and the bridge."""
+    masked = False
+
+    def send(self, request):
+        reply = super().send(request)
+        if request == frame(1, 6, 206250000000, 18.75, 0):
+            expect(reply, request)
+            check(not self.masked, "repeated ambiguous request")
+            self.masked = True
+            raise BrokenPipeError("simulated missing acknowledgement")
+        return reply
+
+
 class Session:
-    """One in-flight request per native worker. Commit only on a matching ACK."""
-    def __init__(self):
+    """Serialize all calls. Recover only a known pre-write exit, once per epoch."""
+    def __init__(self, exe=None):
+        self.exe = exe
         self.channel = None
         self.lock = threading.Lock()
         self.calls = []
         self.last_ns = 0
         self.bound = []
+        self.stopped = None
+        self.resumed = None
+
+    def start(self, channel_type=Channel):
+        with self.lock:
+            check(self.channel is None and self.stopped is None, "session not clean")
+            self.channel = channel_type(self.exe)
+            self.calls.clear()
+            self.bound.clear()
+            self.resumed = None
 
     def health(self, kind):
         with self.lock:
-            check(self.channel is not None, "offline")
+            check(self.channel is not None and self.stopped is None, "offline")
             request_id = len(self.calls) + 1
-            response = trigger_result(self.channel.send(trigger_request({}, request_id)), request_id)
+            try:
+                reply = self.channel.send(trigger_request({}, request_id))
+                response = trigger_result(reply, request_id)
+            except (OSError, ValueError, RuntimeError):
+                self.stopped = dict(status="service_unconfirmed", kind=kind)
+                raise
             self.calls.append(kind)
             return response
 
+    def _ensure_live(self, key):
+        if self.exe is None or self.channel.process.poll() is None:
+            return
+        # No byte of this request has been handed to send(). Never reconnect
+        # from inside the send/ACK failure path.
+        self.stopped = dict(status="not_sent", sample=key)
+        if self.resumed is not None:
+            raise BrokenPipeError("replacement budget exhausted")
+        previous, self.channel = self.channel, None
+        previous.close(abort=True)
+        last = len(self.bound)
+        stamp = self.last_ns if last else 0
+        self.resumed = dict(last_confirmed=last, stamp_ns=stamp, pending=key)
+        self.channel = Channel(self.exe, last=last, stamp=stamp)
+        probe = frame(3, 1)
+        expect(self.channel.send(probe), probe)
+        self.stopped = None
+
     def accept(self, epoch, m):
         with self.lock:
-            check(self.channel is not None, "offline")
-            # Preserve the native ROS wire sequence separately from the local cursor.
+            check(self.channel is not None and self.stopped is None, "offline")
             native = from_ros(m, 1)
             h = m["header"]
             source = h["seq"]
@@ -82,9 +129,14 @@ class Session:
             check(source == i + epoch - 1 and stamp == (100*epoch+i)*10**9 + 250000000
                   and native == frame(1, source, stamp, 18+i/8, 0), "source mismatch")
             payload = frame(1, i, stamp, m["temperature"], m["variance"])
+            key = (epoch, source, i, stamp)
+            self._ensure_live(key)
+            # Mark before dispatch so interruption or invalid ACK fails closed.
+            self.stopped = dict(status="unconfirmed", sample=key)
             expect(self.channel.send(payload), payload)
-            self.bound.append((epoch, source, i, stamp))
+            self.bound.append(key)
             self.last_ns = stamp
+            self.stopped = None
             return True
 
 
@@ -171,7 +223,7 @@ def master_child():
     signal.pause()
 
 
-def run():
+def run(interrupt=False):
     require_isolation()
     import hashlib
     from xml.etree import ElementTree
@@ -192,7 +244,7 @@ def run():
     samples = fixture(exe)
     master = LabMaster()
     registry = Master("/rove_noetic_lab")
-    state = Session()
+    state = Session(exe)
     messages = queue.Queue(maxsize=4)
     overflow = threading.Event()
 
@@ -230,17 +282,17 @@ def run():
                 master.replace(registry, rospy.get_name())
                 check(messages.empty() and not overflow.is_set(), "late delivery")
 
-            with state.lock:
-                state.calls.clear()
-                state.bound.clear()
-                state.channel = Channel(exe)
+            cut = interrupt and epoch == 2
+            count = 6 if cut else 10
+            state.start(MaskedAckChannel if cut else Channel)
             peer = subprocess.Popen([sys.executable, "-s", "-B", ROOT / "tests/noetic_peer.py",
-                                     str(epoch)])
+                                     str(epoch)] + (["--cut"] if cut else []),
+                                    stdin=subprocess.PIPE if cut else subprocess.DEVNULL)
             try:
                 wait_until(lambda: pub.get_num_connections() == sub.get_num_connections() == 1
                            and sorted(state.calls) == ["empty", "trigger"])
                 stale = 0
-                for i in range(1, 11):
+                for i in range(1, count+1):
                     row = samples[(epoch-1)*10 + i-1]
                     msg = Temperature()
                     msg.header.frame_id = row["header"]["frame_id"]
@@ -254,7 +306,22 @@ def run():
                         incoming = dict(header=dict(seq=h.seq, frame_id=h.frame_id,
                                         stamp=dict(secs=h.stamp.secs, nsecs=h.stamp.nsecs)),
                                         temperature=m.temperature, variance=m.variance)
-                        if state.accept(epoch, incoming):
+                        if interrupt and epoch == 1 and i == 5:
+                            # Fault injector only. The receiver must notice the
+                            # dead child on its own before handing it the frame.
+                            state.channel.process.kill()
+                            state.channel.process.wait(timeout=5)
+                        try:
+                            accepted = state.accept(epoch, incoming)
+                        except BrokenPipeError:
+                            check(cut and i == count and state.channel.masked and
+                                  state.stopped == dict(status="unconfirmed",
+                                                        sample=(2, 7, 6, 206250000000)),
+                                  "unexpected pipe failure")
+                            peer.stdin.write(b"!")
+                            peer.stdin.flush()
+                            break
+                        if accepted:
                             break
                         stale += 1
                         check(epoch == 2 and i == stale == h.seq == 1 and
@@ -262,6 +329,8 @@ def run():
                               "unexpected stale input")
                 check(peer.wait(timeout=10) == 0 and stale == epoch-1, "peer failure")
             finally:
+                if peer.stdin is not None:
+                    peer.stdin.close()
                 if peer.poll() is None:
                     peer.kill()
                     peer.wait()
@@ -271,7 +340,15 @@ def run():
                 channel, state.channel = state.channel, None
                 check(sorted(state.calls) == ["empty", "trigger"], "service count")
             report = channel.close()
-            check(report["delivered"] == report["last"] == 10 and not report["retries"], "worker")
+            resumed = interrupt and epoch == 1
+            if resumed:
+                check(state.resumed == dict(last_confirmed=4, stamp_ns=104250000000,
+                                            pending=(1, 5, 5, 105250000000)), "resume cursor")
+            else:
+                check(state.resumed is None, "unexpected reconnect")
+            check(report["delivered"] == (6 if resumed else count) and report["last"] == count
+                  and not report["retries"] and len(state.bound) == count-int(cut)
+                  and bool(state.stopped) == cut, "worker accounting")
             # A deliberately unavailable worker must never fabricate a healthy reply.
             failure = rospy.ServiceProxy("/rove_lab/health", Trigger)()
             check(not failure.success and failure.message == "unavailable", "false health")
@@ -282,7 +359,9 @@ def run():
                       "unexpected Empty transport failure")
             else:
                 raise RuntimeError("false empty success")
-            print(json.dumps(dict(epoch=epoch, peer_departed=True, sent=10, stale=stale,
+            print(json.dumps(dict(epoch=epoch, peer_departed=True, sent=count, stale=stale,
+                                  confirmed=len(state.bound), stop=state.stopped, resume=state.resumed,
+                                  unsent_outbound=[17, 18, 19, 20] if cut else [],
                                   source_to_local=state.bound, worker=report,
                                   health=1, empty=1, offline_denials=2, empty_refusal="unavailable")), flush=True)
         health.shutdown()
@@ -297,6 +376,8 @@ def run():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--master"]:
         master_child()
+    elif sys.argv[1:] == ["--interrupt"]:
+        run(interrupt=True)
     elif len(sys.argv) == 1:
         run()
     else:
