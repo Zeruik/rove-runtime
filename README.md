@@ -15,7 +15,7 @@ Watch a slow reader fall behind, find the missing samples and replay the origina
 
 **Prediction stays off.** [The first experiment](docs/RFC-001.md) helped on a triangle. [The preregistered follow-up](docs/PPC-RESULTS.md) found higher velocity errors in 24 of 54 comparisons, including steps and noise. No device, execution authority or general ROS performance claim.
 
-**Retained from alpha.3** · An existing installation with a missing journal stops safely. Check storage access, then run status and verify. If the error persists, keep the folder and install elsewhere. [Recovery guide](setup/MANAGER.md). The isolated [Jazzy IMU lab](docs/COMPATIBILITY.md) exercises process restart, skipped captures, clock offsets and duplicate rejection. Predictions remain opt-in and separate. ROS 1 runtime interoperability remains unverified.
+**Retained from alpha.3** · An existing installation with a missing journal stops safely. Check storage access, then run status and verify. If the error persists, keep the folder and install elsewhere. [Recovery guide](setup/MANAGER.md). The isolated [Jazzy IMU lab](docs/COMPATIBILITY.md) exercises process restart, skipped captures, clock offsets and duplicate rejection. Predictions remain opt-in and separate. The [Noetic simulation](docs/NOETIC.md) is a later source-only experiment.
 
 The viewer and installer screenshots below were captured on alpha.2. Performance tables retain their original measurement versions. Windows and Linux packages are unsigned. Verify the downloaded archive against SHA256SUMS.txt before extraction.
 
@@ -104,7 +104,8 @@ WSL 2 pipe graph p99 ranged from 68.412 to 79.315 µs across trials. Read the [f
 |Target|Current evidence|
 |---|---|
 |SDK v0 · RVF 1.0 · RVR1|Native builds, cross-platform recordings and black-box tests|
-|ROS 1 Noetic / ROS 2 Jazzy|Offline field mapping in alpha.1. [Independent Jazzy test](docs/ROS2.md) after release verified 1,000 synthetic temperatures each way and 100 positive Trigger calls|
+|ROS 1 Noetic|[After alpha.4](docs/NOETIC.md), 20 synthetic Temperature messages each way, Trigger and Empty, planned peer restart. Offline mapping only in the release|
+|ROS 2 Jazzy|Offline field mapping in alpha.1. [Independent Jazzy test](docs/ROS2.md) after release verified 1,000 synthetic temperatures each way and 100 positive Trigger calls|
 |ROS wire, native plugins, source or ABI compatibility|Unverified and unsupported. No untrusted plugins are loaded|
 |Hardware, hard real time, macOS, mobile, multi-host networking|Outside this alpha|
 

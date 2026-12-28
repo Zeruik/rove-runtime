@@ -20,6 +20,7 @@ def require_isolation():
     if (sys.platform != "linux" or os.geteuid() != 65534 or ROOT != Path("/lab")
             or set(os.listdir("/sys/class/net")) != {"lo"}
             or os.environ.get("ROS_MASTER_URI") != "http://127.0.0.1:11311"
+            or os.environ.get("ROS_LOG_DIR") != "/tmp/log"
             or os.environ.get("ROS_IP") != "127.0.0.1" or os.environ.get("ROS_HOSTNAME")
             or os.environ.get("ROS_DISTRO") != "noetic" or os.environ.get("ROS_VERSION") != "1"
             or not os.statvfs("/").f_flag & os.ST_RDONLY
@@ -98,6 +99,7 @@ def run():
     for name in ("sensor_msgs/msg/Temperature.msg", "std_msgs/msg/Header.msg",
                  "std_srvs/srv/Trigger.srv", "std_srvs/srv/Empty.srv"):
         print(name, hashlib.sha256((share / name).read_bytes()).hexdigest())
+    Path(os.environ["ROS_LOG_DIR"]).mkdir(mode=0o700, exist_ok=True)
     import rospy
     from rosmaster.master import Master
     from sensor_msgs.msg import Temperature
@@ -124,7 +126,8 @@ def run():
 
     def ping(_):
         try:
-            state.health("empty")
+            response = state.health("empty")
+            check(response == {"success": True, "message": "active"}, "empty health")
         except Exception:
             raise rospy.ServiceException("unavailable") from None
         return EmptyResponse()
@@ -185,13 +188,14 @@ def run():
             check(not failure.success and failure.message == "unavailable", "false health")
             try:
                 rospy.ServiceProxy("/rove_lab/ping", Empty)()
-            except rospy.ServiceException:
-                pass
+            except rospy.ServiceException as exc:
+                check("service cannot process request: unavailable" in str(exc),
+                      "unexpected Empty transport failure")
             else:
                 raise RuntimeError("false empty success")
             print(json.dumps(dict(epoch=epoch, peer_departed=True, sent=10, stale=stale,
                                   source_to_local=state.bound, worker=report,
-                                  health=1, empty=1, offline_denials=2)), flush=True)
+                                  health=1, empty=1, offline_denials=2, empty_refusal="unavailable")), flush=True)
         health.shutdown()
         empty.shutdown()
     finally:

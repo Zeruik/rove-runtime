@@ -83,3 +83,5 @@ PPC-2 rejects promotion. The smooth synthetic benefit does not extend to jumps o
 Retain paused backlog by default. Only an explicit per-subscription call may discard it while paused. Reject unknown overflow policies and roll back inbox creation when reader-list growth fails. [Trade-offs and failure evidence](RESUME.md).
 
 Require two explicit steps for dropping display history. Mark a subscription at creation and request discard while paused. A raw subscription ID alone could otherwise clear an archive. Ordinary pending copies remain protected. Do not infer data purpose from a topic name.
+
+Keep the Noetic simulation in a dedicated manual job. Preserve the publisher sequence and peer session separately from the private worker cursor. Refuse stale timestamps across the planned restart. Empty represents only a successful health query and must fail when unavailable.

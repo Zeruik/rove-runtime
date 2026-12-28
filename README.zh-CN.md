@@ -13,9 +13,9 @@
 
 **alpha.4 新增** · [慢订阅恢复](docs/SDK.md)需要先用 subscribe_display 创建显示副本，再在暂停时显式调用 discard_paused。普通订阅拒绝此操作。归档和待确认观测必须使用普通订阅。注册失败会回滚。[队列实验](docs/RESUME.md)
 
-**预测仍默认关闭。** [首轮三角波实验](docs/RFC-001.md)有局部收益。[预注册复验](docs/PPC-RESULTS.md)中恒速外推在 54 项比较中有 24 项误差上升，包括阶跃与噪声。仅供软件仿真，未验证实体设备、ROS 1 实际互通或普遍性能优势。
+**预测仍默认关闭。** [首轮三角波实验](docs/RFC-001.md)有局部收益。[预注册复验](docs/PPC-RESULTS.md)中恒速外推在 54 项比较中有 24 项误差上升，包括阶跃与噪声。仅供软件仿真，未验证实体设备或普遍性能优势。
 
-**沿用 alpha.3 的保护** · 已有安装的日志缺失时停止操作。检查磁盘访问，依次运行 status 和 verify。若仍失败，保留原目录并另选空目录安装。参阅[恢复指南](setup/MANAGER.md)。[隔离 Jazzy IMU 实验](docs/COMPATIBILITY.md)覆盖进程重启、跳过采集、时钟偏差和重复拒绝。预测默认关闭且与实测分离。ROS 1 运行时互通仍待验。
+**沿用 alpha.3 的保护** · 已有安装的日志缺失时停止操作。检查磁盘访问，依次运行 status 和 verify。若仍失败，保留原目录并另选空目录安装。参阅[恢复指南](setup/MANAGER.md)。[隔离 Jazzy IMU 实验](docs/COMPATIBILITY.md)覆盖进程重启、跳过采集、时钟偏差和重复拒绝。预测默认关闭且与实测分离。[Noetic 实验](docs/NOETIC.md)仅在发布后的独立源码环境运行。
 
 下方查看器和安装器截图来自 alpha.2。性能表沿用原测试版本。Windows 和 Linux 包均未签名，解压前请对照 SHA256SUMS.txt 校验下载文件。
 
@@ -104,7 +104,8 @@ WSL 2 管道往返的单轮 p99 在 68.412–79.315 微秒间变化。请结合[
 |对象|本版证据|
 |---|---|
 |SDK v0、RVF 1.0、RVR1|双端原生构建、文件互读与独立黑盒测试|
-|ROS 1 Noetic、ROS 2 Jazzy|alpha.1 的映射为离线验证。发布后 [独立 Jazzy 环境](docs/ROS2.md) 收发合成温度各 1,000 条，100 次 Trigger 查询成功|
+|ROS 1 Noetic|[发布后隔离实测](docs/NOETIC.md)双向各 20 条合成温度消息、Trigger、Empty、受控重连。alpha.4 仍仅含离线映射|
+|ROS 2 Jazzy|alpha.1 的映射为离线验证。发布后 [独立 Jazzy 环境](docs/ROS2.md) 收发合成温度各 1,000 条，100 次 Trigger 查询成功|
 |ROS 原生协议、外部插件、源码与 ABI 兼容|不支持直连或加载外来插件，适配器能力单列|
 |真实硬件、硬实时、macOS、移动端、跨机传输|本版未验收|
 

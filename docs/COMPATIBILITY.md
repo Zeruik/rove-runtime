@@ -19,9 +19,10 @@ These are separate axes. A field conversion earns no source, ABI, protocol or fu
 |Interface / 接口|Actual support / 实测状态|Route and missing behavior / 下一步|
 |---|---|---|
 |Rove SDK v0, RVF 1.0, RVR1|Native demo, C++ header SDK, private worker and recordings tested on Windows x64 and Ubuntu x86_64 under WSL 2|Single-owner graph, point-to-point pipes. No distributed broker or stable C++ ABI|
-|ROS 1 Noetic sensor_msgs/Temperature|Mapped ↔ offline, frame lab_probe, positive uint32 seq, unsigned secs/nsecs|Isolated ROS 1 client. No Master, XML-RPC, TCPROS, MD5 negotiation or ROS wire endpoint|
+|ROS 1 Noetic sensor_msgs/Temperature|Alpha.4 offline only. [Post-release lab](NOETIC.md) 20 synthetic each way, lab_probe|Isolated rospy handles Master and TCPROS. No native ROS endpoint|
 |ROS 2 Jazzy sensor_msgs/msg/Temperature|Mapped ↔ offline. Separate [Jazzy test](ROS2.md) delivered 1,000 synthetic messages each way|Isolated rclpy adapter with side sequence. No native DDS/Zenoh discovery, ROS type support or CDR|
-|ROS 1 / ROS 2 std_srvs/Trigger|Mapped empty request → RVF Health and validated Health OK → success + active. Real local worker tested|Post-release Jazzy passed 100 positive requests. No live Noetic call, error-channel equivalence or remote cancellation|
+|ROS 1 / ROS 2 std_srvs/Trigger|Mapped empty request → RVF Health and validated Health OK → success + active. Real local worker tested|Post-release Jazzy passed 100 positive requests. Noetic lab tested two positive calls and unavailable responses. No error-channel equivalence or remote cancellation|
+|ROS 1 std_srvs/Empty|[Synthetic health probe](NOETIC.md), two positive calls|No arbitrary service routing|
 |ROS 1 nodelet, ROS 2 pluginlib / components|Reviewed. Source, wire and ABI unavailable|Port reviewed code under its own license or use a separate native host. No foreign library loading|
 |Nav2 GlobalPlanner, RViz Display|Reviewed. No runtime support|Lifecycle, TF, costmaps, rendering, Qt and Ogre contracts need separate hosts. Excluded from alpha|
 |Actions, parameters, clocks|Local finite sampling task, progress, cancellation, tick interval and simulation clock only|No ROS actions, parameter event propagation, clock synchronization or service-level parity|
@@ -63,9 +64,10 @@ The [first isolated run](ROS2.md) covered both temperature directions, positive 
 |Rove 0.1.0-alpha.4|SDK v0 plus display opt-in|RVF 1.0|Temperature v1|Paused display discard only, protected ordinary readers|Windows and WSL 2|Recompile headers|
 |ROS 2 Humble Temperature and Trigger|—|—|Fields ↔|Synthetic temperature and positive health only|[Isolated Jammy lab](https://github.com/Zeruik/rove-runtime/actions/runs/52223227989)|—|
 |Rove 0.1.0-alpha.3|SDK v0 example|RVF 1.0|Temperature v1|Queue, time, cancellation, recovery tests|Windows and WSL 2|No public binary ABI|
-|ROS 1 Noetic Temperature|—|—|Fields ↔|Restricted time and frame|—|—|
+|ROS 1 Noetic Temperature|—|—|Fields ↔|Restricted time and frame|[Noetic lab](NOETIC.md) after alpha.4 ↔|—|
 |ROS 2 Jazzy Temperature|—|—|Fields ↔|External sequence, isolated incompatible QoS check|Jazzy simulation ↔ via adapter after alpha.1|—|
-|Noetic Trigger|—|—|Empty request and positive reply|Local status only|—|—|
+|Noetic Trigger|—|—|Empty request and positive reply|Local status only|Isolated rospy after alpha.4|—|
+|Noetic Empty|—|—|Empty request and response|Health query only|Isolated rospy after alpha.4|—|
 |Jazzy Trigger|—|—|Empty request and positive reply|Positive status|100 calls via post-release adapter|—|
 |Jazzy [Imu](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Imu.msg)|—|—|Synthetic SI fields ↔|Explicit lab clock, local sequence, covariance sentinels|Jazzy isolated lab ↔ after alpha.2|—|
 |ROS 1 nodelet|—|—|—|—|—|—|
@@ -88,7 +90,9 @@ The Python peer waits for both C++ endpoints to disappear before launching anoth
 
 The [teaching example](LESSON.md) writes a narrow synthetic subset of the [Kinet 0.2.1 CSV interface](https://github.com/Zeruik/Kinet/blob/v0.2.1/docs/FORMAT.md). A separately downloaded public Python application, SHA-256 b28136319ae53d35c952467c255eb66ee58b2a468a9eb77b495ad4706ce2cb81, was checked against the release metadata and checksum list. No Kinet code or runtime is bundled. Offline import, inspection, replay and 20 Hz alignment produced nine IMU events and three frames, source ID 0fc43950120e8336bc9b68f65e3e01b8d9b991ae2bfd877d2dfbbb28c6d2d3aa. Only gravity-free world-axis planar acceleration is exported. No live or bidirectional bridge.
 
-### Legacy ROS 1 plan / 旧版待验
+### Legacy ROS 1 plan at alpha.4 / 发行时的历史计划
+
+Subsequent [Noetic simulation](NOETIC.md) covers the narrow post-release test. 以下仅记录 alpha.4 发布时状态。
 
 [ROS Noetic support ended on 2025-05-31](https://index.ros.org/r/ros_comm/). No isolated ROS 1 installation was available. Keep the existing offline mapping classification. Before any live check, review the provenance, redistribution terms, individual package licenses and security limits of an available archived environment. Require disposable offline isolation, loopback-only master and nodes, no credentials, hardware or shared work directories, a non-root account and bounded runtime. Record the exact distribution, packages and message definitions. Run independent rospy and adapter processes using synthetic sensor_msgs/Temperature only. Check Header sequence, secs/nsecs, frame, values and variance in both directions, then disconnect, reset the session and reject stale samples. Do not ship a legacy runtime in Rove.
 

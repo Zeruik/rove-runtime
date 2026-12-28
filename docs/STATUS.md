@@ -88,3 +88,5 @@ Windows and WSL local checks swept 1–1000 ns capture jitter and two consecutiv
 [Slow subscriber recovery](RESUME.md) reproduced orphan registration and silent eviction on both frozen SDK installs. Source rollback, policy rejection and explicit paused discard passed Windows and WSL. The original shared-drive incident remains unexplained. No new package or tag. PPC-2 stop and ROS 1 unverified status stand. Additional Windows fault injection found orphan nodes and topics. Both index failures now roll back on Windows and WSL.
 
 Alpha.4 candidate limits discard to explicitly registered displays. Ordinary subscriptions are protected even if paused. See [release gates](RELEASE.md). The PPC stop remains in effect. ROS 1 runtime and real hardware remain unverified.
+
+[Noetic lab](NOETIC.md) ran after the frozen alpha.4 release. Run 52225033058 passed two sessions. The first Empty failure check accepted any service exception. Follow-up hardens the refusal check, log directory setup and timeout. No ROS 2 rerun or release.

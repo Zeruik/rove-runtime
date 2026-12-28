@@ -24,3 +24,5 @@ The license files in this tree are byte-preserving copies of the installed compi
 ## Optional installation components / 可选安装工具
 
 The Linux manager calls the SHA256 function in the system libcrypto.so.3. Ubuntu libssl3t64 3.0.13-0ubuntu3.15 declares Apache-2.0. The desktop helper can invoke the installed GIO 2.80.0-6ubuntu3.8 command or xdg-open. Neither command nor OpenSSL is bundled. Windows uses BCrypt, COMCTL32, GDI32, KERNEL32, msvcrt, OLE32, SHELL32 and USER32 system DLLs across the setup tools. See the [component inventory](../SBOM.cdx.json). The optional [Jazzy and Humble test environment](ROS2.md) supplies ROS software separately. No generated ROS type or ROS binary is distributed.
+
+The optional [Noetic lab](NOETIC.md) uses an isolated CI image with separate terms and no redistribution. The alpha.4 SBOM and package contents are unchanged.
