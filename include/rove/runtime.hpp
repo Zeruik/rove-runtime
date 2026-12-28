@@ -199,7 +199,12 @@ public:
             throw std::invalid_argument("node_name_or_limit");
         const auto id = nodes_.size();
         nodes_.push_back({name});
-        registry_.emplace(name, id);
+        try {
+            registry_.emplace(name, id);
+        } catch (...) {
+            nodes_.pop_back();
+            throw;
+        }
         return id;
     }
     Id discover(const std::string& name) const { return registry_.at(name); }
@@ -233,18 +238,39 @@ public:
             throw std::invalid_argument("topic_name_or_limit");
         const Id id = topics_.size();
         topics_.push_back({name, writer, 0, 0, 0, 0, 0, {}});
-        routes_.emplace(name, id);
+        try {
+            routes_.emplace(name, id);
+        } catch (...) {
+            topics_.pop_back();
+            throw;
+        }
         return id;
     }
     Id subscribe(Id reader, const std::string& name, std::size_t depth, Overflow policy) {
+        if (policy != Overflow::latest && policy != Overflow::reject)
+            throw std::invalid_argument("overflow_policy");
         if (node(reader).state == State::closed || depth < 1 || depth > 4096 ||
             inboxes_.size() >= 128)
             throw std::invalid_argument("reader_or_depth");
         const Id t = routes_.at(name);
         const Id id = inboxes_.size();
         inboxes_.emplace_back(reader, t, depth, policy);
-        topics_[t].readers.push_back(id);
+        try {
+            topics_[t].readers.push_back(id);
+        } catch (...) {
+            // Registration did not commit. Keep the ID available for retry.
+            inboxes_.pop_back();
+            throw;
+        }
         return id;
+    }
+    // Explicitly abandon one paused subscription's backlog. No implicit flush on resume.
+    [[nodiscard]] std::size_t discard_paused(Id reader) {
+        auto& q = inboxes_.at(reader);
+        if (node(q.node).state != State::paused) throw std::logic_error("reader_not_paused");
+        const auto pending = q.queued();
+        if (pending) q.clear();
+        return pending;
     }
     Result publish(Id route, const T& value) {
         auto& t = topics_.at(route);

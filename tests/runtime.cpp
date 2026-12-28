@@ -18,6 +18,25 @@ template<class Fn> void rejects(Fn f) {
 void graph_test() {
     Runtime r;
     CHECK(!r.next().sample);
+    {
+        Runtime g;
+        auto n=g.add_node("/both");
+        auto t=g.advertise(n,"/t");
+        auto x=g.subscribe(n,"/t",1,Overflow::reject);
+        auto y=g.subscribe(n,"/t",1,Overflow::latest);
+        rejects([&]{(void)g.discard_paused(x);});
+        g.transition(n,State::active);
+        CHECK(g.publish(t,{1,1,20,0})==Result::accepted);
+        rejects([&]{(void)g.discard_paused(x);});
+        g.transition(n,State::paused);
+        rejects([&]{(void)g.discard_paused(2);});
+        CHECK(g.discard_paused(x)==1 && g.discard_paused(x)==0);
+        CHECK(g.inbox(x).metrics().dropped==1 && !g.inbox(y).metrics().dropped);
+        g.transition(n,State::active);
+        CHECK(!g.take(x) && g.take(y)->sequence==1);
+        g.transition(n,State::closed);
+        rejects([&]{(void)g.discard_paused(y);});
+    }
     for (const auto* name : {"", "/", "relative", "/bad/", "/x//y", "/../x", "/x/4x", "/a-b"})
         rejects([&]{r.add_node(name);});
     rejects([&]{r.add_node("/" + std::string(96,'a'));});
@@ -42,6 +61,8 @@ void graph_test() {
     rejects([&]{r.subscribe(a,"/temp",0,Overflow::latest);});
     rejects([&]{r.subscribe(a,"/temp",4097,Overflow::latest);});
     rejects([&]{r.subscribe(a,"/absent",1,Overflow::latest);});
+    rejects([&]{r.subscribe(a,"/temp",1,static_cast<Overflow>(2));});
+    CHECK(!r.reader_count() && r.topic(path).readers.empty());
     auto left = r.subscribe(a,"/temp",1,Overflow::latest);
     auto right = r.subscribe(b,"/temp",1,Overflow::reject);
     CHECK(r.topic_count() == 1 && r.reader_count() == 2);
