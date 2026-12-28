@@ -17,7 +17,7 @@ namespace {
 using Value = sensor_msgs::msg::Temperature;
 using Clock = std::chrono::steady_clock;
 using namespace std::chrono_literals;
-constexpr int count = 500000;
+constexpr int count = 2500000;
 constexpr int warm = 20000;
 
 void require(bool b, const char* reason) {

@@ -24,6 +24,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, default=Path("build") / ("windows" if WIN else "linux-native"))
     p.add_argument("--test", action="store_true", help="also build and run native, SDK and CLI tests")
+    p.add_argument("--with-setup", action="store_true", help="build the optional per-user manager and Windows setup")
     p.add_argument("--cxx", default="g++", help="trusted C++17 compiler, GCC-compatible")
     a = p.parse_args()
     out = (ROOT / a.out).resolve()
@@ -53,8 +54,37 @@ def main():
     if subprocess.check_output([exe,"version"],text=True,timeout=10).strip() != version:
         raise RuntimeError("version mismatch")
     run([exe,"about"],timeout=10)
+    preview = out / ("rove-preview"+EXT)
+    preview_links = []
+    if WIN:
+        res = out / "preview-resource.o"
+        run([windres,"-I.","-i","brand/preview.rc","-O","coff","-o",res])
+        preview_links = [res,"-lpsapi"]
+    run([cxx,*flags,"src/preview.cpp",*preview_links,"-o",preview])
+    if a.with_setup:
+        if not WIN and not sys.platform.startswith("linux"):
+            p.error("setup is currently available on Windows and Linux")
+        manager = out / ("rove-manage"+EXT)
+        manage_links = ["-l:libcrypto.so.3"]
+        if WIN:
+            res = out / "manager-resource.o"
+            run([windres,"-I.","-i","setup/manager.rc","-O","coff","-o",res])
+            manage_links = [res,"-municode","-lbcrypt"]
+        run([cxx,*flags,"setup/manager.cpp",*manage_links,"-o",manager])
+        if WIN:
+            gui = out / "RoveSetup.exe"
+            res = out / "setup-resource.o"
+            run([windres,"-I.","-i","setup/windows.rc","-O","coff","-o",res])
+            gui_flags = ["-municode","-mwindows",res,"-lole32","-luuid","-lshell32",
+                         "-lcomctl32","-lgdi32","-luser32","-lbcrypt"]
+            run([cxx,*flags,"setup/windows.cpp",*gui_flags,"-o",gui])
+            if a.test:
+                test_gui = out / "setup-test.exe"
+                run([cxx,*flags,"-DROVE_SETUP_TEST=1","setup/windows.cpp",*gui_flags,"-o",test_gui])
     if a.test:
-        for name,source in (("room","examples/room.cpp"),("rove-tests","tests/runtime.cpp")):
+        for name,source in (("room","examples/room.cpp"),("rove-tests","tests/runtime.cpp"),
+                            ("visibility","tests/visibility.cpp"),("preview_review","tests/preview_review.cpp"),
+                            ("imu","tests/imu.cpp")):
             target = out / (name+EXT)
             run([cxx,*flags,source,"-o",target])
             run([target],timeout=30)

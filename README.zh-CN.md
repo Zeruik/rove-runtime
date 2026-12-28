@@ -7,7 +7,7 @@
 
 # 用本地仿真理解机器人消息传递
 
-**0.1.0-alpha.1** · 原创 C++17 内核 · Windows x64 与 WSL 2 中的 Ubuntu x86_64 已运行
+**0.1.0-alpha.2** · 原创 C++17 内核 · Windows x64 与 WSL 2 中的 Ubuntu x86_64 已运行
 
 让订阅者慢一点，观察消息何时被丢弃，再回放完整输入。Rove Runtime 把虚拟传感器、有限队列和读端放在一个可观察的原生节点图中。默认离线运行，无需 ROS、后台服务或硬件连接。
 
@@ -38,6 +38,16 @@
 ```
 
 最后一条命令应显示 `produced=6  delivered=3  dropped=3  rejected=0  high_water=2`。加上 `--policy reject` 后，队列保留原有样本，拒绝 3 次新写入。加上 `--json` 可得到逐行 JSON 事件。在回放页点击“打开 .rvr”，选择刚录制的文件。
+
+## 预测只用于合成仪表盘
+
+运行 `bin/rove-preview --model trend --scene step --count 180 --trace`。默认 hold 保留上次实测。trend 和 seasonal 明确启用预测，分别使用趋势和历史周期。每帧分列观测、预测和校正，oracle_c 仅供事后评分。任何预测都不会写入 ROS 话题或 RVR 文件。[时间可见性反例](docs/RFC-001.md) · [队列实测](docs/QUEUES.md)
+
+## 按用户安装与回滚
+
+Windows 解压后打开 **RoveSetup.exe**，可选非系统盘的新目录或空目录。桌面、开始菜单、登录启动都默认关闭。Linux 通过 `bin/rove-manage` 安装到独立目录，可按需添加用户级桌面入口。两个平台都保留便携启动方式。请先核对发布摘要，软件尚未签名。详见[分平台安装、校验与回滚](docs/INSTALL.md)。
+
+![Windows 原生安装器，真实启动画面，未选择目标目录](docs/images/setup-zh.png)
 
 ## 源码构建
 
@@ -74,12 +84,12 @@ python3 -I -B tools/link.py --exe build/linux-native/rove-runtime --count 32 --l
 
 |平台|路径|p50 / p95 / p99 微秒|条/秒|
 |---|---|---:|---:|
-|Windows 11|进程内|0.100 / 0.200 / 0.200|5,384,287|
-|Windows 11|管道往返|34.800 / 68.600 / 105.300|26,593|
-|Ubuntu · WSL 2|进程内|0.085 / 0.110 / 0.140|3,404,676|
-|Ubuntu · WSL 2|管道往返|56.877 / 137.490 / 209.800|13,792|
+|Windows 11|进程内|0.100 / 0.100 / 0.200|8,843,547|
+|Windows 11|管道往返|18.700 / 46.100 / 72.700|41,337|
+|Ubuntu · WSL 2|进程内|0.038 / 0.040 / 0.040|15,100,527|
+|Ubuntu · WSL 2|管道往返|32.184 / 47.373 / 70.146|28,218|
 
-WSL 2 管道往返的单轮 p99 在 100.635–2263.771 微秒间变化。请结合[完整报告中的 CPU、内存、对照与可靠性口径](docs/RESULTS.md)和 [40 轮记录](evidence/trials.jsonl)解读。缺少同等负载的真实 ROS 基线，不能据此判断是否优于 ROS。
+WSL 2 管道往返的单轮 p99 在 68.412–79.315 微秒间变化。请结合[完整报告中的 CPU、内存、对照与可靠性口径](docs/RESULTS.md)和 [40 轮记录](evidence/trials.jsonl)解读。另有[同消息 Jazzy 对照](docs/PAIRED.md)，范围只涵盖隔离 Linux 虚拟机的进程内投递。
 
 ## 兼容边界
 

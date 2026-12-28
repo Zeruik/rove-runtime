@@ -1,4 +1,4 @@
-Rove Runtime 0.1.0-alpha.1
+Rove Runtime 0.1.0-alpha.2
 Original project materials copyright (c) 2026 TechABJ
 Public contact: zeruik@qq.com
 
@@ -20,3 +20,7 @@ software bill of materials for the versions used to test this release.
 
 本项目原创内容由 TechABJ 个人持有。保留第三方许可和署名。项目采用
 AI 辅助开发。仅限软件仿真验证，未声明设备接入或生产安全认证。
+
+Optional per-user installation uses Windows system APIs or host OpenSSL 3
+(Apache-2.0). The Linux desktop helper uses host commands when selected.
+The ROS comparison builds only inside its separate test environment.

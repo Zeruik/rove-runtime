@@ -1,5 +1,14 @@
 # Changelog · 更新记录
 
+## 0.1.0-alpha.2 · Release candidate
+
+- Support single-type C++ graphs with explicit traits. Preserve SDK v0 shared Temperature samples by default. Add an optional small-value snapshot mode and fair bounded batches.
+- Add a restricted, independently tested ROS 2 Jazzy simulation adapter, an equal-message measurement harness and the opt-in prediction RFC.
+- 增加显式类型约束、可选的小消息队列和有界轮转批次。补充隔离的 Jazzy 实测与预测研究方案。原有 RVF1、RVR1 和已发布版本不变。
+
+- Include an optional offline per-user installation manager, native Windows setup, Linux desktop helper and a separate synthetic prediction client with causal visibility tests.
+- 支持按用户安装、可选桌面入口、升级与回退。预测客户端保持与观测路径分离，加入时钟、会话和可见性反例。
+
 ## 0.1.0-alpha.1 · 2026-12-27
 
 First independent educational simulation slice. 首个可运行的纯软件仿真版本。

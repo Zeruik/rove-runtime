@@ -1,6 +1,6 @@
 # Results · 实测报告
 
-**0.1.0-alpha.1 · 2026-12-27 UTC** · Intel Core i7-12700H, 14 cores / 20 logical processors. Windows 11 x64 build 26300, MinGW-w64 GCC 16.2.0, CPython 3.12.10. Ubuntu 24.04.5 x86_64, Linux 6.18.33.2 under WSL 2, GCC 13.3.0, CPython 3.12.3. Both on the same shared laptop. Linux used its own compiler, executable, process model and runtime under virtualization. No separate physical Linux host.
+**0.1.0-alpha.2 · 2026-12-27 UTC** · Intel Core i7-12700H, 14 cores / 20 logical processors. Windows 11 x64 build 26300, MinGW-w64 GCC 16.2.0, CPython 3.12.10. Ubuntu 24.04.5 x86_64, Linux 6.18.33.2 under WSL 2, GCC 13.3.0, CPython 3.12.3. Both on the same shared laptop. Linux used its own compiler, executable, process model and runtime under virtualization. No separate physical Linux host.
 
 ## Five trials per path / 每条路径五轮
 
@@ -8,14 +8,14 @@ The table reports the **median of each trial statistic**, plus the minimum and m
 
 |Platform|Path|p50 µs|p95 µs|p99 µs|p99 span µs|msg/s|CPU %|MiB|Delivered|
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-|Windows|local|0.100|0.200|0.200|0.100–0.200|5,384,287|100.9|19.41|10,000,000|
-|Windows|local_rvf|0.300|0.400|0.500|0.400–0.600|2,319,004|92.1|19.42|10,000,000|
-|Windows|pipe_codec|28.200|59.700|96.300|85.700–470.900|30,681|83.1|23.10|150,000|
-|Windows|pipe_graph|34.800|68.600|105.300|82.300–138.300|26,593|84.2|23.07|150,000|
-|Linux WSL 2|local|0.085|0.110|0.140|0.064–0.143|3,404,676|100.0|18.71|10,000,000|
-|Linux WSL 2|local_rvf|0.371|0.459|0.575|0.262–0.579|1,143,188|100.0|18.75|10,000,000|
-|Linux WSL 2|pipe_codec|80.612|167.972|729.393|105.779–1050.218|7,669|92.4|19.44|150,000|
-|Linux WSL 2|pipe_graph|56.877|137.490|209.800|100.635–2263.771|13,792|87.6|19.43|150,000|
+|Windows|local|0.100|0.100|0.200|0.100–0.200|8,843,547|94.5|19.41|10,000,000|
+|Windows|local_rvf|0.200|0.300|0.300|0.300–0.400|3,781,308|97.5|19.43|10,000,000|
+|Windows|pipe_codec|16.500|36.600|59.500|55.800–82.500|48,273|84.4|23.00|150,000|
+|Windows|pipe_graph|18.700|46.100|72.700|62.300–75.100|41,337|87.3|23.04|150,000|
+|Linux WSL 2|local|0.038|0.040|0.040|0.040–0.054|15,100,527|100.0|18.72|10,000,000|
+|Linux WSL 2|local_rvf|0.187|0.190|0.192|0.192–0.201|4,598,739|100.0|18.72|10,000,000|
+|Linux WSL 2|pipe_codec|31.928|48.419|72.243|63.561–74.674|28,529|84.6|19.42|150,000|
+|Linux WSL 2|pipe_graph|32.184|47.373|70.146|68.412–79.315|28,218|84.8|19.46|150,000|
 
 [All 40 trial summaries](../evidence/trials.jsonl) · [Generated table](../evidence/medians.md) · [Protocol](BENCHMARK.md)
 
@@ -29,9 +29,9 @@ The table reports the **median of each trial statistic**, plus the minimum and m
 
 ### Interpretation / 解读
 
-In-process encoding added visible time in these runs. The IPC control and full graph had overlapping trial ranges. The large WSL 2 tail and crossover between control and graph paths make a speed ranking unreliable. No ROS runtime was present for paired tests. No performance or reliability superiority over ROS can be inferred.
+In-process encoding added visible time in these trials. Windows pipe graph p99 varied from 62.300 to 75.100 µs and Ubuntu on WSL 2 from 68.412 to 79.315 µs. The IPC control and full graph distributions overlap. See [alpha.1 raw data](../evidence/alpha1/trials.jsonl), [historical medians](../evidence/alpha1/medians.md) and its [original report](https://github.com/Zeruik/rove-runtime/blob/v0.1.0-alpha.1/docs/RESULTS.md). Shared machine conditions differed substantially. Do not assign the difference between releases to a code change. A [same-message local comparison](PAIRED.md) used separate hardware and a different experiment.
 
-本次五轮结果不能用于平台排名。Windows 进程图管道 p99 的轮间范围是 82.3–138.3 微秒，WSL 2 为 100.635–2263.771 微秒。负载随时间变化，进程调度和计时分辨率影响显著。表中进程内延迟只覆盖发布和取出，跨进程是完整往返。内存包含基准程序自身。ROS 1、ROS 2 和其他中间件均无可配对的对照数据。
+本轮五次管道往返的 p99 范围在 Windows 为 62.300–75.100 微秒，Ubuntu WSL 2 为 68.412–79.315 微秒。进程内延迟只覆盖发布和取出，跨进程是完整往返。内存包含基准程序自身。历史波动保留在 alpha.1 报告，主机共享负载不同，不能用两组独立测量推算版本加速比或操作系统排名。
 
 ## Reliability / 可靠性
 

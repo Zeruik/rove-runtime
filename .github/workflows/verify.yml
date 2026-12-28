@@ -29,10 +29,12 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           python -I -B tools/verify.py
-          cmake -S . -B build/ci -A x64
+          cmake -S . -B build/ci -A x64 -DROVE_BUILD_SETUP=ON
           cmake --build build/ci --config Release --parallel 1
           ctest --test-dir build/ci -C Release --output-on-failure
           $exe = 'build/ci/Release/rove-runtime.exe'
+          python -I -B tests/preview.py --exe build/ci/Release/rove-preview.exe
+          python -I -B tests/manager.py --exe build/ci/Release/rove-manage.exe
           python -I -B tests/conformance.py --exe $exe
           python -I -B tests/adapters.py --exe $exe
           python -I -B tests/faults.py --exe $exe
@@ -53,7 +55,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I -B tools/verify.py
-          python3 -I -B tools/build.py --test
+          python3 -I -B tools/build.py --test --with-setup
+          python3 -I -B tests/preview.py --exe build/linux-native/rove-preview
+          python3 -I -B tests/manager.py --exe build/linux-native/rove-manage
+          python3 -I -B tests/compare.py --verify
+          python3 -I -B tools/queue_bench.py --check evidence/queues.jsonl
           python3 -I -B tools/sample.py --exe build/linux-native/rove-runtime
           python3 -I -B tools/report.py
       - name: Isolated Jazzy sensor and health test

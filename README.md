@@ -7,7 +7,7 @@
 
 # A local robotics middleware for simulation
 
-**0.1.0-alpha.1** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
+**0.1.0-alpha.2** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
 
 Watch a slow reader fall behind, find the missing samples and replay the original stream. Rove Runtime gives a virtual sensor, a bounded message queue and a monitor an independent native runtime. It runs offline without a daemon, network listener, ROS installation or device connection.
 
@@ -38,6 +38,16 @@ For a portable release, verify the archive against the published SHA-256 list, e
 ```
 
 The graph should end with `produced=6  delivered=3  dropped=3  rejected=0  high_water=2`. Add `--policy reject` to preserve the older queued samples and refuse three new writes. Add `--json` for newline-delimited events. In the viewer, **Open .rvr** loads your own recording.
+
+## Synthetic display experiment
+
+Run `bin/rove-preview --model trend --scene step --count 180 --trace`. The default hold mode uses the last delivered observation. Trend and seasonal estimates are opt-in. Observation, estimate and correction are separate fields. The oracle is for retrospective scoring only. No estimate enters RVR or a ROS topic. [Visibility counterexample](docs/RFC-001.md) · [Queue measurements](docs/QUEUES.md)
+
+## Per-user installation and rollback
+
+On Windows, extract and open **RoveSetup.exe**. Choose a new or empty local folder, including a non-system drive. Desktop, Start menu and sign-in launch are opt-in. Linux provides `bin/rove-manage` with optional user-level desktop integration. Both archives can also run directly. These builds are unsigned. [Verify the download and review installation and rollback](docs/INSTALL.md).
+
+![Actual native Windows setup window with an empty destination field](docs/images/setup-en.png)
 
 ## Build from source
 
@@ -74,12 +84,12 @@ Five trials per path on a shared i7-12700H laptop. Values below are medians of t
 
 |Platform|Path|p50 / p95 / p99 µs|Messages/s|
 |---|---|---:|---:|
-|Windows 11|Local|0.100 / 0.200 / 0.200|5,384,287|
-|Windows 11|Pipe graph|34.800 / 68.600 / 105.300|26,593|
-|Ubuntu on WSL 2|Local|0.085 / 0.110 / 0.140|3,404,676|
-|Ubuntu on WSL 2|Pipe graph|56.877 / 137.490 / 209.800|13,792|
+|Windows 11|Local|0.100 / 0.100 / 0.200|8,843,547|
+|Windows 11|Pipe graph|18.700 / 46.100 / 72.700|41,337|
+|Ubuntu on WSL 2|Local|0.038 / 0.040 / 0.040|15,100,527|
+|Ubuntu on WSL 2|Pipe graph|32.184 / 47.373 / 70.146|28,218|
 
-WSL 2 pipe graph p99 ranged from 100.635 to 2,263.771 µs across trials. Read the [full report with CPU, memory, controls and reliability](docs/RESULTS.md) and [40 trial summaries](evidence/trials.jsonl) before drawing conclusions. There is **no matched ROS baseline**.
+WSL 2 pipe graph p99 ranged from 68.412 to 79.315 µs across trials. Read the [full report with CPU, memory, controls and reliability](docs/RESULTS.md) and [40 trial summaries](evidence/trials.jsonl) before drawing conclusions. A [separate same-message Jazzy comparison](docs/PAIRED.md) is restricted to one-process dispatch in an isolated Linux VM.
 
 ## Compatibility and limits
 

@@ -36,7 +36,7 @@ def scan_binary(binary, windows):
     for tag in (str(ROOT),ROOT.as_posix(),str(ROOT.parent)):
         if len(tag) > 4 and tag.encode().lower() in binary.lower():
             raise ValueError("build root in binary")
-    if b"TechABJ <zeruik@qq.com>" not in binary:
+    if b"TechABJ <zeruik@qq.com>" not in binary.replace(b"\x00",b""):
         raise ValueError("unexpected contact")
 
 
@@ -48,6 +48,7 @@ def package(mode, exe, folder):
     content = {name:(ROOT/name).read_bytes() for name in names}
     windows = mode == "windows"
     executable = "bin/rove-runtime"+(".exe" if windows else "")
+    executables = {executable}
     if mode != "source":
         if not exe or not exe.is_file() or not exe.resolve().is_relative_to((ROOT/"build").resolve()):
             raise ValueError("choose a trusted build in the project build folder")
@@ -58,8 +59,23 @@ def package(mode, exe, folder):
         actual = subprocess.check_output([str(exe.resolve()),"version"],timeout=10,text=True).strip()
         if actual != version:
             raise ValueError("build version")
+        manager = "rove-manage"+(".exe" if windows else "")
+        preview = "rove-preview"+(".exe" if windows else "")
+        helper = {"bin/"+manager:exe.with_name(manager),"bin/"+preview:exe.with_name(preview)}
+        if windows:
+            helper["RoveSetup.exe"] = exe.with_name("RoveSetup.exe")
+        executables.update(helper)
         content[executable] = binary
-        names[executable] = hashlib.sha256(binary).hexdigest()
+        for name, item in helper.items():
+            if item.resolve(strict=True).parent != exe.resolve().parent or item.is_symlink():
+                raise ValueError("unexpected setup image path")
+            content[name] = item.read_bytes()
+            scan_binary(content[name],windows)
+        for name in executables:
+            data = content[name]
+            if windows and version.encode("utf-16-le") not in data:
+                raise ValueError("missing product resource version in "+name)
+            names[name] = hashlib.sha256(data).hexdigest()
     content["SHA256SUMS"] = "".join(names[k]+"  "+k+"\n" for k in sorted(names)).encode()
     stem = f"rove-runtime-{version}-"+("source" if mode=="source" else mode+"-x86_64")
     out = folder / (stem+(".tar.gz" if mode=="linux" else ".zip"))
@@ -71,7 +87,7 @@ def package(mode, exe, folder):
                 member = zipfile.ZipInfo(stem+"/"+name,(2026,12,27,0,0,0))
                 member.compress_type = zipfile.ZIP_DEFLATED
                 member.create_system = 3
-                member.external_attr = (0o100755 if name==executable else 0o100644)<<16
+                member.external_attr = (0o100755 if name in executables else 0o100644)<<16
                 archive.writestr(member,data)
         with zipfile.ZipFile(out) as archive:
             actual = {n[len(stem)+1:]:archive.read(n) for n in archive.namelist()}
@@ -80,7 +96,7 @@ def package(mode, exe, folder):
                 tarfile.open(fileobj=gz,mode="w|",format=tarfile.USTAR_FORMAT) as archive:
             for name,data in sorted(content.items()):
                 member = tarfile.TarInfo(stem+"/"+name)
-                member.mode = 0o755 if name==executable else 0o644
+                member.mode = 0o755 if name in executables else 0o644
                 member.size = len(data)
                 archive.addfile(member,io.BytesIO(data))
         with tarfile.open(out) as archive:

@@ -36,10 +36,13 @@ def main():
             for m in tar:
                 if not m.isfile():
                     raise ValueError("non-file member")
-                if m.name.endswith("/bin/rove-runtime") and m.mode != 0o755:
+                if m.name.endswith(("/bin/rove-runtime","/bin/rove-manage","/bin/rove-preview")) and m.mode != 0o755:
                     raise ValueError("unexpected executable mode")
                 entries.append((m.name,tar.extractfile(m).read()))
     binary = "bin/rove-runtime"+(".exe" if win else "")
+    manager = "bin/rove-manage"+(".exe" if win else "")
+    preview = "bin/rove-preview"+(".exe" if win else "")
+    extra = {binary,manager,preview,"SHA256SUMS"} | ({"RoveSetup.exe"} if win else set())
     contents = {}
     for full,data in entries:
         parts = PurePosixPath(full).parts
@@ -51,7 +54,7 @@ def main():
         contents[name] = data
     source = {s.split("  ",1)[1]:s.split("  ",1)[0]
               for s in (ROOT/"SHA256SUMS").read_text().splitlines()}
-    if set(contents) != set(source)|{binary,"SHA256SUMS"}:
+    if set(contents) != set(source)|extra:
         raise ValueError("unexpected package files")
     for name,digest in source.items():
         if hashlib.sha256(contents[name]).hexdigest() != digest:
@@ -74,8 +77,15 @@ def main():
                 item.parent.mkdir(parents=True,exist_ok=True)
                 item.write_bytes(data)
             exe = app/binary
-            if not win and not os.access(exe,os.X_OK):
-                exe.chmod(0o755)
+            for entry in (exe,app/manager,app/preview):
+                if not win and not os.access(entry,os.X_OK):
+                    entry.chmod(0o755)
+            if subprocess.check_output([app/preview,"version"],timeout=15).decode().strip()!=version:
+                raise ValueError("wrong simulation client")
+            result = json.loads(subprocess.check_output([app/manager,"status","--root",
+                                                         root/"empty-check"],timeout=15))
+            if not result["ok"] or result["current"] or (root/"empty-check").exists():
+                raise ValueError("manager unexpected state or write")
             verify = [sys.executable,"-I","-B",app/"tools/verify.py"]
             subprocess.run(verify,check=True,cwd=app,timeout=30)
             if subprocess.check_output([exe,"version"],cwd=app,timeout=15).decode().strip()!=version:

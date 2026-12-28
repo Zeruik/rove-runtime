@@ -49,3 +49,7 @@ Accept the [isolated Jazzy subset](ROS2.md) as runtime evidence for the document
 ## ADR 012 · Advisory predictions / 独立预测流
 
 Investigate [RFC 001](RFC-001.md) as an opt-in consumer extension after the native release. Keep the baseline publisher and recording independent. Use bounded, typed estimates, explicit uncertainty and expiry, matched observations for correction and enforced display-only scope. Never send fewer observations to make a bandwidth chart look better. Retain negative results and keep the feature disabled unless reproducible benefits and fallback behavior justify promotion.
+
+## ADR 013 · Subscriber visibility / 订阅者可见时间
+
+Only observations delivered by issue time are eligible for a causal estimate. Capture timestamps describe the signal and cannot certify availability. An immutable forecast keeps its source, issue, visibility, target, expiry and session. Late observations may update the baseline without changing old estimates. The next exact target resolves once on delivery. A valid receiver tick on a corrupt payload can still retire an expired hint. Retain the capture-only split strictly as a negative test.

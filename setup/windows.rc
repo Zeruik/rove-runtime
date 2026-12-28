@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: MIT
+#include <windows.h>
+
+1 ICON "brand/rove.ico"
+
+#ifdef __GNUC__
+// The default MSVC linker supplies its own asInvoker manifest.
+1 24
+BEGIN
+    "<assembly xmlns='urn:schemas-microsoft-com:asm.v1' manifestVersion='1.0'>"
+    "<trustInfo xmlns='urn:schemas-microsoft-com:asm.v3'><security>"
+    "<requestedPrivileges><requestedExecutionLevel level='asInvoker' uiAccess='false'/>"
+    "</requestedPrivileges></security></trustInfo>"
+    "<dependency><dependentAssembly>"
+    "<assemblyIdentity type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'/>"
+    "</dependentAssembly></dependency></assembly>"
+END
+#endif
+
+1 VERSIONINFO
+ FILEVERSION 0,1,0,2
+ PRODUCTVERSION 0,1,0,2
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS VS_FF_PRERELEASE
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904b0"
+  BEGIN
+   VALUE "CompanyName", "TechABJ\0"
+   VALUE "FileDescription", "Rove Runtime - local setup and maintenance\0"
+   VALUE "FileVersion", "0.1.0-alpha.2\0"
+   VALUE "InternalName", "RoveSetup\0"
+   VALUE "LegalCopyright", "Copyright (c) 2026 TechABJ\0"
+   VALUE "OriginalFilename", "RoveSetup.exe\0"
+   VALUE "ProductName", "Rove Runtime\0"
+   VALUE "ProductVersion", "0.1.0-alpha.2\0"
+   VALUE "Comments", "TechABJ <zeruik@qq.com>\0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

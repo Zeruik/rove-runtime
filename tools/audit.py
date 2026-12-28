@@ -126,11 +126,11 @@ def main():
             continue
         text = data.decode("utf-8")
         check_text(name,text)
-        if name in ("README.md","README.zh-CN.md","NOTICE","brand/rove.rc","setup/windows.rc","site/index.html",
+        if name in ("README.md","README.zh-CN.md","NOTICE","brand/rove.rc","brand/preview.rc","setup/windows.rc","setup/manager.rc","site/index.html",
                     "include/rove/runtime.hpp","CHANGELOG.md","tests/conformance.py","SBOM.cdx.json"):
             if version not in text:
                 raise ValueError("version missing in "+name)
-        if name in ("README.md","README.zh-CN.md","NOTICE","brand/rove.rc","setup/windows.rc","site/index.html","LICENSE"):
+        if name in ("README.md","README.zh-CN.md","NOTICE","brand/rove.rc","brand/preview.rc","setup/windows.rc","setup/manager.rc","site/index.html","LICENSE"):
             if OWNER not in text or (name != "LICENSE" and CONTACT not in text):
                 raise ValueError("attribution: "+name)
     sbom = json.loads((ROOT/"SBOM.cdx.json").read_text(encoding="utf-8"))

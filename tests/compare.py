@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 
-def validate(rows):
+def validate(rows, count=2500000):
     paths = ["rove", "jazzy"]
     expected = [(i + 1, p) for i in range(6) for p in (paths[::-1] if i % 2 else paths)]
     if [(r["pair"], r["path"]) for r in rows] != expected:
@@ -23,7 +23,7 @@ def validate(rows):
         if not all(type(v) in (int, float) and math.isfinite(v) and v >= 0 for k,v in r.items()
                    if k != "path"):
             raise ValueError("numeric field")
-        if not (r["count"] == r["verified"] == 500000 and r["warmup"] == 20000 and
+        if not (r["count"] == r["verified"] == count and r["warmup"] == 20000 and
                 r["missing"] == r["duplicates"] == 0 and r["peak_bytes"] > 0 and
                 r["object_bytes"] > 0 and 0 < r["p50_ns"] <= r["p95_ns"] <= r["p99_ns"] and
                 r["wall_s"] > 0 and r["cpu_s"] > 0 and
@@ -33,6 +33,13 @@ def validate(rows):
 
 
 def main():
+    if len(sys.argv) == 2 and sys.argv[1] == "--verify":
+        root = Path(__file__).resolve().parents[1]/"evidence"
+        for filename,n in (("paired-short.jsonl",500000),):
+            rows = [json.loads(s) for s in (root/filename).read_text().splitlines()]
+            validate(rows,n)
+            print("verified",filename,len(rows),sum(r["verified"] for r in rows))
+        return
     if (sys.platform != "linux" or os.geteuid() == 0 or set(os.listdir("/sys/class/net")) != {"lo"}
             or os.environ.get("ROS_DISTRO") != "jazzy" or len(sys.argv) != 2):
         raise SystemExit("unprivileged, isolated Jazzy comparison only")

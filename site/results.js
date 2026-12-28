@@ -5,11 +5,11 @@ const trialMedians = [
     "mode": "local",
     "us": [
       0.1,
-      0.2,
+      0.1,
       0.2
     ],
-    "throughput": 5384287,
-    "cpu": 100.9,
+    "throughput": 8843547,
+    "cpu": 94.5,
     "mib": 19.41,
     "p99_range": [
       0.1,
@@ -21,16 +21,16 @@ const trialMedians = [
     "platform": "Windows",
     "mode": "local_rvf",
     "us": [
+      0.2,
       0.3,
-      0.4,
-      0.5
+      0.3
     ],
-    "throughput": 2319004,
-    "cpu": 92.1,
-    "mib": 19.42,
+    "throughput": 3781308,
+    "cpu": 97.5,
+    "mib": 19.43,
     "p99_range": [
-      0.4,
-      0.6
+      0.3,
+      0.4
     ],
     "confirmed": 10000000
   },
@@ -38,16 +38,16 @@ const trialMedians = [
     "platform": "Windows",
     "mode": "pipe_codec",
     "us": [
-      28.2,
-      59.7,
-      96.3
+      16.5,
+      36.6,
+      59.5
     ],
-    "throughput": 30681,
-    "cpu": 83.1,
-    "mib": 23.1,
+    "throughput": 48273,
+    "cpu": 84.4,
+    "mib": 23.0,
     "p99_range": [
-      85.7,
-      470.9
+      55.8,
+      82.5
     ],
     "confirmed": 150000
   },
@@ -55,16 +55,16 @@ const trialMedians = [
     "platform": "Windows",
     "mode": "pipe_graph",
     "us": [
-      34.8,
-      68.6,
-      105.3
+      18.7,
+      46.1,
+      72.7
     ],
-    "throughput": 26593,
-    "cpu": 84.2,
-    "mib": 23.07,
+    "throughput": 41337,
+    "cpu": 87.3,
+    "mib": 23.04,
     "p99_range": [
-      82.3,
-      138.3
+      62.3,
+      75.1
     ],
     "confirmed": 150000
   },
@@ -72,16 +72,16 @@ const trialMedians = [
     "platform": "Linux WSL 2",
     "mode": "local",
     "us": [
-      0.085,
-      0.11,
-      0.14
+      0.038,
+      0.04,
+      0.04
     ],
-    "throughput": 3404676,
+    "throughput": 15100527,
     "cpu": 100.0,
-    "mib": 18.71,
+    "mib": 18.72,
     "p99_range": [
-      0.064,
-      0.143
+      0.04,
+      0.054
     ],
     "confirmed": 10000000
   },
@@ -89,16 +89,16 @@ const trialMedians = [
     "platform": "Linux WSL 2",
     "mode": "local_rvf",
     "us": [
-      0.371,
-      0.459,
-      0.575
+      0.187,
+      0.19,
+      0.192
     ],
-    "throughput": 1143188,
+    "throughput": 4598739,
     "cpu": 100.0,
-    "mib": 18.75,
+    "mib": 18.72,
     "p99_range": [
-      0.262,
-      0.579
+      0.192,
+      0.201
     ],
     "confirmed": 10000000
   },
@@ -106,16 +106,16 @@ const trialMedians = [
     "platform": "Linux WSL 2",
     "mode": "pipe_codec",
     "us": [
-      80.612,
-      167.972,
-      729.393
+      31.928,
+      48.419,
+      72.243
     ],
-    "throughput": 7669,
-    "cpu": 92.4,
-    "mib": 19.44,
+    "throughput": 28529,
+    "cpu": 84.6,
+    "mib": 19.42,
     "p99_range": [
-      105.779,
-      1050.218
+      63.561,
+      74.674
     ],
     "confirmed": 150000
   },
@@ -123,16 +123,16 @@ const trialMedians = [
     "platform": "Linux WSL 2",
     "mode": "pipe_graph",
     "us": [
-      56.877,
-      137.49,
-      209.8
+      32.184,
+      47.373,
+      70.146
     ],
-    "throughput": 13792,
-    "cpu": 87.6,
-    "mib": 19.43,
+    "throughput": 28218,
+    "cpu": 84.8,
+    "mib": 19.46,
     "p99_range": [
-      100.635,
-      2263.771
+      68.412,
+      79.315
     ],
     "confirmed": 150000
   }

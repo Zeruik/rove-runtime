@@ -7,7 +7,7 @@
       "type": "application",
       "bom-ref": "rove-runtime",
       "name": "rove-runtime",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0-alpha.2",
       "author": "TechABJ",
       "licenses": [
         {
@@ -92,7 +92,7 @@
       "name": "Windows system libraries",
       "version": "10.0.26300",
       "scope": "required",
-      "description": "Windows x64 · KERNEL32 and msvcrt provided by OS",
+      "description": "Windows system imports including BCrypt, Shell32, COMCTL32, OLE32, USER32 and GDI32 for optional setup",
       "licenses": [
         {
           "license": {
@@ -126,6 +126,32 @@
           "expression": "Python-2.0"
         }
       ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto",
+      "name": "OpenSSL libcrypto.so.3",
+      "version": "3.0.13-0ubuntu3.15",
+      "scope": "optional",
+      "description": "Linux user manager only, system SHA-256 library",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "gio",
+      "name": "GIO",
+      "version": "2.80.0-6ubuntu3.8",
+      "scope": "optional",
+      "description": "Optional Linux desktop launch command, supplied by host",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-or-later"
+        }
+      ]
     }
   ],
   "dependencies": [
@@ -139,7 +165,9 @@
         "glibc",
         "win-os",
         "python-win",
-        "python-linux"
+        "python-linux",
+        "crypto",
+        "gio"
       ]
     },
     {
@@ -172,6 +200,14 @@
     },
     {
       "ref": "python-linux",
+      "dependsOn": []
+    },
+    {
+      "ref": "crypto",
+      "dependsOn": []
+    },
+    {
+      "ref": "gio",
       "dependsOn": []
     }
   ]
