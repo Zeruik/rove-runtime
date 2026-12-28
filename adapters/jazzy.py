@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Restricted ROS 2 Jazzy simulation adapter. Use the isolated CI container only."""
+"""Restricted ROS 2 Jazzy/Humble simulation adapter. Use the isolated CI container only."""
 import argparse
 import json
 import os
@@ -19,11 +19,12 @@ from ros_fields import from_ros, to_ros, trigger_request, trigger_result
 def require_isolation():
     if (sys.platform != "linux" or os.geteuid() == 0 or
             set(os.listdir("/sys/class/net")) != {"lo"} or
-            os.environ.get("ROS_DISTRO") != "jazzy" or
+            os.environ.get("ROS_DISTRO") not in ("jazzy", "humble") or
+            (os.environ["ROS_DISTRO"] == "humble" and os.environ.get("ROS_LOCALHOST_ONLY") != "1") or
             os.environ.get("RMW_IMPLEMENTATION") != "rmw_fastrtps_cpp" or
             os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE") != "LOCALHOST" or
             os.environ.get("ROS_STATIC_PEERS") or os.environ.get("ROS_DOMAIN_ID") != "47"):
-        raise SystemExit("Refusing to start outside the isolated Jazzy simulation environment")
+        raise SystemExit("Refusing to start outside the isolated Jazzy/Humble simulation environment")
 
 
 def main():
@@ -51,7 +52,7 @@ def main():
         raise RuntimeError("fixture size")
     channel = Channel(exe)
     rclpy.init(args=[])
-    node = rclpy.create_node("rove_jazzy_bridge",enable_rosout=False,
+    node = rclpy.create_node(f"rove_{os.environ['ROS_DISTRO']}_bridge",enable_rosout=False,
                              start_parameter_services=False)
     sent = received = services = 0
     try:
@@ -118,7 +119,7 @@ def main():
         report = channel.close()
         if report["delivered"] != args.count or report["retries"] or received != args.count:
             raise RuntimeError("private endpoint mismatch")
-        print(json.dumps({"bridge":"Jazzy","sent":sent,"received":received,
+        print(json.dumps({"bridge":os.environ["ROS_DISTRO"].capitalize(),"sent":sent,"received":received,
                           "acks":report["delivered"],"health":services,
                           "elapsed_s":round(time.monotonic()-started,3)}),flush=True)
     finally:

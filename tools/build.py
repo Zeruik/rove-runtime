@@ -82,6 +82,9 @@ def main():
                 test_gui = out / "setup-test.exe"
                 run([cxx,*flags,"-DROVE_SETUP_TEST=1","setup/windows.cpp",*gui_flags,"-o",test_gui])
     if a.test:
+        ppc = out/("rove-ppc"+EXT)
+        run([cxx,*flags,"examples/ppc.cpp",*(["-lpsapi"] if WIN else []),"-o",ppc])
+        run([ppc,"check"],timeout=30)
         for name,source in (("room","examples/room.cpp"),("rove-tests","tests/runtime.cpp"),
                             ("visibility","tests/visibility.cpp"),("preview_review","tests/preview_review.cpp"),
                             ("imu","tests/imu.cpp")):

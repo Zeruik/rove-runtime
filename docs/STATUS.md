@@ -76,3 +76,7 @@ Independent review flagged unsafe special-file reads and late validation of arbi
 [SDK CI](https://github.com/Zeruik/rove-runtime/actions/runs/52207189858) at efb9bd1 verified the 30 SDK samples after the JSON float correction. The earlier interrupted session could not be recovered.
 
 The Kinet 0.2.2 external CLI produced nine events and three aligned ticks. The new Rove client read the replay on Windows and Linux. A Windows text-mode probe initially accepted trailing bytes after Ctrl-Z. Binary mode corrected it. Both clients rejected all 15 malformed inputs without subscriber output. See [commands and digests](LESSON.md). No isolated Noetic runtime was present. The original DrvFS incidents are unresolved. The alpha.3 release is unchanged.
+
+## PPC subscriber trial
+
+[Protocol, counterexamples and 24 runs](RFC-001.md#subscriber-experiment-v1--订阅侧实验). Windows and WSL installed SDK checks passed. Review reproduced the causal flaw by inspection. Regression now requires empty rollback views and no undelivered settlement. The manual workflow adds a pinned Humble temperature check alongside Jazzy. Check results per commit before claiming compatibility. ROS 1 remains unverified. The original shared-drive incident remains unexplained. No release change.

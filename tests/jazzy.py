@@ -15,14 +15,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     if (sys.platform != "linux" or os.geteuid() == 0 or set(os.listdir("/sys/class/net"))!={"lo"}
-            or os.environ.get("ROS_DOMAIN_ID") != "47" or os.environ.get("ROS_DISTRO")!="jazzy"
+            or os.environ.get("ROS_DOMAIN_ID") != "47"
+            or os.environ.get("ROS_DISTRO") not in ("jazzy", "humble")
+            or (os.environ["ROS_DISTRO"] == "humble" and os.environ.get("ROS_LOCALHOST_ONLY") != "1")
             or os.environ.get("RMW_IMPLEMENTATION")!="rmw_fastrtps_cpp"
             or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE")!="LOCALHOST"
             or os.environ.get("ROS_STATIC_PEERS")):
-        raise SystemExit("Loopback-only unprivileged Jazzy sandbox required")
+        raise SystemExit("Loopback-only unprivileged Jazzy/Humble sandbox required")
     import rclpy
     from rclpy.qos import qos_profile_sensor_data, QoSProfile, ReliabilityPolicy
-    from rclpy.event_handler import SubscriptionEventCallbacks
+    if os.environ["ROS_DISTRO"] == "humble":
+        from rclpy.qos_event import SubscriptionEventCallbacks
+    else:
+        from rclpy.event_handler import SubscriptionEventCallbacks
     from sensor_msgs.msg import Temperature
     from std_srvs.srv import Trigger
 

@@ -38,6 +38,7 @@ jobs:
           ctest --test-dir build/ci -C Release --output-on-failure
           $exe = 'build/ci/Release/rove-runtime.exe'
           cmake --install build/ci --config Release --prefix build/sdk
+          build/sdk/bin/rove-ppc.exe check
           New-Item -ItemType Directory build/lesson-check | Out-Null
           Push-Location build/lesson-check
           python -I -B ../../tests/lesson.py ../sdk/bin/rove-runtime.exe ../sdk/bin/lesson.exe ../sdk/bin/imu_csv.exe
@@ -133,4 +134,28 @@ jobs:
               if [ "$RUN_PAIRED" != true ]; then exit 0; fi
               cmake --build /tmp/build --parallel 1 --target compare
               exec timeout 180 python3 -I -B -u /lab/tests/compare.py /tmp/build/compare
+            '
+      - name: Isolated Humble Temperature and health smoke (30 per direction)
+        run: |
+          set -euo pipefail
+          image='docker.io/library/ros@sha256:d36111ed657a123a8fc14cdb8affe2c57c54bca584402ffc2d7b9bd7aa7d09c8'
+          docker pull --platform linux/amd64 "$image"
+          mkdir -p build/humble/{tools,adapters,tests}
+          cp tools/{link,ros_fields}.py build/humble/tools/
+          cp adapters/jazzy.py build/humble/adapters/
+          cp tests/jazzy.py build/humble/tests/
+          cp build/lesson-check/lesson-data/temperature.rvr build/humble/
+          # CI only. Avoid loading Noble-linked binaries against Jammy's older libc.
+          g++ -static -std=c++17 -ffp-contract=off -O1 -Iinclude src/main.cpp -o build/humble/rove-runtime
+          docker run --rm --pull never --user 65534:65534 --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 768m --cpus 1 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=80m,mode=1777 --shm-size=64m \
+            --mount "type=bind,source=$PWD/build/humble,target=/lab,readonly" \
+            -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 \
+            -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e ROS_STATIC_PEERS= \
+            -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
+            -e ROS_LOCALHOST_ONLY=1 --entrypoint /bin/bash "$image" -ec '
+              source /opt/ros/humble/setup.bash
+              dpkg-query -W ros-humble-rclpy ros-humble-rmw-fastrtps-cpp ros-humble-sensor-msgs ros-humble-std-srvs
+              exec timeout 110 python3 -s -B -u /lab/tests/jazzy.py --exe /lab/rove-runtime --lesson /lab/temperature.rvr --count 30
             '

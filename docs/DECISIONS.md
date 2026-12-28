@@ -73,3 +73,7 @@ Use the same 30 actual synthetic subscriber snapshots for CLI replay and the Jaz
 ## ADR 018 · Preserve planar observations
 
 Use a separate typed two-axis sample for the fixed replay. Preserve both times and reject uncertainty in clock mapping. Never reconstruct missing axes, orientation or covariance from this reduced file. Require the known lesson values, exact metadata, empty flags and ordered zero-based event numbers before any publication. Keep Kinet external. Distinguish verified CLI output from CI-generated rows.
+
+## Separate subscriber hints
+
+Keep the default observation path and ROS messages independent. Reject mismatched hint copies. Settle only delivered forecasts. Withhold the entire view on time rollback until the clock catches up or a fresh session starts. Retain the guarded model as an experiment because its synthetic MAE exceeded velocity alone. See RFC-001.
