@@ -65,9 +65,13 @@ The [first isolated run](ROS2.md) covered both temperature directions, positive 
 |ROS 2 Jazzy Temperature|—|—|Fields ↔|External sequence, isolated incompatible QoS check|Jazzy simulation ↔ via adapter after alpha.1|—|
 |Noetic Trigger|—|—|Empty request and positive reply|Local status only|—|—|
 |Jazzy Trigger|—|—|Empty request and positive reply|Positive status|100 calls via post-release adapter|—|
-|Jazzy [Imu](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Imu.msg)|—|—|Native synthetic type only|Local validation of SI units, quaternion, frame and covariance sentinels|—|—|
+|Jazzy [Imu](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Imu.msg)|—|—|Synthetic SI fields ↔|Explicit lab clock, local sequence, covariance sentinels|Jazzy isolated lab ↔ after alpha.2|—|
 |ROS 1 nodelet|—|—|—|—|—|—|
 |ROS 2 pluginlib, rclcpp components|—|—|—|—|—|—|
 |Nav2, RViz|—|—|—|—|—|—|
 
-The [native IMU test](../tests/imu.cpp) uses synthetic input only. No Jazzy IMU endpoint has been verified. Verify rad/s, m/s², orientation conventions, 3×3 covariance ordering, zero for unknown covariance and −1 in the first element for unavailable fields against the pinned interface definition. No pose controller or real sensor is included.
+[Jazzy lab run](https://github.com/Zeruik/rove-runtime/actions/runs/52200968079/job/161422415373) · [C++ adapter](../adapters/imu/jazzy.cpp) · [independent Python peer](../tests/imu_peer.py) · [native checks](../tests/imu.cpp)
+
+At 7e4215b the isolated Jazzy Fast DDS lab exchanged 1,000 synthetic sensor_msgs/msg/Imu messages each way between separate processes, reliable depth 10, one outstanding. The peer and graph compared exact timestamps, frame IDs, quaternion xyzw, rad/s, m/s² and all three row-major covariance matrices. Unknown covariance uses all zeros. Unavailable estimates use a leading −1 and zero values in this profile. Invalid frame, malformed stamp, unknown clock, future, duplicate, rollback, expiry at 9 ms and recovery were local C++ checks. The simulated receiver tick is 1 ms after the expected capture, independent of wall time. No prediction topics, reconnect test, physical sensor, ROS 1 runtime or binary compatibility claim.
+
+隔离 Jazzy 仿真中双向各验证 1000 条标准 IMU 消息。时钟约定由实验提供，接收序号本地生成。9 毫秒过期和时钟回退是本地注入，不能推断网络延迟或设备支持。此实验未打入 alpha.2。

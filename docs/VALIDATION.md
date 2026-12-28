@@ -79,3 +79,21 @@ An additional WSL DrvFS run raised FileNotFoundError while polling the uninstall
 With the revised probe the isolated DrvFS case passed 64 checks, the unprivileged network-isolated Linux tmpfs run passed 621 with both real archives and runtime relaunch, and Windows passed 617 with fixtures only. These results do not establish shared-drive atomicity. Next inject failures immediately before and after journal replacement. Production binaries and the alpha.2 tag are unchanged.
 
 共享盘首次轮询失败原因仍待定位。新版探针不会将文件暂时缺失视为中断成功。共享盘专项、Linux 真实包和 Windows 测试包分别通过 64、621 和 617 项检查。后续在日志替换前后注入故障，验证恢复结果。
+
+## Reproduce the post-release journal probes / 复测日志边界
+
+Use a private build directory in a disposable project checkout. The test-only executable reads a barrier from stdin. Never package it. The Python harness creates synthetic installations below build and signals only its own child. Run without elevated privileges. Windows uses the CMake targets from the Windows CI job, with BUILD_TESTING and ROVE_BUILD_SETUP enabled.
+
+```powershell
+python -I -B tests/journal.py build/ci/Release/rove-manage.exe build/ci/Release/journal-test.exe
+```
+
+On Linux after the setup-enabled native build, run the following on each test filesystem. The observer runs separately so timing anomalies remain visible. A clean run does not prove atomicity. Retain stdout and failures alongside mount type and OS version.
+
+```sh
+g++ -std=c++17 -O1 tests/journal.cpp -l:libcrypto.so.3 -o build/journal
+python3 -I -B tests/journal.py build/linux-native/rove-manage build/journal
+python3 -I -B tests/observe.py build/linux-native/rove-manage build/journal
+```
+
+The missing-stage case removes a disposable staged file before the move guard. It tests a real absent path, without emulating disk exhaustion or a failed flush. The observer inspects a path while the owner lock is held. Regular clients should use status and retry a busy result after the writer finishes.

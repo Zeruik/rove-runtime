@@ -29,3 +29,14 @@ Two independent VMs each ran six counterbalanced pairs of 2,500,000 timed delive
 Compare rows within a VM only. These are medians of per-trial results. Shared-host noise, short measurement windows and different scheduler responsibilities limit the conclusions. One outstanding local message does not exercise a transport, reliability policy under loss or a congested queue.
 
 两个环境分别采用相同消息、同进程、相同队列深度与单核约束，组内对照。显式读取在这两组实验中更快，结果不外推到分布式、可靠传输或完整生态。
+
+## Post-alpha.2 regression · 进程内温度对照
+
+[Ubuntu CI 7e4215b](https://github.com/Zeruik/rove-runtime/actions/runs/52200968079/job/161422415373) · [12 rows](../evidence/paired-161422415373.jsonl). Six alternating pairs with 20,000 warmup and 2,500,000 measured deliveries per trial. Medians across trials, same single-process Temperature method and scope limits above. No lost or duplicate samples across 30 million deliveries.
+
+|Path|p50 ns|p95 ns|p99 ns|msg/s|CPU % of one core|Peak RSS bytes|
+|---|---:|---:|---:|---:|---:|---:|
+|Rove|59|61|73.5|10,192,083|100.00|37,267,456|
+|Jazzy|1869|1923.5|1976.5|501,076|100.00|47,603,712|
+
+该结果只覆盖同进程、单读者、单条在途的 Temperature 调度路径。不能外推到跨进程 IMU、DDS 网络或完整系统。两条路径均占用约一个核心。

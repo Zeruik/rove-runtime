@@ -53,3 +53,11 @@ Investigate [RFC 001](RFC-001.md) as an opt-in consumer extension after the nati
 ## ADR 013 · Subscriber visibility / 订阅者可见时间
 
 Only observations delivered by issue time are eligible for a causal estimate. Capture timestamps describe the signal and cannot certify availability. An immutable forecast keeps its source, issue, visibility, target, expiry and session. Late observations may update the baseline without changing old estimates. The next exact target resolves once on delivery. A valid receiver tick on a corrupt payload can still retire an expired hint. Retain the capture-only split strictly as a negative test.
+
+## ADR 014 · Removal journal / 卸载日志
+
+Production readers must acquire the owner lock via status. A raw file read is diagnostic only. An isolated test process pauses after staging and again after the native move returns. A missing stage must leave the old journal usable. Cancellation before publication may leave an unidentified part file, which recovery deliberately preserves. Interruption after publication must expose removing, block ordinary verification and permit uninstall retry. Neither pause simulates loss of power or the interval between a rename syscall and directory synchronization.
+
+## ADR 015 · Jazzy IMU lab / 合成惯性消息
+
+ROS 2 Header carries neither a sequence counter nor a clock domain. Preserve the exact sec/nanosec stamp. Use one pre-agreed synthetic clock and one process lifetime per session, assigning local sequence only after a valid observation. The independent peer uses ordered single-flight exchanges and validates all fields. There is no general sequence recovery across reconnects, no automatic clock conversion and no inference of elapsed transport time from synthetic stamps. The receiver rejects unknown clock, unknown frame, malformed, duplicate, future, expired and backward time cases. Rejections preserve the prior sample for diagnostics, with no new publication or refresh of stale data. Separate typed graphs accept observations only. Prediction remains disabled and absent from both ROS topics.
