@@ -61,6 +61,13 @@ def registry_faults():
     wrong = Registry()
     wrong.lookupService = lambda name: "wrong"
     refuse(lambda: recover(wrong), RuntimeError)
+    wrong_node = Registry()
+    wrong_node.lookupNode = lambda name: "replaced"
+    refuse(lambda: recover(wrong_node), RuntimeError)
+    occupied = Registry()
+    occupied.registerPublisher = lambda *args: ["unexpected-subscriber"]
+    refuse(lambda: recover(occupied), RuntimeError)
+    check(not occupied.uris, "services exposed during conflict")
     good = Registry()
     recover(good)
     refuse(lambda: recover(good), RuntimeError)

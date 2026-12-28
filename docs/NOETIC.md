@@ -4,7 +4,17 @@
 
 **仅限源码实验。** 旧发行包不含 Noetic 运行时。原生 Rove 只处理 RVR1、RVF 和本地消息。Master、XML-RPC 和 TCPROS 由旧版官方库提供。无原生 ROS 协议、源码替换、插件 ABI、跨机、实时性或设备支持。预测不参与此路径。
 
-## Observed exchange / 实测
+## Master loss between sessions / 会话间发现恢复
+
+[Run 52226091663](https://github.com/Zeruik/rove-runtime/actions/runs/52226091663) at [918cd2d](https://github.com/Zeruik/rove-runtime/commit/918cd2d18b266634c69ad480e17b50180dbf5608) used the same pinned container and [separate peer](../tests/noetic_peer.py). The first peer departed, both connection counts reached zero, the inbound queue was empty and the first native worker had closed. The adapter retained the publisher and the last acknowledged timestamp. The test killed its own Master child, confirmed connection refusal, and waited for a replacement on the same loopback address with the expected PID.
+
+[Selected log lines](../evidence/noetic-52226091663.jsonl) record four registrations before the fault, zero after restart and four after explicit recovery. The adapter uses the [Noetic Master API](https://github.com/ros/ros_comm/blob/1.17.4/tools/rosgraph/src/rosgraph/masterapi.py) to register the existing publisher, subscriber and two health services. It checks ownership, node URI and both service URIs before starting another peer. That peer verified original outbound sequences 11–20 and both services. An old 110.25 s sample was rejected. The next ten return observations reached the new worker with zero retries. After each worker closed, Trigger returned unavailable and Empty returned the expected explicit server refusal.
+
+[Offline probes](../tests/noetic_contract.py) simulate a foreign owner, partial registration, an unexpected subscriber and incorrect node or service addresses. These are deterministic local checks. Registration is sequential. Failure ends the lab without starting another peer and may leave partial registrations until teardown. The outer container timeout bounds blocking calls. No automatic outage detection, concurrent registration safety, in-flight recovery, durable checkpoint, clock reset, arbitrary graph restoration or ROS 2 rediscovery is claimed.
+
+旧 Master 进程退出后，原有四项注册均丢失。桥仍在运行，显式恢复固定发布、订阅和两项只读服务，再启动新客户端。仅覆盖空闲会话边界。测试没有在传输中途切断连接，也没有验证任意第三方节点。旧版发行包未改变。
+
+## First observed exchange / 首轮实测
 
 - A static Linux build of the Rove CLI wrote 20 synthetic room observations into a temporary recording. The adapter published these as sensor_msgs/Temperature in two groups of ten. The independent peer checked every frame, sequence, timestamp, °C value and variance.
 - The peer sent ten valid temperatures per session in return. Each entered a native graph worker through private pipes and required an ACK bound to the entire sample. Both workers closed with ten deliveries and zero retries. No historical user data was involved.

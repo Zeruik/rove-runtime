@@ -90,6 +90,10 @@ The Python peer waits for both C++ endpoints to disappear before launching anoth
 
 The [teaching example](LESSON.md) writes a narrow synthetic subset of the [Kinet 0.2.1 CSV interface](https://github.com/Zeruik/Kinet/blob/v0.2.1/docs/FORMAT.md). A separately downloaded public Python application, SHA-256 b28136319ae53d35c952467c255eb66ee58b2a468a9eb77b495ad4706ce2cb81, was checked against the release metadata and checksum list. No Kinet code or runtime is bundled. Offline import, inspection, replay and 20 Hz alignment produced nine IMU events and three frames, source ID 0fc43950120e8336bc9b68f65e3e01b8d9b991ae2bfd877d2dfbbb28c6d2d3aa. Only gravity-free world-axis planar acceleration is exported. No live or bidirectional bridge.
 
+### Post-release Noetic discovery / 发布后发现恢复
+
+[Master restart evidence](NOETIC.md) covers a forced lab Master process exit between two idle sessions. Four fixed registrations were lost and explicitly rebuilt. The replacement peer verified Temperature in both directions, Trigger and Empty. This is separate from the ROS 2 DDS tests and from the offline codec. No release includes the legacy runtime.
+
 ### Legacy ROS 1 plan at alpha.4 / 发行时的历史计划
 
 Subsequent [Noetic simulation](NOETIC.md) covers the narrow post-release test. 以下仅记录 alpha.4 发布时状态。

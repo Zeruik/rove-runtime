@@ -85,3 +85,5 @@ Retain paused backlog by default. Only an explicit per-subscription call may dis
 Require two explicit steps for dropping display history. Mark a subscription at creation and request discard while paused. A raw subscription ID alone could otherwise clear an archive. Ordinary pending copies remain protected. Do not infer data purpose from a topic name.
 
 Keep the Noetic simulation in a dedicated manual job. Preserve the publisher sequence and peer session separately from the private worker cursor. Refuse stale timestamps across the planned restart. Empty represents only a successful health query and must fail when unavailable.
+
+Restore only known routes after confirming an empty replacement Master at a quiescent boundary. Keep the original publisher and acknowledged time watermark. Stop on ambiguous registration or endpoint mismatch. Do not assume atomic rollback.
