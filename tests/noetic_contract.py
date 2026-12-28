@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "adapters"))
-from noetic_lab import Session, fixture, check, require_isolation
+from noetic_lab import rebind, Session, fixture, check, require_isolation
 from link import Channel, frame
 from ros_fields import to_ros, from_ros
 
@@ -17,7 +17,58 @@ def refuse(action, error):
     raise RuntimeError("expected refusal")
 
 
+def registry_faults():
+    owner = "/rove_noetic_lab"
+    services = ("health-uri", "ping-uri")
+
+    class Registry:
+        def __init__(self):
+            self.groups = [[], [], []]
+            self.uris = {}
+
+        def getSystemState(self):
+            return self.groups
+
+        def registerPublisher(self, name, kind, uri):
+            self.groups[0].append((name, [owner]))
+            return []
+
+        def registerSubscriber(self, name, kind, uri):
+            self.groups[1].append((name, [owner]))
+            return []
+
+        def registerService(self, name, endpoint, uri):
+            self.groups[2].append((name, [owner]))
+            self.uris[name] = endpoint
+
+        def lookupService(self, name):
+            return self.uris[name]
+
+        def lookupNode(self, name):
+            return "node-uri"
+
+    def recover(r):
+        rebind(r, owner, "node-uri", services)
+
+    foreign = Registry()
+    foreign.groups[2].append(("/rove_lab/ping", ["/other"]))
+    refuse(lambda: recover(foreign), RuntimeError)
+    check(not foreign.groups[0], "mutated foreign graph")
+    incomplete = Registry()
+    incomplete.registerService = lambda *args: None
+    refuse(lambda: recover(incomplete), RuntimeError)
+    refuse(lambda: recover(incomplete), RuntimeError)
+    wrong = Registry()
+    wrong.lookupService = lambda name: "wrong"
+    refuse(lambda: recover(wrong), RuntimeError)
+    good = Registry()
+    recover(good)
+    refuse(lambda: recover(good), RuntimeError)
+    print("offline registry ownership, partial recovery and endpoint mismatch passed")
+
+
 def main(exe):
+    registry_faults()
     refuse(require_isolation, SystemExit)
     check(len(fixture(exe)) == 20, "fixture")
     top = frame(1, 2**32-1, (2**32)*10**9-1, 20, 0)

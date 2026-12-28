@@ -88,6 +88,89 @@ class Session:
             return True
 
 
+REGISTRATIONS = (("/rove_lab/out",), ("/rove_lab/in",),
+                 ("/rove_lab/health", "/rove_lab/ping"))
+
+
+def registration_state(master, owner):
+    """Inspect only the fixed lab routes. Never overwrite an unexpected owner."""
+    groups = master.getSystemState()
+    check(len(groups) == 3, "unexpected master state")
+    found = []
+    for entries, wanted in zip(groups, REGISTRATIONS):
+        routes = dict(entries)
+        for name in wanted:
+            owners = routes.get(name, [])
+            check(owners in ([], [owner]), "foreign registration")
+            found.append(bool(owners))
+    return tuple(found)
+
+
+def rebind(master, owner, uri, services):
+    # No live callers or in-flight deliveries at this boundary. A partial
+    # registration is terminal for the lab and never enables a second session.
+    check(registration_state(master, owner) == (False,)*4, "registry not empty")
+    check(not master.registerPublisher("/rove_lab/out", "sensor_msgs/Temperature", uri),
+          "unexpected subscribers")
+    check(not master.registerSubscriber("/rove_lab/in", "sensor_msgs/Temperature", uri),
+          "unexpected publishers")
+    for name, endpoint in zip(REGISTRATIONS[2], services):
+        master.registerService(name, endpoint, uri)
+    check(registration_state(master, owner) == (True,)*4 and master.lookupNode(owner) == uri
+          and tuple(master.lookupService(s) for s in REGISTRATIONS[2]) == services,
+          "incomplete recovery")
+
+
+class LabMaster:
+    """Own only the isolated test Master child. No host process discovery."""
+    def __init__(self):
+        self.child = None
+
+    def start(self, client):
+        self.child = subprocess.Popen([sys.executable, "-s", "-B", __file__, "--master"])
+
+        def ready():
+            check(self.child.poll() is None, "master exited")
+            try:
+                return client.getPid() == self.child.pid
+            except OSError:
+                return False
+
+        wait_until(ready)
+
+    def stop(self):
+        if self.child is not None and self.child.poll() is None:
+            self.child.kill()
+            self.child.wait(timeout=5)
+
+    def replace(self, client, owner):
+        check(registration_state(client, owner) == (True,)*4, "missing original registration")
+        uri = client.lookupNode(owner)
+        services = tuple(client.lookupService(s) for s in REGISTRATIONS[2])
+        self.stop()
+        check(self.child.returncode == -9, "master fault not injected")
+        try:
+            client.getPid()
+        except ConnectionRefusedError:
+            pass
+        else:
+            raise RuntimeError("master still reachable")
+        self.start(client)
+        check(registration_state(client, owner) == (False,)*4, "expected lost registrations")
+        rebind(client, owner, uri, services)
+        print(json.dumps(dict(master_restart=True, outage_confirmed=True,
+                              registered_before=4, after_restart=0, recovered=4)), flush=True)
+
+
+def master_child():
+    require_isolation()
+    import signal
+    from rosmaster.master import Master
+    master = Master(11311)
+    master.start()
+    signal.pause()
+
+
 def run():
     require_isolation()
     import hashlib
@@ -101,13 +184,14 @@ def run():
         print(name, hashlib.sha256((share / name).read_bytes()).hexdigest())
     Path(os.environ["ROS_LOG_DIR"]).mkdir(mode=0o700, exist_ok=True)
     import rospy
-    from rosmaster.master import Master
+    from rosgraph.masterapi import Master
     from sensor_msgs.msg import Temperature
     from std_srvs.srv import Empty, EmptyResponse, Trigger, TriggerResponse
 
     exe = ROOT / "rove-runtime"
     samples = fixture(exe)
-    master = Master(11311)
+    master = LabMaster()
+    registry = Master("/rove_noetic_lab")
     state = Session()
     messages = queue.Queue(maxsize=4)
     overflow = threading.Event()
@@ -132,8 +216,8 @@ def run():
             raise rospy.ServiceException("unavailable") from None
         return EmptyResponse()
 
-    master.start()
     try:
+        master.start(registry)
         rospy.init_node("rove_noetic_lab", disable_rosout=True)
         pub = rospy.Publisher("/rove_lab/out", Temperature, queue_size=2, latch=False)
         sub = rospy.Subscriber("/rove_lab/in", Temperature, receive, queue_size=4)
@@ -141,6 +225,11 @@ def run():
         empty = rospy.Service("/rove_lab/ping", Empty, ping)
         print("Noetic definitions", Temperature._md5sum, Trigger._md5sum, Empty._md5sum)
         for epoch in (1, 2):
+            if epoch == 2:
+                check(state.channel is None and not messages.qsize(), "busy recovery boundary")
+                master.replace(registry, rospy.get_name())
+                check(messages.empty() and not overflow.is_set(), "late delivery")
+
             with state.lock:
                 state.calls.clear()
                 state.bound.clear()
@@ -206,4 +295,9 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    if sys.argv[1:] == ["--master"]:
+        master_child()
+    elif len(sys.argv) == 1:
+        run()
+    else:
+        raise SystemExit("unexpected arguments")
