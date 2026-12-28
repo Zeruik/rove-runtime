@@ -176,6 +176,17 @@ def exercise(args):
         fresh = notice.recording()
         check(second.read_bytes() == fresh and stream == notice.events(True, 936), "velocity")
         check(run("default5", notify, "--events") == notice.events(False, 936), "unexpected_hint")
+        measured = notice.display(notice.REFRESH)
+        check(run("display5", notify, "--display") == measured and
+              run("velocity_display5", notify, "--velocity", "--display") == measured,
+              "display_mismatch")
+        run("display_conflict", notify, "--display", "--record", code=2)
+        limited = ("--velocity", "--budget", "144")
+        check(run("empty_display", notify, *limited, "--display") == b"", "implicit_fallback")
+        check(run("fallback_display", notify, *limited, "--fallback", "--display")
+              == notice.display(notice.ORDINARY), "ordinary_samples")
+        check(run("fallback_events", notify, *limited, "--fallback", "--events")
+              == notice.events(True, 144), "fallback_close")
         run("inspect5", notify, "--inspect", data=stream)
         run("truncated5", notify, "--inspect", data=stream[:-1], code=2)
         run("refuse_overwrite", notify, "--save", code=2)
@@ -186,7 +197,8 @@ def exercise(args):
         check(run("notify_version", notify, "--version").strip() == NEW.encode(), "notify_version")
         focus = run("focus8", notify, "--at", "8", "--velocity")
         check(focus.count(b"Measured #") == 1 and
-              b"Measured #8 = 23 C | miss | hints disabled | notice budget exhausted" in focus and
+              b"Measured #8 = 23 C | miss | hints disabled" in focus and
+              b"notice budget exhausted" not in focus and
               b"correction of #7 with #8 | residual 2" in focus, "focus")
         run("invalid_focus", notify, "--at", "21", code=2)
 
@@ -202,6 +214,7 @@ def exercise(args):
             else:
                 check(run("sdk_events", exe, "--velocity", "--events") == stream, "sdk_events")
                 check(run("sdk_record", exe, "--record") == fresh, "sdk_record")
+                check(run("sdk_display", exe, "--velocity", "--display") == measured, "sdk_display")
                 run("sdk_inspect", exe, "--inspect", data=stream)
 
         manage("rollback", OLD, NEW)
@@ -218,7 +231,8 @@ def exercise(args):
               "changed_package")
     print(json.dumps(dict(platform=TARGET, manifests_sha256=hashes, old_rvr_sha256=digest(original),
                           new_rvr_sha256=digest(fresh), rdn_sha256=digest(stream),
-                          recorded=[180, 20], event_bytes=len(stream), cross_replay=True,
+                          recorded=[180, 20], event_bytes=len(stream), display_bytes=len(measured),
+                          fallback_bytes=len(notice.display(notice.ORDINARY)), cross_replay=True,
                           old_example_new_headers=True, sdk_notify=True, exclusive_save=True,
                           rollback=True, uninstall=True, data_retained=True, elapsed_ms=timings),
                      separators=(",", ":")))

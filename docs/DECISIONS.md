@@ -97,3 +97,5 @@ Separate latest-value freshness from prior sequence metadata. Owner-only time ad
 Keep RDN1 separate from RVF1. Charge every frame including settlement and close. Reject inconsistent capture and impossible freshness even with valid CRC. Default local hint consent off. The offline inspector accepts either policy solely for diagnostic replay. Preserve PPC-3 and PPC-4 cost failures.
 
 Alpha.5 keeps the frozen RDN1 protocol and 936-byte ceiling. Publish staged synthetic room recordings only after successful write, sync and close. Prefer no replacement over automatic repair of an existing destination. Linux DrvFS returned EINVAL on renameat2 with RENAME_NOREPLACE, so this example requires hard links on Linux. The earlier PPC stops stand.
+
+N3 · Separate per-reader observation delivery from optional hints. Close and clear on budget exhaustion, with ordinary copies only under separate local authorization. Keep the original failed [fixed gate](DISPLAY-ACCEPTANCE.md). No RDN1 format change, no new ROS path. One probe per connected stretch and limited optional bytes only bound cost. This policy has no demonstrated bandwidth advantage.

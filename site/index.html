@@ -105,7 +105,8 @@
 .\bin\rove-notify.exe --velocity --at 8
 .\bin\rove-notify.exe --velocity --at 19
 .\bin\rove-notify.exe --at 20</code></pre>
-    <p data-en="Hints are off by default. With --velocity, inspect sample 5 for an invalidated hint, 8 for the 2°C miss and 19 for cancellation. Open room.rvr above to review all 20 measurements, including sample 20 after cancellation.">默认关闭提示。启用 --velocity 后，用 --at 5 查看提示失效，--at 8 查看 2°C 误差，--at 19 查看撤销。在上方打开 room.rvr 查看全部 20 条观测，包括撤销后的第 20 条。</p>
+    <p data-en="Hints default off. With --velocity, inspect the 2°C miss at 8 and cancellation at 19. Open room.rvr above to see all 20 measurements. The viewer does not substitute display values.">提示默认关闭。用 --velocity 查看第 8 条的 2°C 误差和第 19 条的撤销。在上方打开 room.rvr 查看全部 20 条观测。查看器不使用显示副本替换测量。</p>
+    <p data-en="Check --help for --display and --fallback. In the updated source example, --at 5 shows the fresh reading from 3 during a gap. Compare --budget 144 --at 1 with --budget 144 --fallback --at 1. Only explicit fallback allows ordinary measurements after the notification pipe closes.">先在 --help 中确认 --display 和 --fallback 可用。新版源码示例中，--at 5 显示失联时仍新鲜的第 3 条测量。对比 --budget 144 --at 1 与 --budget 144 --fallback --at 1。通知流关闭后，只有显式启用回退才允许传递普通观测。</p>
     <a class="doc" href="../docs/NOTIFY.md" data-en="RDN1 notification guide ↗">RDN1 通知说明 ↗</a>
     <a class="doc" href="../README.zh-CN.md">中文指南 ↗</a><a class="doc" href="../README.md">English guide ↗</a>
   </section>

@@ -2,6 +2,8 @@
 
 ## 0.1.0-alpha.5 · Room notifications / 室温通知
 
+- [Display acceptance](docs/DISPLAY-ACCEPTANCE.md) preserves the failed first candidate. Refresh measured values independently of hints. Refuse an exhausted route unless --fallback is explicitly allowed. No byte savings on the fixed trace.
+- 计入完整档案与显示副本后没有流量净收益。预算不足清空显示，只有显式授权才可回退普通观测。
 - Add [rove-notify](docs/NOTIFY.md), field-limited display tickets and a separate RDN1 stream with reserved settlement and close bytes. Use --at to inspect a sample. The 20-sample lesson stages and syncs the recording before publishing it without overwrite. RVF 1.0 and RVR1 remain unchanged.
 - Keep prediction off after the PPC-3 and PPC-4 stops. The optional velocity display misses the sudden step by 2°C. No hint enters the archive or a ROS topic.
 - Include isolated [Noetic lab sources](docs/NOETIC.md), separate from the [Humble and Jazzy labs](docs/ROS2.md). A missing acknowledgement stops the legacy exchange. No ROS runtime is shipped.

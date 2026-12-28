@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from notice import recording, events, check
+from notice import LIMIT, ORDINARY, REFRESH, check, display, events, recording
 
 
 def main(exe):
@@ -27,7 +27,7 @@ def main(exe):
                                       env=dict(os.environ,ROVE_INJECT_SAVE=fault))
             p = run(name)
             check(p.returncode==status, (name,p.returncode,p.stderr))
-            check(p.stdout==(events(True,936) if status==0 else b""),name)
+            check(p.stdout==(events(True, LIMIT) if status==0 else b""),name)
             committed = name in ("short","after")
             check(target.exists()==committed,name)
             if committed:
@@ -36,9 +36,30 @@ def main(exe):
             check(parts=={"interrupt":[61],"before":[976]}.get(name,[]),(name,parts))
             retry = run("")
             check(retry.returncode==(2 if committed else 0) and target.read_bytes()==expected,name)
+            check(retry.stdout == (b"" if committed else events(True, LIMIT)), "retry stream")
             check(parts==sorted(x.stat().st_size for x in work.glob("*.part")),name)
             results[name] = dict(exit=status, published=committed, staging_bytes=parts,
                                  retry_exit=retry.returncode)
+        # No partial display is observable when the independent save fails.
+        for key, options, ids in (("refresh", [], REFRESH),
+                                  ("unavailable", ["--budget", "144"], ()),
+                                  ("fallback", ["--budget", "144", "--fallback"], ORDINARY)):
+            folder = root / key
+            folder.mkdir()
+            emit = [exe, "--save", "--velocity", "--display", *options]
+            def attempt(fault):
+                return subprocess.run(emit, cwd=folder, timeout=15, capture_output=True,
+                                      env=dict(os.environ, ROVE_INJECT_SAVE=fault))
+            saved = folder / "room.rvr"
+            bad = attempt("full")
+            check(bad.returncode == 2 and not bad.stdout and not saved.exists(), key)
+            good = attempt("")
+            check(good.returncode == 0 and good.stdout == display(ids)
+                  and saved.read_bytes() == expected, key)
+            again = attempt("")
+            check(again.returncode == 2 and not again.stdout and saved.read_bytes() == expected, key)
+            results[key] = dict(display_bytes=len(good.stdout), retry_exit=good.returncode,
+                                overwrite_exit=again.returncode)
         if sys.platform=="linux":
             import resource
             import signal

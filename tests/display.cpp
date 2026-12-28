@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include <rove/display.hpp>
 #include <rove/notice.hpp>
+#include <rove/room.hpp>
 #include <iostream>
 
 using namespace rove;
@@ -9,6 +10,65 @@ using Board=Panel<2,3>;
 static void check(bool ok) { if(!ok) throw std::logic_error("display invariant"); }
 constexpr Demand requested{0,350,true,0.25};
 constexpr Grant grant{0,max_time,350,true,0.25};
+
+static void route_boundaries() {
+    using room::Session;
+    using room::ms;
+    using notice::v1::Kind;
+    auto sample=[](Tick i,double v) {
+        Tick t=i*room::step;
+        return Observation{0,i,t,t+3*ms,t+8*ms,v};
+    };
+    auto kind=[](const Session& s,std::size_t i) { return Kind(s.frame(i)[5]); };
+    // Same visible sequence, distinct readers. Only one permits another channel.
+    Session reject(216,true), fallback(216,true,true), admitted(936,true);
+    for (auto s:{&reject,&fallback,&admitted}) {
+        check(s->observe(sample(1,18)).send);
+        check(!s->observe(sample(2,18.125)).send);
+    }
+    auto jump=sample(3,24);
+    auto denied=reject.observe(jump);
+    check(!denied.send && !denied.shown && reject.complete() && !reject.read(jump.visible));
+    check(fallback.observe(jump).send && fallback.complete() && fallback.read(jump.visible)->value==24);
+    check(admitted.observe(jump).send && admitted.read(jump.visible)->value==24);
+    check(kind(admitted,2)==Kind::hint && kind(admitted,3)==Kind::correction &&
+          kind(admitted,4)==Kind::notice && !admitted.complete());
+    fallback.cancel();
+    check(!fallback.observe(sample(4,25)).shown && !reject.observe(sample(4,25)).shown);
+    check(admitted.observe(sample(4,25)).send && admitted.bytes()==432);
+    check(!admitted.read(408*ms-1) && !admitted.read(409*ms) && admitted.complete());
+
+    Session lost(936,true), cancelled(936,true), late(936,true), expiry(936,true);
+    for (auto s:{&lost,&cancelled,&late,&expiry}) {
+        check(s->observe(sample(1,19)).send);
+        check(!s->observe(sample(2,19.125)).send && kind(*s,2)==Kind::hint);
+    }
+    cancelled.cancel();
+    check(kind(cancelled,3)==Kind::invalidate && kind(cancelled,4)==Kind::close &&
+          !cancelled.read(300*ms) && !cancelled.observe(sample(3,20)).send);
+    check(lost.disconnect(300*ms).shown->sequence==1 && kind(lost,3)==Kind::invalidate);
+    check(lost.read(450*ms).has_value() && !lost.read(450*ms+1));
+    check(!lost.disconnect(505*ms).shown && lost.observe(sample(6,19)).send);
+    check(late.read(345*ms)->value==19 && kind(late,3)==Kind::invalidate);
+    check(late.observe(sample(4,28)).send && kind(late,4)==Kind::notice);
+    check(!expiry.read(room::lease) && expiry.complete() && kind(expiry,3)==Kind::invalidate &&
+          expiry.frame(4)[6]==1 && !expiry.observe(sample(22,29)).shown);
+
+    // Stress every byte cap, including unaligned caps, under sustained jumps.
+    for (Tick b=144;b<=936;++b) {
+        Session direct(b,true,true), strict(b,true);
+        for (Tick i=1;i<=19;++i) {
+            auto x=sample(i,i%2?19:24);
+            auto d=direct.observe(x), r=strict.observe(x);
+            check(d.send && d.shown->sequence==i && d.shown->value==x.value);
+            check((r.send && r.shown && r.shown->sequence==i) ||
+                  (!r.send && !r.shown && strict.complete()));
+        }
+        direct.cancel();
+        strict.cancel();
+        check(direct.complete() && strict.complete() && direct.bytes()<=b && strict.bytes()==direct.bytes());
+    }
+}
 
 static void notice_budget() {
     namespace n=rove::notice::v1;
@@ -175,6 +235,7 @@ static int stream() {
 
 int main(int argc, char** argv) {
     if (argc==2 && std::string(argv[1])=="--replay") return stream();
+    route_boundaries();
     notice_budget();
     expiry_edge();
     boundaries();

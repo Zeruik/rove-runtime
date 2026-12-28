@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include <rove/notice.hpp>
-#include <rove/display.hpp>
+#include <rove/room.hpp>
 #include <charconv>
 #include <iostream>
 #include <string_view>
@@ -23,9 +23,8 @@
 namespace {
 using namespace rove::notice::v1;
 using namespace rove;
-constexpr U ms=1000000, step=100*ms, age=350*ms, lease=2100*ms, cap=936;
-constexpr double tolerance=0.25;
-enum class Output { text, events, record };
+using namespace rove::room;
+enum class Output { text, events, record, values };
 void require(bool ok) {
     if (!ok) throw std::runtime_error("incomplete or invalid stream");
 }
@@ -36,18 +35,6 @@ void binary(bool input) {
     (void)input;
 #endif
 }
-
-struct Trace {
-    Stream state;
-    explicit Trace(bool velocity) : state(cap,velocity) {}
-    std::array<Frame,cap/72> frames{};
-    void emit(Event e) {
-        auto f=encode(e);
-        auto i=state.bytes()/72;
-        require(i<frames.size() && state.consume(f).has_value());
-        frames[i]=f;
-    }
-};
 
 void describe(const Event& e) {
     std::cout<<"  "<<e.at<<" ns  ";
@@ -169,12 +156,8 @@ void save_record(const std::array<wire::Frame,20>& records) {
 #endif
 }
 
-void room(bool velocity,U budget,Output mode,bool save,U focus) {
-    Trace trace(velocity);
-    display::Panel<1,1> panel(step);
-    auto ticket=panel.subscribe({0,age,velocity,tolerance},{0,lease,age,velocity,tolerance}).value();
-    trace.emit({Kind::intent,static_cast<Byte>(velocity),0,1,budget,0,age,lease,
-                tolerance,velocity?tolerance:0});
+void simulate(bool velocity,U budget,Output mode,bool save,U focus,bool fallback) {
+    Session route(budget,velocity,fallback);
     InlineRuntime bus;
     auto w=bus.add_node("/room"), r=bus.add_node("/recorder");
     auto topic=bus.advertise(w,"/temperature");
@@ -182,84 +165,53 @@ void room(bool velocity,U budget,Output mode,bool save,U focus) {
     bus.transition(w,State::active);
     bus.transition(r,State::active);
     std::array<wire::Frame,20> records{};
-    std::array<const char*,20> reasons{};
-    std::optional<double> previous,notified;
-    std::optional<display::Hint> pending;
-    bool stopped=false;
+    std::array<Decision,20> decisions{};
     for (U i=1;i<=records.size();i++) {
         const U t=i*step, now=t+8*ms;
         Temperature x{i,t,i<=7?20+0.125*double(i):23,0.04};
         require(bus.publish(topic,x)==Result::accepted);
         auto actual=bus.take(archive).value();
         records[i-1]=wire::encode(wire::Kind::temperature,actual);
-        auto& why=reasons[i-1];
+        auto& decision=decisions[i-1];
         if (i==20) {
-            why="reader revoked";
-            require(!panel.read(ticket));
-            continue;
-        }
-        require(panel.advance(now));
-        if (i==5) {
-            require(panel.gap(0));
-            if (pending) trace.emit({Kind::invalidate,0,0,1,pending->source,now,pending->target});
-            pending.reset();
-            previous.reset();
-            why="display gap | hold last fresh measurement";
-            continue;
-        }
-        const double value=actual.celsius;
-        require(panel.observe({0,i,t,t+3*ms,now,value}));
-        if (pending) {
-            const double residual=value-pending->estimate;
-            trace.emit({Kind::correction,0,0,1,pending->source,now,pending->target,0,residual});
-            stopped=std::abs(residual)>tolerance;
-            pending.reset();
-        }
-        why=stopped ? "miss | hints disabled" : "hold";
-        if (!previous || !notified || std::abs(value-*notified)>=tolerance) {
-            if (trace.state.room(Kind::notice)) {
-                trace.emit({Kind::notice,0,0,1,i,now,t});
-                notified=value;
-            } else why=stopped ? "miss | hints disabled | notice budget exhausted" : "notice budget exhausted";
-        }
-        if (velocity && previous && !stopped && value!=*previous &&
-            std::abs(value-*previous)<=tolerance) {
-            if (trace.state.room(Kind::hint)) {
-                display::Hint h{0,i,now,t+step,t+step+45*ms,value+(value-*previous),tolerance,1};
-                require(panel.offer(ticket,h));
-                trace.emit({Kind::hint,0,0,1,i,now,h.target,h.expiry,h.estimate,h.width});
-                pending=h;
-                why="velocity | settlement reserved";
-                require(panel.advance(h.target) && panel.read(ticket)->speculative);
-            } else why="hold | insufficient hint and settlement budget";
-        }
-        previous=value;
-        if (i==19) {
-            require(!pending && panel.revoke(ticket));
-            trace.emit({Kind::close,0,0,1,0,now});
+            require(!route.read(now));
+            decision.reason="reader revoked";
+        } else {
+            decision=i==5 ? route.disconnect(now) :
+                     route.observe({0,i,t,t+3*ms,now,actual.celsius});
+            if (i==19) route.cancel();
         }
     }
-    require(trace.state.complete() && trace.state.bytes()<=budget);
+    require(route.complete() && route.bytes()<=budget);
     // Finish the independent in-memory record before writing to a potentially slow pipe.
     if (save) save_record(records);
     if (mode==Output::record) {
         binary(false);
         send(wire::record_header(records.size()));
         for (auto& f:records) send(f);
+    } else if (mode==Output::values) {
+        binary(false);
+        for (std::size_t j=0;j<records.size();j++)
+            if (decisions[j].send) send(records[j]);
     } else if (mode==Output::events) {
         binary(false);
-        for (U j=0;j<trace.state.bytes()/72;j++) send(trace.frames[j]);
+        for (U j=0;j<route.bytes()/72;j++) send(route.frame(j));
     } else {
         std::cout<<"Rove | simulated room | Celsius | 100 ms | no devices\n";
         Stream reader(cap,velocity);
         U j=0;
-        describe(reader.consume(trace.frames[j++]).value());
+        describe(reader.consume(route.frame(j++)).value());
         for (std::size_t i=0;i<records.size();i++) {
             auto x=wire::decode(records[i]).sample;
             const bool show=!focus || focus==x.sequence;
-            if (show) std::cout<<"Measured #"<<x.sequence<<" = "<<x.celsius<<" C | "<<reasons[i]<<"\n";
-            while (j<trace.state.bytes()/72 && wire::get(trace.frames[j].data()+28,8)==x.stamp_ns+8*ms) {
-                auto e=reader.consume(trace.frames[j++]).value();
+            if (show) {
+                const auto& d=decisions[i];
+                std::cout<<"Measured #"<<x.sequence<<" = "<<x.celsius<<" C | "<<d.reason<<"\n";
+                if (d.shown) std::cout<<"  Display #"<<d.shown->sequence<<" = "<<d.shown->value<<" C\n";
+                else std::cout<<"  Display unavailable\n";
+            }
+            while (j<route.bytes()/72 && wire::get(route.frame(j).data()+28,8)==x.stamp_ns+8*ms) {
+                auto e=reader.consume(route.frame(j++)).value();
                 if (show) describe(e);
             }
         }
@@ -275,18 +227,21 @@ int main(int argc,char** argv) {
             std::cout<<rove::version<<"\n";
         } else if (argc==2 && std::string_view(argv[1])=="--help") {
             std::cout<<"Rove Runtime "<<rove::version<<" | TechABJ <zeruik@qq.com>\n";
-            std::cout<<"rove-notify [--velocity] [--budget 144..936] [--at 1..20] [--save] [--events | --record]\n"
+            std::cout<<"rove-notify [--velocity] [--budget 144..936] [--at 1..20] [--save] [--fallback] [--events | --record | --display]\n"
                      <<"Default: local simulated room, no hints. --save creates room.rvr exclusively.\n"
-                     <<"--events writes binary RDN1. --record writes binary RVR1.\n"
+                     <<"--events writes binary RDN1. --record writes binary RVR1. --display writes RVF1 copies.\n"
+                     <<"--fallback authorizes separate ordinary delivery after budget refusal.\n"
                      <<"rove-notify --inspect reads a finite binary RDN1 stream from stdin.\n";
         } else if (argc==2 && std::string_view(argv[1])=="--inspect") inspect();
         else {
-            bool velocity=false,limited=false,save=false;
+            bool velocity=false,limited=false,save=false,fallback=false;
             U budget=cap,focus=0;
             Output mode=Output::text;
             for (int i=1;i<argc;i++) {
                 std::string_view arg(argv[i]);
                 if (arg=="--velocity" && !velocity) velocity=true;
+                else if (arg=="--fallback" && !fallback) fallback=true;
+                else if (arg=="--display" && mode==Output::text) mode=Output::values;
                 else if (arg=="--save" && !save) save=true;
                 else if (arg=="--events" && mode==Output::text) mode=Output::events;
                 else if (arg=="--record" && mode==Output::text) mode=Output::record;
@@ -305,14 +260,14 @@ int main(int argc,char** argv) {
                 } else throw std::invalid_argument("options");
             }
             require(!focus || mode==Output::text);
-            room(velocity,budget,mode,save,focus);
+            simulate(velocity,budget,mode,save,focus,fallback);
         }
         std::cout.flush();
         require(bool(std::cout));
         return 0;
     } catch (const std::exception& e) {
         std::cerr<<"rove-notify: "<<e.what()<<"\nusage: rove-notify [--save] [--velocity] [--budget 144..936] [--at 1..20]"
-                 <<" [--events | --record] OR rove-notify --inspect\n";
+                 <<" [--fallback] [--events | --record | --display] OR rove-notify --inspect\n";
         return 2;
     }
 }

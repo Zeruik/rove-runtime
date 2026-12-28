@@ -59,6 +59,21 @@ mkdir ../rove-room-data && (
 
 最后一条命令应显示 `produced=6  delivered=3  dropped=3  rejected=0  high_water=2`。加上 `--policy reject` 后，队列保留原有样本，拒绝 3 次新写入。加上 `--json` 可得到逐行 JSON 事件。在回放页点击“打开 .rvr”，选择刚录制的文件。
 
+### 对照新版源码的显示策略
+
+运行 `rove-notify --help`，确认同时列出 `--display` 和 `--fallback`。[旧提交 4969d6d](https://github.com/Zeruik/rove-runtime/tree/4969d6d) 不含这两个选项，必要时请先[从新源码构建](#源码构建)。在可执行文件所在目录运行以下命令。Windows 将 `./rove-notify` 改为 `.\rove-notify.exe`。
+
+```sh
+./rove-notify --at 5
+./rove-notify --velocity --at 8
+./rove-notify --budget 144 --at 1
+./rove-notify --budget 144 --fallback --at 1
+```
+
+第 5 条失联时，显示端应继续显示仍新鲜的第 3 条观测。第 8 条应同时保留 +2°C 校正并送达 23°C 实测。预算只有 144 字节时，通知流在第 1 条关闭并清空显示值。只有显式启用 `--fallback` 才允许另行传递普通观测，失联和撤销仍然有效。
+
+三种二进制输出分别运行。`--record` 输出完整的 20 条 RVR1 观测，`--events` 输出 RDN1 控制事件，`--display` 输出选定的原始 RVF1 帧。[字节核算](docs/NOTIFY.md)同时计算三者。保持模式和普通投递均为 1,840 字节，恒速模式为 2,128 字节。有限样例**没有净流量节省**。[验收记录](docs/DISPLAY-ACCEPTANCE.md)
+
 ## 预测只用于合成仪表盘
 
 运行 `bin/rove-preview --model trend --scene step --count 180 --trace`。默认 hold 保留上次实测。trend 和 seasonal 明确启用预测，分别使用趋势和历史周期。每帧分列观测、预测和校正，oracle_c 仅供事后评分。任何预测都不会写入 ROS 话题或 RVR 文件。[预测实测与失败场景](docs/PREVIEW.md) · [时间可见性反例](docs/RFC-001.md) · [队列实测](docs/QUEUES.md)

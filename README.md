@@ -59,6 +59,21 @@ To inspect one event, run `bin/rove-notify --velocity --at 8`. Try 5 for a gap, 
 
 The graph should end with `produced=6  delivered=3  dropped=3  rejected=0  high_water=2`. Add `--policy reject` to preserve the older queued samples and refuse three new writes. Add `--json` for newline-delimited events. In the viewer, **Open .rvr** loads your own recording.
 
+### Compare display delivery in the updated source
+
+Check `rove-notify --help` for **both** `--display` and `--fallback`. They are absent from [4969d6d](https://github.com/Zeruik/rove-runtime/tree/4969d6d). Use the [source build](#build-from-source) if needed. These examples use the executable from its own folder. On Windows replace `./rove-notify` with `.\rove-notify.exe`.
+
+```sh
+./rove-notify --at 5
+./rove-notify --velocity --at 8
+./rove-notify --budget 144 --at 1
+./rove-notify --budget 144 --fallback --at 1
+```
+
+At 5 the display should still show measurement 3. At 8 the updated policy reserves room for the +2°C correction and sends the actual 23°C reading. With only 144 notification bytes, the stream closes at 1. The display clears unless you explicitly authorize ordinary delivery with `--fallback`. No fallback can restore a missing sample or override cancellation.
+
+Use one binary output at a time. `--record` writes all 20 measurements as RVR1. `--events` writes RDN1 notices and control events. `--display` writes selected original RVF1 frames. The [budget calculation](docs/NOTIFY.md) includes all three. Hold and ordinary delivery both total 1,840 bytes. Velocity totals 2,128 bytes. There is **no net saving** in this finite example. [Acceptance record](docs/DISPLAY-ACCEPTANCE.md).
+
 ## Synthetic display experiment
 
 Run `bin/rove-preview --model trend --scene step --count 180 --trace`. The default hold mode uses the last delivered observation. Trend and seasonal estimates are opt-in. Observation, estimate and correction are separate fields. The oracle is for retrospective scoring only. No estimate enters RVR or a ROS topic. [Measured costs and failures](docs/PREVIEW.md) · [Visibility counterexample](docs/RFC-001.md) · [Queue measurements](docs/QUEUES.md)
