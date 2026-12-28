@@ -9,6 +9,8 @@
 
 **0.1.0-alpha.4** · 原创 C++17 内核 · Windows x64 与 WSL 2 中的 Ubuntu x86_64 已运行
 
+[PPC-3 源码实验](docs/PPC3-RESULTS.md) · 四种替代策略均未同时通过误差、可用性与流量门槛。预测默认关闭。
+
 让订阅者慢一点，观察消息何时被丢弃，再回放完整输入。Rove Runtime 把虚拟传感器、有限队列和读端放在一个可观察的原生节点图中。默认离线运行，无需 ROS、后台服务或硬件连接。
 
 **alpha.4 新增** · [慢订阅恢复](docs/SDK.md)需要先用 subscribe_display 创建显示副本，再在暂停时显式调用 discard_paused。普通订阅拒绝此操作。归档和待确认观测必须使用普通订阅。注册失败会回滚。[队列实验](docs/RESUME.md)

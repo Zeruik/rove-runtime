@@ -89,3 +89,5 @@ Keep the Noetic simulation in a dedicated manual job. Preserve the publisher seq
 Restore only known routes after confirming an empty replacement Master at a quiescent boundary. Keep the original publisher and acknowledged time watermark. Stop on ambiguous registration or endpoint mismatch. Do not assume atomic rollback.
 
 Recover once only before the first write. Stop on uncertain acknowledgement. Keep notification demand separate from authorization and authoritative acquisition. PPC-3 remains experimental and the PPC-2 stop stands.
+
+PPC-3 counts all decisions including outages during cooldown. Preserve both trials. No default prediction, no ABI or ROS changes. Area saved dashboard bytes but lost availability. New hypotheses require fresh preregistration.

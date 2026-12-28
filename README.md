@@ -9,6 +9,8 @@
 
 **0.1.0-alpha.4** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
 
+[PPC-3 experiment](docs/PPC3-RESULTS.md) · Source only. No alternative met all accuracy, availability and traffic gates. Prediction remains off by default.
+
 Watch a slow reader fall behind, find the missing samples and replay the original stream. Rove Runtime gives a virtual sensor, a bounded message queue and a monitor an independent native runtime. It runs offline without a daemon, network listener, ROS installation or device connection.
 
 **New in alpha.4** · [Slow reader recovery](docs/SDK.md#resuming-a-slow-display--恢复慢订阅) requires both subscribe_display and an explicit discard_paused call. Ordinary subscriptions reject this operation. Keep every archive and unacknowledged input on an ordinary subscription. Failed registrations now roll back. [Reproduce the queue tests](docs/RESUME.md).

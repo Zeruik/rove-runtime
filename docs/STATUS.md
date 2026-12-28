@@ -94,3 +94,5 @@ Alpha.4 candidate limits discard to explicitly registered displays. Ordinary sub
 [Noetic Master run 52226091663](NOETIC.md) passed on 918cd2d. A surviving bridge restored four lost registrations between sessions. The second peer verified ten valid samples each way, both health services and stale rejection. Offline conflicts are separately tested. No change to ROS 2, PPC defaults or release assets.
 
 Noetic worker fault CI 52226654602 completed. Ten confirmed in session one. Session two had five confirmed, one ambiguous and four outbound samples withheld. PPC-3 preregistered before execution.
+
+PPC-3 closed at research. Independent scoring caught a cooldown defect. Full corrected 180-cell matrix verified on Windows and WSL. Nine file pairs replayed on both. No package or release. [Evidence](PPC3-RESULTS.md).
