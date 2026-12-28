@@ -77,3 +77,5 @@ Use a separate typed two-axis sample for the fixed replay. Preserve both times a
 ## Separate subscriber hints
 
 Keep the default observation path and ROS messages independent. Reject mismatched hint copies. Settle only delivered forecasts. Withhold the entire view on time rollback until the clock catches up or a fresh session starts. Retain the guarded model as an experiment because its synthetic MAE exceeded velocity alone. See RFC-001.
+
+PPC-2 rejects promotion. The smooth synthetic benefit does not extend to jumps or noise. Preserve exact cadence checks and observation fallback. Do not tune thresholds on these test cells.
