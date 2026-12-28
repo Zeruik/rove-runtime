@@ -15,7 +15,7 @@ from statistics import median
 import subprocess
 import sys
 
-VERSION = "0.1.0-alpha.3"
+VERSION = "0.1.0-alpha.4"
 CASES = list(itertools.product(("shared","inline"), (1,4), ("next","batch16")))
 # Eight rotations balance position and every directed within-block predecessor.
 BASE_ORDER = (0,1,7,2,6,3,5,4)
@@ -90,7 +90,7 @@ def inspect(paths):
                 by_platform[row["platform"]].append(row)
     insist(by_platform, "empty result")
     versions = {row["version"] for rows in by_platform.values() for row in rows}
-    insist(len(versions) == 1 and versions <= {VERSION, "0.1.0-alpha.2"}, "unknown or mixed release")
+    insist(len(versions) == 1 and versions <= {VERSION, "0.1.0-alpha.3", "0.1.0-alpha.2"}, "unknown or mixed release")
     desired = list(plan())
     for system, data in by_platform.items():
         insist(len(data)==len(desired), "incomplete or duplicate platform")

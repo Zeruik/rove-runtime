@@ -22,7 +22,7 @@ void graph_test() {
         Runtime g;
         auto n=g.add_node("/both");
         auto t=g.advertise(n,"/t");
-        auto x=g.subscribe(n,"/t",1,Overflow::reject);
+        auto x=g.subscribe_display(n,"/t",1,Overflow::reject);
         auto y=g.subscribe(n,"/t",1,Overflow::latest);
         rejects([&]{(void)g.discard_paused(x);});
         g.transition(n,State::active);
@@ -30,6 +30,8 @@ void graph_test() {
         rejects([&]{(void)g.discard_paused(x);});
         g.transition(n,State::paused);
         rejects([&]{(void)g.discard_paused(2);});
+        rejects([&]{(void)g.discard_paused(y);});
+        CHECK(g.inbox(y).queued()==1);
         CHECK(g.discard_paused(x)==1 && g.discard_paused(x)==0);
         CHECK(g.inbox(x).metrics().dropped==1 && !g.inbox(y).metrics().dropped);
         g.transition(n,State::active);

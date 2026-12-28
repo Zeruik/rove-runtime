@@ -1,6 +1,12 @@
 # Changelog · 更新记录
 
-## 0.1.0-alpha.3 · Pre-release
+## 0.1.0-alpha.4 · Pre-release
+
+- Opt in with subscribe_display before clearing paused display copies. Ordinary subscriptions reject discard. Registration failures roll back. Recompile the header-only SDK. RVR1 and RVF 1.0 remain unchanged.
+- Include the SDK lesson, fixed planar replay example and isolated Humble temperature test. Predictions stay disabled after the [cross-scenario stop](docs/PPC-RESULTS.md).
+- 暂停时仅允许清空显式登记的显示副本。普通订阅保留队列。新增注册失败回退和隔离仿真验证。预测实验未通过推广门槛。
+
+## 0.1.0-alpha.3 · Released
 
 - Stop when an established owner has no journal. Report Linux ENODATA at lookup and read. Preserve unknown data and require an explicit retry. The historical shared-drive cause remains unknown.
 - Exercise process departure, rediscovery and synthetic IMU recovery in the isolated ROS 2 Jazzy lab. The portable runtime does not load ROS. SDK v0, RVF 1.0, RVR1 and the disabled prediction default are unchanged.

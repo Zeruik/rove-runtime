@@ -35,3 +35,7 @@ Release [500185868](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-a
 ## 0.1.0-alpha.3 · Publication gate
 
 Require exact CI head and tag equality, isolated archive lifecycles from pinned alpha.2, original recording preservation, independent privacy review of tracked files, visuals and archive contents, dependency notices and SBOM. Check both automatic GitHub source formats against the tag and verify hosted asset hashes before announcing. CI logs and release notes remain separate from the immutable source tree. Historical screenshots are labeled. No binary or tag signature is claimed.
+
+## 0.1.0-alpha.4 · Candidate gates
+
+Require an exact tested commit, both complete alpha.3 upgrade paths, SDK compilation against installed headers, isolated Jazzy display and archive verification, full manifest and licensing checks. Compare both GitHub source archives against the reviewed tree and all hosted assets against local SHA-256. Unsigned. Keep historical evidence and frozen tags intact. Record final results outside this immutable tree.

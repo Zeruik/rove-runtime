@@ -7,7 +7,7 @@
   </defs>
   <rect width="100%" height="100%" fill="#10151b" rx="18"/>
   <rect width="100%" height="100%" fill="url(#dot)"/>
-  <text x="42" y="45" class="tag">ROVE  /  02   DATA FLOW</text><text x="42" y="86" class="title">From a virtual probe to replay   ·   从虚拟传感器到回放</text><text x="1230" y="45" text-anchor="end" class="hint">TechABJ   ·   0.1.0-alpha.3</text><path class="wire" d="M289 194H346"/><path class="wire" d="M601 194H658"/><path class="wire" d="M921 194H978"/>
+  <text x="42" y="45" class="tag">ROVE  /  02   DATA FLOW</text><text x="42" y="86" class="title">From a virtual probe to replay   ·   从虚拟传感器到回放</text><text x="1230" y="45" text-anchor="end" class="hint">TechABJ   ·   0.1.0-alpha.4</text><path class="wire" d="M289 194H346"/><path class="wire" d="M601 194H658"/><path class="wire" d="M921 194H978"/>
   <path fill="none" stroke="#38b8c1" stroke-width="2.5" d="M164 262V388Q164 403 181 403H349"/>
   <path fill="none" stroke="#38b8c1" stroke-width="2.5" d="M602 403H666M918 403H980"/>
   <circle cx="164" cy="262" r="5" fill="#38b8c1"/><circle cx="350" cy="403" r="5" fill="#38b8c1"/><circle cx="666" cy="403" r="5" fill="#38b8c1"/><circle cx="980" cy="403" r="5" fill="#38b8c1"/>

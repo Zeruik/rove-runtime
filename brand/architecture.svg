@@ -7,7 +7,7 @@
   </defs>
   <rect width="100%" height="100%" fill="#10151b" rx="18"/>
   <rect width="100%" height="100%" fill="url(#dot)"/>
-  <text x="42" y="45" class="tag">ROVE  /  01   SYSTEM MAP</text><text x="42" y="86" class="title">An offline simulation graph   ·   离线仿真架构</text><text x="1230" y="45" text-anchor="end" class="hint">TechABJ   ·   0.1.0-alpha.3</text><g fill="none" stroke="#506678" stroke-width="2.4">
+  <text x="42" y="45" class="tag">ROVE  /  01   SYSTEM MAP</text><text x="42" y="86" class="title">An offline simulation graph   ·   离线仿真架构</text><text x="1230" y="45" text-anchor="end" class="hint">TechABJ   ·   0.1.0-alpha.4</text><g fill="none" stroke="#506678" stroke-width="2.4">
     <path d="M363 197H400Q422 197 422 222V370Q422 395 452 395H476 M363 395H476 M363 593H400Q422 593 422 568V420Q422 395 452 395"/>
     <path d="M917 197H880Q858 197 858 222V370Q858 395 828 395H804 M917 395H804 M917 593H880Q858 593 858 568V420Q858 395 828 395"/>
   </g>

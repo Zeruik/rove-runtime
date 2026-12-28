@@ -28,3 +28,7 @@ g++ -std=c++17 -Iinclude -O0 tests/subscribe_fault.cpp -o build/fault
 g++ -std=c++17 -Iinclude -O2 tests/resume.cpp -o build/resume
 ./build/resume
 ```
+
+## Alpha.4 boundary
+
+The earlier source-only comparison predates the permission check. Since alpha.4 only subscribe_display creates a discardable queue. A paused ordinary subscription throws logic_error and retains its backlog. Registration failures roll back. Keep the archive on a separate active node when pausing a display. See [SDK](SDK.md).

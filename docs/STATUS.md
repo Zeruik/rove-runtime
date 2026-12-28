@@ -86,3 +86,5 @@ Windows and WSL local checks swept 1–1000 ns capture jitter and two consecutiv
 [PPC-2 results](PPC-RESULTS.md) include the complete second execution. No release candidate. [9ea3cf8 CI](https://github.com/Zeruik/rove-runtime/actions/runs/52221659176) passed Windows and Ubuntu with Jazzy IMU and Jazzy/Humble temperature after the discovery fix. This evidence applies to that prior commit. PPC-2 changes tests and documentation only. ROS 1 remains unverified.
 
 [Slow subscriber recovery](RESUME.md) reproduced orphan registration and silent eviction on both frozen SDK installs. Source rollback, policy rejection and explicit paused discard passed Windows and WSL. The original shared-drive incident remains unexplained. No new package or tag. PPC-2 stop and ROS 1 unverified status stand. Additional Windows fault injection found orphan nodes and topics. Both index failures now roll back on Windows and WSL.
+
+Alpha.4 candidate limits discard to explicitly registered displays. Ordinary subscriptions are protected even if paused. See [release gates](RELEASE.md). The PPC stop remains in effect. ROS 1 runtime and real hardware remain unverified.

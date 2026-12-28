@@ -1,6 +1,6 @@
 # Compatibility ledger · 兼容性矩阵
 
-Rove Runtime 0.1.0-alpha.3 · alpha.3 review. The native runtime has no ROS, DDS or Zenoh dependency. The published alpha.1 contains offline mappings only. A [post-release Jazzy test](ROS2.md) verified a narrow, separately hosted simulation bridge. No direct ROS wire, source drop-in or plugin ABI support. 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
+Rove Runtime 0.1.0-alpha.4 · alpha.4 review. The native runtime has no ROS, DDS or Zenoh dependency. The published alpha.1 contains offline mappings only. A [post-release Jazzy test](ROS2.md) verified a narrow, separately hosted simulation bridge. No direct ROS wire, source drop-in or plugin ABI support. 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
 
 ## Evidence levels / 证据分级
 
@@ -60,6 +60,8 @@ The [first isolated run](ROS2.md) covered both temperature directions, positive 
 
 |Target|Source / 源码|Protocol / 协议|Message / 消息|Semantics / 行为|Runtime / 运行时|ABI / 二进制|
 |---|---|---|---|---|---|---|
+|Rove 0.1.0-alpha.4|SDK v0 plus display opt-in|RVF 1.0|Temperature v1|Paused display discard only, protected ordinary readers|Windows and WSL 2|Recompile headers|
+|ROS 2 Humble Temperature and Trigger|—|—|Fields ↔|Synthetic temperature and positive health only|[Isolated Jammy lab](https://github.com/Zeruik/rove-runtime/actions/runs/52223227989)|—|
 |Rove 0.1.0-alpha.3|SDK v0 example|RVF 1.0|Temperature v1|Queue, time, cancellation, recovery tests|Windows and WSL 2|No public binary ABI|
 |ROS 1 Noetic Temperature|—|—|Fields ↔|Restricted time and frame|—|—|
 |ROS 2 Jazzy Temperature|—|—|Fields ↔|External sequence, isolated incompatible QoS check|Jazzy simulation ↔ via adapter after alpha.1|—|

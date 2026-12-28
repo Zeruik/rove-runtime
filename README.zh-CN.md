@@ -7,11 +7,15 @@
 
 # 用本地仿真理解机器人消息传递
 
-**0.1.0-alpha.3** · 原创 C++17 内核 · Windows x64 与 WSL 2 中的 Ubuntu x86_64 已运行
+**0.1.0-alpha.4** · 原创 C++17 内核 · Windows x64 与 WSL 2 中的 Ubuntu x86_64 已运行
 
 让订阅者慢一点，观察消息何时被丢弃，再回放完整输入。Rove Runtime 把虚拟传感器、有限队列和读端放在一个可观察的原生节点图中。默认离线运行，无需 ROS、后台服务或硬件连接。
 
-**alpha.3 新增** · 已有安装的日志缺失时停止操作。检查磁盘访问，依次运行 status 和 verify。若仍失败，保留原目录并另选空目录安装。参阅[恢复指南](setup/MANAGER.md)。[隔离 Jazzy IMU 实验](docs/COMPATIBILITY.md)覆盖进程重启、跳过采集、时钟偏差和重复拒绝。预测默认关闭且与实测分离。ROS 1 运行时互通仍待验。
+**alpha.4 新增** · [慢订阅恢复](docs/SDK.md)需要先用 subscribe_display 创建显示副本，再在暂停时显式调用 discard_paused。普通订阅拒绝此操作。归档和待确认观测必须使用普通订阅。注册失败会回滚。[队列实验](docs/RESUME.md)
+
+**预测仍默认关闭。** [首轮三角波实验](docs/RFC-001.md)有局部收益。[预注册复验](docs/PPC-RESULTS.md)中恒速外推在 54 项比较中有 24 项误差上升，包括阶跃与噪声。仅供软件仿真，未验证实体设备、ROS 1 实际互通或普遍性能优势。
+
+**沿用 alpha.3 的保护** · 已有安装的日志缺失时停止操作。检查磁盘访问，依次运行 status 和 verify。若仍失败，保留原目录并另选空目录安装。参阅[恢复指南](setup/MANAGER.md)。[隔离 Jazzy IMU 实验](docs/COMPATIBILITY.md)覆盖进程重启、跳过采集、时钟偏差和重复拒绝。预测默认关闭且与实测分离。ROS 1 运行时互通仍待验。
 
 下方查看器和安装器截图来自 alpha.2。性能表沿用原测试版本。Windows 和 Linux 包均未签名，解压前请对照 SHA256SUMS.txt 校验下载文件。
 

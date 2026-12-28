@@ -7,11 +7,15 @@
 
 # A local robotics middleware for simulation
 
-**0.1.0-alpha.3** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
+**0.1.0-alpha.4** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
 
 Watch a slow reader fall behind, find the missing samples and replay the original stream. Rove Runtime gives a virtual sensor, a bounded message queue and a monitor an independent native runtime. It runs offline without a daemon, network listener, ROS installation or device connection.
 
-**New in alpha.3** · An existing installation with a missing journal stops safely. Check storage access, then run status and verify. If the error persists, keep the folder and install elsewhere. [Recovery guide](setup/MANAGER.md). The isolated [Jazzy IMU lab](docs/COMPATIBILITY.md) exercises process restart, skipped captures, clock offsets and duplicate rejection. Predictions remain opt-in and separate. ROS 1 runtime interoperability remains unverified.
+**New in alpha.4** · [Slow reader recovery](docs/SDK.md#resuming-a-slow-display--恢复慢订阅) requires both subscribe_display and an explicit discard_paused call. Ordinary subscriptions reject this operation. Keep every archive and unacknowledged input on an ordinary subscription. Failed registrations now roll back. [Reproduce the queue tests](docs/RESUME.md).
+
+**Prediction stays off.** [The first experiment](docs/RFC-001.md) helped on a triangle. [The preregistered follow-up](docs/PPC-RESULTS.md) found higher velocity errors in 24 of 54 comparisons, including steps and noise. No device, execution authority or general ROS performance claim.
+
+**Retained from alpha.3** · An existing installation with a missing journal stops safely. Check storage access, then run status and verify. If the error persists, keep the folder and install elsewhere. [Recovery guide](setup/MANAGER.md). The isolated [Jazzy IMU lab](docs/COMPATIBILITY.md) exercises process restart, skipped captures, clock offsets and duplicate rejection. Predictions remain opt-in and separate. ROS 1 runtime interoperability remains unverified.
 
 The viewer and installer screenshots below were captured on alpha.2. Performance tables retain their original measurement versions. Windows and Linux packages are unsigned. Verify the downloaded archive against SHA256SUMS.txt before extraction.
 

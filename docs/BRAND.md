@@ -24,3 +24,5 @@ The initial exact, read-only lookups for the proposed repository and rove-runtim
 The search also found [Canadian record 1912174](https://ised-isde.canada.ca/cipo/trademark-search/1912174). This is a screening lead, not a conclusion about software coverage. Consult [WIPO](https://www.wipo.int/en/web/global-brand-database/index), [CNIPA](https://sbj.cnipa.gov.cn/sbj/sbcx/) and [USPTO](https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks) for jurisdiction-specific work. Similar marks, translated names, logo designs and regional registries have not been exhaustively examined. 未完成商标排查，不能据此认定无冲突或已取得排他权。
 
 The second-alpha review retained the qualified name after rechecking project search results, language registries and the Canadian screening lead. Indexing is incomplete. No trademark clearance or registry reservation is asserted. The existing repository ID is 1513782751.
+
+Alpha.4 uses the same repository and qualified product name. No package registration, new namespace or trademark clearance is claimed.

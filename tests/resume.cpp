@@ -10,7 +10,11 @@ template<class Graph> void run(const char* storage, bool discard) {
              slow=graph.add_node("/lab/display");
     const Id t=graph.advertise(w,"/temperature");
     auto archive=graph.subscribe(fast,"/temperature",1,Overflow::reject);
+#ifdef ROVE_BASELINE
     auto display=graph.subscribe(slow,"/temperature",8,Overflow::reject);
+#else
+    auto display=graph.subscribe_display(slow,"/temperature",8,Overflow::reject);
+#endif
     for(auto id:{w,fast,slow}) graph.transition(id,State::active);
     constexpr unsigned cycles=4096;
     SamplingJob job(20*cycles);

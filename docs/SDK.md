@@ -38,7 +38,8 @@ int main() {
 |add_node, discover|Absolute ASCII segments separated by slash. Start each with a letter or underscore. Maximum 96 bytes. Duplicate and unknown names fail|
 |advertise, subscribe|One writer per named temperature topic. 64 nodes, 64 topics, 128 readers, depth 1..4096. No type negotiation|
 |transition|configured → active ↔ paused. Any open state can close permanently. Paused readers retain pending items and skip new input. Closing drops their remaining queue|
-|discard_paused(reader)|Source extension after alpha.3. Drop pending items from one subscription on a paused node and return their count. Updates dropped. Empty returns zero. Invalid reader throws out_of_range. Other states throw logic_error|
+|subscribe_display|Same arguments as subscribe. Opt in for disposable UI copies only. Keep archives and unacknowledged input on ordinary subscribe|
+|discard_paused(reader)|Alpha.4. Drop pending items from one opt-in display subscription on a paused node and return their count. Updates dropped. Empty returns zero. Invalid reader throws out_of_range. Other states throw logic_error|
 |publish|One immutable owned copy shared across active readers. Strictly increasing sequence and nondecreasing simulated time. Returns accepted, inactive, invalid, out_of_order, full or no_reader|
 |take, next|take reads a specified subscription. next polls round-robin across eligible readers. Empty returns a null sample. No thread safety or background dispatch|
 |Overflow::latest|Evict oldest at capacity. The reader's dropped counter rises|
@@ -55,14 +56,20 @@ int main() {
 By default a full rejecting inbox still blocks fan-out on resume. To retain history, drain it and retry the same sequence. If only a fresh display matters, explicitly abandon its pending samples while paused. The display should have its own node because pausing affects every subscription on that node. Other nodes can continue consuming. A paused node skips new input. Skips are separate from drops.
 
 ```cpp
-// Source SDK after alpha.3. Extend the active graph above.
-lab.transition(sink, rove::State::paused);
-const auto abandoned = lab.discard_paused(reader);
+// Alpha.4. New display node, separate from the existing ordinary reader.
+auto screen = lab.add_node("/room/display");
+auto display = lab.subscribe_display(screen, "/lab/temperature", 2, rove::Overflow::reject);
+lab.transition(screen, rove::State::active);
+if (lab.publish(topic, {2, 200000000, 21.0, 0.04}) != rove::Result::accepted)
+    return 2;
+lab.transition(screen, rove::State::paused);
+const auto abandoned = lab.discard_paused(display);
 std::cout << "discarded=" << abandoned << '\n';
-lab.transition(sink, rove::State::active);
+lab.transition(screen, rove::State::active);
+if (!lab.take(reader)) return 3;
 ```
 
-传入 subscribe 返回的订阅编号。节点编号与订阅编号可能同值，SDK 无法识别误传。默认保留积压，需要无损时先恢复并取完积压，再重试被拒绝的同一条消息。明确选择清空后无法撤销。队列清空最多访问已配置深度的所有槽，不释放容量，也不修改其他订阅或外部持有的快照。仅在单一所有者线程调用。未知溢出策略在注册前抛出 invalid_argument。注册分配失败时异常继续上抛，可在恢复资源后重试。详见[对照实验](RESUME.md)。
+仅传入 subscribe_display 返回的显示副本编号。普通订阅会抛出 logic_error。归档与待确认观测必须留在普通订阅，禁止将显示队列作为唯一来源。此 API 不读写磁盘记录或传输确认。暂停整个节点仍会跳过新输入，关闭仍会清理该节点。节点编号与订阅编号可能同值，SDK 无法识别误传。默认保留积压，需要无损时先恢复并取完积压，再重试被拒绝的同一条消息。明确选择清空后无法撤销。队列清空最多访问已配置深度的所有槽，不释放容量，也不修改其他订阅或外部持有的快照。仅在单一所有者线程调用。未知溢出策略在注册前抛出 invalid_argument。注册分配失败时异常继续上抛，可在恢复资源后重试。详见[对照实验](RESUME.md)。
 
 ## Terminal / 终端
 

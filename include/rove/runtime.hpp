@@ -15,7 +15,7 @@
 #include <vector>
 
 namespace rove {
-inline constexpr char version[] = "0.1.0-alpha.3";
+inline constexpr char version[] = "0.1.0-alpha.4";
 inline constexpr unsigned api_version = 0;
 inline constexpr auto max_time = std::uint64_t{0x7fffffffffffffffULL};
 inline constexpr auto max_sequence = std::uint64_t{0xfffffffffffffffeULL};
@@ -116,6 +116,7 @@ class TypedInbox {
     std::vector<Sample> slots_;
     std::size_t head_ = 0, count_ = 0;
     Metrics stats_;
+    bool display_ = false;
 public:
     const Id node, topic;
     const Overflow overflow;
@@ -264,10 +265,17 @@ public:
         }
         return id;
     }
+    // Only this opt-in path makes a queue eligible for explicit discard.
+    Id subscribe_display(Id reader, const std::string& name, std::size_t depth, Overflow policy) {
+        const auto id = subscribe(reader, name, depth, policy);
+        inboxes_[id].display_ = true;
+        return id;
+    }
     // Explicitly abandon one paused subscription's backlog. No implicit flush on resume.
     [[nodiscard]] std::size_t discard_paused(Id reader) {
         auto& q = inboxes_.at(reader);
         if (node(q.node).state != State::paused) throw std::logic_error("reader_not_paused");
+        if (!q.display_) throw std::logic_error("protected_subscription");
         const auto pending = q.queued();
         if (pending) q.clear();
         return pending;

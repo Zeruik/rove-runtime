@@ -1,10 +1,10 @@
 # Subscribe, save and replay / 订阅、录制与回放
 
-These new examples live on main. The frozen alpha.3 download supplies compatible headers and CLI. Use a trusted writable directory separate from the installed program. Only synthetic inputs are used. No devices, network, prediction or control interface is required.
+Alpha.4 includes these examples. The frozen alpha.3 download supplies compatible headers and CLI. Use a trusted writable directory separate from the installed program. Only synthetic inputs are used. No devices, network, prediction or control interface is required.
 
-示例位于主分支。已发布的 alpha.3 包含兼容的头文件和命令行程序。使用独立、可信、可写的空目录。全程只使用合成数据，无需设备、网络或预测。
+alpha.4 已包含示例。已发布的 alpha.3 包含兼容的头文件和命令行程序。使用独立、可信、可写的空目录。全程只使用合成数据，无需设备、网络或预测。
 
-## Install from main / 从主分支安装
+## Install from alpha.4 / 从主分支安装
 
 From a verified source checkout, use CMake 3.16+ and a C++17 compiler. Choose a fresh prefix. On Windows use an x64 developer shell. The examples and sources install under bin and share/rove-runtime/examples.
 
@@ -21,9 +21,9 @@ cd class-run
 ../build/sdk/bin/rove-runtime replay --input lesson-data/temperature.rvr --json
 ```
 
-For an existing alpha.3 installation instead, copy lesson.cpp and imu_csv.cpp from main into an empty work folder. Set SDK to the unpacked root or the verified active versions/0.1.0-alpha.3 directory. In a GCC shell use the following. PowerShell users can substitute a quoted include path and run .\\lesson.exe.
+For an existing alpha.3 installation instead, copy lesson.cpp and imu_csv.cpp from alpha.4 into an empty work folder. Set SDK to the unpacked root or the verified active versions/0.1.0-alpha.3 directory. In a GCC shell use the following. PowerShell users can substitute a quoted include path and run .\\lesson.exe.
 
-已有 alpha.3 时，可仅将主分支 examples 下两个新 cpp 文件复制到空工作目录。SDK 指向解压根目录或验证通过的活动版本目录。以下为 GCC 示例，PowerShell 可将 -I 后的路径替换为带引号的实际 include 路径。
+已有 alpha.3 时，可仅将alpha.4 examples 下两个新 cpp 文件复制到空工作目录。SDK 指向解压根目录或验证通过的活动版本目录。以下为 GCC 示例，PowerShell 可将 -I 后的路径替换为带引号的实际 include 路径。
 
 ```sh
 g++ -std=c++17 -I "$SDK/include" lesson.cpp -o lesson

@@ -81,3 +81,5 @@ Keep the default observation path and ROS messages independent. Reject mismatche
 PPC-2 rejects promotion. The smooth synthetic benefit does not extend to jumps or noise. Preserve exact cadence checks and observation fallback. Do not tune thresholds on these test cells.
 
 Retain paused backlog by default. Only an explicit per-subscription call may discard it while paused. Reject unknown overflow policies and roll back inbox creation when reader-list growth fails. [Trade-offs and failure evidence](RESUME.md).
+
+Require two explicit steps for dropping display history. Mark a subscription at creation and request discard while paused. A raw subscription ID alone could otherwise clear an archive. Ordinary pending copies remain protected. Do not infer data purpose from a topic name.

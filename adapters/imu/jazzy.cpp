@@ -106,19 +106,50 @@ void negatives() {
 
 struct Channel {
     ImuRuntime graph;
-    size_t topic, inbox;
+    size_t topic, inbox, rx, display;
+    unsigned archived=0, displayed=0, discarded=0, protected_attempts=0;
     Channel() {
-        auto tx=graph.add_node("/lab/source"), rx=graph.add_node("/lab/sink");
+        auto tx=graph.add_node("/lab/source");
+        rx=graph.add_node("/lab/sink");
         topic=graph.advertise(tx,"/lab/imu");
         inbox=graph.subscribe(rx,"/lab/imu",1,Overflow::reject);
+        display=graph.subscribe_display(rx,"/lab/imu",1,Overflow::reject);
         graph.transition(tx,State::active);
         graph.transition(rx,State::active);
     }
     Imu pass(const Imu& v) {
         require(graph.publish(topic,v)==Result::accepted,"graph publish");
+        // Pause with both copies queued. Permission is per subscription, even
+        // when the display and ordinary archive share the same reader node.
+        if (v.sequence==1) {
+            graph.transition(rx,State::paused);
+            require(graph.discard_paused(display)==1,"display backlog");
+            ++discarded;
+            try {
+                (void)graph.discard_paused(inbox);
+            } catch (const std::logic_error&) {
+                ++protected_attempts;
+            }
+            require(protected_attempts==1,"archive discard allowed");
+            graph.transition(rx,State::active);
+            require(!graph.take(display),"stale display after resume");
+        } else {
+            auto copy=graph.take(display);
+            require(copy && imu_lab::equal(*copy,v),"resumed display mismatch");
+            ++displayed;
+        }
         auto x=graph.take(inbox);
         require(x && imu_lab::equal(*x,v),"graph snapshot");
+        ++archived;
         return *x;
+    }
+    void verify(const char* direction,unsigned limit) const {
+        require(archived==limit && displayed==limit-1 && discarded==1 &&
+                protected_attempts==1,"IMU display and archive counts");
+        std::cout<<"IMU "<<direction<<" archive_verified="<<archived
+                 <<" archive_discard_denied="<<protected_attempts
+                 <<" display_discarded="<<discarded<<" display_verified_after_resume="
+                 <<displayed<<std::endl;
     }
 };
 }
@@ -174,6 +205,8 @@ int main(int argc,char** argv) {
             executor.spin_once(10ms);
         }
         require(r.sequence==limit && refused==(restart ? 3u : 0u),"delivery counts");
+        from_peer.verify("in",limit);
+        to_peer.verify("out",limit);
         if (restart) std::cout<<"IMU restart skipped=1 skew_replay_rejected=3 recovered=2"<<std::endl;
         rclcpp::shutdown();
         std::cout<<"IMU graph in="<<r.sequence<<" out="<<sent<<" local negative cases passed\n";

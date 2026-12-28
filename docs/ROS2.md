@@ -28,3 +28,9 @@ The generated file is validated using the runtime before forwarding. The reverse
 Reproduce from the [pinned workflow](https://github.com/Zeruik/rove-runtime/blob/2050b4b8818b02248c606f96b78ad67efd0f8a3d/.github/workflows/verify.yml) using the 1,000 setting. The 30 setting is a smoke check. The workflow fetches a public commit and pinned image before testing. In the simulation step the process has only loopback networking, no capabilities, an unprivileged UID, a read-only filesystem, volatile scratch space, 1 CPU and 768 MiB of RAM. Only a small allowlist of scripts and a native test binary are mounted. Domain 47, localhost discovery, no static peers and rmw_fastrtps_cpp are required. Domain IDs alone provide no security.
 
 Review [the adapter](../adapters/jazzy.py), [the independent peer](../tests/jazzy.py), [the six-axis matrix](COMPATIBILITY.md) and [the official QoS definitions](https://github.com/ros2/rmw/blob/jazzy/rmw/include/rmw/qos_profiles.h). The original run did not exercise service disappearance, stale replies, IMU, competing publishers, packet loss, a second RMW or a physical host. Preserve these gaps in the evidence for this revision.
+
+## Alpha.4 simulation scope / 仿真范围
+
+The [previous exact run](https://github.com/Zeruik/rove-runtime/actions/runs/52223227989) includes Humble and Jazzy synthetic Temperature and Trigger. Humble uses graph discovery only to start. Both require actual replies and a negative QoS event. The new Jazzy IMU check pauses the shared receiver after the first input in each direction, rejects discarding the ordinary inbox and drops one opt-in display copy. It requires every archive sample and every subsequent display copy to match before exit. This is a local SDK operation inside the isolated adapter. No remote control operation or prediction topic is exposed.
+
+Humble 仅验温度与健康响应。显示副本测试位于 Jazzy 独立仿真适配器内。首次收样后暂停、拒绝清空普通订阅、仅丢弃显示副本并恢复。无硬件接入，未验证 ROS 1。
