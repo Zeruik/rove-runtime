@@ -61,7 +61,8 @@ def package(mode, exe, folder):
             raise ValueError("build version")
         manager = "rove-manage"+(".exe" if windows else "")
         preview = "rove-preview"+(".exe" if windows else "")
-        helper = {"bin/"+manager:exe.with_name(manager),"bin/"+preview:exe.with_name(preview)}
+        notify = "rove-notify"+(".exe" if windows else "")
+        helper = {"bin/"+tool:exe.with_name(tool) for tool in (manager,preview,notify)}
         if windows:
             helper["RoveSetup.exe"] = exe.with_name("RoveSetup.exe")
         executables.update(helper)
@@ -71,6 +72,9 @@ def package(mode, exe, folder):
                 raise ValueError("unexpected setup image path")
             content[name] = item.read_bytes()
             scan_binary(content[name],windows)
+        if subprocess.check_output([helper["bin/"+notify].resolve(),"--version"],
+                                   timeout=10).splitlines()[:1] != [version.encode()]:
+            raise ValueError("notify build version")
         for name in executables:
             data = content[name]
             if windows and version.encode("utf-16-le") not in data:

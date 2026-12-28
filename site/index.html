@@ -17,7 +17,7 @@
     <a class="brand" href="#lab"><img src="../brand/mark-dark.svg" width="40" height="40" alt="">Rove <span>Runtime</span></a>
     <nav><a href="#lab" data-en="Replay">回放</a><a href="#system" data-en="Architecture">架构</a>
       <a href="#numbers" data-en="Performance">实测</a><a href="#start" data-en="Quick start">快速开始</a></nav>
-    <div class="utility"><span class="ver">0.1.0-alpha.4</span><button id="lang" type="button">English</button></div>
+    <div class="utility"><span class="ver">0.1.0-alpha.5</span><button id="lang" type="button">English</button></div>
   </div>
 </header>
 <main class="width">
@@ -84,6 +84,7 @@
     <p class="overline">01 <b>/</b> ROVE SDK</p>
     <h2 data-en="How a sample moves">一条消息如何流转</h2>
     <p data-en="The native graph shares immutable samples. A separate process receives a 48-byte frame and confirms the full sample. Each recording preserves the input before queue pressure.">原生节点图共享只读样本。独立进程接收 48 字节的消息帧并确认完整样本。录制保存队列背压发生之前的输入。</p>
+    <p data-en="The optional RDN1 pipe carries display notices and corrections separately. The viewer reads RVR1 measurements only. Isolated ROS labs use synthetic measurements and receive no hints.">可选的 RDN1 管道单独传递显示通知和校正。回放页只读取 RVR1 观测。隔离 ROS 实验仅交换合成测量，不接收预测提示。</p>
     <img src="../brand/flow.svg" alt="Rove Runtime data flow · 数据流图" class="diagram">
     <a class="doc" href="../brand/architecture.svg" data-en="Architecture map ↗">查看架构图 ↗</a>
     <a class="doc" href="../docs/COMPATIBILITY.md" data-en="Compatibility and limits ↗">兼容范围与限制 ↗</a>
@@ -98,15 +99,18 @@
   </section>
   <section class="section" id="start">
     <p class="overline">03 <b>/</b> CLI</p>
-    <h2 data-en="Make a recording">亲手生成一份记录</h2>
-    <p data-en="From the portable package, run these commands in the binary directory. Use ./rove-runtime on Linux. Pick a new file name for each recording.">在便携包的二进制目录里运行以下命令。Linux 使用 ./rove-runtime 命令。每次录制需指定新文件名。</p>
-    <pre><code>.\rove-runtime.exe demo --scene greenhouse --record room.rvr
-.\rove-runtime.exe replay --input room.rvr
-.\rove-runtime.exe graph --depth 2 --every 3 --count 12</code></pre>
+    <h2 data-en="Follow the room trace">逐条查看室温通知</h2>
+    <p data-en="From the portable package root, run the commands below. On Linux use ./bin/rove-notify. Open the guide below to save room.rvr in a separate folder.">从便携包根目录运行以下命令。Linux 使用 ./bin/rove-notify。保存记录时按下方说明另选数据目录。</p>
+    <pre><code>.\bin\rove-notify.exe
+.\bin\rove-notify.exe --velocity --at 8
+.\bin\rove-notify.exe --velocity --at 19
+.\bin\rove-notify.exe --at 20</code></pre>
+    <p data-en="Hints are off by default. With --velocity, inspect sample 5 for an invalidated hint, 8 for the 2°C miss and 19 for cancellation. Open room.rvr above to review all 20 measurements, including sample 20 after cancellation.">默认关闭提示。启用 --velocity 后，用 --at 5 查看提示失效，--at 8 查看 2°C 误差，--at 19 查看撤销。在上方打开 room.rvr 查看全部 20 条观测，包括撤销后的第 20 条。</p>
+    <a class="doc" href="../docs/NOTIFY.md" data-en="RDN1 notification guide ↗">RDN1 通知说明 ↗</a>
     <a class="doc" href="../README.zh-CN.md">中文指南 ↗</a><a class="doc" href="../README.md">English guide ↗</a>
   </section>
 </main>
-<footer><div class="width"><span>Rove Runtime · 0.1.0-alpha.4</span><span>© 2026 TechABJ · <a href="mailto:zeruik@qq.com">zeruik@qq.com</a></span></div></footer>
+<footer><div class="width"><span>Rove Runtime · 0.1.0-alpha.5</span><span>© 2026 TechABJ · <a href="mailto:zeruik@qq.com">zeruik@qq.com</a></span></div></footer>
 <noscript>请启用本地 JavaScript 进行回放。Enable JavaScript for local replay.</noscript>
 </body>
 </html>

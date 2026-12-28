@@ -7,21 +7,15 @@
 
 # 用本地仿真理解机器人消息传递
 
-**0.1.0-alpha.4** · 原创 C++17 内核 · Windows x64 与 WSL 2 中的 Ubuntu x86_64 已运行
+**0.1.0-alpha.5** · C++17 · Windows x64 与 Linux x86_64 · 未签名预览版
 
-[启动室温通知实验](docs/NOTIFY.md) · 源码预览。逐条查看失联、校正与撤销，回放完整观测。
+虚拟房间突然升温时，显示端和记录器分别看到了什么？显示端错过第 5 条观测，第 6 条重连，第 19 条后撤销订阅。记录器保留全部 20 条测量。整个过程离线运行，无需设备、ROS、监听端口或后台服务。
 
-[有界显示 SDK 与 PPC-4](docs/PPC4-RESULTS.md) · C++17 源码预览。选择性预测未通过额外字节预算，继续默认关闭。
+**alpha.5 新增** · 运行 `bin/rove-notify` [逐条查看室温通知](docs/NOTIFY.md)。[RDN1](docs/RFC-004.md) 通过独立的有界管道传递订阅意图、通知和可选提示。[C++17 显示接口](include/rove/display.hpp) 核对字段授权、撤销与过期。归档与未确认观测继续使用普通订阅。[慢订阅恢复](docs/RESUME.md)仍需显式启用。
 
-[PPC-3 源码实验](docs/PPC3-RESULTS.md) · 四种替代策略均未同时通过误差、可用性与流量门槛。预测默认关闭。
+**预测默认关闭。** 显式加上 `--velocity` 后，恒速外推在突变前给出 21°C，下一条实测为 23°C。程序报告 2°C 残差并停止推测。[早期复验](docs/PPC-RESULTS.md)中恒速外推在 54 项比较中有 24 项误差上升。[PPC-3](docs/PPC3-RESULTS.md) 各替代方案均未通过全部门槛。[PPC-4](docs/PPC4-RESULTS.md) 每个平台都有 36 组中的 12 组超出局部字节预算。提示不写入测量档案，不进入 ROS 话题，也不触发外部动作。
 
-让订阅者慢一点，观察消息何时被丢弃，再回放完整输入。Rove Runtime 把虚拟传感器、有限队列和读端放在一个可观察的原生节点图中。默认离线运行，无需 ROS、后台服务或硬件连接。
-
-**alpha.4 新增** · [慢订阅恢复](docs/SDK.md)需要先用 subscribe_display 创建显示副本，再在暂停时显式调用 discard_paused。普通订阅拒绝此操作。归档和待确认观测必须使用普通订阅。注册失败会回滚。[队列实验](docs/RESUME.md)
-
-**预测仍默认关闭。** [首轮三角波实验](docs/RFC-001.md)有局部收益。[预注册复验](docs/PPC-RESULTS.md)中恒速外推在 54 项比较中有 24 项误差上升，包括阶跃与噪声。仅供软件仿真，未验证实体设备或普遍性能优势。
-
-**沿用 alpha.3 的保护** · 已有安装的日志缺失时停止操作。检查磁盘访问，依次运行 status 和 verify。若仍失败，保留原目录并另选空目录安装。参阅[恢复指南](setup/MANAGER.md)。[隔离 Jazzy IMU 实验](docs/COMPATIBILITY.md)覆盖进程重启、跳过采集、时钟偏差和重复拒绝。预测默认关闭且与实测分离。[Noetic 实验](docs/NOETIC.md)仅在发布后的独立源码环境运行。
+**存储与恢复** · 通知示例先写入独占临时文件，同步内容，再生成 room.rvr，拒绝覆盖已有文件。已有安装缺少日志时停止操作。检查磁盘访问，依次运行 status 和 verify。若仍失败，保留原目录并另选空目录安装。参阅[恢复指南](setup/MANAGER.md)。
 
 下方查看器和安装器截图来自 alpha.2。性能表沿用原测试版本。Windows 和 Linux 包均未签名，解压前请对照 SHA256SUMS.txt 校验下载文件。
 
@@ -31,14 +25,19 @@
 
 ## 第一次运行
 
-下载对应平台的便携包，与发布页上的 SHA-256 清单核对，解压到新目录。下列命令在解压目录运行。源码包先执行[源码构建](#源码构建)。每次录制都用新的文件名，以免覆盖已有数据。
+请以发布页实际列出的版本和 SHA-256 清单为准。alpha.4 及更早版本不含 rove-notify。以下命令从核验后的 alpha.5 便携包解压目录运行，在旁边新建独立数据目录。请使用尚不存在的目录名。源码包先执行[源码构建](#源码构建)。使用管理器安装时，记录须另存到版本目录之外。
 
 **Windows PowerShell**
 
 ```powershell
 .\bin\rove-runtime.exe about
-.\bin\rove-runtime.exe demo --scene greenhouse --record room.rvr
-.\bin\rove-runtime.exe replay --input room.rvr
+.\bin\rove-notify.exe
+$bin = (Resolve-Path .\bin).Path
+$data = New-Item -ItemType Directory ..\rove-room-data -ErrorAction Stop
+Push-Location -LiteralPath $data.FullName
+& "$bin\rove-notify.exe" --velocity --save
+& "$bin\rove-runtime.exe" replay --input room.rvr
+Pop-Location
 .\bin\rove-runtime.exe graph --count 6 --depth 2 --every 3 --pace-ms 150
 ```
 
@@ -46,10 +45,17 @@
 
 ```sh
 ./bin/rove-runtime about
-./bin/rove-runtime demo --scene greenhouse --record room.rvr
-./bin/rove-runtime replay --input room.rvr
+./bin/rove-notify
+bin="$PWD/bin"
+mkdir ../rove-room-data && (
+  cd ../rove-room-data &&
+  "$bin/rove-notify" --velocity --save &&
+  "$bin/rove-runtime" replay --input room.rvr
+)
 ./bin/rove-runtime graph --count 6 --depth 2 --every 3 --pace-ms 150
 ```
+
+运行 `bin/rove-notify --velocity --at 8` 可定位阶跃校正。将 8 换成 5、19 或 20，分别查看失联、撤销和最后一条观测。每次保存请选择新工作目录。回放页打开 room.rvr 时只显示测量值。运行 `bin/rove-notify --budget 144`，观察只容纳订阅意图和关闭消息的最低通知预算。
 
 最后一条命令应显示 `produced=6  delivered=3  dropped=3  rejected=0  high_water=2`。加上 `--policy reject` 后，队列保留原有样本，拒绝 3 次新写入。加上 `--json` 可得到逐行 JSON 事件。在回放页点击“打开 .rvr”，选择刚录制的文件。
 
@@ -69,13 +75,13 @@ Windows 解压后打开 **RoveSetup.exe**，可选非系统盘的新目录或空
 
 ```powershell
 py -3 -I -B tools/build.py --test
-.\build\windows\rove-runtime.exe demo --count 4
+.\build\windows\rove-notify.exe
 py -3 -I -B tools/link.py --exe build/windows/rove-runtime.exe --count 32 --lose-ack 5 --restart-at 12
 ```
 
 ```sh
 python3 -I -B tools/build.py --test
-./build/linux-native/rove-runtime demo --count 4
+./build/linux-native/rove-notify
 python3 -I -B tools/link.py --exe build/linux-native/rove-runtime --count 32 --lose-ack 5 --restart-at 12
 ```
 
@@ -110,10 +116,14 @@ WSL 2 管道往返的单轮 p99 在 68.412–79.315 微秒间变化。请结合[
 |对象|本版证据|
 |---|---|
 |SDK v0、RVF 1.0、RVR1|双端原生构建、文件互读与独立黑盒测试|
-|ROS 1 Noetic|[发布后隔离实测](docs/NOETIC.md)双向各 20 条合成温度消息、Trigger、Empty、受控重连。alpha.4 仍仅含离线映射|
-|ROS 2 Jazzy|alpha.1 的映射为离线验证。发布后 [独立 Jazzy 环境](docs/ROS2.md) 收发合成温度各 1,000 条，100 次 Trigger 查询成功|
+|RDN1 v1.0|[本地显示追踪、管道及存储检查](docs/NOTIFY.md)。无 ROS 映射|
+|ROS 1 Noetic|[隔离实验](docs/NOETIC.md)双向各 20 条合成温度消息、Trigger 与 Empty。另测 Master 重启和工作进程中断，确认结果未知时停止|
+|ROS 2 Humble|[隔离冒烟测试](docs/ROS2.md)双向各 30 条温度消息与 Trigger|
+|ROS 2 Jazzy|[独立仿真实验](docs/COMPATIBILITY.md)覆盖 Temperature、Trigger 与 Imu，检查进程重启、时间戳和序号|
 |ROS 原生协议、外部插件、源码与 ABI 兼容|不支持直连或加载外来插件，适配器能力单列|
 |真实硬件、硬实时、macOS、移动端、跨机传输|本版未验收|
+
+ROS 结果来自独立环境中的指定源码版本。包内仅附适配器源码，不含 ROS 运行时。Noetic 已结束维护，旧代码只在隔离实验环境中运行。
 
 [兼容矩阵与真实验收方案](docs/COMPATIBILITY.md) · [安全边界](docs/SECURITY.md) · [决策记录](docs/DECISIONS.md) · [更新记录](CHANGELOG.md) · [贡献规范](CONTRIBUTING.md)
 

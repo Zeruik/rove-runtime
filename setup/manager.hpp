@@ -60,8 +60,10 @@ inline Version version(const std::string& name) {
 
 #ifdef _WIN32
 constexpr auto preview_file = "bin/rove-preview.exe";
+constexpr auto notify_file = "bin/rove-notify.exe";
 #else
 constexpr auto preview_file = "bin/rove-preview";
+constexpr auto notify_file = "bin/rove-notify";
 #endif
 struct Manifest {
     Table hashes;
@@ -107,6 +109,8 @@ struct Manifest {
         require(version(release)>=version(first),"version");
         const bool standalone=release!=first;
         require((hashes.count(manager_file)!=0)==standalone,"package_manager");
+        require((hashes.count(notify_file)!=0)==(version(release)>=version("0.1.0-alpha.5")),
+                "package_notify");
 #ifdef _WIN32
         require((hashes.count("RoveSetup.exe")!=0)==standalone,"package_setup");
 #else
@@ -115,7 +119,7 @@ struct Manifest {
         for (const auto& [name,hash]:hashes) {
             (void)hash;
             if (name.compare(0,4,"bin/")==0)
-                require(name==runtime_file || name==preview_file || name==manager_file,"package_arch");
+                require(name==runtime_file || name==preview_file || name==notify_file || name==manager_file,"package_arch");
         }
     }
     void inventory(const Directory& root,const std::string& prefix={}) const {
@@ -129,7 +133,7 @@ struct Manifest {
 };
 
 inline bool binary(const std::string& name) {
-    return name==runtime_file || name==preview_file || name==manager_file || name=="RoveSetup.exe";
+    return name==runtime_file || name==preview_file || name==notify_file || name==manager_file || name=="RoveSetup.exe";
 }
 
 inline void check_binary(const std::string& bytes) {

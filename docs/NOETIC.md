@@ -1,8 +1,8 @@
 # Noetic · 隔离的旧版互通实验
 
-**Source-only experiment after alpha.4.** The frozen alpha.3 and alpha.4 downloads have offline ROS 1 field mapping only. [Run 52225033058](https://github.com/Zeruik/rove-runtime/actions/runs/52225033058) on [7e0bcb9](https://github.com/Zeruik/rove-runtime/tree/7e0bcb92874c03e48b1ba0bf98a4fa7a9f14cc86) exercised a real Master and separate rospy peer processes in an isolated Linux container. [Selected JSON log lines](../evidence/noetic-52225033058.jsonl) retain the two session mappings and native worker counters. These short functional tests do not satisfy the [larger qualification plan](COMPATIBILITY.md) or establish performance.
+**Alpha.5 includes the source of this isolated experiment.** Rove ships no legacy runtime and the notification demo never starts ROS. The frozen alpha.3 and alpha.4 downloads have offline ROS 1 field mapping only. [Run 52225033058](https://github.com/Zeruik/rove-runtime/actions/runs/52225033058) on [7e0bcb9](https://github.com/Zeruik/rove-runtime/tree/7e0bcb92874c03e48b1ba0bf98a4fa7a9f14cc86) exercised a real Master and separate rospy peer processes in an isolated Linux container. [Selected JSON log lines](../evidence/noetic-52225033058.jsonl) retain the two session mappings and native worker counters. These short functional tests do not satisfy the [larger qualification plan](COMPATIBILITY.md) or establish performance.
 
-**仅限源码实验。** 旧发行包不含 Noetic 运行时。原生 Rove 只处理 RVR1、RVF 和本地消息。Master、XML-RPC 和 TCPROS 由旧版官方库提供。无原生 ROS 协议、源码替换、插件 ABI、跨机、实时性或设备支持。预测不参与此路径。
+**仅限隔离实验。** alpha.5 附带实验源码，不含 Noetic 运行时。原生 Rove 只处理 RVR1、RVF 和本地消息。Master、XML-RPC 和 TCPROS 由旧版官方库提供。无原生 ROS 协议、源码替换、插件 ABI、跨机、实时性或设备支持。预测不参与此路径。
 
 ## Master loss between sessions / 会话间发现恢复
 

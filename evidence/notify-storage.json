@@ -1,0 +1,120 @@
+{
+  "windows": {
+    "storage": {
+      "short": {
+        "exit": 0,
+        "published": true,
+        "staging_bytes": [],
+        "retry_exit": 2
+      },
+      "full": {
+        "exit": 2,
+        "published": false,
+        "staging_bytes": [],
+        "retry_exit": 0
+      },
+      "sync": {
+        "exit": 2,
+        "published": false,
+        "staging_bytes": [],
+        "retry_exit": 0
+      },
+      "close": {
+        "exit": 2,
+        "published": false,
+        "staging_bytes": [],
+        "retry_exit": 0
+      },
+      "interrupt": {
+        "exit": 71,
+        "published": false,
+        "staging_bytes": [
+          61
+        ],
+        "retry_exit": 0
+      },
+      "before": {
+        "exit": 72,
+        "published": false,
+        "staging_bytes": [
+          976
+        ],
+        "retry_exit": 0
+      },
+      "after": {
+        "exit": 73,
+        "published": true,
+        "staging_bytes": [],
+        "retry_exit": 2
+      }
+    },
+    "one_publisher": true
+  },
+  "wsl": {
+    "storage": {
+      "short": {
+        "exit": 0,
+        "published": true,
+        "staging_bytes": [],
+        "retry_exit": 2
+      },
+      "full": {
+        "exit": 2,
+        "published": false,
+        "staging_bytes": [],
+        "retry_exit": 0
+      },
+      "sync": {
+        "exit": 2,
+        "published": false,
+        "staging_bytes": [],
+        "retry_exit": 0
+      },
+      "close": {
+        "exit": 2,
+        "published": false,
+        "staging_bytes": [],
+        "retry_exit": 0
+      },
+      "interrupt": {
+        "exit": 71,
+        "published": false,
+        "staging_bytes": [
+          61
+        ],
+        "retry_exit": 0
+      },
+      "before": {
+        "exit": 72,
+        "published": false,
+        "staging_bytes": [
+          976
+        ],
+        "retry_exit": 0
+      },
+      "after": {
+        "exit": 73,
+        "published": true,
+        "staging_bytes": [],
+        "retry_exit": 2
+      }
+    },
+    "one_publisher": true
+  },
+  "linux_file_limit_128": [
+    {
+      "stage": "original",
+      "exit": 2,
+      "bytes_after_failure": 128,
+      "retry_exit": 2,
+      "bytes_after_retry": 128
+    },
+    {
+      "stage": "current",
+      "exit": 2,
+      "bytes_after_failure": null,
+      "retry_exit": 0,
+      "bytes_after_retry": 976
+    }
+  ]
+}

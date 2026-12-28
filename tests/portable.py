@@ -36,13 +36,14 @@ def main():
             for m in tar:
                 if not m.isfile():
                     raise ValueError("non-file member")
-                if m.name.endswith(("/bin/rove-runtime","/bin/rove-manage","/bin/rove-preview")) and m.mode != 0o755:
+                if m.name.endswith(("/bin/rove-runtime","/bin/rove-manage","/bin/rove-preview","/bin/rove-notify")) and m.mode != 0o755:
                     raise ValueError("unexpected executable mode")
                 entries.append((m.name,tar.extractfile(m).read()))
     binary = "bin/rove-runtime"+(".exe" if win else "")
     manager = "bin/rove-manage"+(".exe" if win else "")
     preview = "bin/rove-preview"+(".exe" if win else "")
-    extra = {binary,manager,preview,"SHA256SUMS"} | ({"RoveSetup.exe"} if win else set())
+    notify = "bin/rove-notify"+(".exe" if win else "")
+    extra = {binary,manager,preview,notify,"SHA256SUMS"} | ({"RoveSetup.exe"} if win else set())
     contents = {}
     for full,data in entries:
         parts = PurePosixPath(full).parts
@@ -77,11 +78,15 @@ def main():
                 item.parent.mkdir(parents=True,exist_ok=True)
                 item.write_bytes(data)
             exe = app/binary
-            for entry in (exe,app/manager,app/preview):
+            for entry in (exe,app/manager,app/preview,app/notify):
                 if not win and not os.access(entry,os.X_OK):
                     entry.chmod(0o755)
             if subprocess.check_output([app/preview,"version"],timeout=15).decode().strip()!=version:
                 raise ValueError("wrong simulation client")
+            if subprocess.check_output([app/notify,"--version"],cwd=app,timeout=15).splitlines()[:1] != [version.encode()]:
+                raise ValueError("wrong notification client")
+            if b"TechABJ <zeruik@qq.com>" not in subprocess.check_output([app/notify,"--help"],cwd=app,timeout=15):
+                raise ValueError("notification help")
             result = json.loads(subprocess.check_output([app/manager,"status","--root",
                                                          root/"empty-check"],timeout=15))
             if not result["ok"] or result["current"] or (root/"empty-check").exists():

@@ -1,29 +1,37 @@
 # Install, verify and remove · 安装、校验与卸载
 
-Rove Runtime 0.1.0-alpha.4 runs from a folder. No service, registry edit, PATH change, login, package manager, device access or open port. Use a local disk and a trusted toolchain. Keep the folder structure when moving the viewer.
+Rove Runtime 0.1.0-alpha.5 runs from a folder. No service, registry edit, PATH change, login, package manager, device access or open port. Use a local disk and a trusted toolchain. Keep the folder structure when moving the viewer.
 
 ## Portable archive / 便携包
 
-1. Download the Windows x86_64 ZIP or Linux x86_64 tar.gz and the companion SHA-256 list from [the release page](https://github.com/Zeruik/rove-runtime/releases). Validate the archive hash against that list. A checksum detects changes but cannot establish publisher identity by itself.
-2. Extract into a **new empty folder**. A Windows machine needs the standard system runtime. The Linux build was tested with Ubuntu 24.04.5 system libraries, including glibc 2.39. Build from source on a different distribution if its loader or C++ ABI is incompatible.
-3. From the extracted root, run `bin/rove-runtime version` (on Windows `.\bin\rove-runtime.exe version`). Expect `0.1.0-alpha.4`. The included `SHA256SUMS` covers shipped files except itself. Verify with `python -I -B tools/verify.py` using Python 3.10+.
+1. Check the exact version listed on the release page. Alpha.4 and earlier do not include rove-notify. Download the Windows x86_64 ZIP or Linux x86_64 tar.gz and the companion SHA-256 list from [the release page](https://github.com/Zeruik/rove-runtime/releases). Validate the archive hash against that list. A checksum detects changes but cannot establish publisher identity by itself.
+2. Extract into a **new empty folder**. A Windows machine needs the standard system runtime. The Linux target is Ubuntu 24.04 x86_64 with glibc 2.39. Build from source on a different distribution if its loader or C++ ABI is incompatible.
+3. From the extracted root, run `bin/rove-runtime version` (on Windows `.\bin\rove-runtime.exe version`). Expect `0.1.0-alpha.5`. The included `SHA256SUMS` covers shipped files except itself. Verify with `python -I -B tools/verify.py` using Python 3.10+.
 4. Open `site/index.html` from disk and select English if desired. Files are validated before display. The page uses no external assets. The slider represents sample index. For inspection the player limits display intervals to 16–2,000 ms. Use timestamps for analysis. Dense curves use local extrema for display while stepping retains every validated sample.
 
-便携包只需解压。请先核对发布清单里的摘要，选择全新目录，保持子目录结构。Windows 使用系统运行库，Linux 便携包在 Ubuntu 24.04.5 上验证。若出现加载器或 ABI 错误，请在目标系统用源码编译。网页按样本序号定位，动画间隔为便于观察而限幅，分析以仿真时间戳为准。
+便携包只需解压。请先核对发布清单里的摘要，选择全新目录，保持子目录结构。Windows 使用系统运行库，Linux 便携包目标为 Ubuntu 24.04 x86_64。若出现加载器或 ABI 错误，请在目标系统用源码编译。网页按样本序号定位，动画间隔为便于观察而限幅，分析以仿真时间戳为准。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\rove-runtime-0.1.0-alpha.4-windows-x86_64.zip
+Get-FileHash -Algorithm SHA256 .\rove-runtime-0.1.0-alpha.5-windows-x86_64.zip
 # After extraction
 py -3 -I -B tools/verify.py
-.\bin\rove-runtime.exe demo --count 4
+.\bin\rove-notify.exe --version
 ```
 
 ```sh
-sha256sum rove-runtime-0.1.0-alpha.4-linux-x86_64.tar.gz
+sha256sum rove-runtime-0.1.0-alpha.5-linux-x86_64.tar.gz
 # After extraction
 python3 -I -B tools/verify.py
-./bin/rove-runtime demo --count 4
+./bin/rove-notify --version
 ```
+
+## Inspect a notification / 查看通知
+
+From the extracted alpha.5 root use `bin/rove-notify --velocity --at 8` on Linux or `.\bin\rove-notify.exe --velocity --at 8` in PowerShell. The default without --velocity uses measured values only. The [room trace](NOTIFY.md) is finite. At sample 8 the explicit velocity estimate misses by 2°C. The offline viewer shows recorded observations only.
+
+For managed installations, run the executable by its path from a separate, user-owned working directory. Use `--save` there. The demo creates an exclusive temporary file, syncs it and publishes room.rvr without replacing an existing recording. If interrupted, preserve any partial files. Check storage space and use an empty directory for a fresh run. This reruns the deterministic lesson and does not resume a partially recorded session. Linux needs same-directory hard links. If a staging link remains after publication, do not edit it. It may refer to the same data as room.rvr.
+
+从解压目录启动 rove-notify。默认只使用观测，附加 `--velocity --at 8` 可查看突变时的 2°C 校正。管理器安装后，请在程序目录之外的新数据目录中用完整路径启动程序，附加 `--save` 保存。程序先写独占临时文件，同步后再生成 room.rvr，拒绝覆盖。中断后保留残留文件，核对空间，再到空目录重新执行合成示例。Linux 保存需要同目录硬链接支持。若发布后残留临时链接，请勿修改，它可能与 room.rvr 指向同一份数据。
 
 ## Build / 构建
 
@@ -45,8 +53,8 @@ An alternate CMake build requires CMake 3.16+ and a C++17 compiler. The followin
 cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=Release
 cmake --build build/cmake --parallel 1
 ctest --test-dir build/cmake --output-on-failure
-cmake --install build/cmake --prefix install/0.1.0-alpha.4
-./install/0.1.0-alpha.4/bin/rove-runtime version
+cmake --install build/cmake --prefix install/0.1.0-alpha.5
+./install/0.1.0-alpha.5/bin/rove-runtime version
 ```
 
 Windows 用 MinGW-w64 GCC 和 windres，Linux 用 GCC。推荐脚本无需安装 CMake，也可以使用上面的 CMake 方式构建与安装到私有目录。其他工具链尚未验证。构建和运行均无需管理员权限。

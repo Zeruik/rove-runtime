@@ -18,6 +18,7 @@ files = {"LICENSE": b"test", "NOTICE": b"simulation", "README.md": b"instruction
          "tools/verify.py": b"# fixture", "site/index.html": b"test", m.APP: normal.read_bytes()}
 old = m.release(files, m.OLD)
 files[m.MANAGER] = normal.read_bytes()
+files[m.NOTIFY] = normal.read_bytes()
 if m.WIN:
     files["RoveSetup.exe"] = normal.read_bytes()
 new = m.release(files, m.NEW)

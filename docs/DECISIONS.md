@@ -95,3 +95,5 @@ PPC-3 counts all decisions including outages during cooldown. Preserve both tria
 Separate latest-value freshness from prior sequence metadata. Owner-only time advancement, ticket revocation and one matching offer per source. PPC-4 met the measured accuracy gates but failed 12 per-cell byte budgets on each system. Keep hints off by default. Preserve PPC-2 and PPC-3 results.
 
 Keep RDN1 separate from RVF1. Charge every frame including settlement and close. Reject inconsistent capture and impossible freshness even with valid CRC. Default local hint consent off. The offline inspector accepts either policy solely for diagnostic replay. Preserve PPC-3 and PPC-4 cost failures.
+
+Alpha.5 keeps the frozen RDN1 protocol and 936-byte ceiling. Publish staged synthetic room recordings only after successful write, sync and close. Prefer no replacement over automatic repair of an existing destination. Linux DrvFS returned EINVAL on renameat2 with RENAME_NOREPLACE, so this example requires hard links on Linux. The earlier PPC stops stand.

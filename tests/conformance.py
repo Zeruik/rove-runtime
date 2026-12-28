@@ -12,7 +12,7 @@ import sys
 import tempfile
 import zlib
 
-VERSION = "0.1.0-alpha.4"
+VERSION = "0.1.0-alpha.5"
 MAX = (1 << 64) - 2
 STAMP = (1 << 63) - 1
 FIXTURE = "d16a0fdda8a396a48eb2ae9e552be216035cd78f19037dfd234112c03780c314"

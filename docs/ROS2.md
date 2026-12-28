@@ -33,4 +33,4 @@ Review [the adapter](../adapters/jazzy.py), [the independent peer](../tests/jazz
 
 The [previous exact run](https://github.com/Zeruik/rove-runtime/actions/runs/52223227989) includes Humble and Jazzy synthetic Temperature and Trigger. Humble uses graph discovery only to start. Both require actual replies and a negative QoS event. The new Jazzy IMU check pauses the shared receiver after the first input in each direction, rejects discarding the ordinary inbox and drops one opt-in display copy. It requires every archive sample and every subsequent display copy to match before exit. This is a local SDK operation inside the isolated adapter. No remote control operation or prediction topic is exposed.
 
-Humble 仅验温度与健康响应。显示副本测试位于 Jazzy 独立仿真适配器内。首次收样后暂停、拒绝清空普通订阅、仅丢弃显示副本并恢复。无硬件接入，未验证 ROS 1。
+Humble 仅验温度与健康响应。显示副本测试位于 Jazzy 独立仿真适配器内。首次收样后暂停、拒绝清空普通订阅、仅丢弃显示副本并恢复。未接入硬件。该轮仅测 ROS 2，ROS 1 的后续证据见 [Noetic 隔离实验](NOETIC.md)。

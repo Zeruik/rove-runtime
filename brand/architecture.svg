@@ -7,7 +7,7 @@
   </defs>
   <rect width="100%" height="100%" fill="#10151b" rx="18"/>
   <rect width="100%" height="100%" fill="url(#dot)"/>
-  <text x="42" y="45" class="tag">ROVE  /  01   SYSTEM MAP</text><text x="42" y="86" class="title">An offline simulation graph   ·   离线仿真架构</text><text x="1230" y="45" text-anchor="end" class="hint">TechABJ   ·   0.1.0-alpha.4</text><g fill="none" stroke="#506678" stroke-width="2.4">
+  <text x="42" y="45" class="tag">ROVE  /  01   SYSTEM MAP</text><text x="42" y="86" class="title">An offline simulation graph   ·   离线仿真架构</text><text x="1230" y="45" text-anchor="end" class="hint">TechABJ   ·   0.1.0-alpha.5</text><g fill="none" stroke="#506678" stroke-width="2.4">
     <path d="M363 197H400Q422 197 422 222V370Q422 395 452 395H476 M363 395H476 M363 593H400Q422 593 422 568V420Q422 395 452 395"/>
     <path d="M917 197H880Q858 197 858 222V370Q858 395 828 395H804 M917 395H804 M917 593H880Q858 593 858 568V420Q858 395 828 395"/>
   </g>
@@ -47,12 +47,12 @@
   <rect width="323" height="136" rx="14" class="box"/>
   <text x="22" y="29" class="tag teal">05   INSPECTION</text>
   <text x="22" y="64" font-size="23" font-weight="600">Observe and replay</text>
-  <text x="22" y="91" font-size="17">图、延迟、队列、丢弃计数</text>
-  <text x="22" y="117" class="hint">CLI · RVR1 · Local viewer</text></g>
+  <text x="22" y="91" font-size="17">离线回放与独立显示通知</text>
+  <text x="22" y="117" class="hint">RVR1 replay · RDN1 notices</text></g>
   <g transform="translate(917 525)">
   <rect width="323" height="136" rx="14" class="box"/>
   <text x="22" y="29" class="tag teal">06   BOUNDARY</text>
-  <text x="22" y="64" font-size="23" font-weight="600">ROS field mapping</text>
-  <text x="22" y="91" font-size="17">离线映射，真实互通待验</text>
+  <text x="22" y="64" font-size="23" font-weight="600">Isolated ROS labs</text>
+  <text x="22" y="91" font-size="17">字段映射与隔离合成消息互通</text>
   <text x="22" y="117" class="hint">No plugin loading · No ROS ABI</text></g>
 </svg>

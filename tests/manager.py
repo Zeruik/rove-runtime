@@ -22,8 +22,10 @@ WIN = os.name == "nt"
 SUFFIX = ".exe" if WIN else ""
 APP = "bin/rove-runtime" + SUFFIX
 MANAGER = "bin/rove-manage" + SUFFIX
+NOTIFY = "bin/rove-notify" + SUFFIX
+PROGRAMS = (APP, MANAGER, NOTIFY, "bin/rove-preview" + SUFFIX)
 OLD = "0.1.0-alpha.1"
-NEW = "0.1.0-alpha.4"
+NEW = "0.1.0-alpha.5"
 OLD_HASH = ("3e479ad9a5d45b696086c156b8874f2a4bb995e25813803657000480ffc04684"
             if WIN else "4cf749e2559f43e633991462ba0a01c648d6d8f7558597d0515d9471cca888a3")
 checks = 0
@@ -79,7 +81,7 @@ def archive(path, version):
             for info in package:
                 if not info.isfile():
                     raise ValueError("non-regular member")
-                if info.name in (stem + "/" + APP, stem + "/" + MANAGER):
+                if info.name in (stem + "/" + key for key in PROGRAMS):
                     check(info.mode == 0o755, "executable permissions")
                 member(info.name, info.size, package.extractfile(info).read())
     check(files["SHA256SUMS"] == lines(files), "independent archive hashes")
@@ -96,7 +98,7 @@ def write_image(base, files):
         dest.parent.mkdir(parents=True, exist_ok=True)
         with dest.open("xb") as out:
             out.write(data)
-        if key in (APP, MANAGER) and not WIN and not os.access(dest, os.X_OK):
+        if key in PROGRAMS and not WIN and not os.access(dest, os.X_OK):
             dest.chmod(0o700)
     return base
 
@@ -220,6 +222,14 @@ class Exercise:
         wrong[APP] = b"invalid" * 32
         wrong_arch = write_image(self.base / "arch", release(wrong, OLD))
         self.call("install", wrong_arch, good=False, error="package_arch")
+        missing = dict(self.after)
+        del missing[NOTIFY]
+        self.call("install", write_image(self.base / "missing-notify", release(missing, NEW)),
+                  good=False, error="package_notify")
+        extra = dict(self.before)
+        extra[NOTIFY] = self.after[NOTIFY]
+        self.call("install", write_image(self.base / "legacy-notify", release(extra, OLD)),
+                  good=False, error="package_notify")
         fake_admin = self.base / "reserved"
         (fake_admin / ".ROVE").mkdir(parents=True)
         self.call("install", self.old, root=fake_admin, good=False, error="reserved_alias")
@@ -274,6 +284,12 @@ class Exercise:
             check(subprocess.check_output([self.image(NEW) / APP, "version"], timeout=20,
                                           cwd=self.image(NEW)).decode().strip() == NEW,
                   "new runtime launch")
+            notify = self.image(NEW) / NOTIFY
+            check(subprocess.check_output([notify, "--version"], timeout=15,
+                                          cwd=self.image(NEW)).splitlines()[:1] == [NEW.encode()],
+                  "installed notify version")
+            check(b"TechABJ <zeruik@qq.com>" in subprocess.check_output(
+                [notify, "--help"], timeout=15, cwd=self.image(NEW)), "installed notify help")
         if sha(self.after[MANAGER]) == sha(self.exe.read_bytes()):
             self.call("verify", exe=self.image(NEW) / MANAGER)
             if WIN:
@@ -295,6 +311,7 @@ class Exercise:
         self.call("rollback")
         self.state(OLD, NEW)
         self.call("verify")
+        check(snapshot(installed) == self.before, "rollback restored legacy layout")
         self.call("update", self.new)
         self.state(NEW, OLD)
         current_guide = self.image(NEW) / "README.md"
@@ -437,21 +454,25 @@ def main():
     global OLD, OLD_HASH
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", type=Path, required=True)
-    parser.add_argument("--old", type=Path, help="reviewed original alpha.1 release archive")
-    parser.add_argument("--new", type=Path, help="reviewed candidate alpha.4 archive")
+    parser.add_argument("--old", type=Path, help="reviewed previous release archive (default alpha.1)")
+    parser.add_argument("--new", type=Path, help="reviewed candidate alpha.5 archive")
     parser.add_argument("--runtime", type=Path, help="trusted local build to check against --new")
-    parser.add_argument("--from-alpha2", action="store_true", help="use pinned alpha.2 as previous release")
-    parser.add_argument("--from-alpha3", action="store_true", help="use pinned alpha.3 as previous release")
+    previous = parser.add_mutually_exclusive_group()
+    previous.add_argument("--from-alpha2", action="store_true", help="use pinned alpha.2 as previous release")
+    previous.add_argument("--from-alpha3", action="store_true", help="use pinned alpha.3 as previous release")
+    previous.add_argument("--from-alpha4", action="store_true", help="use pinned alpha.4 as previous release")
     args = parser.parse_args()
+    if (args.from_alpha2 or args.from_alpha3 or args.from_alpha4) and not args.old:
+        parser.error("supply --old for the selected previous release")
+    if args.from_alpha4:
+        OLD = "0.1.0-alpha.4"
+        OLD_HASH = ("790e532eddafcea9a154564cddeff03ee44888da3cec4dbb4f92c24b19d45a5e"
+                    if WIN else "b392030f00c310d3e3f888d270344f23e8ebc7add5febdefe4687805b4f3a983")
     if args.from_alpha3:
-        if not args.old or args.from_alpha2:
-            parser.error("select one previous release and supply --old")
         OLD = "0.1.0-alpha.3"
         OLD_HASH = ("735452b98111fd517c349a0db0c939643df747cf2bd603860d6b38fe26082576"
                     if WIN else "7c8a0238af09e164d0bbc3311a6bd0eda191649e669d58f5dca7c63cbeb7e8b2")
     if args.from_alpha2:
-        if not args.old:
-            parser.error("--from-alpha2 requires --old")
         OLD = "0.1.0-alpha.2"
         OLD_HASH = ("9e9dea1ac2516e830678e39f305c246e8fa19633b169405139bd8c60628e9ee7"
                     if WIN else "be2e228cd3a4aa62f73817c2a6009007ad912cd4589bf84e20e3c0de57fc7c26")
@@ -468,8 +489,9 @@ def main():
     minimal[MANAGER] = binary
     if WIN:
         minimal["RoveSetup.exe"] = binary
-    if args.from_alpha2 or args.from_alpha3:
+    if args.from_alpha2 or args.from_alpha3 or args.from_alpha4:
         old = release(minimal, OLD)
+    minimal[NOTIFY] = binary
     new = release(minimal, NEW)
     before = archive(args.old, OLD) if args.old else old
     after = archive(args.new, NEW) if args.new else new
@@ -477,6 +499,9 @@ def main():
         app = args.runtime.resolve(strict=True)
         check(args.new and app.is_relative_to(build) and app.read_bytes() == after[APP],
               "runtime matches approved build")
+        notify = app.with_name(Path(NOTIFY).name)
+        check(not notify.is_symlink() and notify.resolve(strict=True).parent == app.parent
+              and notify.read_bytes() == after[NOTIFY], "notify matches approved build")
     with tempfile.TemporaryDirectory(dir=build, prefix="manager-check-") as name:
         work = Path(name)
         test = Exercise(exe, work, before, after)

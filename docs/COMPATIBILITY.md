@@ -1,6 +1,6 @@
 # Compatibility ledger · 兼容性矩阵
 
-Rove Runtime 0.1.0-alpha.4 · alpha.4 review. The native runtime has no ROS, DDS or Zenoh dependency. The published alpha.1 contains offline mappings only. A [post-release Jazzy test](ROS2.md) verified a narrow, separately hosted simulation bridge. No direct ROS wire, source drop-in or plugin ABI support. 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
+Rove Runtime 0.1.0-alpha.5 · Native SDK and separate simulation labs. The native runtime has no ROS, DDS or Zenoh dependency. The published alpha.1 contains offline mappings only. A [post-release Jazzy test](ROS2.md) verified a narrow, separately hosted simulation bridge. No direct ROS wire, source drop-in or plugin ABI support. 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
 
 ## Evidence levels / 证据分级
 
@@ -19,7 +19,7 @@ These are separate axes. A field conversion earns no source, ABI, protocol or fu
 |Interface / 接口|Actual support / 实测状态|Route and missing behavior / 下一步|
 |---|---|---|
 |Rove SDK v0, RVF 1.0, RVR1|Native demo, C++ header SDK, private worker and recordings tested on Windows x64 and Ubuntu x86_64 under WSL 2|Single-owner graph, point-to-point pipes. No distributed broker or stable C++ ABI|
-|ROS 1 Noetic sensor_msgs/Temperature|Alpha.4 offline only. [Post-release lab](NOETIC.md) 20 synthetic each way, lab_probe|Isolated rospy handles Master and TCPROS. No native ROS endpoint|
+|ROS 1 Noetic sensor_msgs/Temperature|Alpha.4 offline only. Alpha.5 includes the [isolated lab source](NOETIC.md). The first lab exchanged 20 synthetic temperatures each way, lab_probe|Isolated rospy handles Master and TCPROS. No native ROS endpoint|
 |ROS 2 Jazzy sensor_msgs/msg/Temperature|Mapped ↔ offline. Separate [Jazzy test](ROS2.md) delivered 1,000 synthetic messages each way|Isolated rclpy adapter with side sequence. No native DDS/Zenoh discovery, ROS type support or CDR|
 |ROS 1 / ROS 2 std_srvs/Trigger|Mapped empty request → RVF Health and validated Health OK → success + active. Real local worker tested|Post-release Jazzy passed 100 positive requests. Noetic lab tested two positive calls and unavailable responses. No error-channel equivalence or remote cancellation|
 |ROS 1 std_srvs/Empty|[Synthetic health probe](NOETIC.md), two positive calls|No arbitrary service routing|
@@ -61,6 +61,7 @@ The [first isolated run](ROS2.md) covered both temperature directions, positive 
 
 |Target|Source / 源码|Protocol / 协议|Message / 消息|Semantics / 行为|Runtime / 运行时|ABI / 二进制|
 |---|---|---|---|---|---|---|
+|Rove 0.1.0-alpha.5|SDK v0, display::Panel|RVF 1.0, RVR1 unchanged, separate RDN1 v1.0|Temperature v1 and display events on independent paths|Per-field grants, expiry, correction, cancellation and byte limits|[Finite notification trace](NOTIFY.md)|Recompile headers|
 |Rove 0.1.0-alpha.4|SDK v0 plus display opt-in|RVF 1.0|Temperature v1|Paused display discard only, protected ordinary readers|Windows and WSL 2|Recompile headers|
 |ROS 2 Humble Temperature and Trigger|—|—|Fields ↔|Synthetic temperature and positive health only|[Isolated Jammy lab](https://github.com/Zeruik/rove-runtime/actions/runs/52223227989)|—|
 |Rove 0.1.0-alpha.3|SDK v0 example|RVF 1.0|Temperature v1|Queue, time, cancellation, recovery tests|Windows and WSL 2|No public binary ABI|
@@ -89,6 +90,12 @@ The Python peer waits for both C++ endpoints to disappear before launching anoth
 ### Kinet file exchange / 单向文件互通
 
 The [teaching example](LESSON.md) writes a narrow synthetic subset of the [Kinet 0.2.1 CSV interface](https://github.com/Zeruik/Kinet/blob/v0.2.1/docs/FORMAT.md). A separately downloaded public Python application, SHA-256 b28136319ae53d35c952467c255eb66ee58b2a468a9eb77b495ad4706ce2cb81, was checked against the release metadata and checksum list. No Kinet code or runtime is bundled. Offline import, inspection, replay and 20 Hz alignment produced nine IMU events and three frames, source ID 0fc43950120e8336bc9b68f65e3e01b8d9b991ae2bfd877d2dfbbb28c6d2d3aa. Only gravity-free world-axis planar acceleration is exported. No live or bidirectional bridge.
+
+### Independent adapter runs / 独立适配器验证
+
+Commit 539162e passed [Noetic](https://github.com/Zeruik/rove-runtime/actions/runs/52230014831) and [Jazzy and Humble](https://github.com/Zeruik/rove-runtime/actions/runs/52230008389) in separate Linux environments. These runs identify the source baseline. Check the exact release commit independently. The Noetic worker can restart once before a write. An injected missing acknowledgement left one delivered observation unconfirmed and stopped the stream. Only measurement and read-only health paths were exercised. No RDN1 events reached ROS.
+
+在隔离环境中验证了指定源码版本。Humble 限于温度和健康查询，Jazzy 另测 IMU。Noetic 仅在未写入时允许一次工作进程替换。已处理但未确认的样本不得重发。各实验不代表 ROS 1 与 ROS 2 直接互通。
 
 ### Post-release Noetic discovery / 发布后发现恢复
 

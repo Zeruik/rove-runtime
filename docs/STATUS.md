@@ -1,6 +1,6 @@
 # State · 进度
 
-0.1.0-alpha.3 · released / 已预发行
+0.1.0-alpha.5 · candidate tree / 候选源码。Release status and final checks are recorded on [GitHub](https://github.com/Zeruik/rove-runtime/releases).
 
 ## Evidence / 已验证
 
@@ -100,3 +100,5 @@ PPC-3 closed at research. Independent scoring caught a cooldown defect. Full cor
 [P3.5 and PPC-4](PPC4-RESULTS.md) verified locally on Windows and Ubuntu WSL. Fixed the freshness boundary found in independent review. 288 rows independently reconstructed. 12 local byte failures per platform. No rollout or new package. Network and production authentication are outside this study.
 
 [RDN1](NOTIFY.md) source preview verified on Windows and WSL, including local alpha.4 cross-replay, closed reader and malformed trace regressions. Four previously accepted time inconsistencies now rejected. Linux sanitizer run matched. No release. Windows ordinary benchmark point estimates worsened despite identical executable hashes.
+
+[Alpha.5 notification recovery](NOTIFY.md) · Windows and WSL injection results agree. The previous Linux direct writer stranded 128 bytes. The candidate can retry without replacing an existing destination. Initial DrvFS no-replace rename failed with EINVAL. The earlier unrelated uninstall incident remains unexplained. Pending gates for any release are audited packages, bidirectional migration, exact CI and hosted archive comparisons.

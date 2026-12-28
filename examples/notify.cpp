@@ -5,7 +5,15 @@
 #include <iostream>
 #include <string_view>
 #include <fcntl.h>
+#include <cstdlib>
+#include <cerrno>
+#include <cstdio>
 #ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
 #include <sys/stat.h>
 #include <io.h>
 #else
@@ -82,29 +90,86 @@ template<class Block> void send(const Block& b) {
     std::cout.write(reinterpret_cast<const char*>(b.data()),b.size());
 }
 
-// Fixed filename, exclusive creation. Close before exposing any optional pipe.
+// One trusted local working directory. Never truncate an existing recording.
+#ifdef ROVE_SAVE_TEST
+bool fault(std::string_view name) {
+    auto value=std::getenv("ROVE_INJECT_SAVE");
+    return value && name==value;
+}
+#endif
 void save_record(const std::array<wire::Frame,20>& records) {
     auto header=wire::record_header(records.size());
     std::array<Byte,976> bytes{};
     auto next=std::copy(header.begin(),header.end(),bytes.begin());
     for (const auto& frame:records) next=std::copy(frame.begin(),frame.end(),next);
+    std::string part;
+    int fd=-1;
+    for (int attempt=0;attempt<64;++attempt) {
 #ifdef _WIN32
-    int fd=_open("room.rvr",_O_WRONLY|_O_BINARY|_O_CREAT|_O_EXCL,_S_IREAD|_S_IWRITE);
+        auto pid=GetCurrentProcessId();
 #else
-    int fd=open("room.rvr",O_WRONLY|O_CREAT|O_EXCL,0600);
+        auto pid=getpid();
 #endif
-    if (fd<0) throw std::runtime_error("cannot create room.rvr exclusively");
+        part="room.rvr."+std::to_string(pid)+"."+std::to_string(attempt)+".part";
 #ifdef _WIN32
-    auto n=_write(fd,bytes.data(),static_cast<unsigned>(bytes.size()));
+        fd=_open(part.c_str(),_O_WRONLY|_O_BINARY|_O_CREAT|_O_EXCL,_S_IREAD|_S_IWRITE);
+#else
+        fd=open(part.c_str(),O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
+#endif
+        if (fd>=0 || errno!=EEXIST) break;
+    }
+    if (fd<0) throw std::runtime_error("cannot create a private staging file");
+    std::size_t done=0;
+    while (done<bytes.size()) {
+        auto count=bytes.size()-done;
+#ifdef ROVE_SAVE_TEST
+        if (done && fault("interrupt")) std::_Exit(71);
+        if (done && fault("full")) break;
+        if (fault("short") || fault("full") || fault("interrupt")) count=std::min(count,std::size_t{61});
+#endif
+#ifdef _WIN32
+        auto n=_write(fd,bytes.data()+done,static_cast<unsigned>(count));
+#else
+        auto n=write(fd,bytes.data()+done,count);
+#endif
+        if (n<0 && errno==EINTR) continue;
+        if (n<=0) break;
+        done+=static_cast<std::size_t>(n);
+    }
+#ifdef _WIN32
+    bool ok=done==bytes.size() && _commit(fd)==0;
     int closed=_close(fd);
 #else
-    auto n=write(fd,bytes.data(),bytes.size());
+    bool ok=done==bytes.size() && fsync(fd)==0;
     int closed=close(fd);
 #endif
-    if (n!=976 || closed!=0) throw std::runtime_error("incomplete room.rvr, inspect partial file before retry");
+#ifdef ROVE_SAVE_TEST
+    if (fault("sync")) ok=false;
+    if (fault("close")) closed=-1;
+    if (fault("before")) std::_Exit(72);
+#endif
+    if (!ok || closed!=0) {
+        std::remove(part.c_str());
+        throw std::runtime_error("record write or sync failed; check free space and retry");
+    }
+#ifdef _WIN32
+    bool published=MoveFileExA(part.c_str(),"room.rvr",MOVEFILE_WRITE_THROUGH)!=0;
+#else
+    // A same-directory hard link is exclusive even on DrvFS without renameat2 flags.
+    bool published=link(part.c_str(),"room.rvr")==0;
+    if (published && std::remove(part.c_str())!=0)
+        std::cerr<<"room.rvr complete; staging link retained, do not edit it\n";
+#endif
+    if (!published) {
+        std::remove(part.c_str());
+        throw std::runtime_error("cannot publish room.rvr exclusively; check directory and existing recording");
+    }
+#ifdef ROVE_SAVE_TEST
+    if (fault("after")) std::_Exit(73);
+#endif
 }
 
-void room(bool velocity,U budget,Output mode,bool save) {
+void room(bool velocity,U budget,Output mode,bool save,U focus) {
     Trace trace(velocity);
     display::Panel<1,1> panel(step);
     auto ticket=panel.subscribe({0,age,velocity,tolerance},{0,lease,age,velocity,tolerance}).value();
@@ -191,9 +256,12 @@ void room(bool velocity,U budget,Output mode,bool save) {
         describe(reader.consume(trace.frames[j++]).value());
         for (std::size_t i=0;i<records.size();i++) {
             auto x=wire::decode(records[i]).sample;
-            std::cout<<"Measured #"<<x.sequence<<" = "<<x.celsius<<" C | "<<reasons[i]<<"\n";
-            while (j<trace.state.bytes()/72 && wire::get(trace.frames[j].data()+28,8)==x.stamp_ns+8*ms)
-                describe(reader.consume(trace.frames[j++]).value());
+            const bool show=!focus || focus==x.sequence;
+            if (show) std::cout<<"Measured #"<<x.sequence<<" = "<<x.celsius<<" C | "<<reasons[i]<<"\n";
+            while (j<trace.state.bytes()/72 && wire::get(trace.frames[j].data()+28,8)==x.stamp_ns+8*ms) {
+                auto e=reader.consume(trace.frames[j++]).value();
+                if (show) describe(e);
+            }
         }
         require(reader.complete());
         std::cout<<"20 measurements | RVR1 976 B | RDN1 "<<reader.bytes()<<"/"<<budget<<" B\n";
@@ -203,15 +271,18 @@ void room(bool velocity,U budget,Output mode,bool save) {
 
 int main(int argc,char** argv) {
     try {
-        if (argc==2 && std::string_view(argv[1])=="--help") {
-            std::cout<<"rove-notify [--velocity] [--budget 144..936] [--save] [--events | --record]\n"
+        if (argc==2 && std::string_view(argv[1])=="--version") {
+            std::cout<<rove::version<<"\n";
+        } else if (argc==2 && std::string_view(argv[1])=="--help") {
+            std::cout<<"Rove Runtime "<<rove::version<<" | TechABJ <zeruik@qq.com>\n";
+            std::cout<<"rove-notify [--velocity] [--budget 144..936] [--at 1..20] [--save] [--events | --record]\n"
                      <<"Default: local simulated room, no hints. --save creates room.rvr exclusively.\n"
                      <<"--events writes binary RDN1. --record writes binary RVR1.\n"
                      <<"rove-notify --inspect reads a finite binary RDN1 stream from stdin.\n";
         } else if (argc==2 && std::string_view(argv[1])=="--inspect") inspect();
         else {
             bool velocity=false,limited=false,save=false;
-            U budget=cap;
+            U budget=cap,focus=0;
             Output mode=Output::text;
             for (int i=1;i<argc;i++) {
                 std::string_view arg(argv[i]);
@@ -219,6 +290,12 @@ int main(int argc,char** argv) {
                 else if (arg=="--save" && !save) save=true;
                 else if (arg=="--events" && mode==Output::text) mode=Output::events;
                 else if (arg=="--record" && mode==Output::text) mode=Output::record;
+                else if (arg=="--at" && !focus && i+1<argc) {
+                    std::string_view input(argv[++i]);
+                    auto end=input.data()+input.size();
+                    auto result=std::from_chars(input.data(),end,focus);
+                    require(result.ec==std::errc{} && result.ptr==end && focus>0 && focus<=20);
+                }
                 else if (arg=="--budget" && !limited && i+1<argc) {
                     limited=true;
                     std::string_view input(argv[++i]);
@@ -227,13 +304,14 @@ int main(int argc,char** argv) {
                     require(result.ec==std::errc{} && result.ptr==end && budget>=144 && budget<=cap);
                 } else throw std::invalid_argument("options");
             }
-            room(velocity,budget,mode,save);
+            require(!focus || mode==Output::text);
+            room(velocity,budget,mode,save,focus);
         }
         std::cout.flush();
         require(bool(std::cout));
         return 0;
     } catch (const std::exception& e) {
-        std::cerr<<"rove-notify: "<<e.what()<<"\nusage: rove-notify [--save] [--velocity] [--budget 144..936]"
+        std::cerr<<"rove-notify: "<<e.what()<<"\nusage: rove-notify [--save] [--velocity] [--budget 144..936] [--at 1..20]"
                  <<" [--events | --record] OR rove-notify --inspect\n";
         return 2;
     }

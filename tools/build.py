@@ -62,7 +62,14 @@ def main():
         preview_links = [res,"-lpsapi"]
     run([cxx,*flags,"src/preview.cpp",*preview_links,"-o",preview])
     notify = out / ("rove-notify"+EXT)
-    run([cxx,*flags,"examples/notify.cpp","-o",notify])
+    notify_links = []
+    if WIN:
+        res = out / "notify-resource.o"
+        run([windres,"-I.","-i","brand/notify.rc","-O","coff","-o",res])
+        notify_links = [res]
+    run([cxx,*flags,"examples/notify.cpp",*notify_links,"-o",notify])
+    if subprocess.check_output([notify,"--version"],timeout=10).splitlines()[:1] != [version.encode()]:
+        raise RuntimeError("notify version mismatch")
     if a.with_setup:
         if not WIN and not sys.platform.startswith("linux"):
             p.error("setup is currently available on Windows and Linux")

@@ -1,4 +1,4 @@
-Rove Runtime 0.1.0-alpha.4
+Rove Runtime 0.1.0-alpha.5
 Original project materials copyright (c) 2026 TechABJ
 Public contact: zeruik@qq.com
 
@@ -23,4 +23,6 @@ AI 辅助开发。仅限软件仿真验证，未声明设备接入或生产安�
 
 Optional per-user installation uses Windows system APIs or host OpenSSL 3
 (Apache-2.0). The Linux desktop helper uses host commands when selected.
-The ROS comparison builds only inside its separate test environment.
+The optional Noetic, Humble and Jazzy labs use separate test environments.
+Only Rove adapter sources are included. The RDN1 notification demo uses
+the existing C++ runtime and operating system file APIs.

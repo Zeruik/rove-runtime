@@ -1,6 +1,6 @@
 # Rove Runtime · Offline install manager / 离线版本管理
 
-**0.1.0-alpha.4 · Windows x64 and Linux x86_64**
+**0.1.0-alpha.5 · Windows x64 and Linux x86_64**
 
 The portable archive works without installation. This optional command keeps multiple verified program versions in a user-selected local folder. It does not download packages, start installed code, register shell handlers, create login tasks or edit PATH.
 
@@ -21,7 +21,7 @@ Run from the unpacked **new** release, with the older release extracted separate
 ```powershell
 $manager = '.\bin\rove-manage.exe'
 $root = Join-Path $env:LOCALAPPDATA 'Programs\Rove Runtime'
-$old = Join-Path (Split-Path -Parent (Get-Location).Path) 'rove-runtime-0.1.0-alpha.1-windows-x86_64'
+$old = Join-Path (Split-Path -Parent (Get-Location).Path) 'rove-runtime-0.1.0-alpha.4-windows-x86_64'
 & $manager install --source $old --root $root
 & $manager update --source . --root $root
 & $manager status --root $root
@@ -36,7 +36,7 @@ $old = Join-Path (Split-Path -Parent (Get-Location).Path) 'rove-runtime-0.1.0-al
 ```sh
 manager=./bin/rove-manage
 root="${XDG_DATA_HOME:-$HOME/.local/share}/rove-runtime/program"
-old="$(dirname "$PWD")/rove-runtime-0.1.0-alpha.1-linux-x86_64"
+old="$(dirname "$PWD")/rove-runtime-0.1.0-alpha.4-linux-x86_64"
 "$manager" install --source "$old" --root "$root"
 "$manager" update --source . --root "$root"
 "$manager" status --root "$root"
@@ -64,7 +64,7 @@ Every command emits one ASCII JSON object. Exit 0 indicates success. On failure 
 |`uninstall --root ROOT`|Remove only listed, byte-identical files and empty managed directories. Use a manager outside the installation and close running programs. 保留用户改动和新增文件，用外部管理器卸载。|
 
 ```json
-{"ok":true,"current":"0.1.0-alpha.4","previous":"0.1.0-alpha.1","error":"","preserved":0,"pending":"","removing":false,"contact":"TechABJ <zeruik@qq.com>"}
+{"ok":true,"current":"0.1.0-alpha.5","previous":"0.1.0-alpha.4","error":"","preserved":0,"pending":"","removing":false,"contact":"TechABJ <zeruik@qq.com>"}
 ```
 
 `preserved` counts retained items or opaque subtrees encountered during cleanup. It excludes independent files outside the managed area. If a manifest changed, the entire affected version is retained. If the state itself is invalid the command stops. Avoid changing metadata in `.rove/`. A user who controls this directory can rewrite the trust anchors. Assume a private local location and no hostile concurrent writers or remounted paths.

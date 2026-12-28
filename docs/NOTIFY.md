@@ -1,8 +1,38 @@
 # Room notifications / 室温通知实验
 
-Source preview for Windows and Linux. [Wire contract](RFC-004.md) · [SDK](../include/rove/notice.hpp) · [Example](../examples/notify.cpp). No installation, network, ROS or hardware required. Uses C++17 and optionally Python 3.12 for tests. The frozen alpha.4 downloads do not contain this example.
+Rove Runtime 0.1.0-alpha.5 for Windows and Linux. [Wire contract](RFC-004.md) · [SDK](../include/rove/notice.hpp) · [Example](../examples/notify.cpp). No installation, network, ROS or hardware required. Uses C++17 and optionally Python 3.12 for tests. The frozen alpha.4 downloads do not contain this example.
 
-## Start / 启动
+## Packaged commands / 预编译版
+
+For alpha.5 use bin/rove-notify from a fresh extracted package. Launch without arguments first. Add --velocity to allow hints in the synthetic display. Use --at 5 for loss, --at 8 for the unexpected step, --at 19 for cancellation and --at 20 for the final measurement. Selection affects only the text view. Saving always includes the complete 20-sample trace. Run in a separate empty writable directory for --save. A program started inside a managed version directory must save elsewhere to avoid changing the installed tree.
+
+在解压目录运行以下命令。使用 --save 时先切换到可写的空目录，再用程序完整路径启动。不要把录制文件写进受管理的程序目录。默认关闭推测。--at 只筛选文字，不裁剪原始记录。
+
+```powershell
+.\bin\rove-notify.exe
+.\bin\rove-notify.exe --velocity --at 5
+.\bin\rove-notify.exe --velocity --at 8
+.\bin\rove-notify.exe --velocity --at 19
+.\bin\rove-notify.exe --velocity --at 20
+```
+
+```sh
+./bin/rove-notify
+./bin/rove-notify --velocity --at 8
+./bin/rove-notify --velocity --events | ./bin/rove-notify --inspect
+```
+
+## Recovery / 写入失败后的恢复
+
+--save creates an exclusive sibling staging file, loops on short writes, syncs and closes before publishing room.rvr without replacement. Windows uses MoveFileEx with write-through. Linux requires same-directory hard links. Unsupported filesystems fail closed. If interrupted before publication, retry in the same trusted folder. If the final name exists, verify it with replay before deciding what to retain. An abrupt exit may leave a room.rvr.*.part file. Never edit it in place, as it may reference the completed file. No automatic promotion, deletion of unrelated leftovers, resumption of partial observations, or guarantee against power loss. This recovery path regenerates only the fixed synthetic example.
+
+失败后检查 room.rvr。若不存在，可以重跑同一合成示例。若已存在，先回放核对，程序不会覆盖。意外中止可能保留 .part 文件，切勿原地编辑，它可能与正式记录共享内容。不保证断电恢复。此设计只覆盖 rove-notify 的固定合成演示，不能推定到所有录制器。
+
+[Fault evidence](../evidence/notify-storage.json). A real 128-byte Linux process file limit left a 128-byte final file with the earlier direct writer. Retrying failed. The candidate left no final file and a fresh invocation wrote 976 bytes after removing that child-only limit. The initial no-replace rename failed with EINVAL on the WSL shared drive. A same-directory hard link succeeded. This does not explain the unrelated historical uninstall anomaly. Separate test-only builds injected 61-byte writes, simulated interruption of writes, sync and close failures, and real process exits at three boundaries. Both platforms also checked two competing publishers. The simulation cannot certify physical disk fault behavior.
+
+To reproduce with GCC from source, build examples/notify.cpp with -std=c++17 -O2 -Iinclude -DROVE_SAVE_TEST=1, then run python3 -I -B tests/save_fault.py with the test binary path. Never distribute the test executable. Release binaries contain no injection switch.
+
+## Build from source / 从源码启动
 
 From the source root, Windows PowerShell with MinGW GCC. 从源码根目录启动。第一条运行命令只显示观测与通知，第二条显式开启恒速提示并保存完整记录。
 
@@ -24,9 +54,9 @@ g++ -std=c++17 -O2 -Iinclude examples/notify.cpp -o rove-notify
 python3 -I -B tests/notice.py ./rove-notify
 ```
 
-Use an empty working directory for each save. The fixed filename room.rvr is created exclusively, never overwritten. An existing file, permission failure or short write stops output. Inspect any partial file after storage failure. This is a bounded demonstration with a single write and checked close, no atomic crash recovery or power-loss guarantee. To replay with a separate runtime, use `rove-runtime replay --input room.rvr --json`. The binary --record and --events outputs are for byte-preserving consumers only. --inspect checks one finite trace through EOF offline. Its printed hints grant no permission to display or act.
+Use an empty working directory for each save. The fixed filename room.rvr is created exclusively, never overwritten. An existing file or permission failure stops output. To replay with a separate runtime, use `rove-runtime replay --input room.rvr --json`. The binary --record and --events outputs are for byte-preserving consumers only. --inspect checks one finite trace through EOF offline. Its printed hints grant no permission to display or act.
 
-保存时使用新的工作目录。已有 room.rvr 会拒绝覆盖。短写可能留下不完整文件，须先核对再重试。--events 和 --record 输出二进制，请勿直接打印到终端。默认不允许预测，不会启动外部动作。
+保存时使用新的工作目录。已有 room.rvr 会拒绝覆盖。短写会继续写入，失败时请检查暂存文件与正式文件。--events 和 --record 输出二进制，请勿直接打印到终端。默认不允许预测，不会启动外部动作。
 
 ## Read the trace / 看懂追踪
 

@@ -7,21 +7,15 @@
 
 # A local robotics middleware for simulation
 
-**0.1.0-alpha.4** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
+**0.1.0-alpha.5** · C++17 · Windows x64 and Linux x86_64 · Unsigned alpha
 
-[Run the room notification demo](docs/NOTIFY.md) · Source preview. Inspect a display gap, correction and cancellation while keeping every observation.
+Watch what happens when a simulated room warms up and a display misses a reading. The recorder keeps all 20 measurements. The display loses sample 5, reconnects at 6 and gives up its subscription at 19. Everything runs locally without a device, ROS installation, network listener or background service.
 
-[Bounded display SDK and PPC-4](docs/PPC4-RESULTS.md) · C++17 source preview. Selective prediction failed the local byte budget and stays off.
+**New in alpha.5** · [Run the room trace](docs/NOTIFY.md) with `bin/rove-notify`. [RDN1](docs/RFC-004.md) carries subscription intent, notifications and optional hints on a separate, bounded pipe. The [C++17 display SDK](include/rove/display.hpp) checks field grants, cancellation and expiry. Keep archives and unacknowledged observations on ordinary subscriptions. [Slow display recovery](docs/RESUME.md) remains opt-in.
 
-[PPC-3 experiment](docs/PPC3-RESULTS.md) · Source only. No alternative met all accuracy, availability and traffic gates. Prediction remains off by default.
+**Prediction stays off.** The explicit `--velocity` demonstration predicts 21°C just before a jump to 23°C. It reports the 2°C residual and stops issuing hints. [Earlier velocity tests](docs/PPC-RESULTS.md) worsened 24 of 54 comparisons. No [PPC-3](docs/PPC3-RESULTS.md) alternative met every gate. [PPC-4](docs/PPC4-RESULTS.md) exceeded the local byte budget in 12 of 36 cases per platform. No prediction enters the measurement archive, ROS topics or external actions.
 
-Watch a slow reader fall behind, find the missing samples and replay the original stream. Rove Runtime gives a virtual sensor, a bounded message queue and a monitor an independent native runtime. It runs offline without a daemon, network listener, ROS installation or device connection.
-
-**New in alpha.4** · [Slow reader recovery](docs/SDK.md#resuming-a-slow-display--恢复慢订阅) requires both subscribe_display and an explicit discard_paused call. Ordinary subscriptions reject this operation. Keep every archive and unacknowledged input on an ordinary subscription. Failed registrations now roll back. [Reproduce the queue tests](docs/RESUME.md).
-
-**Prediction stays off.** [The first experiment](docs/RFC-001.md) helped on a triangle. [The preregistered follow-up](docs/PPC-RESULTS.md) found higher velocity errors in 24 of 54 comparisons, including steps and noise. No device, execution authority or general ROS performance claim.
-
-**Retained from alpha.3** · An existing installation with a missing journal stops safely. Check storage access, then run status and verify. If the error persists, keep the folder and install elsewhere. [Recovery guide](setup/MANAGER.md). The isolated [Jazzy IMU lab](docs/COMPATIBILITY.md) exercises process restart, skipped captures, clock offsets and duplicate rejection. Predictions remain opt-in and separate. The [Noetic simulation](docs/NOETIC.md) is a later source-only experiment.
+**Storage and recovery** · The notification demo stages a new recording, syncs its contents and refuses to replace an existing room.rvr. An established installation with a missing journal stops. Check storage access, then run status and verify. If the problem persists, preserve the folder and install elsewhere. [Recovery guide](setup/MANAGER.md).
 
 The viewer and installer screenshots below were captured on alpha.2. Performance tables retain their original measurement versions. Windows and Linux packages are unsigned. Verify the downloaded archive against SHA256SUMS.txt before extraction.
 
@@ -31,14 +25,19 @@ The screenshot shows **24.28 °C at 112 seconds** in a deterministic teaching mo
 
 ## First run
 
-For a portable release, verify the archive against the published SHA-256 list, extract into a new folder and run the commands below from that folder. A source checkout needs the [build step](#build-from-source) first. Use a fresh recording filename. Existing files are protected.
+Use a verified portable archive from the release page once available. Check the version before running these commands. Alpha.4 and earlier omit rove-notify. From source, [build first](#build-from-source). Run from the extracted root. The example creates a sibling data folder. Pick an unused folder name. Leave the package and installed version directories unchanged.
 
 **Windows PowerShell**
 
 ```powershell
 .\bin\rove-runtime.exe about
-.\bin\rove-runtime.exe demo --scene greenhouse --record room.rvr
-.\bin\rove-runtime.exe replay --input room.rvr
+.\bin\rove-notify.exe
+$bin = (Resolve-Path .\bin).Path
+$data = New-Item -ItemType Directory ..\rove-room-data -ErrorAction Stop
+Push-Location -LiteralPath $data.FullName
+& "$bin\rove-notify.exe" --velocity --save
+& "$bin\rove-runtime.exe" replay --input room.rvr
+Pop-Location
 .\bin\rove-runtime.exe graph --count 6 --depth 2 --every 3 --pace-ms 150
 ```
 
@@ -46,10 +45,17 @@ For a portable release, verify the archive against the published SHA-256 list, e
 
 ```sh
 ./bin/rove-runtime about
-./bin/rove-runtime demo --scene greenhouse --record room.rvr
-./bin/rove-runtime replay --input room.rvr
+./bin/rove-notify
+bin="$PWD/bin"
+mkdir ../rove-room-data && (
+  cd ../rove-room-data &&
+  "$bin/rove-notify" --velocity --save &&
+  "$bin/rove-runtime" replay --input room.rvr
+)
 ./bin/rove-runtime graph --count 6 --depth 2 --every 3 --pace-ms 150
 ```
+
+To inspect one event, run `bin/rove-notify --velocity --at 8`. Try 5 for a gap, 19 for cancellation or 20 for the last measurement. Use a new working directory for each save. Open room.rvr in the viewer for measurements only. To inspect a minimal notification budget, run `bin/rove-notify --budget 144`. Only intent and close fit.
 
 The graph should end with `produced=6  delivered=3  dropped=3  rejected=0  high_water=2`. Add `--policy reject` to preserve the older queued samples and refuse three new writes. Add `--json` for newline-delimited events. In the viewer, **Open .rvr** loads your own recording.
 
@@ -69,13 +75,13 @@ Use a trusted GCC-compatible C++17 compiler and Python 3.10+ for the helper. On 
 
 ```powershell
 py -3 -I -B tools/build.py --test
-.\build\windows\rove-runtime.exe demo --count 4
+.\build\windows\rove-notify.exe
 py -3 -I -B tools/link.py --exe build/windows/rove-runtime.exe --count 32 --lose-ack 5 --restart-at 12
 ```
 
 ```sh
 python3 -I -B tools/build.py --test
-./build/linux-native/rove-runtime demo --count 4
+./build/linux-native/rove-notify
 python3 -I -B tools/link.py --exe build/linux-native/rove-runtime --count 32 --lose-ack 5 --restart-at 12
 ```
 
@@ -110,10 +116,14 @@ WSL 2 pipe graph p99 ranged from 68.412 to 79.315 µs across trials. Read the [f
 |Target|Current evidence|
 |---|---|
 |SDK v0 · RVF 1.0 · RVR1|Native builds, cross-platform recordings and black-box tests|
-|ROS 1 Noetic|[After alpha.4](docs/NOETIC.md), 20 synthetic Temperature messages each way, Trigger and Empty, planned peer restart. Offline mapping only in the release|
-|ROS 2 Jazzy|Offline field mapping in alpha.1. [Independent Jazzy test](docs/ROS2.md) after release verified 1,000 synthetic temperatures each way and 100 positive Trigger calls|
+|RDN1 v1.0|Local display traces only. [Pipe and storage checks](docs/NOTIFY.md). No ROS mapping|
+|ROS 1 Noetic|[Isolated experiments](docs/NOETIC.md) with 20 synthetic temperatures each way, Trigger and Empty. Separate Master restart and worker failure tests. Stop on uncertain acknowledgement|
+|ROS 2 Humble|[Isolated smoke test](docs/ROS2.md) of 30 temperatures each way and Trigger|
+|ROS 2 Jazzy|[Separate lab tests](docs/COMPATIBILITY.md) of Temperature, Trigger and Imu. Synthetic restart, timestamp and sequence checks|
 |ROS wire, native plugins, source or ABI compatibility|Unverified and unsupported. No untrusted plugins are loaded|
 |Hardware, hard real time, macOS, mobile, multi-host networking|Outside this alpha|
+
+The ROS results are versioned source experiments in separate environments. Packages include adapter source only. No ROS runtime is bundled. Noetic is end-of-life and must stay in its isolated lab.
 
 [Compatibility matrix and live test plan](docs/COMPATIBILITY.md) · [Security](docs/SECURITY.md) · [Project decisions](docs/DECISIONS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 

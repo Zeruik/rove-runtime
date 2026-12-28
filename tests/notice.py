@@ -170,6 +170,13 @@ def expired_lease(exe):
 
 
 def main(exe):
+    for index,reason in ((5,b"invalidate hint from #4"),(8,b"residual 2"),
+                         (19,b"cancelled"),(20,b"reader revoked")):
+        one=run(exe,"--at",str(index),"--velocity")
+        check(one.count(b"Measured #")==1 and reason in one,"focus")
+    run(exe,"--at","0",ok=False)
+    run(exe,"--at","21",ok=False)
+    run(exe,"--at","8","--events",ok=False)
     expected = recording()
     counts = []
     for velocity in (False, True):

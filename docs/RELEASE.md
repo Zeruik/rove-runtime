@@ -1,6 +1,6 @@
 # Release gate · 发布检查表
 
-Only checked items with reproducible evidence can ship. 每次候选版本重新执行。
+Only checked items with reproducible evidence can ship. The checked list below records the first release. Every subsequent candidate needs fresh evidence. 每次候选版本重新执行，旧勾选不代表新版通过。
 
 - [x] Original work credited to TechABJ personally, authorized public contact zeruik@qq.com. No previous studio name, namespace, private project path, unrelated identity or fabricated signature.
 - [x] Confirm GitHub login, profile display name and numeric ID. Confirm fresh target or this project's known remote and exact revision. Never force push. Block on ambiguity. This project started with no remote. Use a new standalone rove-runtime repository only. Never alter, repurpose or rename any other project. A future rename requires matching local root, remote identity and commit ancestry.
@@ -39,3 +39,12 @@ Require exact CI head and tag equality, isolated archive lifecycles from pinned 
 ## 0.1.0-alpha.4 · Candidate gates
 
 Require an exact tested commit, both complete alpha.3 upgrade paths, SDK compilation against installed headers, isolated Jazzy display and archive verification, full manifest and licensing checks. Compare both GitHub source archives against the reviewed tree and all hosted assets against local SHA-256. Unsigned. Keep historical evidence and frozen tags intact. Record final results outside this immutable tree.
+
+## 0.1.0-alpha.5 · Candidate gates / 候选门槛
+
+- Verify account and repository identity, exact commit and tag, native and ROS 2 CI, and the isolated Noetic job independently. The adapter labs ship as source only.
+- Audit the entire tagged tree, screenshots, metadata, licenses, SBOM, compressed packages and both GitHub automatic source formats. Compare every public attachment to its reviewed SHA-256 digest via anonymous download. No signature is claimed.
+- Independently install Windows and Linux packages, upgrade from alpha.4, exercise the installed SDK and rove-notify, check byte caps, interruption recovery and old-format replay, roll back, uninstall and preserve recordings.
+- Keep the 2°C step miss, the earlier PPC failures and the Windows timing variation in the evidence. Record results against the exact tested commit outside this immutable checklist. Keep older releases unchanged.
+
+逐项核验账号、候选提交、标签、隔离 CI、隐私与许可、双平台实包升级回退、原始记录保护及匿名下载摘要。保留历次负结果。未完成验收前不声明正式发布。

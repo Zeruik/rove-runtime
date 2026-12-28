@@ -1,5 +1,12 @@
 # Changelog · 更新记录
 
+## 0.1.0-alpha.5 · Room notifications / 室温通知
+
+- Add [rove-notify](docs/NOTIFY.md), field-limited display tickets and a separate RDN1 stream with reserved settlement and close bytes. Use --at to inspect a sample. The 20-sample lesson stages and syncs the recording before publishing it without overwrite. RVF 1.0 and RVR1 remain unchanged.
+- Keep prediction off after the PPC-3 and PPC-4 stops. The optional velocity display misses the sudden step by 2°C. No hint enters the archive or a ROS topic.
+- Include isolated [Noetic lab sources](docs/NOETIC.md), separate from the [Humble and Jazzy labs](docs/ROS2.md). A missing acknowledgement stops the legacy exchange. No ROS runtime is shipped.
+- 新增有界通知与授权显示，支持定位失联、校正与撤销。保留实测流、旧格式和预测默认关闭。室温记录先同步再发布，拒绝覆盖。旧版 ROS 仅在隔离实验中使用。
+
 ## 0.1.0-alpha.4 · Pre-release
 
 - Opt in with subscribe_display before clearing paused display copies. Ordinary subscriptions reject discard. Registration failures roll back. Recompile the header-only SDK. RVR1 and RVF 1.0 remain unchanged.

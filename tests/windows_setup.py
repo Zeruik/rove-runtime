@@ -246,9 +246,13 @@ def fixture(box, opts):
     if not opts.controls_only:
         runtime = opts.runtime.resolve(strict=True)
         version = subprocess.check_output([str(runtime), "version"], timeout=15).strip()
-        check(version == b"0.1.0-alpha.4", "alpha.4 runtime required")
+        check(version == b"0.1.0-alpha.5", "alpha.5 runtime required")
         (package / "bin").mkdir()
-        for source, target in ((opts.manager, "rove-manage.exe"), (opts.runtime, "rove-runtime.exe")):
+        notify = runtime.with_name("rove-notify.exe")
+        check(not notify.is_symlink() and notify.resolve(strict=True).parent == runtime.parent,
+              "notify build directory")
+        for source, target in ((opts.manager, "rove-manage.exe"), (runtime, "rove-runtime.exe"),
+                               (notify, "rove-notify.exe")):
             shutil.copyfile(source, package / "bin" / target)
         for name in ("LICENSE", "NOTICE", "README.md", "tools/verify.py", "site/index.html",
                      "site/app.js", "site/style.css", "site/results.js", "site/sample.js",
@@ -273,10 +277,13 @@ def integrations(ui, box, root, package, opts):
     ui.wait("Complete")
     check("No active" in ui.text(INFO), "nonempty initial state")
     ui.apply(INSTALL)
-    check("0.1.0-alpha.4" in ui.text(INFO), "installer version")
-    installed = root / "versions" / "0.1.0-alpha.4" / "bin" / "rove-runtime.exe"
+    check("0.1.0-alpha.5" in ui.text(INFO), "installer version")
+    installed = root / "versions" / "0.1.0-alpha.5" / "bin" / "rove-runtime.exe"
     check(subprocess.check_output([str(installed),"version"], timeout=15).strip()
-          == b"0.1.0-alpha.4", "installed runtime version")
+          == b"0.1.0-alpha.5", "installed runtime version")
+    notify = installed.with_name("rove-notify.exe")
+    check(subprocess.check_output([str(notify), "--version"], timeout=15).splitlines()[:1]
+          == [b"0.1.0-alpha.5"], "installed notify version")
     run = subprocess.check_output([str(installed),"demo","--count","3","--json"], timeout=15)
     check(json.loads(run.splitlines()[-1])["delivered"] == 3, "installed runtime smoke")
     check(all(not path.exists() for path in links), "implicit shortcut")
@@ -330,15 +337,16 @@ def integrations(ui, box, root, package, opts):
         old = subprocess.run([str(package / "bin" / "rove-manage.exe"), "install",
                               "--source", str(opts.previous.resolve(strict=True)), "--root", str(target)],
                              capture_output=True, timeout=60, check=True)
-        check(json.loads(old.stdout)["current"] == "0.1.0-alpha.1", "previous version")
+        previous = json.loads(old.stdout)["current"]
+        check(previous in {f"0.1.0-alpha.{i}" for i in range(1, 5)}, "previous version")
         ui.path(target)
         ui.choose(UPDATE)
         ui.click(LOGIN)
         ui.apply(UPDATE)
         latest = links[2].read_bytes()
-        check("Active 0.1.0-alpha.4" in ui.text(INFO), "update")
+        check("Active 0.1.0-alpha.5" in ui.text(INFO), "update")
         ui.apply(ROLLBACK)
-        check("Active 0.1.0-alpha.1" in ui.text(INFO), "rollback")
+        check("Active " + previous in ui.text(INFO), "rollback")
         check(links[2].read_bytes() != latest, "shortcut not retargeted")
         ui.apply(VERIFY)
         ui.apply(UNINSTALL)
@@ -494,7 +502,7 @@ def main():
                    help="isolated release launch only, no install or shell changes")
     p.add_argument("--manager", type=Path)
     p.add_argument("--runtime", type=Path)
-    p.add_argument("--previous", type=Path, help="optional verified extracted Windows alpha.1")
+    p.add_argument("--previous", type=Path, help="optional verified extracted Windows alpha.1 to alpha.4")
     opts = p.parse_args()
     if not opts.production_smoke and not opts.controls_only and (not opts.manager or not opts.runtime):
         p.error("provide --manager and --runtime or choose --controls-only")

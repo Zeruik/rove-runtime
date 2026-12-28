@@ -7,8 +7,9 @@
       "type": "application",
       "bom-ref": "rove-runtime",
       "name": "rove-runtime",
-      "version": "0.1.0-alpha.4",
+      "version": "0.1.0-alpha.5",
       "author": "TechABJ",
+      "description": "Native Rove Runtime including rove-notify, the header SDK and offline tools. Optional ROS labs use separate external environments.",
       "licenses": [
         {
           "license": {
