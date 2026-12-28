@@ -105,3 +105,5 @@ Noetic 已停止维护。本次未下载旧运行时。仅在来源与许可核�
 ### Kinet 0.2.2 · Fixed file round trip / 固定文件往返
 
 The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/FORMAT.md) was exercised using the [lesson](LESSON.md). The separately verified 0.2.2 Python application ran offline under Linux in an isolated temporary filesystem. Its actual replay was consumed by independently built Rove Windows and Linux clients. Both delivered nine planar observations, matched the replay digest, reconstructed the canonical source digest observed on 0.2.1 and reproduced the three alignment choices. At 100 ms event 8 is still unavailable until 101 ms. Only the external file test establishes this narrow interoperability. The CI fixture has no Kinet dependency. No general JSON parser, online protocol, full 3D IMU mapping, ABI, control authority or authentication is implied.
+
+[RDN1 v1.0](RFC-004.md) · Separate optional byte stream with independent [local tests](NOTIFY.md). RVF1/RVR1 unchanged. No ROS mapping or shared-library ABI. Old clients use only measurements.

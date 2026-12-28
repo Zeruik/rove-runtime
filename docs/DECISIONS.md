@@ -93,3 +93,5 @@ Recover once only before the first write. Stop on uncertain acknowledgement. Kee
 PPC-3 counts all decisions including outages during cooldown. Preserve both trials. No default prediction, no ABI or ROS changes. Area saved dashboard bytes but lost availability. New hypotheses require fresh preregistration.
 
 Separate latest-value freshness from prior sequence metadata. Owner-only time advancement, ticket revocation and one matching offer per source. PPC-4 met the measured accuracy gates but failed 12 per-cell byte budgets on each system. Keep hints off by default. Preserve PPC-2 and PPC-3 results.
+
+Keep RDN1 separate from RVF1. Charge every frame including settlement and close. Reject inconsistent capture and impossible freshness even with valid CRC. Default local hint consent off. The offline inspector accepts either policy solely for diagnostic replay. Preserve PPC-3 and PPC-4 cost failures.

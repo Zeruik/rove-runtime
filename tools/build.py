@@ -61,6 +61,8 @@ def main():
         run([windres,"-I.","-i","brand/preview.rc","-O","coff","-o",res])
         preview_links = [res,"-lpsapi"]
     run([cxx,*flags,"src/preview.cpp",*preview_links,"-o",preview])
+    notify = out / ("rove-notify"+EXT)
+    run([cxx,*flags,"examples/notify.cpp","-o",notify])
     if a.with_setup:
         if not WIN and not sys.platform.startswith("linux"):
             p.error("setup is currently available on Windows and Linux")
@@ -82,6 +84,7 @@ def main():
                 test_gui = out / "setup-test.exe"
                 run([cxx,*flags,"-DROVE_SETUP_TEST=1","setup/windows.cpp",*gui_flags,"-o",test_gui])
     if a.test:
+        run([sys.executable,"-I","-B","tests/notice.py",notify],timeout=180)
         # Standalone GCC process overrides operator new for one allocation fault.
         fault = out/("subscribe-fault"+EXT)
         run([cxx,*flags,"-O0","tests/subscribe_fault.cpp","-o",fault])

@@ -9,6 +9,8 @@
 
 **0.1.0-alpha.4** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
 
+[Run the room notification demo](docs/NOTIFY.md) · Source preview. Inspect a display gap, correction and cancellation while keeping every observation.
+
 [Bounded display SDK and PPC-4](docs/PPC4-RESULTS.md) · C++17 source preview. Selective prediction failed the local byte budget and stays off.
 
 [PPC-3 experiment](docs/PPC3-RESULTS.md) · Source only. No alternative met all accuracy, availability and traffic gates. Prediction remains off by default.

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include <rove/display.hpp>
+#include <rove/notice.hpp>
 #include <iostream>
 
 using namespace rove;
@@ -8,6 +9,24 @@ using Board=Panel<2,3>;
 static void check(bool ok) { if(!ok) throw std::logic_error("display invariant"); }
 constexpr Demand requested{0,350,true,0.25};
 constexpr Grant grant{0,max_time,350,true,0.25};
+
+static void notice_budget() {
+    namespace n=rove::notice::v1;
+    auto intent=n::encode({n::Kind::intent,1,3,9,288,0,100,500,0.25,0.25});
+    n::Stream denied(288);
+    check(!denied.consume(intent) && !denied.complete());
+    n::Stream limited(287,true);
+    check(!limited.consume(intent));
+    n::Stream stream(288,true);
+    check(stream.consume(intent) && stream.room(n::Kind::hint));
+    check(stream.consume(n::encode({n::Kind::hint,0,3,9,1,150,200,245,21,0.25}))
+          && !stream.room(n::Kind::close) && stream.room(n::Kind::invalidate));
+    check(stream.consume(n::encode({n::Kind::invalidate,0,3,9,1,245,200}))
+          && !stream.room(n::Kind::notice) && stream.room(n::Kind::close));
+    check(stream.consume(n::encode({n::Kind::close,1,3,9,0,500}))
+          && stream.complete() && stream.bytes()==288);
+    check(!stream.consume(intent) && !stream.complete());
+}
 
 static void expiry_edge() {
     Board p(100);
@@ -156,6 +175,7 @@ static int stream() {
 
 int main(int argc, char** argv) {
     if (argc==2 && std::string(argv[1])=="--replay") return stream();
+    notice_budget();
     expiry_edge();
     boundaries();
     auto result=replay();

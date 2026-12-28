@@ -98,3 +98,5 @@ Noetic worker fault CI 52226654602 completed. Ten confirmed in session one. Sess
 PPC-3 closed at research. Independent scoring caught a cooldown defect. Full corrected 180-cell matrix verified on Windows and WSL. Nine file pairs replayed on both. No package or release. [Evidence](PPC3-RESULTS.md).
 
 [P3.5 and PPC-4](PPC4-RESULTS.md) verified locally on Windows and Ubuntu WSL. Fixed the freshness boundary found in independent review. 288 rows independently reconstructed. 12 local byte failures per platform. No rollout or new package. Network and production authentication are outside this study.
+
+[RDN1](NOTIFY.md) source preview verified on Windows and WSL, including local alpha.4 cross-replay, closed reader and malformed trace regressions. Four previously accepted time inconsistencies now rejected. Linux sanitizer run matched. No release. Windows ordinary benchmark point estimates worsened despite identical executable hashes.
