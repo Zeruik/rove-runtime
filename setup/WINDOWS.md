@@ -1,6 +1,6 @@
 # Rove Runtime · Windows setup / Windows 安装
 
-**0.1.0-alpha.2** · TechABJ · zeruik@qq.com
+**0.1.0-alpha.3** · TechABJ · zeruik@qq.com
 
 ## Start with the extracted package / 从解压包开始
 

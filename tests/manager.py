@@ -23,7 +23,7 @@ SUFFIX = ".exe" if WIN else ""
 APP = "bin/rove-runtime" + SUFFIX
 MANAGER = "bin/rove-manage" + SUFFIX
 OLD = "0.1.0-alpha.1"
-NEW = "0.1.0-alpha.2"
+NEW = "0.1.0-alpha.3"
 OLD_HASH = ("3e479ad9a5d45b696086c156b8874f2a4bb995e25813803657000480ffc04684"
             if WIN else "4cf749e2559f43e633991462ba0a01c648d6d8f7558597d0515d9471cca888a3")
 checks = 0
@@ -434,12 +434,20 @@ class Exercise:
 
 
 def main():
+    global OLD, OLD_HASH
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", type=Path, required=True)
     parser.add_argument("--old", type=Path, help="reviewed original alpha.1 release archive")
-    parser.add_argument("--new", type=Path, help="reviewed candidate alpha.2 archive")
+    parser.add_argument("--new", type=Path, help="reviewed candidate alpha.3 archive")
     parser.add_argument("--runtime", type=Path, help="trusted local build to check against --new")
+    parser.add_argument("--from-alpha2", action="store_true", help="use pinned alpha.2 as previous release")
     args = parser.parse_args()
+    if args.from_alpha2:
+        if not args.old:
+            parser.error("--from-alpha2 requires --old")
+        OLD = "0.1.0-alpha.2"
+        OLD_HASH = ("9e9dea1ac2516e830678e39f305c246e8fa19633b169405139bd8c60628e9ee7"
+                    if WIN else "be2e228cd3a4aa62f73817c2a6009007ad912cd4589bf84e20e3c0de57fc7c26")
     exe = args.exe.resolve(strict=True)
     build = (ROOT / "build").resolve(strict=True)
     check(build.parent == ROOT and exe.is_relative_to(build) and exe.is_file(), "build scope")
@@ -453,6 +461,8 @@ def main():
     minimal[MANAGER] = binary
     if WIN:
         minimal["RoveSetup.exe"] = binary
+    if args.from_alpha2:
+        old = release(minimal, OLD)
     new = release(minimal, NEW)
     before = archive(args.old, OLD) if args.old else old
     after = archive(args.new, NEW) if args.new else new

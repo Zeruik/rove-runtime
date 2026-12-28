@@ -1,6 +1,12 @@
 # Changelog · 更新记录
 
-## 0.1.0-alpha.2 · Release candidate
+## 0.1.0-alpha.3 · Pre-release
+
+- Stop when an established owner has no journal. Report Linux ENODATA at lookup and read. Preserve unknown data and require an explicit retry. The historical shared-drive cause remains unknown.
+- Exercise process departure, rediscovery and synthetic IMU recovery in the isolated ROS 2 Jazzy lab. The portable runtime does not load ROS. SDK v0, RVF 1.0, RVR1 and the disabled prediction default are unchanged.
+- 新增安装状态缺失保护与存储错误诊断，补充 Jazzy 合成 IMU 跨进程重连、偏钟及重复拒绝。保留原始记录格式，未验证 ROS 1 实际互通或实体设备。
+
+## 0.1.0-alpha.2 · Released
 
 - Support single-type C++ graphs with explicit traits. Preserve SDK v0 shared Temperature samples by default. Add an optional small-value snapshot mode and fair bounded batches.
 - Add a restricted, independently tested ROS 2 Jazzy simulation adapter, an equal-message measurement harness and the opt-in prediction RFC.

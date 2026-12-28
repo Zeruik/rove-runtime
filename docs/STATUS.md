@@ -1,6 +1,6 @@
 # State · 进度
 
-2026-12-28 UTC · 0.1.0-alpha.2 released · installation interruption and causality regression work
+0.1.0-alpha.3 · candidate / 候选版本
 
 ## Evidence / 已验证
 
@@ -58,3 +58,7 @@ The optional POSIX observer initially missed the new snapshot on DrvFS. With err
 Run 52200968079 was for 7e4215b795c6ccc58fe31f4312fb8d560a4e2e01. The later f9b5675 changed evidence, documentation and the manifest only. Match any new candidate to its own exact CI head SHA and both jobs before promotion.
 
 Locally the updated manager passed real archive lifecycle tests (alpha.1 and alpha.2 with runtime relaunch, Windows 615 checks and unprivileged Linux tmpfs 617). Missing current, explicit retry, rollback and interruption probes passed on Windows (187) and Linux (229 including separate injected fstatat and read ENODATA). These controlled faults did not reproduce the real shared-drive incident. The original cause remains unknown. No new distribution was built. ROS 1 remains unverified. The workflow now skips the paired benchmark by default. Validate the new restart probe from the exact workflow logs before making any claim.
+
+## Alpha.3 release scope
+
+[Baseline a9158cf](https://github.com/Zeruik/rove-runtime/actions/runs/52202533522) passed Windows and Ubuntu. Jazzy exchanged 1,000 synthetic IMU samples each way, detected endpoint departure, then accepted four in the next session with one skipped capture and three deliberately rejected frames. Two valid samples followed the rejected frames. These results concern controlled scenarios only. Use the release page for final SHA, candidate package evidence and checksums. The original missing-file and ENODATA events remain separate and unexplained.

@@ -31,3 +31,7 @@ Release [500185868](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-a
 |Linux x86_64 tar.gz|700453|be2e228cd3a4aa62f73817c2a6009007ad912cd4589bf84e20e3c0de57fc7c26|
 |Source ZIP|649013|e5d5ecd5bc835c6c815d5ee0d4437158a60ef30cfab079e937edddbd6dfe6541|
 |SHA256SUMS.txt|329|7b76bb5af163fd5853e55bcb4910de1354ff5c50303c442713a14abff76267bb|
+
+## 0.1.0-alpha.3 · Publication gate
+
+Require exact CI head and tag equality, isolated archive lifecycles from pinned alpha.2, original recording preservation, independent privacy review of tracked files, visuals and archive contents, dependency notices and SBOM. Check both automatic GitHub source formats against the tag and verify hosted asset hashes before announcing. CI logs and release notes remain separate from the immutable source tree. Historical screenshots are labeled. No binary or tag signature is claimed.

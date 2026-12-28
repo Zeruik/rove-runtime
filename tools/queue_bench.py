@@ -15,7 +15,7 @@ from statistics import median
 import subprocess
 import sys
 
-VERSION = "0.1.0-alpha.2"
+VERSION = "0.1.0-alpha.3"
 CASES = list(itertools.product(("shared","inline"), (1,4), ("next","batch16")))
 # Eight rotations balance position and every directed within-block predecessor.
 BASE_ORDER = (0,1,7,2,6,3,5,4)
@@ -36,9 +36,9 @@ def plan():
             yield "timing", t+1, index+1, CASES[(base+t) % 8], COUNT, WARM
 
 
-def validate(row, spec):
+def validate(row, spec, version=VERSION):
     kind, trial, pos, (store, readers, api), count, warm = spec
-    required = dict(kind=kind, version=VERSION, trial=trial, position=pos, storage=store,
+    required = dict(kind=kind, version=version, trial=trial, position=pos, storage=store,
                     readers=readers, api=api, burst=16, depth=16, warmup=warm, published=count,
                     delivered=count*readers, payload_bytes=32, dropped=0, rejected=0)
     for key, value in required.items():
@@ -89,13 +89,15 @@ def inspect(paths):
                 row = json.loads(line)
                 by_platform[row["platform"]].append(row)
     insist(by_platform, "empty result")
+    versions = {row["version"] for rows in by_platform.values() for row in rows}
+    insist(len(versions) == 1 and versions <= {VERSION, "0.1.0-alpha.2"}, "unknown or mixed release")
     desired = list(plan())
     for system, data in by_platform.items():
         insist(len(data)==len(desired), "incomplete or duplicate platform")
         insist(len({row["compiler"] for row in data})==1, "mixed compilers")
         groups = defaultdict(list)
         for row,spec in zip(data,desired):
-            validate(row,spec)
+            validate(row,spec, next(iter(versions)))
             groups[spec[3]].append(row)
         print(system, data[0]["compiler"], "verified",len(data),"rows")
         for store, readers, api in CASES:

@@ -246,7 +246,7 @@ def fixture(box, opts):
     if not opts.controls_only:
         runtime = opts.runtime.resolve(strict=True)
         version = subprocess.check_output([str(runtime), "version"], timeout=15).strip()
-        check(version == b"0.1.0-alpha.2", "alpha.2 runtime required")
+        check(version == b"0.1.0-alpha.3", "alpha.3 runtime required")
         (package / "bin").mkdir()
         for source, target in ((opts.manager, "rove-manage.exe"), (opts.runtime, "rove-runtime.exe")):
             shutil.copyfile(source, package / "bin" / target)
@@ -273,10 +273,10 @@ def integrations(ui, box, root, package, opts):
     ui.wait("Complete")
     check("No active" in ui.text(INFO), "nonempty initial state")
     ui.apply(INSTALL)
-    check("0.1.0-alpha.2" in ui.text(INFO), "installer version")
-    installed = root / "versions" / "0.1.0-alpha.2" / "bin" / "rove-runtime.exe"
+    check("0.1.0-alpha.3" in ui.text(INFO), "installer version")
+    installed = root / "versions" / "0.1.0-alpha.3" / "bin" / "rove-runtime.exe"
     check(subprocess.check_output([str(installed),"version"], timeout=15).strip()
-          == b"0.1.0-alpha.2", "installed runtime version")
+          == b"0.1.0-alpha.3", "installed runtime version")
     run = subprocess.check_output([str(installed),"demo","--count","3","--json"], timeout=15)
     check(json.loads(run.splitlines()[-1])["delivered"] == 3, "installed runtime smoke")
     check(all(not path.exists() for path in links), "implicit shortcut")
@@ -336,7 +336,7 @@ def integrations(ui, box, root, package, opts):
         ui.click(LOGIN)
         ui.apply(UPDATE)
         latest = links[2].read_bytes()
-        check("Active 0.1.0-alpha.2" in ui.text(INFO), "update")
+        check("Active 0.1.0-alpha.3" in ui.text(INFO), "update")
         ui.apply(ROLLBACK)
         check("Active 0.1.0-alpha.1" in ui.text(INFO), "rollback")
         check(links[2].read_bytes() != latest, "shortcut not retargeted")

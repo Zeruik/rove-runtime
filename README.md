@@ -7,9 +7,13 @@
 
 # A local robotics middleware for simulation
 
-**0.1.0-alpha.2** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
+**0.1.0-alpha.3** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
 
 Watch a slow reader fall behind, find the missing samples and replay the original stream. Rove Runtime gives a virtual sensor, a bounded message queue and a monitor an independent native runtime. It runs offline without a daemon, network listener, ROS installation or device connection.
+
+**New in alpha.3** · An existing installation with a missing journal stops safely. Check storage access, then run status and verify. If the error persists, keep the folder and install elsewhere. [Recovery guide](setup/MANAGER.md). The isolated [Jazzy IMU lab](docs/COMPATIBILITY.md) exercises process restart, skipped captures, clock offsets and duplicate rejection. Predictions remain opt-in and separate. ROS 1 runtime interoperability remains unverified.
+
+The viewer and installer screenshots below were captured on alpha.2. Performance tables retain their original measurement versions. Windows and Linux packages are unsigned. Verify the downloaded archive against SHA256SUMS.txt before extraction.
 
 ![The offline viewer at sample 112 of an actual 180-sample simulated greenhouse recording](docs/images/replay-en.png)
 

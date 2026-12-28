@@ -1,10 +1,10 @@
 # Dependency review · 依赖与许可
 
-**Rove Runtime 0.1.0-alpha.2** · [CycloneDX inventory](../SBOM.cdx.json) · [MIT license](../LICENSE) · [Notices](../NOTICE). Review date 2026-12-27. No package manager resolution, external crate, browser CDN, vendored middleware or runtime download. The inventory covers the direct dependencies of the two tested builds, with platform alternatives and optional tooling identified in descriptions. It is not an inventory of every OS component or a vulnerability certification.
+**Rove Runtime 0.1.0-alpha.3** · [CycloneDX inventory](../SBOM.cdx.json) · [MIT license](../LICENSE) · [Notices](../NOTICE). Original review 2026-12-27. Alpha.3 retains the same dependency set. No package manager resolution, external crate, browser CDN, vendored middleware or runtime download. The inventory covers the direct dependencies of the two tested builds, with platform alternatives and optional tooling identified in descriptions. It is not an inventory of every OS component or a vulnerability certification.
 
 |Scope / 范围|Observed version and linkage|Terms and evidence / 许可与证据|
 |---|---|---|
-|Original SDK, CLI, docs, UI, diagrams and synthetic data|0.1.0-alpha.2, individual credit TechABJ|MIT. Third-party notices are excluded from the original copyright claim|
+|Original SDK, CLI, docs, UI, diagrams and synthetic data|0.1.0-alpha.3, individual credit TechABJ|MIT. Third-party notices are excluded from the original copyright claim|
 |Windows compiler libraries|MSYS2 MinGW-w64 x86_64 GCC 16.2.0-3, statically linked in portable build|[libstdc++](https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html), [GPL v3](../licenses/GPL-3.0.txt) with [GCC Runtime Library Exception 3.1](../licenses/GCC-exception-3.1.txt). Standard GCC compilation, independent program, no GCC plugin|
 |Windows CRT and thread support|MinGW-w64 CRT, winpthreads 14.0.0.r302.gd7f3c5201-1|Unmodified [MinGW runtime notices](../licenses/MinGW-runtime.txt) including multiple terms, [winpthreads notices](../licenses/winpthreads.txt) including MIT and BSD terms. Keep both with binaries|
 |Windows OS|Windows 11 x64 build 26300|Portable PE import table checked with objdump. KERNEL32.dll and msvcrt.dll are supplied by the OS. No OS DLL is distributed|

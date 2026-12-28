@@ -7,7 +7,7 @@
       "type": "application",
       "bom-ref": "rove-runtime",
       "name": "rove-runtime",
-      "version": "0.1.0-alpha.2",
+      "version": "0.1.0-alpha.3",
       "author": "TechABJ",
       "licenses": [
         {

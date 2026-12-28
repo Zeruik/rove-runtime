@@ -1,6 +1,6 @@
 # Compatibility ledger · 兼容性矩阵
 
-Rove Runtime 0.1.0-alpha.2 · reviewed 2026-12-27. The native runtime has no ROS, DDS or Zenoh dependency. The published alpha.1 contains offline mappings only. A [post-release Jazzy test](ROS2.md) verified a narrow, separately hosted simulation bridge. No direct ROS wire, source drop-in or plugin ABI support. 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
+Rove Runtime 0.1.0-alpha.3 · alpha.3 review. The native runtime has no ROS, DDS or Zenoh dependency. The published alpha.1 contains offline mappings only. A [post-release Jazzy test](ROS2.md) verified a narrow, separately hosted simulation bridge. No direct ROS wire, source drop-in or plugin ABI support. 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
 
 ## Evidence levels / 证据分级
 
@@ -60,7 +60,7 @@ The [first isolated run](ROS2.md) covered both temperature directions, positive 
 
 |Target|Source / 源码|Protocol / 协议|Message / 消息|Semantics / 行为|Runtime / 运行时|ABI / 二进制|
 |---|---|---|---|---|---|---|
-|Rove 0.1.0-alpha.2|SDK v0 example|RVF 1.0|Temperature v1|Queue, time, cancellation, recovery tests|Windows and WSL 2|No public binary ABI|
+|Rove 0.1.0-alpha.3|SDK v0 example|RVF 1.0|Temperature v1|Queue, time, cancellation, recovery tests|Windows and WSL 2|No public binary ABI|
 |ROS 1 Noetic Temperature|—|—|Fields ↔|Restricted time and frame|—|—|
 |ROS 2 Jazzy Temperature|—|—|Fields ↔|External sequence, isolated incompatible QoS check|Jazzy simulation ↔ via adapter after alpha.1|—|
 |Noetic Trigger|—|—|Empty request and positive reply|Local status only|—|—|
@@ -76,7 +76,7 @@ At 7e4215b the isolated Jazzy Fast DDS lab exchanged 1,000 synthetic sensor_msgs
 
 隔离 Jazzy 仿真中双向各验证 1000 条标准 IMU 消息。时钟约定由实验提供，接收序号本地生成。9 毫秒过期和时钟回退是本地注入，不能推断网络延迟或设备支持。此实验未打入 alpha.2。
 
-### Restart probe on main / 重连实验范围
+### Restart probe in alpha.3 / 重连实验范围
 
 The Python peer waits for both C++ endpoints to disappear before launching another C++ process on the same topics. A fresh receiver starts a new local sequence. The peer omits synthetic capture 3, then sends offsets of +2 ms, −8 ms and −18 ms relative to capture 4 before two valid observations. At a simulated arrival of capture 4 plus 1 ms these test future time, the 9 ms expiry boundary and a repeated stamp. Rejections must leave sequence and accepted stamp unchanged. Only the workflow log for the corresponding source revision can confirm success.
 

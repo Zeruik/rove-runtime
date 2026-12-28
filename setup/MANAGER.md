@@ -1,6 +1,6 @@
 # Rove Runtime · Offline install manager / 离线版本管理
 
-**0.1.0-alpha.2 · Windows x64 and Linux x86_64**
+**0.1.0-alpha.3 · Windows x64 and Linux x86_64**
 
 The portable archive works without installation. This optional command keeps multiple verified program versions in a user-selected local folder. It does not download packages, start installed code, register shell handlers, create login tasks or edit PATH.
 
@@ -64,7 +64,7 @@ Every command emits one ASCII JSON object. Exit 0 indicates success. On failure 
 |`uninstall --root ROOT`|Remove only listed, byte-identical files and empty managed directories. Use a manager outside the installation and close running programs. 保留用户改动和新增文件，用外部管理器卸载。|
 
 ```json
-{"ok":true,"current":"0.1.0-alpha.2","previous":"0.1.0-alpha.1","error":"","preserved":0,"pending":"","removing":false,"contact":"TechABJ <zeruik@qq.com>"}
+{"ok":true,"current":"0.1.0-alpha.3","previous":"0.1.0-alpha.1","error":"","preserved":0,"pending":"","removing":false,"contact":"TechABJ <zeruik@qq.com>"}
 ```
 
 `preserved` counts retained items or opaque subtrees encountered during cleanup. It excludes independent files outside the managed area. If a manifest changed, the entire affected version is retained. If the state itself is invalid the command stops. Avoid changing metadata in `.rove/`. A user who controls this directory can rewrite the trust anchors. Assume a private local location and no hostile concurrent writers or remounted paths.
@@ -103,7 +103,7 @@ python3 -I -B tests/manager.py --exe build/rove-manage
 
 测试仅在项目 `build/manager-*` 临时目录写入，包含非法路径、版本排序、内容损坏、链接、Unicode 与长路径、进程中断、回退和保留用户文件。没有提供实际压缩包时，测试采用明确标识的合成包，不验证新版运行时本身。
 
-### Missing state or unavailable storage · 主分支新增
+### Missing state or unavailable storage · alpha.3 新增
 
 An existing valid owner with no current journal returns journal_missing. On Linux ENODATA during path lookup (fstatat) or file read returns storage_no_data. The CLI exits unsuccessfully. Stop and check that the original volume and folder are accessible. Run status again explicitly, then verify before using or changing the installation. If status reports removing, retry uninstall only if removal is still intended. For persistent errors preserve the folder and install in a new empty location. Do not substitute an old journal or delete the owner lock. This also applies when a crash strands an owner before the first commit or after journal removal.
 
