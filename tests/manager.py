@@ -409,7 +409,23 @@ class Exercise:
         check(self.state(NEW, OLD, root=root)["pending"] == "", "resumed update")
         self.call("verify", root=root)
         active_size = state.stat().st_size
-        cut(["uninstall", "--root", root], lambda: state.stat().st_size > active_size)
+        def removal_started():
+            # Windows opens can contend with the atomic replacement itself.
+            # On Linux verify the journal contents before interrupting our child.
+            try:
+                if WIN:
+                    return state.stat().st_size > active_size
+                raw = state.read_bytes()
+            except FileNotFoundError:
+                # A lookup during replacement or after completion is not proof.
+                # cut() still fails if no positive boundary is ever observed.
+                return False
+            lines = raw.splitlines(keepends=True)
+            return (len(lines) >= 7 and lines[0] == b"ROVE-STATE-1 linux-x86_64\n"
+                    and lines[1:5] == [(NEW+"\n").encode(), (OLD+"\n").encode(),
+                                       b"\n", b"removing\n"]
+                    and lines[-1] == (sha(b"".join(lines[:-1]))+"\n").encode())
+        cut(["uninstall", "--root", root], removal_started)
         check(self.state(NEW, OLD, root=root)["removing"], "removal journal")
         self.call("verify", root=root, good=False, error="removal_in_progress")
         self.call("uninstall", root=root)

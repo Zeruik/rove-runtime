@@ -71,3 +71,11 @@ The initial MinGW candidate passed a production setup launch in an isolated desk
 The [corrected run](https://github.com/Zeruik/rove-runtime/actions/runs/52195279192) passed on Windows Server 2025 and Ubuntu 24.04. The pinned Jazzy peer delivered 1,000 temperatures in each direction, 100 health queries and a negative QoS event with zero unexpected deliveries. See [longer trials](PAIRED.md). Ordinary subscriber tests check identical observations across the synthetic display modes. This is no guarantee of zero CPU cost when an extra display is active.
 
 The local Windows GUI smoke test ran on a private desktop with the production executable. The installation field was cleared before capture. The separate redirected build tested user choices, cancellation, damaged input, preservation, upgrade, rollback and removal with disposable shell folders. The initial desktop viewer pass returned 19 checks for 1440, 768 and 390 CSS pixels but the 320 frame did not report completion under load. A single-frame 320-pixel run with a longer virtual interval returned all 19. These are browser viewport tests. No real mobile device, user login, startup registration or system reboot was exercised.
+
+## Post-release interruption probe · 发布后中断复测
+
+An additional WSL DrvFS run raised FileNotFoundError while polling the uninstall journal. The original isolated retry passed 64 checks. The root cause remains unresolved. A missing lookup no longer triggers interruption or aborts the probe. Linux now requires the matching version pair, empty pending field, removing marker and valid journal checksum. Windows keeps the size trigger to avoid contending with replacement. Both require the interrupted journal afterwards and fail if the window was missed.
+
+With the revised probe the isolated DrvFS case passed 64 checks, the unprivileged network-isolated Linux tmpfs run passed 621 with both real archives and runtime relaunch, and Windows passed 617 with fixtures only. These results do not establish shared-drive atomicity. Next inject failures immediately before and after journal replacement. Production binaries and the alpha.2 tag are unchanged.
+
+共享盘首次轮询失败原因仍待定位。新版探针不会将文件暂时缺失视为中断成功。共享盘专项、Linux 真实包和 Windows 测试包分别通过 64、621 和 617 项检查。后续在日志替换前后注入故障，验证恢复结果。

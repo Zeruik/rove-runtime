@@ -1,6 +1,6 @@
 # State · 进度
 
-2026-12-27 UTC · 0.1.0-alpha.1 released · 0.1.0-alpha.2 work in progress · R1 Jazzy subset passed · R2 installation and speed experiments underway
+2026-12-28 UTC · 0.1.0-alpha.2 released · installation interruption and causality regression work
 
 ## Evidence / 已验证
 
@@ -33,3 +33,10 @@
 The interrupted queue run left executables but no completed rows. A fresh serial run produced [144 verified rows](QUEUES.md) on Windows and WSL 2. Batch retrieval was slower for some workloads. No default switch. The first review found stale estimates after receiver clock rollback, narrowed time uncertainty, an invalid policy, a repeated source ID and malformed payloads that skipped expiry. The terminal reason and monotonic receiver watermark now survive until explicit resolution or reset. Session IDs change on reset. The [causal timeline test](../tests/visibility.cpp) reproduced 4 °C and 0 °C in the legal and deliberately leaky controls on Windows. The optional preview is separate from RVF, RVR and the ROS topic paths. See [RFC 001](RFC-001.md).
 
 The [corrected Windows and Linux run](https://github.com/Zeruik/rove-runtime/actions/runs/52195279192) passed. Both local compilers passed the 880 independent preview checks, visibility counterexample, native IMU validation and ordinary CLI/pipe regressions. The [measured preview study](PREVIEW.md) reports all scenarios, including counterexamples, extra processing and unchanged authoritative bytes. Continue with tuning on held-out simulations, delayed-observation fallback, real isolated IMU interoperability and update channel verification. The current release gate still excludes signing, real login and machine restarts, host-wide shell integration, physical hardware and multi-host comparisons.
+
+
+## 2026-12-28 · Release and recovery
+
+[Alpha.2](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.2) is public. The [final run](https://github.com/Zeruik/rove-runtime/actions/runs/52197081418) passed. Both platforms launched the portable archives, detected corruption and kept the 180-sample recording. The Windows production smoke test used a private desktop. The Linux GIO integration test used the real old and new packages and an isolated receiver. No real login, end-user desktop registration or system reboot occurred.
+
+The first extra WSL shared-drive run missed a journal lookup during an uninstall interruption probe. The unmodified targeted retry passed, as did the full unprivileged tmpfs suite. Do not infer filesystem atomicity from the retry. Preserve the failure and use an explicit positive commit boundary when testing interruption. Further work includes fault injection around journal publication and testing other filesystems, distribution packages and IMU interoperability. The current bridge handles Temperature and positive Trigger only.

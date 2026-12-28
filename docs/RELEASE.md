@@ -20,3 +20,14 @@ Remote evidence · [v0.1.0-alpha.1](https://github.com/Zeruik/rove-runtime/relea
 ## 0.1.0-alpha.2 · Candidate gates
 
 The [hosted run](https://github.com/Zeruik/rove-runtime/actions/runs/52195279192) corrected two MSVC build defects. Preserve the [first failure](VALIDATION.md), verify both complete archives with the actual previous package, run the optional setup UI only on isolated targets and compare all hosted hashes after upload. Unsigned alpha only. No changes to the original tag. The first-release checklist above is historical.
+
+## Published 0.1.0-alpha.2 · 2026-12-28 UTC
+
+Release [500185868](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.2) points to cc98fccfa8e634e42400f0d2483677a02436996c in repository 1513782751. Source and platform-specific payloads were compared. All four GitHub assets were downloaded anonymously and matched local bytes. Unsigned prerelease. The release notes retain the WSL shared-drive test failure and distinguish desktop isolation from an actual sign-in.
+
+|Asset|Bytes|SHA-256|
+|---|---:|---|
+|Windows x86_64 ZIP|2592844|9e9dea1ac2516e830678e39f305c246e8fa19633b169405139bd8c60628e9ee7|
+|Linux x86_64 tar.gz|700453|be2e228cd3a4aa62f73817c2a6009007ad912cd4589bf84e20e3c0de57fc7c26|
+|Source ZIP|649013|e5d5ecd5bc835c6c815d5ee0d4437158a60ef30cfab079e937edddbd6dfe6541|
+|SHA256SUMS.txt|329|7b76bb5af163fd5853e55bcb4910de1354ff5c50303c442713a14abff76267bb|
