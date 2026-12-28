@@ -69,3 +69,7 @@ An absent current journal under a validated existing owner is ambiguous, includi
 ## ADR 017 · Teaching fixtures / 教学夹具
 
 Use the same 30 actual synthetic subscriber snapshots for CLI replay and the Jazzy reverse Temperature check. Reserve a new output directory and validate the entire input before republication. The separate IMU export maps one-based sequence to zero-based n at the file boundary only. Neither example consumes hints. Imported measurements, future data and predictions cannot authorize actions. No external runtime becomes an SDK dependency.
+
+## ADR 018 · Preserve planar observations
+
+Use a separate typed two-axis sample for the fixed replay. Preserve both times and reject uncertainty in clock mapping. Never reconstruct missing axes, orientation or covariance from this reduced file. Require the known lesson values, exact metadata, empty flags and ordered zero-based event numbers before any publication. Keep Kinet external. Distinguish verified CLI output from CI-generated rows.

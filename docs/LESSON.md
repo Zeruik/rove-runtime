@@ -75,3 +75,31 @@ Nine world-aligned, gravity-free samples at 80 Hz. Export only planar accelerati
 The manual CI workflow uses the recording as the first 30 reverse Temperature samples in an isolated Jazzy container. The adapter checks the values independently. Use the 30-sample setting with benchmarks off. This requires a separate ROS environment. The SDK itself does not speak DDS.
 
 手动 CI 使用隔离的 Jazzy 容器，将录制文件前 30 条作为反向温度消息，由适配器独立核验。选择 30 条，关闭跑分。SDK 本身不直接提供 DDS。
+
+## Kinet 0.2.2 → Rove · 固定样本读回
+
+Use the main-branch imu_csv executable. In a fresh POSIX directory with the two independently verified programs, run the commands below. The [public Kinet 0.2.2 application](https://github.com/Zeruik/Kinet/releases/tag/v0.2.2) is separately licensed. Do not use private or live data. The final command assumes ROVE points to the Rove source root.
+
+使用主分支新编译的 imu_csv，勿使用冻结发行包中的旧文件。在全新目录运行，ROVE 指向 Rove 源码根目录。Kinet 独立许可，不随本项目分发。下列命令只用于指定的合成夹具。
+
+```sh
+set -eC
+./imu_csv > nine.csv
+python3 -I -S -B kinet-0.2.2.pyz record --input nine.csv -o nine.json
+python3 -I -S -B kinet-0.2.2.pyz inspect nine.json > inspect.json
+python3 -I -S -B kinet-0.2.2.pyz replay nine.json --seq A --stream imu --speed 0 > nine.jsonl
+python3 -I -S -B kinet-0.2.2.pyz align nine.json --hz 20 -o ticks.jsonl
+./imu_csv --replay < nine.jsonl > delivered.jsonl
+sha256sum nine.json nine.jsonl delivered.jsonl
+python3 -I -B "$ROVE/tests/kinet_replay.py" ./imu_csv --stdin --proof inspect.json ticks.jsonl < nine.jsonl
+```
+
+|Item / 项目|SHA-256|
+|---|---|
+|kinet-0.2.2.pyz|1782d730d24c20ccd88581f901a01649438ec6a060b7b73e9c94d3544db5e260|
+|nine.json · source_id|0fc43950120e8336bc9b68f65e3e01b8d9b991ae2bfd877d2dfbbb28c6d2d3aa|
+|nine.jsonl and delivered.jsonl · LF|d96f21135cdcf628926ab97bbddf916f8cb2f3fc03645d0f8ab1f739ffd82233|
+
+The reader expects precisely nine compact lines in the field order emitted by this version, including a final newline. It validates the entire input before publishing. The typed planar subscriber keeps capture and arrival times, maps n to n+1 locally, then maps back on output. Input can be LF or CRLF. Output is LF. Run without --stdin to test only a locally generated fixture. The digest identifies content, not the identity of the sender.
+
+此读取器只接受九行、字段顺序固定、末行带换行的紧凑 JSONL。先完整校验再发布。平面订阅者保留采集与接收时刻，内部序号加一，导出时还原。输入可为 LF 或 CRLF，输出统一 LF。省略 --stdin 只测试离线生成的夹具。摘要校验内容，不能证明来源身份。重复和缺口返回 sequence，时钟偏差返回 clock_skew 或对应字段错误。拒绝时不输出部分数据。

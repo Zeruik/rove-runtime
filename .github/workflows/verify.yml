@@ -42,6 +42,7 @@ jobs:
           Push-Location build/lesson-check
           python -I -B ../../tests/lesson.py ../sdk/bin/rove-runtime.exe ../sdk/bin/lesson.exe ../sdk/bin/imu_csv.exe
           Pop-Location
+          python -I -B tests/kinet_replay.py build/sdk/bin/imu_csv.exe
           python -I -B tests/preview.py --exe build/ci/Release/rove-preview.exe
           python -I -B tests/manager.py --exe build/ci/Release/rove-manage.exe
           python -I -B tests/journal.py build/ci/Release/rove-manage.exe build/ci/Release/journal-test.exe
@@ -70,6 +71,7 @@ jobs:
           g++ -std=c++17 -Iinclude examples/imu_csv.cpp -o build/imu_csv
           mkdir build/lesson-check
           (cd build/lesson-check && python3 -I -B ../../tests/lesson.py ../linux-native/rove-runtime ../lesson ../imu_csv)
+          python3 -I -B tests/kinet_replay.py build/imu_csv
           python3 -I -B tests/preview.py --exe build/linux-native/rove-preview
           python3 -I -B tests/manager.py --exe build/linux-native/rove-manage
           g++ -std=c++17 -O1 -DROVE_WRAP_STAT -Wl,--wrap=fstatat,--wrap=read tests/journal.cpp -l:libcrypto.so.3 -o build/journal

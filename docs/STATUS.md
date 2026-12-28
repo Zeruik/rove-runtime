@@ -70,3 +70,9 @@ Locally the updated manager passed real archive lifecycle tests (alpha.1 and alp
 The first Kinet import flagged a gap because the Rove sequence begins at one. Mapping to zero-based packet numbers removed that flag. A read-only system bind failed in the first isolated lab attempt. The successful run used a disposable offline filesystem containing only the required interpreter, libraries, public application and synthetic inputs. See [scope](COMPATIBILITY.md). ROS 1, shared-drive incident causes and physical devices remain unverified. No new release or benchmark.
 
 Independent review flagged unsafe special-file reads and late validation of arbitrary reverse samples. The example now checks bounded regular files and rejects links in its trusted working directory. POSIX tests cover FIFO, file and directory links. The isolated peer requires the exact RVR1 fixture hash and all fields before starting ROS. Concurrent directory replacement is outside the classroom trust model.
+
+## Kinet 0.2.2 · Fixed recording
+
+[SDK CI](https://github.com/Zeruik/rove-runtime/actions/runs/52207189858) at efb9bd1 verified the 30 SDK samples after the JSON float correction. The earlier interrupted session could not be recovered.
+
+The Kinet 0.2.2 external CLI produced nine events and three aligned ticks. The new Rove client read the replay on Windows and Linux. A Windows text-mode probe initially accepted trailing bytes after Ctrl-Z. Binary mode corrected it. Both clients rejected all 15 malformed inputs without subscriber output. See [commands and digests](LESSON.md). No isolated Noetic runtime was present. The original DrvFS incidents are unresolved. The alpha.3 release is unchanged.
