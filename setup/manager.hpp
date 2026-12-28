@@ -255,7 +255,13 @@ class Manager {
         if (!initial.empty())
             require(admin.read("current",max_state)==initial &&
                     !admin.has_other_streams("current"),"state_changed");
+#ifdef ROVE_JOURNAL_TEST
+        if (next.removing) journal_pause("before");
+#endif
         admin.move(tmp,admin,"current",!initial.empty());
+#ifdef ROVE_JOURNAL_TEST
+        if (next.removing) journal_pause("after");
+#endif
         initial=bytes;
         result.state=next;
     }

@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: MIT
+"""Independent Python Jazzy peer for the network-disabled lab."""
+import os
+import subprocess
+import sys
+import time
+
+if (sys.platform != "linux" or os.geteuid() == 0 or set(os.listdir("/sys/class/net")) != {"lo"}
+        or os.environ.get("ROS_DOMAIN_ID") != "47" or os.environ.get("ROS_DISTRO") != "jazzy"
+        or os.environ.get("RMW_IMPLEMENTATION") != "rmw_fastrtps_cpp"
+        or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE") != "LOCALHOST"
+        or os.environ.get("ROS_STATIC_PEERS")):
+    raise SystemExit("isolated Jazzy lab required")
+
+import rclpy
+from sensor_msgs.msg import Imu
+
+
+def sample(n, peer):
+    msg = Imu()
+    msg.header.frame_id = "peer_imu" if peer else "bench_imu"
+    ns = 7993000456 + n*9000000 if peer else 2997000123 + n*4000000
+    msg.header.stamp.sec, msg.header.stamp.nanosec = divmod(ns, 10**9)
+    fields = ("orientation", "angular_velocity", "linear_acceleration")
+    vectors = ((-0.4, 0.4, 0.8, 0.2), (-n/2048, n/256, -0.125), (-0.125, n/64, 9.875)) if peer else (
+        (0.2, 0.4, -0.4, 0.8), (n/1024, -n/512, 0.03125), (0.375, -n/128, 9.75))
+    for i, field in enumerate(fields):
+        phase = (n+i+2*int(peer)) % 5
+        cov = getattr(msg, field+"_covariance")
+        if phase == 1:
+            cov[0] = -1.0
+            continue
+        for axis, value in zip("xyzw", vectors[i]):
+            setattr(getattr(msg, field), axis, value)
+        if phase:
+            for j, value in enumerate((4, 1, -1, 1, 5, 2, -1, 2, 9)):
+                cov[j] = value*(i+1)/(2048 if peer else 4096)
+    return msg
+
+
+rclpy.init(args=[])
+node = rclpy.create_node("imu_oracle")
+writer = node.create_publisher(Imu, "/rove_lab/imu/in", 10)
+count = 0
+
+
+def receive(msg):
+    global count
+    count += 1
+    if count > 1000 or msg != sample(count, False):
+        raise ValueError("outbound IMU mismatch at " + str(count))
+    writer.publish(sample(count, True))
+
+
+reader = node.create_subscription(Imu, "/rove_lab/imu/out", receive, 10)
+with subprocess.Popen([sys.argv[1]]) as process:
+    try:
+        deadline = time.monotonic()+85
+        while process.poll() is None and time.monotonic() < deadline:
+            rclpy.spin_once(node, timeout_sec=0.1)
+        if process.poll() != 0 or count != 1000:
+            raise RuntimeError(("IMU exchange incomplete", count, process.poll()))
+    finally:
+        if process.poll() is None:
+            process.kill()
+node.destroy_node()
+rclpy.shutdown()
+print("Jazzy Imu independent peer validated", count, "per direction")

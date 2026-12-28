@@ -40,3 +40,9 @@ The [corrected Windows and Linux run](https://github.com/Zeruik/rove-runtime/act
 [Alpha.2](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.2) is public. The [final run](https://github.com/Zeruik/rove-runtime/actions/runs/52197081418) passed. Both platforms launched the portable archives, detected corruption and kept the 180-sample recording. The Windows production smoke test used a private desktop. The Linux GIO integration test used the real old and new packages and an isolated receiver. No real login, end-user desktop registration or system reboot occurred.
 
 The first extra WSL shared-drive run missed a journal lookup during an uninstall interruption probe. The unmodified targeted retry passed, as did the full unprivileged tmpfs suite. Do not infer filesystem atomicity from the retry. Preserve the failure and use an explicit positive commit boundary when testing interruption. Further work includes fault injection around journal publication and testing other filesystems, distribution packages and IMU interoperability. The current bridge handles Temperature and positive Trigger only.
+
+## After alpha.2 · 卸载恢复与 IMU 互通实验
+
+Separate journal test binaries stop before and after the removal state move. Windows MinGW, unprivileged WSL DrvFS and Linux tmpfs each passed 114 fixture assertions covering cancellation, missing staging file, process death after commit, concurrent status lock refusal, snapshot checks and retry with retained data. The Windows probe initially expected LF only, corrected for CRLF. The tmpfs staging command initially targeted a file for two inputs, corrected to a directory. The original DrvFS lookup anomaly remains unexplained. No power loss or continuous reader stress was tested.
+
+Jazzy IMU simulation is pending isolated CI. Neither the test hooks nor the ROS peer are shipped in alpha.2. No changes to the preview default or ordinary ROS subscriptions.
