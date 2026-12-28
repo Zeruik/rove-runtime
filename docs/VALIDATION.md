@@ -61,3 +61,9 @@ Both native builds from a fresh Git index export matched the binaries from the o
 ## Post-release checks / 发布后复验
 
 The [cross-platform workflow](https://github.com/Zeruik/rove-runtime/actions/runs/52115710156) passed on independent GitHub-hosted Windows Server 2025 x64 and Ubuntu 24.04 x86_64. The [isolated ROS 2 result](ROS2.md) covers the exact client, distribution, service subset and negative channel listed there. The original tag remains unchanged.
+
+## Second alpha · Candidate history
+
+The [first hosted MSVC build](https://github.com/Zeruik/rove-runtime/actions/runs/52194873027/job/161402879665) exposed a Windows SDK macro collision with a font identifier and a missing explicit tolerance capture in a covariance validator. Both compiled with MinGW. Rename the identifier and specify the lambda capture. Keep the failed build for comparison. The native IMU tests are local simulations only. No live IMU bridge is claimed.
+
+The initial MinGW candidate passed a production setup launch in an isolated desktop, redirected UI interaction including version rollback, and native archive lifecycle checks against the actual published alpha.1 ZIP. Its manager verified retained user edits and resumed interrupted upgrade and uninstall. No global shell defaults were changed. Repeat acceptance for a changed archive.

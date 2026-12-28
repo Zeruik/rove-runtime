@@ -31,7 +31,7 @@ inline Str value(HWND control) {
 struct App {
     Context ctx;
     HWND win=nullptr;
-    HFONT normal=nullptr,strong=nullptr,small=nullptr,heading=nullptr;
+    HFONT normal=nullptr,strong=nullptr,detail_font=nullptr,heading=nullptr;
     HICON logo=nullptr;
     int dpi=96;
     bool zh=PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_CHINESE;
@@ -47,8 +47,8 @@ struct App {
         free_fonts();
     }
     void free_fonts() {
-        for (auto f : {normal,strong,small,heading}) if (f) DeleteObject(f);
-        normal=strong=small=heading=nullptr;
+        for (auto f : {normal,strong,detail_font,heading}) if (f) DeleteObject(f);
+        normal=strong=detail_font=heading=nullptr;
     }
     const wchar_t* tr(const wchar_t* en,const wchar_t* cn) const { return zh ? cn : en; }
     int px(int amount) const { return MulDiv(amount,dpi,96); }
@@ -62,10 +62,10 @@ struct App {
         free_fonts();
         normal=font(15,FW_NORMAL);
         strong=font(15,FW_SEMIBOLD);
-        small=font(13,FW_NORMAL);
+        detail_font=font(13,FW_NORMAL);
         heading=font(27,FW_SEMIBOLD);
         for (int id=path_id;id<=hint_id;++id) {
-            const auto face=(id==info_id || id==hint_id) ? small :
+            const auto face=(id==info_id || id==hint_id) ? detail_font :
                             (id==state_id || id==apply_id) ? strong : normal;
             SendMessageW(item(id),WM_SETFONT,reinterpret_cast<WPARAM>(face),TRUE);
         }
@@ -210,13 +210,13 @@ struct App {
         fill(dc,{0,px(81),client.right,px(83)},green);
         if (logo) DrawIconEx(dc,px(25),px(14),logo,px(53),px(53),0,nullptr,DI_NORMAL);
         label(dc,89,10,385,36,L"Rove Runtime",heading,white);
-        label(dc,90,46,405,21,Str(tr(L"Setup & maintenance    ",L"安装与维护    "))+version,small,green);
+        label(dc,90,46,405,21,Str(tr(L"Setup & maintenance    ",L"安装与维护    "))+version,detail_font,green);
         label(dc,30,95,610,23,tr(L"Action",L"操作"),strong,ink);
         label(dc,30,171,610,22,tr(L"Installation folder",L"安装目录"),strong,ink);
         label(dc,30,275,610,22,tr(L"Optional shortcuts for this Windows account",L"可选快捷方式 · 仅当前账户"),strong,ink);
         fill(dc,{px(30),px(378),px(644),px(470)},card);
         fill(dc,{px(30),px(378),px(34),px(470)},aqua);
-        label(dc,30,495,297,41,contact,small,dim);
+        label(dc,30,495,297,41,contact,detail_font,dim);
     }
     void draw_button(const DRAWITEMSTRUCT& b) const {
         if (b.CtlID==action_id) {

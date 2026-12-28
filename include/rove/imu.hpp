@@ -29,7 +29,7 @@ inline CovarianceState covariance_state(const Covariance3& v) noexcept {
     if (v[0]<0 || v[4]<0 || v[8]<0 || v[1]!=v[3] || v[2]!=v[6] || v[5]!=v[7])
         return State::invalid;
     constexpr double tol=64*std::numeric_limits<double>::epsilon();
-    auto correlation=[](double x,double y,double xy) noexcept {
+    auto correlation=[tol](double x,double y,double xy) noexcept {
         if (xy==0) return 0.0;
         const double scale=std::sqrt(x)*std::sqrt(y);
         if (scale==0 || std::abs(xy)>scale*(1+tol)) return 2.0;
