@@ -91,7 +91,7 @@ def main():
         run([ppc,"check"],timeout=30)
         for name,source in (("room","examples/room.cpp"),("rove-tests","tests/runtime.cpp"),
                             ("visibility","tests/visibility.cpp"),("preview_review","tests/preview_review.cpp"),
-                            ("resume","tests/resume.cpp"),("imu","tests/imu.cpp")):
+                            ("display","tests/display.cpp"),("resume","tests/resume.cpp"),("imu","tests/imu.cpp")):
             target = out / (name+EXT)
             run([cxx,*flags,source,"-o",target])
             run([target],timeout=30)

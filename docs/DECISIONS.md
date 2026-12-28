@@ -91,3 +91,5 @@ Restore only known routes after confirming an empty replacement Master at a quie
 Recover once only before the first write. Stop on uncertain acknowledgement. Keep notification demand separate from authorization and authoritative acquisition. PPC-3 remains experimental and the PPC-2 stop stands.
 
 PPC-3 counts all decisions including outages during cooldown. Preserve both trials. No default prediction, no ABI or ROS changes. Area saved dashboard bytes but lost availability. New hypotheses require fresh preregistration.
+
+Separate latest-value freshness from prior sequence metadata. Owner-only time advancement, ticket revocation and one matching offer per source. PPC-4 met the measured accuracy gates but failed 12 per-cell byte budgets on each system. Keep hints off by default. Preserve PPC-2 and PPC-3 results.

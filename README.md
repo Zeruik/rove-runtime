@@ -9,6 +9,8 @@
 
 **0.1.0-alpha.4** · C++17 · Windows x64 and Ubuntu x86_64 under WSL 2
 
+[Bounded display SDK and PPC-4](docs/PPC4-RESULTS.md) · C++17 source preview. Selective prediction failed the local byte budget and stays off.
+
 [PPC-3 experiment](docs/PPC3-RESULTS.md) · Source only. No alternative met all accuracy, availability and traffic gates. Prediction remains off by default.
 
 Watch a slow reader fall behind, find the missing samples and replay the original stream. Rove Runtime gives a virtual sensor, a bounded message queue and a monitor an independent native runtime. It runs offline without a daemon, network listener, ROS installation or device connection.

@@ -96,3 +96,5 @@ Alpha.4 candidate limits discard to explicitly registered displays. Ordinary sub
 Noetic worker fault CI 52226654602 completed. Ten confirmed in session one. Session two had five confirmed, one ambiguous and four outbound samples withheld. PPC-3 preregistered before execution.
 
 PPC-3 closed at research. Independent scoring caught a cooldown defect. Full corrected 180-cell matrix verified on Windows and WSL. Nine file pairs replayed on both. No package or release. [Evidence](PPC3-RESULTS.md).
+
+[P3.5 and PPC-4](PPC4-RESULTS.md) verified locally on Windows and Ubuntu WSL. Fixed the freshness boundary found in independent review. 288 rows independently reconstructed. 12 local byte failures per platform. No rollout or new package. Network and production authentication are outside this study.
