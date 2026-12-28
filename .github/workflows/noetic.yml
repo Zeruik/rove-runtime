@@ -1,0 +1,40 @@
+name: Isolated Noetic synthetic exchange
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  noetic:
+    if: github.repository == 'Zeruik/rove-runtime' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Fetch only the public revision and prepare an isolated fixture
+        run: |
+          set -euo pipefail
+          git init -q .
+          git config --local core.autocrlf false
+          git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I -B tools/verify.py
+          mkdir -p build/noetic/{adapters,tools,tests}
+          cp adapters/noetic_lab.py build/noetic/adapters/
+          cp tools/{link,ros_fields}.py build/noetic/tools/
+          cp tests/noetic_peer.py build/noetic/tests/
+          g++ -std=c++17 -O1 -ffp-contract=off -static -Iinclude src/main.cpp -o build/noetic/rove-runtime
+          python3 -I -B tests/noetic_contract.py build/noetic/rove-runtime
+      - name: Run only on loopback with no devices or credentials from the host
+        run: |
+          set -euo pipefail
+          image=docker.io/library/ros@sha256:4f01fa743be43da0e14ddf2ac29b5118d9c0eb4057c9761c13303b8a52fa9c4f
+          docker pull --platform linux/amd64 "$image"
+          timeout 145 docker run --rm --pull never --user 65534:65534 --network none --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --pids-limit 100 --memory 640m --cpus 1 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=48m,mode=1777 --workdir /tmp \
+            --mount "type=bind,source=$PWD/build/noetic,target=/lab,readonly" \
+            -e HOME=/tmp -e ROS_HOME=/tmp/ros -e ROS_LOG_DIR=/tmp/log \
+            -e ROS_IP=127.0.0.1 -e ROS_MASTER_URI=http://127.0.0.1:11311 \
+            -e ROS_ROOT=/opt/ros/noetic/share/ros -e ROS_PACKAGE_PATH=/opt/ros/noetic/share \
+            -e PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages -e LD_LIBRARY_PATH=/opt/ros/noetic/lib \
+            -e ROS_VERSION=1 -e ROS_PYTHON_VERSION=3 -e PYTHONDONTWRITEBYTECODE=1 \
+            --entrypoint /usr/bin/timeout "$image" 115 /usr/bin/python3 -s -B -u /lab/adapters/noetic_lab.py
