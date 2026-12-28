@@ -97,3 +97,7 @@ python3 -I -B tests/observe.py build/linux-native/rove-manage build/journal
 ```
 
 The missing-stage case removes a disposable staged file before the move guard. It tests a real absent path, without emulating disk exhaustion or a failed flush. The observer inspects a path while the owner lock is held. Regular clients should use status and retry a busy result after the writer finishes.
+
+### Alpha.3 reporting regression
+
+[Initial run 52203734341](https://github.com/Zeruik/rove-runtime/actions/runs/52203734341) rejected the unchanged alpha.2 trial archive because the validator assumed that every historical measurement matched the current executable. Validate each row against a single supported archive version and keep new imports pinned to the current release. The site labels its historical table. No trial values were replaced. 首轮报告校验失败已保留，旧数据仍归属 alpha.2。

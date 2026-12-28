@@ -15,14 +15,14 @@ KEYS = set("mode count warmup delivered dropped rejected p50_ns p95_ns p99_ns wa
            "cpu_one_core_pct peak_bytes per_second version trial platform".split())
 
 
-def validate(rows):
+def validate(rows, version=VERSION):
     seen = set()
     for r in rows:
         mode = r["mode"]
         pipe = mode.startswith("pipe_")
         identity = (r["platform"], mode, r["trial"])
         expected = KEYS | ({"parent_peak_bytes","child_peak_bytes"} if pipe else set())
-        if set(r) != expected or identity in seen or r["version"] != VERSION:
+        if set(r) != expected or identity in seen or r["version"] != version:
             raise ValueError("unexpected fields, duplicate or wrong version")
         seen.add(identity)
         if not all(type(r[k]) in (int,float) and math.isfinite(r[k]) and r[k] >= 0
@@ -64,7 +64,11 @@ def main():
     archive = ROOT/"evidence"/"trials.jsonl"
     paths = args.import_trials or [archive]
     rows = [json.loads(line) for path in paths for line in path.read_text(encoding="utf-8-sig").splitlines()]
-    validate(rows)
+    # Historical tables keep their measured version. New imports must match the build.
+    version = VERSION if args.import_trials or not rows else rows[0]["version"]
+    if version not in (VERSION, "0.1.0-alpha.2"):
+        raise ValueError("unsupported trial version")
+    validate(rows, version)
     summary = summarize(rows)
     table = ["|Platform|Path|p50 µs|p95 µs|p99 µs|p99 span µs|msg/s|CPU %|MiB|Delivered|",
              "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
