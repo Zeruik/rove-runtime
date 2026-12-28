@@ -42,3 +42,12 @@ The strict temperature profile accepts lab_probe, positive uint32 seq and canoni
 Runtime package metadata showed BSD for rosmaster and rospy 1.17.4, std_msgs 0.5.14, sensor_msgs 1.13.2 and std_srvs 1.11.4. The CI log records SHA-256 for the four definitions and ROS type identifiers. The image includes other separately licensed software. No runtime or generated code is redistributed. A pinned image does not restore security maintenance.
 
 在已核对的公开仓库 main 上仅手动运行 Noetic 工作流。不要在办公本安装或启动旧版 ROS。离线检查可用 python3 -I -B tests/noetic_contract.py 加已验证的本地 rove-runtime 路径，覆盖整数边界、乱序、重复、时间回退及工作进程退出后不提交序号。该检查不启动 ROS。保留独立模块边界，任何未来真实部署需重新评估支持周期、权限、身份、时钟和数据保留策略。
+
+## Worker interruption / 带载中断
+
+[Run 52226654602](https://github.com/Zeruik/rove-runtime/actions/runs/52226654602) on 5dbdc51 used the pinned simulation with --interrupt. [Selected log lines](../evidence/noetic-52226654602.jsonl) distinguish native worker delivery from the bridge's confirmation cursor.
+
+1. While the peer was connected, the first native worker was terminated after four ACKs, before the fifth reverse sample was written. The bridge detected exit via poll, replaced the worker once from the last confirmed sequence and timestamp, checked health and submitted sample 5 once. All ten were confirmed. A second pre-write exit exhausts the budget and leaves the sample unsent in the offline regression.
+2. After Master replacement and stale rejection, a test channel deliberately withheld the sixth valid reverse ACK after verifying it. The actual worker counted six deliveries, the bridge confirmed five. Session 2, ROS seq 7, local seq 6 at 206.25 s remains unconfirmed. Neither that request nor a service call is automatically retried. The peer observed two unavailable services. Outbound 17–20 were never sent. This is an injected ACK boundary failure, not measured TCP packet loss.
+
+Only an untouched sample may cross to a fresh worker. No replay of previously submitted samples, journal persistence or exactly-once guarantee. 仅在确认尚未写入时允许更换一次工作进程。已提交而未确认的请求须停机核对。切勿把未发送、结果未知和处理成功混为一谈。

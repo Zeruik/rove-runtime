@@ -87,3 +87,5 @@ Require two explicit steps for dropping display history. Mark a subscription at 
 Keep the Noetic simulation in a dedicated manual job. Preserve the publisher sequence and peer session separately from the private worker cursor. Refuse stale timestamps across the planned restart. Empty represents only a successful health query and must fail when unavailable.
 
 Restore only known routes after confirming an empty replacement Master at a quiescent boundary. Keep the original publisher and acknowledged time watermark. Stop on ambiguous registration or endpoint mismatch. Do not assume atomic rollback.
+
+Recover once only before the first write. Stop on uncertain acknowledgement. Keep notification demand separate from authorization and authoritative acquisition. PPC-3 remains experimental and the PPC-2 stop stands.

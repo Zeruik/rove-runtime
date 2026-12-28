@@ -92,3 +92,5 @@ Alpha.4 candidate limits discard to explicitly registered displays. Ordinary sub
 [Noetic lab](NOETIC.md) ran after the frozen alpha.4 release. Run 52225033058 passed two sessions. The first Empty failure check accepted any service exception. Follow-up hardens the refusal check, log directory setup and timeout. No ROS 2 rerun or release.
 
 [Noetic Master run 52226091663](NOETIC.md) passed on 918cd2d. A surviving bridge restored four lost registrations between sessions. The second peer verified ten valid samples each way, both health services and stale rejection. Offline conflicts are separately tested. No change to ROS 2, PPC defaults or release assets.
+
+Noetic worker fault CI 52226654602 completed. Ten confirmed in session one. Session two had five confirmed, one ambiguous and four outbound samples withheld. PPC-3 preregistered before execution.
