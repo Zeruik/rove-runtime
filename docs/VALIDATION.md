@@ -101,3 +101,9 @@ The missing-stage case removes a disposable staged file before the move guard. I
 ### Alpha.3 reporting regression
 
 [Initial run 52203734341](https://github.com/Zeruik/rove-runtime/actions/runs/52203734341) rejected the unchanged alpha.2 trial archive because the validator assumed that every historical measurement matched the current executable. Validate each row against a single supported archive version and keep new imports pinned to the current release. The site labels its historical table. No trial values were replaced. 首轮报告校验失败已保留，旧数据仍归属 alpha.2。
+
+## SDK lesson · JSON to Jazzy
+
+[First attempt](https://github.com/Zeruik/rove-runtime/actions/runs/52206846845) passed Windows and the native Linux lesson, then aborted in the Jazzy Temperature conversion with PyFloat_Check. The CLI emits whole-valued JSON numbers such as zero variance without a decimal point. Python decoded those as integers. Convert both temperature and variance to float at the ROS boundary after the fixture hash and field checks. Preserve the original RVR1 bytes. The separate local safety probe refused FIFO, symbolic link and hard link targets without changing the original fixture.
+
+首次 ROS 序列化因零方差被 JSON 解码为整数而失败。仅在 ROS 消息赋值时转换为浮点，固定夹具和原始记录保持不变。

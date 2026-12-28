@@ -82,8 +82,10 @@ def main():
                 if sample["sequence"] != seq:
                     raise RuntimeError("SDK sequence")
                 other.header.stamp.sec, other.header.stamp.nanosec = divmod(sample["stamp_ns"], 10**9)
-                other.temperature = sample["celsius"]
-                other.variance = sample["variance"]
+                # JSON may encode whole-valued doubles as integers. ROS Python
+                # checks PyFloat even for zero variance at serialization.
+                other.temperature = float(sample["celsius"])
+                other.variance = float(sample["variance"])
             else:
                 other.header.stamp.sec = seq
                 other.header.stamp.nanosec = 250_000_000
