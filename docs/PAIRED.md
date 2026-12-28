@@ -14,3 +14,18 @@ Medians of six trials per path, alternating order. Each trial warmed up with 20,
 **Important limitation.** The median measured intervals were approximately 49.7 ms for the Rove path and 1,073.7 ms for the Jazzy path. The faster loop is especially sensitive to virtual scheduling and timer granularity. This initial experiment motivated a second, longer series. Keep the series separate. The exact pinned client version was ros-jazzy-rclcpp 28.1.24-1noble.20261212.152154 in the [Jazzy environment](ROS2.md).
 
 本次比较限定为同一台虚拟机、同一个 CPU 逻辑核、同一生成类型的进程内闭环投递。两端都使用常量引用发布，在同一个接收函数入口计时，校验每条内容和顺序。Rove 的显式轮转读取路径在这组条件下延迟较低，吞吐较高。ROS 2 的执行器还承担更广的调度职责，结果不能外推到跨进程、网络、高并发、整套生态或可靠交付。两端 CPU 均约占满一个核心。该版本没有把 ROS 依赖引入 Rove 产品。
+
+## Longer trials / 延长复测
+
+Two independent VMs each ran six counterbalanced pairs of 2,500,000 timed deliveries per process after 20,000 warm-up messages. Both sides passed all 15 million timed deliveries per host with zero missing or duplicate samples. Both binaries use a 20 MB latency vector. The first VM ran the Linux job successfully even though the companion MSVC build failed. The second VM ran after the portability fix.
+
+|VM CPU|Path and trials|p50 ns|p95 ns|p99 ns|msg/s|CPU %|Peak MiB|Wall s|
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|[AMD EPYC 7763](https://github.com/Zeruik/rove-runtime/actions/runs/52194873027/job/161402879397)|[rove](../evidence/paired-161402879397.jsonl)|60|61|61|10,061,046|100.00|35.44|0.248|
+|[AMD EPYC 7763](https://github.com/Zeruik/rove-runtime/actions/runs/52194873027/job/161402879397)|[jazzy](../evidence/paired-161402879397.jsonl)|2034|2094|2169|458,288|99.97|45.40|5.455|
+|[Intel Xeon 6973P-C](https://github.com/Zeruik/rove-runtime/actions/runs/52195279192/job/161404201344)|[rove](../evidence/paired-161404201344.jsonl)|55|56|76.5|11,157,984|100.00|35.57|0.224|
+|[Intel Xeon 6973P-C](https://github.com/Zeruik/rove-runtime/actions/runs/52195279192/job/161404201344)|[jazzy](../evidence/paired-161404201344.jsonl)|1806.5|2021|2317|508,516|99.98|45.44|4.916|
+
+Compare rows within a VM only. These are medians of per-trial results. Shared-host noise, short measurement windows and different scheduler responsibilities limit the conclusions. One outstanding local message does not exercise a transport, reliability policy under loss or a congested queue.
+
+两个环境分别采用相同消息、同进程、相同队列深度与单核约束，组内对照。显式读取在这两组实验中更快，结果不外推到分布式、可靠传输或完整生态。

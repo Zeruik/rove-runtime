@@ -4,10 +4,10 @@ The portable alpha runs without a GPU, service, device, login item, system-wide 
 
 |Target|Evidence|Open gates|
 |---|---|---|
-|Windows 11 x64 26300 · MinGW-w64 16.2|CLI, SDK, private pipes, files, portable launch/removal as a non-elevated user, Chinese and spaces, Edge desktop viewer|Long paths, multiple DPI factors, actual machine restart, optional shell integration|
+|Windows 11 x64 26300 · MinGW-w64 16.2|CLI, SDK, private pipes, files, portable launch/removal as a non-elevated user, Chinese and spaces, Edge viewer, manager paths over 260 characters, isolated native setup controls and redirected links|The GUI caps selected paths at 240 characters. Multiple physical DPI settings, real login and machine restart remain untested|
 |Windows Server 2025 x64 · MSVC|[Hosted native job](https://github.com/Zeruik/rove-runtime/actions/runs/52115710156/job/161148742019), CMake, CLI, file and IPC checks|Distinct from a consumer Windows 10 or 11 desktop|
 |Windows 10 x64 / Windows ARM64|Untested|Native toolchain, processor features, shell, DPI, file and IPC behavior|
-|Ubuntu 24.04 x86_64 · WSL 2|GCC 13.3, CMake, SDK, CLI, archive launch, unprivileged offline namespace, integrity and data retention|Shared mount semantics differ from a native filesystem. No graphical desktop validation inferred|
+|Ubuntu 24.04 x86_64 · WSL 2|GCC 13.3, CMake, SDK, CLI, archive launch, unprivileged offline namespace, integrity and data retention|Shared mounts differ from a native filesystem. GIO tested with an isolated receiver. No graphical desktop validation inferred|
 |Ubuntu 24.04 x86_64 · hosted VM|[Native build and tests](https://github.com/Zeruik/rove-runtime/actions/runs/52115710156/job/161148742272)|Headless verification only|
 |Debian / Fedora / openEuler / UOS / Kylin|Untested|Measure libc, C++ ABI, default file modes, desktop tooling, package system, headless and graphical entry points separately|
 |Linux ARM64, macOS, mobile|Untested|No support claim. Desktop browser frame widths do not certify mobile devices|

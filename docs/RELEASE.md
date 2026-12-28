@@ -16,3 +16,7 @@ Only checked items with reproducible evidence can ship. 每次候选版本重新
 Pre-publication checks apply to the candidate. The final remote gate is verified after publication against the hosted tag, repository ID and asset hashes. No local checklist can pre-certify an upload. Both launchers are unsigned. Do not describe SHA-256 integrity checks as code signing. See [validation](VALIDATION.md).
 
 Remote evidence · [v0.1.0-alpha.1](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.1), repository ID 1513782751, hosted release ID 499579082. The tag matched the tested commit 8aa4f8688347f49dcf10f5167b99da9c68aac054. The unauthenticated downloads of the Linux and Windows packages, source archive and SHA256SUMS.txt matched all local bytes.
+
+## 0.1.0-alpha.2 · Candidate gates
+
+The [hosted run](https://github.com/Zeruik/rove-runtime/actions/runs/52195279192) corrected two MSVC build defects. Preserve the [first failure](VALIDATION.md), verify both complete archives with the actual previous package, run the optional setup UI only on isolated targets and compare all hosted hashes after upload. Unsigned alpha only. No changes to the original tag. The first-release checklist above is historical.

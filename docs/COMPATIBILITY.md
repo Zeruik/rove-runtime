@@ -65,9 +65,9 @@ The [first isolated run](ROS2.md) covered both temperature directions, positive 
 |ROS 2 Jazzy Temperature|—|—|Fields ↔|External sequence, isolated incompatible QoS check|Jazzy simulation ↔ via adapter after alpha.1|—|
 |Noetic Trigger|—|—|Empty request and positive reply|Local status only|—|—|
 |Jazzy Trigger|—|—|Empty request and positive reply|Positive status|100 calls via post-release adapter|—|
-|Jazzy [Imu](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Imu.msg)|—|—|Planned|Validate angular velocity, acceleration, quaternion, frame and covariance sentinels before use|—|—|
+|Jazzy [Imu](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/Imu.msg)|—|—|Native synthetic type only|Local validation of SI units, quaternion, frame and covariance sentinels|—|—|
 |ROS 1 nodelet|—|—|—|—|—|—|
 |ROS 2 pluginlib, rclcpp components|—|—|—|—|—|—|
 |Nav2, RViz|—|—|—|—|—|—|
 
-A future IMU sample must stay synthetic. Verify rad/s, m/s², orientation conventions, 3×3 covariance ordering, zero for unknown covariance and −1 in the first element for unavailable fields against the pinned interface definition. No pose controller or real sensor is included.
+The [native IMU test](../tests/imu.cpp) uses synthetic input only. No Jazzy IMU endpoint has been verified. Verify rad/s, m/s², orientation conventions, 3×3 covariance ordering, zero for unknown covariance and −1 in the first element for unavailable fields against the pinned interface definition. No pose controller or real sensor is included.

@@ -41,7 +41,7 @@ The graph should end with `produced=6  delivered=3  dropped=3  rejected=0  high_
 
 ## Synthetic display experiment
 
-Run `bin/rove-preview --model trend --scene step --count 180 --trace`. The default hold mode uses the last delivered observation. Trend and seasonal estimates are opt-in. Observation, estimate and correction are separate fields. The oracle is for retrospective scoring only. No estimate enters RVR or a ROS topic. [Visibility counterexample](docs/RFC-001.md) · [Queue measurements](docs/QUEUES.md)
+Run `bin/rove-preview --model trend --scene step --count 180 --trace`. The default hold mode uses the last delivered observation. Trend and seasonal estimates are opt-in. Observation, estimate and correction are separate fields. The oracle is for retrospective scoring only. No estimate enters RVR or a ROS topic. [Measured costs and failures](docs/PREVIEW.md) · [Visibility counterexample](docs/RFC-001.md) · [Queue measurements](docs/QUEUES.md)
 
 ## Per-user installation and rollback
 

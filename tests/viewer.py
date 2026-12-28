@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--browser", type=Path, required=True)
+    parser.add_argument("--width", type=int, choices=(320,390,768,1440))
     args = parser.parse_args()
     browser = args.browser.resolve(strict=True)
     (ROOT/"build").mkdir(exist_ok=True)
@@ -25,7 +26,7 @@ def main():
         text = text.replace("</head>",'<script src="../../tests/viewer.js" defer></script></head>')
         page = local/"test.html"
         page.write_text(text,encoding="utf-8")
-        widths = (1440,768,390,320)
+        widths = (args.width,) if args.width else (1440,768,390,320)
         harness = local/"harness.html"
         shell = """<!doctype html><style>*{margin:0;border:0}iframe{position:absolute;left:0;top:0;height:950px}</style><body>
         <script>window.addEventListener("message",event=>{
@@ -41,10 +42,10 @@ def main():
                    "--no-default-browser-check","--disable-component-update",
                    "--disable-default-apps","--host-resolver-rules=MAP * ~NOTFOUND",
                    "--user-data-dir="+str(local/"profile"),"--window-size=1440,1000",
-                   "--force-device-scale-factor=1","--virtual-time-budget=7000",
+                   "--force-device-scale-factor=1","--virtual-time-budget=20000",
                    "--disable-background-timer-throttling","--hide-scrollbars",
                    "--dump-dom",harness.as_uri()]
-        p = subprocess.run(command,timeout=120,check=True,capture_output=True,
+        p = subprocess.run(command,timeout=180,check=True,capture_output=True,
                            creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         for width in widths:
             pattern = rb'id="v'+str(width).encode()+rb'"[^>]*data-result="([^"]+)"'

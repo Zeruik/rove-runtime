@@ -41,7 +41,7 @@
 
 ## 预测只用于合成仪表盘
 
-运行 `bin/rove-preview --model trend --scene step --count 180 --trace`。默认 hold 保留上次实测。trend 和 seasonal 明确启用预测，分别使用趋势和历史周期。每帧分列观测、预测和校正，oracle_c 仅供事后评分。任何预测都不会写入 ROS 话题或 RVR 文件。[时间可见性反例](docs/RFC-001.md) · [队列实测](docs/QUEUES.md)
+运行 `bin/rove-preview --model trend --scene step --count 180 --trace`。默认 hold 保留上次实测。trend 和 seasonal 明确启用预测，分别使用趋势和历史周期。每帧分列观测、预测和校正，oracle_c 仅供事后评分。任何预测都不会写入 ROS 话题或 RVR 文件。[预测实测与失败场景](docs/PREVIEW.md) · [时间可见性反例](docs/RFC-001.md) · [队列实测](docs/QUEUES.md)
 
 ## 按用户安装与回滚
 

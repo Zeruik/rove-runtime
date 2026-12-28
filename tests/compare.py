@@ -35,7 +35,7 @@ def validate(rows, count=2500000):
 def main():
     if len(sys.argv) == 2 and sys.argv[1] == "--verify":
         root = Path(__file__).resolve().parents[1]/"evidence"
-        for filename,n in (("paired-short.jsonl",500000),):
+        for filename,n in (("paired-short.jsonl",500000),("paired-161402879397.jsonl",2500000),("paired-161404201344.jsonl",2500000)):
             rows = [json.loads(s) for s in (root/filename).read_text().splitlines()]
             validate(rows,n)
             print("verified",filename,len(rows),sum(r["verified"] for r in rows))

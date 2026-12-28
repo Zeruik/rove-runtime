@@ -62,3 +62,9 @@ int main() {
 ## Independent consumers / 独立消费者
 
 The recording contract is the compatibility boundary. Future readers should depend only on documented, versioned events. No shared repository, hidden local path, account, device or callback is needed. The [roadmap](MASTER-PLAN.md) separates proposed formats from verified ones.
+
+## Typed queues and advisory displays / 消息与预测
+
+The original Runtime still shares const Temperature samples. TypedRuntime accepts one payload type and validated traits per graph. InlineRuntime copies small value snapshots into individual reader slots. Use next_batch with a fixed array of deliveries, inspect only the returned prefix and release older objects when no longer needed. This is a bounded loop over the round-robin scheduler. [Measured tradeoffs](QUEUES.md) include cases where batching is slower.
+
+Use the [separate preview program](../src/preview.cpp) for the [controlled study](PREVIEW.md). The [timeline](../include/rove/visibility.hpp) takes actual delivery events in monotonic receiver order. Only issue an estimate from data already received. Rendering requires explicit opt-in and never replaces the latest observation. See [the visibility example](../tests/visibility.cpp). No preview-specific wire, file or ROS conversion is registered.
