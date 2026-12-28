@@ -445,7 +445,10 @@ public:
                 created=(owner==marker(true));
                 require(owner==marker(created),"invalid_owner");
             }
-            if (admin.kind("current")!=Kind::absent) {
+            // An existing owner never proves that a missing journal is empty.
+            // Even a first-install crash must not authorize a second writer.
+            if (!fresh) {
+                require(admin.kind("current")!=Kind::absent,"journal_missing");
                 initial=admin.read("current",max_state);
                 result.state=State::parse(initial);
             }

@@ -2,6 +2,7 @@
 """Run with -I -B, a normal manager and the standalone journal test binary."""
 from pathlib import Path
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -79,7 +80,44 @@ def exercise(work, mode):
         m.check(scratch.read_bytes() == pending, "unidentified stage preserved")
 
 
+def unavailable(work):
+    t = m.Exercise(normal, work, old, new)
+    t.call("install", t.old)
+    t.call("update", t.new)
+    state = t.root / ".rove" / "current"
+    saved = state.read_bytes()
+    for injected in ([None] if m.WIN else [None, "ROVE_TEST_NODATA", "ROVE_TEST_READ_NODATA"]):
+        if not injected:
+            state.unlink()
+        baseline = m.snapshot(t.root)
+        for op in ("status", "verify", "install", "update", "rollback", "uninstall"):
+            args = [op, "--root", t.root]
+            if op in ("install", "update"):
+                args.extend(["--source", t.new])
+            if injected:
+                proc = subprocess.run([probe, *args], cwd=work, timeout=10,
+                                      stdin=subprocess.DEVNULL, capture_output=True,
+                                      env={**os.environ, injected: "1"})
+                out = json.loads(proc.stdout)
+                m.check(proc.returncode == 1 and not proc.stderr and not out["ok"] and
+                        out["error"] == "storage_no_data", "injected ENODATA " + op)
+            else:
+                t.command(*args, good=False, error="journal_missing")
+            m.check(m.snapshot(t.root) == baseline, "no mutation " + op)
+        if not injected:
+            state.write_bytes(saved)  # fixture restore only
+        t.state(m.NEW, m.OLD)
+        t.call("verify")
+        print(injected or "absent current", "recovered")
+    t.call("rollback")
+    t.state(m.OLD, m.NEW)
+    t.call("uninstall")
+    m.check(t.marker.read_bytes() == b"private-example", "retained")
+
+
 if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(dir=build, prefix="journal-loss-") as folder:
+        unavailable(Path(folder))
     for case in ("cancel", "missing", "after"):
         with tempfile.TemporaryDirectory(dir=build, prefix="journal-") as folder:
             exercise(Path(folder), case)

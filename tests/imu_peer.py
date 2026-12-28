@@ -52,20 +52,40 @@ def receive(msg):
         expected = sample(count, False)
         diff = [k for k in msg.get_fields_and_field_types() if getattr(msg, k) != getattr(expected, k)]
         raise ValueError(("outbound IMU mismatch", count, diff))
-    writer.publish(sample(count, True))
+    if restarting and count == 3:
+        for delta in (2000000, -8000000, -18000000):
+            bad = sample(4, True)
+            stamp = bad.header.stamp
+            ns = stamp.sec*10**9 + stamp.nanosec + delta
+            stamp.sec, stamp.nanosec = divmod(ns, 10**9)
+            writer.publish(bad)
+    capture = count + int(restarting and count >= 3)
+    writer.publish(sample(capture, True))
 
 
 reader = node.create_subscription(Imu, "/rove_lab/imu/out", receive, 10)
-with subprocess.Popen([sys.argv[1]]) as process:
-    try:
-        deadline = time.monotonic()+85
-        while process.poll() is None and time.monotonic() < deadline:
-            rclpy.spin_once(node, timeout_sec=0.1)
-        if process.poll() != 0 or count != 1000:
-            raise RuntimeError(("IMU exchange incomplete", count, process.poll()))
-    finally:
-        if process.poll() is None:
-            process.kill()
+for restarting in (False, True):
+    count = 0
+    limit = 4 if restarting else 1000
+    args = [sys.argv[1]] + (["--restart"] if restarting else [])
+    with subprocess.Popen(args) as process:
+        try:
+            deadline = time.monotonic()+85
+            while process.poll() is None and time.monotonic() < deadline:
+                rclpy.spin_once(node, timeout_sec=0.1)
+            if process.poll() != 0 or count != limit:
+                raise RuntimeError(("IMU exchange incomplete", count, process.poll()))
+        finally:
+            if process.poll() is None:
+                process.kill()
+    deadline = time.monotonic()+8
+    while reader.get_publisher_count() or writer.get_subscription_count():
+        if time.monotonic() >= deadline:
+            raise RuntimeError("previous IMU endpoints still discovered")
+        rclpy.spin_once(node, timeout_sec=0.05)
+    if count != limit:
+        raise RuntimeError("unexpected trailing IMU")
+    print("peer observed endpoint departure", count, flush=True)
 node.destroy_node()
 rclpy.shutdown()
-print("Jazzy Imu independent peer validated", count, "per direction")
+print("Jazzy Imu independent peer validated 1000 per direction and restart")

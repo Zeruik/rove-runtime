@@ -324,6 +324,13 @@ struct App {
         const auto& r=result;
         if (!r.ok) {
             const auto error=r.error.empty() ? Str(L"manager_error") : r.error;
+            if (error==L"journal_missing") {
+                status(tr(L"Installation state missing",L"安装状态文件缺失"),
+                       tr(L"Check folder access and retry Check status. If still missing, keep this folder and install in a new one.",
+                          L"检查目录是否可读，再查看状态。若仍缺失，请保留原目录并安装到新目录。"),
+                       RGB(160,49,29));
+                return;
+            }
             status(Str(tr(L"Unable to finish • ",L"操作未完成 · "))+error,
                    tr(L"Check the extracted package, folder access and checksums. Use Check status "
                        L"before trying again. No shortcut changes were made.",

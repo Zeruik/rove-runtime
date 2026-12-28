@@ -61,3 +61,7 @@ Production readers must acquire the owner lock via status. A raw file read is di
 ## ADR 015 · Jazzy IMU lab / 合成惯性消息
 
 ROS 2 Header carries neither a sequence counter nor a clock domain. Preserve the exact sec/nanosec stamp. Use one pre-agreed synthetic clock and one process lifetime per session, assigning local sequence only after a valid observation. The independent peer uses ordered single-flight exchanges and validates all fields. There is no general sequence recovery across reconnects, no automatic clock conversion and no inference of elapsed transport time from synthetic stamps. The receiver rejects unknown clock, unknown frame, malformed, duplicate, future, expired and backward time cases. Rejections preserve the prior sample for diagnostics, with no new publication or refresh of stale data. Separate typed graphs accept observations only. Prediction remains disabled and absent from both ROS topics.
+
+## ADR 016 · Explicit recovery / 明确恢复
+
+An absent current journal under a validated existing owner is ambiguous, including the first-install and final-uninstall crash windows. Stop instead of synthesizing an empty state. Never auto-retry a mutation. The Linux link wrappers target only the test executable and inject ENODATA at lookup and read independently. A successful fixture restoration establishes recovery for known bytes only. It cannot identify the cause of past DrvFS incidents.

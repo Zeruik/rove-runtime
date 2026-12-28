@@ -178,6 +178,7 @@ struct File {
 #else
             const auto count=::read(fd.h,data.data()+pos,data.size()-pos);
             if (count<0 && errno==EINTR) continue;
+            if (count<0 && errno==ENODATA) throw Error{"storage_no_data"};
             require(count>=0,"read");
 #endif
             if (!count) break;
@@ -277,6 +278,7 @@ public:
 #else
         struct stat info{};
         if (::fstatat(handle(),name.c_str(),&info,AT_SYMLINK_NOFOLLOW)<0) {
+            if (errno==ENODATA) throw Error{"storage_no_data"};
             require(errno==ENOENT,"unreadable");
             return Kind::absent;
         }

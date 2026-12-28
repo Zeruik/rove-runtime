@@ -102,3 +102,9 @@ python3 -I -B tests/manager.py --exe build/rove-manage
 ```
 
 测试仅在项目 `build/manager-*` 临时目录写入，包含非法路径、版本排序、内容损坏、链接、Unicode 与长路径、进程中断、回退和保留用户文件。没有提供实际压缩包时，测试采用明确标识的合成包，不验证新版运行时本身。
+
+### Missing state or unavailable storage · 主分支新增
+
+An existing valid owner with no current journal returns journal_missing. On Linux ENODATA during path lookup (fstatat) or file read returns storage_no_data. The CLI exits unsuccessfully. Stop and check that the original volume and folder are accessible. Run status again explicitly, then verify before using or changing the installation. If status reports removing, retry uninstall only if removal is still intended. For persistent errors preserve the folder and install in a new empty location. Do not substitute an old journal or delete the owner lock. This also applies when a crash strands an owner before the first commit or after journal removal.
+
+若已有有效的所有权文件但安装日志缺失，管理器返回 journal_missing。Linux 查找或读取时遇到 ENODATA 会报告 storage_no_data。先确认原磁盘和目录可读，再手动执行 status 和 verify。若处于 removing 且仍要卸载，才继续卸载。若问题持续，请保留原目录，选择新的空目录安装。禁止手工替换日志或删除锁文件。这些改动未打入已发布的 alpha.2。

@@ -75,3 +75,9 @@ The [first isolated run](ROS2.md) covered both temperature directions, positive 
 At 7e4215b the isolated Jazzy Fast DDS lab exchanged 1,000 synthetic sensor_msgs/msg/Imu messages each way between separate processes, reliable depth 10, one outstanding. The peer and graph compared exact timestamps, frame IDs, quaternion xyzw, rad/s, m/s² and all three row-major covariance matrices. Unknown covariance uses all zeros. Unavailable estimates use a leading −1 and zero values in this profile. Invalid frame, malformed stamp, unknown clock, future, duplicate, rollback, expiry at 9 ms and recovery were local C++ checks. The simulated receiver tick is 1 ms after the expected capture, independent of wall time. No prediction topics, reconnect test, physical sensor, ROS 1 runtime or binary compatibility claim.
 
 隔离 Jazzy 仿真中双向各验证 1000 条标准 IMU 消息。时钟约定由实验提供，接收序号本地生成。9 毫秒过期和时钟回退是本地注入，不能推断网络延迟或设备支持。此实验未打入 alpha.2。
+
+### Restart probe on main / 重连实验范围
+
+The Python peer waits for both C++ endpoints to disappear before launching another C++ process on the same topics. A fresh receiver starts a new local sequence. The peer omits synthetic capture 3, then sends offsets of +2 ms, −8 ms and −18 ms relative to capture 4 before two valid observations. At a simulated arrival of capture 4 plus 1 ms these test future time, the 9 ms expiry boundary and a repeated stamp. Rejections must leave sequence and accepted stamp unchanged. Only the workflow log for the corresponding source revision can confirm success.
+
+进程退出和重新发现由实际 Jazzy 节点完成。采集缺口与偏钟由合成对端生成。此测试不测网络丢包率、跨会话身份认证、断电、硬件或真实时钟同步。

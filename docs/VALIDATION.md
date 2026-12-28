@@ -91,7 +91,7 @@ python -I -B tests/journal.py build/ci/Release/rove-manage.exe build/ci/Release/
 On Linux after the setup-enabled native build, run the following on each test filesystem. The observer runs separately so timing anomalies remain visible. A clean run does not prove atomicity. Retain stdout and failures alongside mount type and OS version.
 
 ```sh
-g++ -std=c++17 -O1 tests/journal.cpp -l:libcrypto.so.3 -o build/journal
+g++ -std=c++17 -O1 -DROVE_WRAP_STAT -Wl,--wrap=fstatat,--wrap=read tests/journal.cpp -l:libcrypto.so.3 -o build/journal
 python3 -I -B tests/journal.py build/linux-native/rove-manage build/journal
 python3 -I -B tests/observe.py build/linux-native/rove-manage build/journal
 ```

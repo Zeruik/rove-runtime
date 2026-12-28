@@ -2,6 +2,10 @@ name: Native and ROS simulation
 on:
   workflow_dispatch:
     inputs:
+      benchmark:
+        description: "Run optional paired Temperature benchmark"
+        type: boolean
+        default: false
       sensor_count:
         description: "Temperature samples per direction"
         type: choice
@@ -59,7 +63,7 @@ jobs:
           python3 -I -B tools/build.py --test --with-setup
           python3 -I -B tests/preview.py --exe build/linux-native/rove-preview
           python3 -I -B tests/manager.py --exe build/linux-native/rove-manage
-          g++ -std=c++17 -O1 tests/journal.cpp -l:libcrypto.so.3 -o build/journal
+          g++ -std=c++17 -O1 -DROVE_WRAP_STAT -Wl,--wrap=fstatat,--wrap=read tests/journal.cpp -l:libcrypto.so.3 -o build/journal
           python3 -I -B tests/journal.py build/linux-native/rove-manage build/journal
           python3 -I -B tests/compare.py --verify
           python3 -I -B tools/queue_bench.py --check evidence/queues.jsonl
@@ -105,14 +109,16 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 1536m --cpus 1 \
             --tmpfs /tmp:rw,exec,nosuid,nodev,size=192m,mode=1777 --shm-size=64m \
             --mount "type=bind,source=$PWD/build/compare,target=/lab,readonly" \
-            -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 \
+            -e RUN_PAIRED="${{ inputs.benchmark }}" -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 \
             -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e ROS_STATIC_PEERS= \
             -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
             --entrypoint /bin/bash "$image" -ec '
               source /opt/ros/jazzy/setup.bash
               dpkg-query -W ros-jazzy-rclcpp ros-jazzy-rmw-fastrtps-cpp ros-jazzy-sensor-msgs g++ cmake
               cmake -S /lab/adapters/compare -B /tmp/build -DCMAKE_BUILD_TYPE=Release
-              cmake --build /tmp/build --parallel 1
+              cmake --build /tmp/build --parallel 1 --target imu_exchange
               timeout 100 python3 -s -B -u /lab/tests/imu_peer.py /tmp/build/imu_exchange
+              if [ "$RUN_PAIRED" != true ]; then exit 0; fi
+              cmake --build /tmp/build --parallel 1 --target compare
               exec timeout 180 python3 -I -B -u /lab/tests/compare.py /tmp/build/compare
             '
