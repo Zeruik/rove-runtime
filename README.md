@@ -3,7 +3,7 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
-[简体中文](README.zh-CN.md) · [SDK](docs/SDK.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/Zeruik/rove-runtime/releases)
+[简体中文](README.zh-CN.md) · [SDK](docs/SDK.md) · [Hands-on SDK lesson](docs/LESSON.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/Zeruik/rove-runtime/releases)
 
 # A local robotics middleware for simulation
 

@@ -1,5 +1,7 @@
 # C++ SDK v0 · 开发指南
 
+[Install, subscribe, record and diagnose / 安装、订阅、录制、回放与诊断](LESSON.md)
+
 The SDK is header-only. Include `<rove/runtime.hpp>` for the local graph and `<rove/wire.hpp>` for frame handling. No daemon, database, ROS package or device. Build the [standalone example](../examples/room.cpp) from the project root. The helper already runs this example with --test.
 
 ```sh

@@ -3,7 +3,7 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
-[English](README.md) · [SDK](docs/SDK.md) · [兼容矩阵](docs/COMPATIBILITY.md) · [实测报告](docs/RESULTS.md) · [下载版本](https://github.com/Zeruik/rove-runtime/releases)
+[English](README.md) · [SDK](docs/SDK.md) · [安装后订阅、录制、回放与诊断](docs/LESSON.md) · [兼容矩阵](docs/COMPATIBILITY.md) · [实测报告](docs/RESULTS.md) · [下载版本](https://github.com/Zeruik/rove-runtime/releases)
 
 # 用本地仿真理解机器人消息传递
 

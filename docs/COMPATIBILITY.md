@@ -81,3 +81,13 @@ At 7e4215b the isolated Jazzy Fast DDS lab exchanged 1,000 synthetic sensor_msgs
 The Python peer waits for both C++ endpoints to disappear before launching another C++ process on the same topics. A fresh receiver starts a new local sequence. The peer omits synthetic capture 3, then sends offsets of +2 ms, −8 ms and −18 ms relative to capture 4 before two valid observations. At a simulated arrival of capture 4 plus 1 ms these test future time, the 9 ms expiry boundary and a repeated stamp. Rejections must leave sequence and accepted stamp unchanged. Only the workflow log for the corresponding source revision can confirm success.
 
 进程退出和重新发现由实际 Jazzy 节点完成。采集缺口与偏钟由合成对端生成。此测试不测网络丢包率、跨会话身份认证、断电、硬件或真实时钟同步。
+
+### Kinet file exchange / 单向文件互通
+
+The [teaching example](LESSON.md) writes a narrow synthetic subset of the [Kinet 0.2.1 CSV interface](https://github.com/Zeruik/Kinet/blob/v0.2.1/docs/FORMAT.md). A separately downloaded public Python application, SHA-256 b28136319ae53d35c952467c255eb66ee58b2a468a9eb77b495ad4706ce2cb81, was checked against the release metadata and checksum list. No Kinet code or runtime is bundled. Offline import, inspection, replay and 20 Hz alignment produced nine IMU events and three frames, source ID 0fc43950120e8336bc9b68f65e3e01b8d9b991ae2bfd877d2dfbbb28c6d2d3aa. Only gravity-free world-axis planar acceleration is exported. No live or bidirectional bridge.
+
+### Legacy ROS 1 plan / 旧版待验
+
+[ROS Noetic support ended on 2025-05-31](https://index.ros.org/r/ros_comm/). No isolated ROS 1 installation was available. Keep the existing offline mapping classification. Before any live check, review the provenance, redistribution terms, individual package licenses and security limits of an available archived environment. Require disposable offline isolation, loopback-only master and nodes, no credentials, hardware or shared work directories, a non-root account and bounded runtime. Record the exact distribution, packages and message definitions. Run independent rospy and adapter processes using synthetic sensor_msgs/Temperature only. Check Header sequence, secs/nsecs, frame, values and variance in both directions, then disconnect, reset the session and reject stale samples. Do not ship a legacy runtime in Rove.
+
+Noetic 已停止维护。本次未下载旧运行时。仅在来源与许可核准、无外网和设备的独立环境中验证标准温度消息。旧版主节点和客户端仅可使用回环地址，并核对会话切换、序号、时间和单位。离线字段映射不能证明 ROS 1 实际通信。

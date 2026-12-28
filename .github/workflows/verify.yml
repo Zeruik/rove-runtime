@@ -37,6 +37,11 @@ jobs:
           cmake --build build/ci --config Release --parallel 1
           ctest --test-dir build/ci -C Release --output-on-failure
           $exe = 'build/ci/Release/rove-runtime.exe'
+          cmake --install build/ci --config Release --prefix build/sdk
+          New-Item -ItemType Directory build/lesson-check | Out-Null
+          Push-Location build/lesson-check
+          python -I -B ../../tests/lesson.py ../sdk/bin/rove-runtime.exe ../sdk/bin/lesson.exe ../sdk/bin/imu_csv.exe
+          Pop-Location
           python -I -B tests/preview.py --exe build/ci/Release/rove-preview.exe
           python -I -B tests/manager.py --exe build/ci/Release/rove-manage.exe
           python -I -B tests/journal.py build/ci/Release/rove-manage.exe build/ci/Release/journal-test.exe
@@ -61,6 +66,10 @@ jobs:
           set -euo pipefail
           python3 -I -B tools/verify.py
           python3 -I -B tools/build.py --test --with-setup
+          g++ -std=c++17 -Iinclude examples/lesson.cpp -o build/lesson
+          g++ -std=c++17 -Iinclude examples/imu_csv.cpp -o build/imu_csv
+          mkdir build/lesson-check
+          (cd build/lesson-check && python3 -I -B ../../tests/lesson.py ../linux-native/rove-runtime ../lesson ../imu_csv)
           python3 -I -B tests/preview.py --exe build/linux-native/rove-preview
           python3 -I -B tests/manager.py --exe build/linux-native/rove-manage
           g++ -std=c++17 -O1 -DROVE_WRAP_STAT -Wl,--wrap=fstatat,--wrap=read tests/journal.cpp -l:libcrypto.so.3 -o build/journal
@@ -81,6 +90,7 @@ jobs:
           cp tools/{link,ros_fields}.py build/lab/tools/
           cp adapters/jazzy.py build/lab/adapters/
           cp tests/jazzy.py build/lab/tests/
+          cp build/lesson-check/lesson-data/temperature.rvr build/lab/
           cp build/linux-native/rove-runtime build/lab/
           docker run --rm --pull never --user 65534:65534 --network none --read-only \
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 768m --cpus 1 \
@@ -92,7 +102,7 @@ jobs:
             -e SENSOR_COUNT="$SENSOR_COUNT" --entrypoint /bin/bash "$image" -ec '
               source /opt/ros/jazzy/setup.bash
               dpkg-query -W ros-jazzy-rclpy ros-jazzy-rmw-fastrtps-cpp ros-jazzy-sensor-msgs ros-jazzy-std-srvs
-              exec timeout 210 python3 -s -B -u /lab/tests/jazzy.py --exe /lab/rove-runtime --count "$SENSOR_COUNT"
+              exec timeout 210 python3 -s -B -u /lab/tests/jazzy.py --exe /lab/rove-runtime --lesson /lab/temperature.rvr --count "$SENSOR_COUNT"
             '
       - name: Isolated Jazzy IMU exchange and paired local benchmark
         run: |

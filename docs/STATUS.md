@@ -1,6 +1,6 @@
 # State · 进度
 
-0.1.0-alpha.3 · candidate / 候选版本
+0.1.0-alpha.3 · released / 已预发行
 
 ## Evidence / 已验证
 
@@ -62,3 +62,11 @@ Locally the updated manager passed real archive lifecycle tests (alpha.1 and alp
 ## Alpha.3 release scope
 
 [Baseline a9158cf](https://github.com/Zeruik/rove-runtime/actions/runs/52202533522) passed Windows and Ubuntu. Jazzy exchanged 1,000 synthetic IMU samples each way, detected endpoint departure, then accepted four in the next session with one skipped capture and three deliberately rejected frames. Two valid samples followed the rejected frames. These results concern controlled scenarios only. Use the release page for final SHA, candidate package evidence and checksums. The original missing-file and ENODATA events remain separate and unexplained.
+
+## Post-alpha.3 SDK lesson
+
+[Alpha.3](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.3) remains frozen at a5f8e3f. The [release CI](https://github.com/Zeruik/rove-runtime/actions/runs/52204052703) passed. The separate SDK lesson compiled against headers installed from the pinned Windows and Linux alpha.3 archives. Both produced identical 30-observation RVR1 bytes. Repeated record, missing input and a damaged copy were rejected. Uninstall retained the original. These examples live on main.
+
+The first Kinet import flagged a gap because the Rove sequence begins at one. Mapping to zero-based packet numbers removed that flag. A read-only system bind failed in the first isolated lab attempt. The successful run used a disposable offline filesystem containing only the required interpreter, libraries, public application and synthetic inputs. See [scope](COMPATIBILITY.md). ROS 1, shared-drive incident causes and physical devices remain unverified. No new release or benchmark.
+
+Independent review flagged unsafe special-file reads and late validation of arbitrary reverse samples. The example now checks bounded regular files and rejects links in its trusted working directory. POSIX tests cover FIFO, file and directory links. The isolated peer requires the exact RVR1 fixture hash and all fields before starting ROS. Concurrent directory replacement is outside the classroom trust model.
