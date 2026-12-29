@@ -167,3 +167,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [RDJ1](RECEIPT-RESTART.md) · Separate sender evidence, reader receipt and processing marker. Ignore unmarked bytes and reject inconsistent committed data. Matched prefix rollback remains indistinguishable without another witness.
 
 [RDW1](RECEIPT-WITNESS.md) · Keep same-disk consistency, checkpoint agreement and current progress separate. A retained digest cannot identify the prior branch of a shorter journal. Unknown outcomes never authorize replay.
+
+[Evidence v1](EVIDENCE-ACCEPTANCE.md) · Keep ordinary operation write-free by default. Export into a fresh directory only. Reject invalid selected journals. Archive-only reading is explicit. No checkpoint authorizes automatic retries.

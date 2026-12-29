@@ -174,3 +174,5 @@ Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release 
 [RDJ1](RECEIPT-RESTART.md) · Seven cases per OS including five abnormal reader exits. Normal stored bytes 5640/5644 plus 1887 pipe bytes. No power-loss or live reconnect claim. D6 held, prediction off.
 
 [RDW1](RECEIPT-WITNESS.md) · 20 deterministic classifications on each Windows and WSL, seven RDJ1 regressions each. In-memory supervisor models only file rollback. No independent durable authority, no release.
+
+[Evidence v1](EVIDENCE-ACCEPTANCE.md) · Windows/WSL standalone CLI, pinned SDK and MCP passed locally. 6424/6422 B stored. Post-run only. No publication, external authority or D6 change.
