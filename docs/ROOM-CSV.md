@@ -48,3 +48,5 @@ Only the built-in profile and two operations are supported. No dynamic plugin lo
 |Room guide 6 paired ticks|537 B|1938 B|12/12|
 
 The guide archive differs from the 517 B CLI verification fixture. Sizes cover file contents alone. The 17 refusals on the nine-row fixture include wrong profile, source, clock, type, unit, sequence, receipt, digest, partial input and oversized input. Both archives round-tripped byte for byte. The independent reader compared every field using Python DictReader and the original Preview 2 reader in a separate process. The CSV takes more space in both cases.
+
+[Read-only preview](ROOM-PREVIEW.md) · Inspect required facts and preview an entire archive before explicitly converting it.

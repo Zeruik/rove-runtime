@@ -268,3 +268,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Action inventory](ROOM-ROS-ACTION.md) · 1e3a158 run 52476128434 passed room regressions. Humble and Jazzy each indexed only tf2_msgs/action/LookupTransform. No Action goals sent. No new dependencies or release.
 
 [Room CSV](ROOM-CSV.md) · bc49d38 passed local Windows and WSL plus hosted Windows and Ubuntu run 52476955985. Preview 2 read 9 and 12 rows after exact restoration. CSV grew from 389 to 1439 B and 537 to 1938 B. Seventeen invalid inputs refused. Action remains deferred.
+
+[Read-only preview](ROOM-PREVIEW.md) · 945b25b passed local Windows and WSL and hosted Windows and Ubuntu run 52477734152. All four prior archive summaries matched. Fifteen paired refusals. No release.

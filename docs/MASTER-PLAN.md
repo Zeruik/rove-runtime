@@ -250,3 +250,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Action inventory](ROOM-ROS-ACTION.md) · Defer arithmetic Action until an approved isolated pair supplies a compatible type. Preserve fixed regression gates.
 
 [Room CSV](ROOM-CSV.md) · Require explicit schemas, units and capability selection for offline adapters. Preserve unknown receipts and archive identity.
+
+[Read-only preview](ROOM-PREVIEW.md) · Check declared capabilities and actual history separately. Keep optional offline previews out of ordinary subscriptions.

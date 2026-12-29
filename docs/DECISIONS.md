@@ -249,3 +249,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Action inventory](ROOM-ROS-ACTION.md) · Keep RAJ1 separate. Never reinterpret transform lookup as archive statistics. An inventory pass cannot establish Action compatibility.
 
 [Room CSV](ROOM-CSV.md) · Use a built-in bounded table profile with a separate expected archive digest. Keep raw simulator visibility distinct from subscriber evidence. No automatic plugin installation.
+
+[Read-only preview](ROOM-PREVIEW.md) · Known requirements fail on unknown-only placeholders. Preview validates full bytes in memory. Conversion repeats validation and never relies on a stale report.
