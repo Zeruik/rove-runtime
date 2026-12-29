@@ -256,3 +256,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Room SDK 1.0.0-preview.2](ROOM-KIT-2.md) · Require an isolated unpacked ZIP and original readers in both directions before publishing a local kit. Use tests/room_suite_check.py and verify.yml room_app_only.
 
 [Atomic parameter lab](ROOM-ATOMIC.md) · Require readback, applied filter checks and native event evidence separately from request acknowledgement.
+
+[Managed history](ROOM-MANAGED.md) · Verify response, primary state, callbacks and data access independently. Keep managed state separate from processing receipts.

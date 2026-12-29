@@ -255,3 +255,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Room SDK 1.0.0-preview.2](ROOM-KIT-2.md) · Reuse the pinned Room 1 core and add local source modules only. No mandatory history, live ROS, Action, automatic retries, prediction or D6 promotion. Side-by-side rollback covers sealed history only.
 
 [Atomic parameter lab](ROOM-ATOMIC.md) · Do not infer rollback from local cancellation, infer receipt from later reads or retry unknown updates. The archived Action inventory remains deferred.
+
+[Managed history](ROOM-MANAGED.md) · Use label-based transitions on a disposable synthetic reader only. Withhold rows outside active, drop cache on cleanup, and keep receipt unknown.

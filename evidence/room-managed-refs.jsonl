@@ -1,0 +1,6 @@
+{"ref":"humble","repo":"rcl_interfaces","path":"lifecycle_msgs/srv/ChangeState.srv","blob":"1bad3d1012bcd67269d05c893770be9b4dfa48d5"}
+{"ref":"humble","repo":"rcl_interfaces","path":"lifecycle_msgs/srv/GetState.srv","blob":"b2569fa65ba13d3de35c482587332bd8fcb98458"}
+{"ref":"humble","repo":"rclpy","path":"rclpy/rclpy/lifecycle/node.py","blob":"36b96e1f42b6c2e63922aaad8cf7ed0013cc38e4"}
+{"ref":"jazzy","repo":"rcl_interfaces","path":"lifecycle_msgs/srv/ChangeState.srv","blob":"1bad3d1012bcd67269d05c893770be9b4dfa48d5"}
+{"ref":"jazzy","repo":"rcl_interfaces","path":"lifecycle_msgs/srv/GetState.srv","blob":"b2569fa65ba13d3de35c482587332bd8fcb98458"}
+{"ref":"jazzy","repo":"rclpy","path":"rclpy/rclpy/lifecycle/node.py","blob":"36b96e1f42b6c2e63922aaad8cf7ed0013cc38e4"}
