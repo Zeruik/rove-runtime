@@ -98,7 +98,7 @@ def serve(pipe):
             if pipe.poll():
                 query=pipe.recv()
                 if query=="finish":
-                    pipe.send(node.trace)
+                    pipe.send((node.trace,node.trial.report))
                     break
                 if query=="begin_cut":
                     check(node.readable,"inactive")
@@ -201,12 +201,15 @@ def main():
             check(rows==(expected if want=="active" else None),"availability")
         owner.send("finish")
         check(owner.poll(4),"unknown callbacks")
-        callbacks=owner.recv()
+        callbacks,late=owner.recv()
         check(callbacks==[label for label,ok,_ in PLAN if ok],"callback trace")
         worker.join(5)
         check(worker.exitcode==0 and raw==path.read_bytes(),"exit or archive")
         check(generation==2 and generations==tickets(),"session continuity")
         check(len(cuts)==2,"cut count")
+        check(len(late)==2,"late schedules")
+        print("RoomLateAck "+json.dumps(dict(distro=lab.DIST,archive=PIN,orders=late,
+              final=cuts[-1]["receipts"],current=False,retry=False),separators=(",",":")),flush=True)
         print("RoomReadCut "+json.dumps(dict(distro=lab.DIST,archive=PIN,rounds=cuts,
               current=False,originalProcessing="unknown"),separators=(",",":")),flush=True)
         print("RoomBinding "+json.dumps(dict(distro=lab.DIST,archive=PIN,trace=probes,
