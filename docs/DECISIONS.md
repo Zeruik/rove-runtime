@@ -195,3 +195,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Shared results](ROOM-ENVELOPE.md) · Keep the fields-only fallback unknown. Reconnection renews one replay generation. ROS 2 counts graph publishers via Node, never as a delivery receipt.
 
 [RCT1](ROOM-TIME.md) · No simulation-to-host clock inference. A late historical settlement cannot revive a hint. Preserve ordinary RN1 without evidence by default.
+
+[RCP1](ROOM-PAIR.md) · Retain ordinary measurements. All estimates duplicated matched persistence, with extra storage and a 2.1 °C step miss.

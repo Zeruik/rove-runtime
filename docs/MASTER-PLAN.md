@@ -198,3 +198,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Shared results](ROOM-ENVELOPE.md) · Shared-topic lab complete. Retain RNX1 and RNX2. General concurrent windows and untrusted publishers remain outside the contract.
 
 [RCT1](ROOM-TIME.md) · Fixed simulated clock bounds and independent reader complete. Independent clock calibration, arbitrary streams and native Linux timing remain unverified.
+
+[RCP1](ROOM-PAIR.md) · Six fixed paired scenarios complete. Any further forecast study needs independent information and observable humidity outcomes.

@@ -202,3 +202,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Shared results](ROOM-ENVELOPE.md) · b05ac3c passed all three isolated shared profiles after the dc030ca Humble failure. 17 historical matches and one cancelled unknown per profile. +1404 serialized bytes.
 
 [RCT1](ROOM-TIME.md) · Windows and WSL each replayed 9/9. Five hints across seven transitions, three settled before expiry. Added storage, Windows CPU unresolved.
+
+[RCP1](ROOM-PAIR.md) · Paired Windows and WSL outputs identical. Both arms 28/42 measured, 26 hold previews, 15 timely comparisons, no timely humidity checks.
