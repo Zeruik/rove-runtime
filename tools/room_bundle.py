@@ -39,13 +39,17 @@ def build():
     entries["examples/observation_client.js"]=(js[:js.index(b"const {spawn}")]+
         b"const VERSION = '2025-11-25';\n"+js[js.index(b"async function* frames"):js.index(b"    async open(")]+
         js[js.index(b"    async close()"):js.index(b"async function main(")]+b"module.exports={Client,VERSION};\n")
-    entries["NOTICE"]+=b"""Optional room receipt lab. Development source only.
-The older SDK note above describes the original core. This kit adds an isolated
-read-only stdio profile and a Node example. External Node runtime not bundled.
+    entries["NOTICE"]=b"""Rove Observation SDK v1 Preview 2. 1.0.0-preview.2. Unsigned MIT source.
+Copyright (c) 2026 TechABJ. Contact zeruik@qq.com.
+SDK.md documents the unchanged Preview 1 core. The fixed room lesson adds
+optional receipt evidence and a local, read-only MCP stdio example.
+Compiler, Python and Node are external prerequisites. No third-party runtime
+or ROS software bundled. Shared headers retain development identifiers.
+No runtime release, D6 display, device driver or network service.
 """
     def digest(data):
         return sha256(data).hexdigest()
-    component=dict(type="library",name="rove-observation-room",version="1.0.0-dev",
+    component=dict(type="library",name="rove-observation-sdk",version="1.0.0-preview.2",
                    author="TechABJ",licenses=[dict(license=dict(id="MIT"))])
     sbom=dict(bomFormat="CycloneDX",specVersion="1.5",version=1,metadata=dict(component=component),
               components=[dict(type="file",name=k,hashes=[dict(alg="SHA-256",content=digest(v))])
@@ -63,6 +67,7 @@ read-only stdio profile and a Node example. External Node runtime not bundled.
 
 
 if __name__=="__main__":
+    (ROOT/"build").mkdir(exist_ok=True)
     data=build()
     name=sha256(data).hexdigest()
     path=ROOT/"build"/("room-"+name+".zip")

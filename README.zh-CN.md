@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[观测 SDK v1 预览 2](docs/ROOM-SDK.md) · [独立实包验收](docs/ROOM-SDK-ACCEPTANCE.md) · C++17 发布、Python 订阅和可选 Node 只读 MCP 客户端。默认只记录原始归档。
+
 [观测 SDK v1 源码预览](docs/OBSERVATION-SDK.md) · [独立包验收](docs/OBSERVATION-ACCEPTANCE.md) · 默认普通本地订阅，历史补读单独计数。
 
 [交付契约 v1 SDK 与命令行](docs/DELIVERY.md) · [跨线程慢读者](docs/WORKER.md) · [批量事件唤醒](docs/WAKE.md) · [独立显示观测 · 仅源码](docs/VISIBILITY-GUARD.md) · [监督者失效与恢复 · 仅源码](docs/SUPERVISOR.md) · [Python 档案与通知读取器](docs/HANDOFF.md) · [C++ 到 Python 逐帧读取](docs/RFC-006.md) · [持久消费回执](docs/RFC-007.md) · [H4](docs/LOCAL-SDK.md) · [H5 本地 SDK 预览](docs/LOCAL-CANDIDATE.md) · [完整扫描与局限](docs/HISTORY-SCAN.md)

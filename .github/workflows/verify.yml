@@ -54,6 +54,13 @@ jobs:
           python -I -B tools/local_bundle.py build/compat-h5.zip
           python -I -B tools/observation_bundle.py build/observation.zip
           python -I -B tests/observation_package.py build/observation.zip build/compat-h5.zip
+          New-Item -ItemType Directory build/obs-release | Out-Null
+          Copy-Item build/observation.zip build/obs-release/final.zip
+          node --version
+          python -I -B -S tools/evidence_bundle.py
+          python -I -B -S tools/room_bundle.py
+          python -I -B -S tests/room_sdk.py
+          python -I -B -S tests/room_faults.py
   ubuntu:
     if: github.repository == 'Zeruik/rove-runtime' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-24.04
@@ -86,6 +93,13 @@ jobs:
           python3 -I -B tools/local_bundle.py build/compat-h5.zip
           python3 -I -B tools/observation_bundle.py build/observation.zip
           python3 -I -B tests/observation_package.py build/observation.zip build/compat-h5.zip
+          mkdir build/obs-release
+          cp build/observation.zip build/obs-release/final.zip
+          node --version
+          python3 -I -B -S tools/evidence_bundle.py
+          python3 -I -B -S tools/room_bundle.py
+          python3 -I -B -S tests/room_sdk.py
+          python3 -I -B -S tests/room_faults.py
           python3 -I -B tools/report.py
       - name: Isolated Jazzy sensor and health test
         env:

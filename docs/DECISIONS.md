@@ -177,3 +177,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [RLC1](RECOVERY-COUNTS.md) · Keep two bounded cuts outside the offer path. Reconcile open with legacy unsealed. Require archive and journal agreement for final counts. No inference of freshness from local files.
 
 [Room SDK](ROOM-SDK-ACCEPTANCE.md) · RQS1 · Keep history and receipt profiles separate. Bind one session before starting stdio. Missing counters remain unknown even with valid processing receipts. No replay.
+
+Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Require native CI peers separately from Windows-to-WSL interop. No runtime tag.

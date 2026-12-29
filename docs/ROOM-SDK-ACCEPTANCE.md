@@ -2,6 +2,14 @@
 
 [User guide](ROOM-SDK.md) · [raw results](../evidence/room-sdk.jsonl) · [RLC1 recovery](RECOVERY-COUNTS.md) · [RLA1 comparison](ASYNC-EVIDENCE.md)
 
+## Preview 2 / 预览 2
+
+[Final local ZIP runs](../evidence/room-preview2.jsonl) · 164912 bytes · SHA-256 `a4b39f767a0b2b1243bb7770f445c675ea09f6c48dc1a4b4d6aa0e2891142367`. Both operating systems independently regenerated this ZIP and verified the original core, fixed archive, normal and opt-in modes, live pause, revocation, interruption, cold query, quota, storage failure and truncated counters. Same sample count and timer boundaries as below. Windows owner wall medians were 48.21 / 148.71 ms (ordinary / evidence), CPU 15.625 / 62.5 ms. WSL wall medians were 28.16 / 207.98 ms, CPU 4.30 / 22.39 ms. Windows CPU quantization includes a zero sample. Additional work costs time. Local WSL used a Windows Node client. Hosted checks and anonymous downloads must be recorded against the final tag separately.
+
+最终包默认不写回执，两平台均保留全部 9 条原始数据。队满拒绝 7 条、模拟写失败 10 条未知、暂停后仍只有 1 条处理确认。未接入设备。以下开发阶段数据独立保留，不得用它们替代最终包验收。
+
+## Earlier development build / 早期开发包
+
 The development ZIP is 162262 bytes. SHA-256 `daab7fa35a4c3b31dd53c1dfe9f5f9d0fbe502d4a28085cc62dd579d8baa641f`. Windows and Ubuntu on WSL rebuilt identical bytes, independently unpacked the kit and compiled the synthetic C++17 room publisher. Both used the same host volume. Windows Node 22.23.2 queried Windows Python 3.12.10 and WSL Python 3.12.3 via local stdio. No Linux-native Node, third-party desktop host, external witness or network test.
 
 From an existing maintainer checkout with the pinned SDK preview and earlier evidence kit under build, run these on Windows. Use python3 on Linux. The cross-OS test harness expects Windows Node interop and the existing Ubuntu-demo distribution. The extracted SDK itself does not require those previous ZIPs. Each test uses disposable directories and an independently compiled source example.

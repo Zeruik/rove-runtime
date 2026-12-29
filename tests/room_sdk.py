@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess as sp
 import sys
 import tempfile
+import shutil
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/"tests")]
@@ -16,15 +17,31 @@ from tools.audit import check_text
 
 PY=[sys.executable,"-I","-B","-S"]
 WIN=sys.platform=="win32"
+NATIVE=WIN or bool(shutil.which("node"))
+
+
+def prepare(kit):
+    exe=compile_example(kit,"room","room_observe")
+    if exe.parent!=kit:
+        shutil.copyfile(exe,kit/exe.name)
+    if not NATIVE:
+        (kit/"room_peer.js").write_bytes((ROOT/"tests/room_peer.js").read_bytes())
+    return ["node","examples/room_progress.js"] if NATIVE else ["node.exe","room_peer.js"]
 
 
 def accept(base):
     data=room_bundle.build()
     digest=sha256(data).hexdigest()
+    assert digest=="a4b39f767a0b2b1243bb7770f445c675ea09f6c48dc1a4b4d6aa0e2891142367"
     kit=base/"kit"
     unpack(ROOT/"build"/("room-"+digest+".zip"),digest,kit)
     unpack(ROOT/"build/obs-release/final.zip",V1,base/"previous")
     unpack(ROOT/"build/evidence-kit/rove-observation-evidence-v1-dev.zip",PIN,base/"prior")
+    component=json.loads((kit/"SBOM.cdx.json").read_bytes())["metadata"]["component"]
+    assert component["version"]=="1.0.0-preview.2" and component["author"]=="TechABJ"
+    assert component["licenses"]==[{"license":{"id":"MIT"}}]
+    for name in ("README.md","NOTICE"):
+        assert component["version"] in (kit/name).read_text(encoding="utf8")
     for path in kit.rglob("*"):
         if path.is_file():
             check_text(path.relative_to(kit).as_posix(),path.read_text(encoding="utf8"))
@@ -35,13 +52,9 @@ def accept(base):
     import rove_observation as old
     from prior.tools import observation_evidence as prev
     assert base/"previous" in Path(old.__file__).parents and base/"prior" in Path(prev.__file__).parents
-    compile_example(kit,"room","room_observe")
+    node=prepare(kit)
     root=kit/"build/room-sdk"
     cli=PY+["examples/room_delivery.py"]
-    node=["node","examples/room_progress.js"] if WIN else ["node.exe","room_peer.js"]
-    if not WIN:
-        (kit/"room_peer.js").write_bytes((ROOT/"tests/room_peer.js").read_bytes())
-
     def ask(mode,sid):
         return json.loads(run(node+[mode,sid],cwd=kit))
 
@@ -99,7 +112,7 @@ def accept(base):
     assert failed["prefix"]["confirmed"]==1 and failed["local"]=="missing" and failed["joined"] is None
     run(PY+["examples/room_progress.py","live",".."],cwd=kit,reject=True)
     return dict(platform=sys.platform,python=sys.version.split()[0],node=run([node[0],"--version"],cwd=kit).decode().strip(),
-                peer="native" if WIN else "Windows Node to WSL",kit=digest,size=len(data),
+                peer="native" if NATIVE else "Windows Node to WSL",kit=digest,size=len(data),
                 sdk=V1,evidence=PIN,runs=runs,archive=len(raw),confirmed=4,expired=1,unknownProcessing=1,
                 gaps=6,revokedLast=1,truncated=truncated["local"],liveConfirmed=1,
                 resumedConfirmed=reopened["joined"]["confirmed"],interrupt=74,coldConfirmed=1,coldJoined=None)

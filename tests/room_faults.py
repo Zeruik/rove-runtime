@@ -10,22 +10,20 @@ from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tests"))
-from observation_package import unpack,compile_example,run
+from observation_package import unpack,run
+from room_sdk import prepare
 
-PIN="daab7fa35a4c3b31dd53c1dfe9f5f9d0fbe502d4a28085cc62dd579d8baa641f"
+PIN="a4b39f767a0b2b1243bb7770f445c675ea09f6c48dc1a4b4d6aa0e2891142367"
 
 
 def verify(folder):
     kit=folder/"kit"
     unpack(ROOT/"build"/("room-"+PIN+".zip"),PIN,kit)
-    compile_example(kit,"room","room_observe")
+    node=prepare(kit)
     sys.path.insert(0,str(kit))
     from examples import room_delivery as demo
     rd=demo.rd
     assert kit in Path(rd.__file__).parents
-    node=["node","examples/room_progress.js"] if sys.platform=="win32" else ["node.exe","room_peer.js"]
-    if sys.platform!="win32":
-        (kit/"room_peer.js").write_bytes((ROOT/"tests/room_peer.js").read_bytes())
     out={}
     for mode in ("quota","io","first_missing","last_partial"):
         release=threading.Event()

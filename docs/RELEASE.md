@@ -54,3 +54,5 @@ Require an exact tested commit, both complete alpha.3 upgrade paths, SDK compila
 Require exact source and binary hashes, SBOM, both lifecycle runs, CI and independent review. [D4](DISPLAY-LEASE.md) strict clear gate failed. No tag or release. Keep alpha.5 assets frozen.
 
 Observation SDK v1 preview requires pinned H5 and observation ZIP tests, cross-read, explicit gap and unknown accounting, both exact-SHA workflows, tree and hosted archive checks. Publish only as a separate unsigned source prerelease. D6 remains held.
+
+Observation SDK 1.0.0-preview.2 · Pin the source ZIP, validate the unchanged preview 1 core and older receipt reader, run native stdio acceptance and fault probes on both hosted OS images. Verify both workflows on the same SHA, both generated source formats and all anonymous downloads. No runtime release.
