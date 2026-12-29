@@ -145,3 +145,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [RGD1](RFC-008.md) · RGD1 is scoped to one trusted synthetic recorder, local filtering after recording, explicit hints and separate remote completion. H5 unchanged and D6 still held.
 
 [RFM1](RFC-009.md) · Reserve the complete RGD1 recorder for one owner. Report gaps before survivors and reject stale handles. Rejoin within a session only. History cannot change timely counts. Fix concurrent launch/close and cancellation before dispatch.
+
+[Local SDK](RFC-010.md) · Keep ordinary reads on the loop. Isolate bounded blocking work only by request. Time out from offer through completion, quarantine unknown work, never equate token signalling with thread exit. All-worker burst coverage failed.

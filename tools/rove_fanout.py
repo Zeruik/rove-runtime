@@ -3,6 +3,7 @@
 import asyncio
 from collections import Counter, deque
 from pathlib import Path
+from time import perf_counter_ns
 import sys
 from uuid import uuid4
 
@@ -19,6 +20,7 @@ class Reader:
         self._hub, self._key, self._kind = owner, key, kind
         self._queue = deque(maxlen=capacity)
         self._ready = asyncio.Event()
+        self._interrupt = None
         self._waiting = self._done = False
         self._generation = previous._generation + 1 if previous else 1
         self._cursor = previous._cursor if previous else owner._seen[kind]
@@ -28,6 +30,8 @@ class Reader:
         self._status = "attached"
 
     def _clear(self, reason):
+        if self._interrupt is not None:
+            self._interrupt.set()
         if self._queue:
             self._loss[reason] += len(self._queue)
             self._queue.clear()
@@ -36,7 +40,7 @@ class Reader:
     def _offer(self, row):
         if len(self._queue) == self._queue.maxlen:
             self._loss["overflow"] += 1
-        self._queue.append(row)
+        self._queue.append((row, perf_counter_ns(), self._hub._graph.revision))
         self._ready.set()
 
     def _event(self, event, **fields):
@@ -53,6 +57,21 @@ class Reader:
                            missing=dict(+self._loss))
 
     async def read(self):
+        return (await self._take())[0]
+
+    async def read_timed(self, timeout_ms):
+        """Check host age at handoff. Does not impose an idle wait timeout."""
+        require(type(timeout_ms) is int and 1 <= timeout_ms <= 60000, "reader_budget")
+        event, offered, _ = await self._take()
+        if offered is not None:
+            elapsed = perf_counter_ns() - offered
+            if event["event"] == "observation" and elapsed >= timeout_ms * 1_000_000:
+                del event["row"]
+                event.update(event="expired", reason="timeout")
+            event["elapsed_ns"] = elapsed
+        return event
+
+    async def _take(self):
         require(not self._waiting, "concurrent_read")
         self._waiting = True
         try:
@@ -60,27 +79,27 @@ class Reader:
                 require(self._status == "attached", self._status)
                 require(not self._done, "reader_finished")
                 hub = self._hub
-                require(hub._state != "unknown", "source_incomplete")
+                require(hub._state != "unknown" and not hub._graph.cancelled, "source_incomplete")
                 if +self._loss:
                     first = self._cursor + 1
                     self._cursor += sum(self._loss.values())
                     causes = dict(+self._loss)
                     self._loss.clear()
-                    return self._event("gap", first=first, last=self._cursor, causes=causes)
+                    return self._event("gap", first=first, last=self._cursor, causes=causes), None, None
                 if self._queue:
-                    row = self._queue.popleft()
+                    row, offered, revision = self._queue.popleft()
                     require(row["seq"] == self._cursor + 1, "reader_discontinuity")
                     self._cursor = row["seq"]
                     reason = ("source_late" if row["event"] == "late" else
                               "queue_age" if hub._now - row["capture"] >= rn.Intent().age
                               else None)
                     if reason:
-                        return self._event("expired", seq=self._cursor, reason=reason)
-                    return self._event("observation", seq=self._cursor, row=row.copy())
+                        return self._event("expired", seq=self._cursor, reason=reason), offered, revision
+                    return self._event("observation", seq=self._cursor, row=row.copy()), offered, revision
                 if hub._state == "complete":
                     require(self._cursor == hub._seen[self._kind], "missing_tail")
                     self._done = True
-                    return self._event("end", through=self._cursor, sha256=hub._digest)
+                    return self._event("end", through=self._cursor, sha256=hub._digest), None, None
                 self._ready.clear()
                 await self._ready.wait()
         finally:
