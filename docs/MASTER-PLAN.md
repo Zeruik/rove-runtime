@@ -246,3 +246,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Historical ParameterEvent](ROOM-ROS-EVENTS.md) · Require separate evidence for historical mapping, live parameter changes and lifecycle compatibility.
 
 [Event provenance](ROOM-EVENT-ORIGIN.md) · Separate archive provenance from receipt correlation. Require independent evidence before claiming session identity at the receiver.
+
+[Action inventory](ROOM-ROS-ACTION.md) · Defer arithmetic Action until an approved isolated pair supplies a compatible type. Preserve fixed regression gates.

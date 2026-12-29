@@ -245,3 +245,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Historical ParameterEvent](ROOM-ROS-EVENTS.md) · Do not deduplicate across sessions by content. A missing event clock or session stays unknown. Keep replay off the live parameter topic.
 
 [Event provenance](ROOM-EVENT-ORIGIN.md) · Local pins and their co-staged export reference cannot authenticate publishers or prove a reconnect. Keep ordinary historical messages independent and do not assign callbacks by arrival order.
+
+[Action inventory](ROOM-ROS-ACTION.md) · Keep RAJ1 separate. Never reinterpret transform lookup as archive statistics. An inventory pass cannot establish Action compatibility.

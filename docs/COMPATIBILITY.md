@@ -135,3 +135,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [ROS 2 GetParameters](ROOM-ROS-PARAMETERS.md) · Humble and Jazzy read a closed RPJ1 snapshot through an explicit rclpy GetParameters adapter. The local RNP1 and RPE1 paths remain standalone. No native event stream, live synchronization, mutation or ROS 1 parameter bridge.
 
 [Historical ParameterEvent](ROOM-ROS-EVENTS.md) · Humble and Jazzy consumed standard ParameterEvent on a dedicated historical topic. The snapshot query alone has no live event stream. Session and revision remain local.
+
+[Action inventory](ROOM-ROS-ACTION.md) · Native arithmetic Action tests blocked by the fixed image inventories. No actionlib or ROS 2 Action parity claim.

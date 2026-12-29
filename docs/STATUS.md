@@ -264,3 +264,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Historical ParameterEvent](ROOM-ROS-EVENTS.md) · At cabd459 run 52474819508, Humble and Jazzy each received 4/4 projected changes with only two distinct bodies. Query and RNX1 baseline summaries matched. Windows and WSL checked local history offline.
 
 [Event provenance](ROOM-EVENT-ORIGIN.md) · dfb60ad passed isolated run 52475512447. Both ROS 2 projections retained 4/4, with 624 B reserialized and 439 B optional local files. No receipt session resolved. Query and RNX1 summaries unchanged.
+
+[Action inventory](ROOM-ROS-ACTION.md) · 1e3a158 run 52476128434 passed room regressions. Humble and Jazzy each indexed only tf2_msgs/action/LookupTransform. No Action goals sent. No new dependencies or release.
