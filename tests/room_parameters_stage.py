@@ -100,6 +100,7 @@ def prepare(kit):
         race.begin(ticket,rows)
         race.gate.deactivate()
         print("Local reader cut",sys.platform,json.dumps(race.finish()))
+    print("RoomCancel",sys.platform,json.dumps(race.cancel_orders))
     print("Operations",sys.platform,json.dumps(race.operations))
     print("Late ACK",sys.platform,json.dumps(race.report))
     return snapshot,traces,body,reference,raw,seals

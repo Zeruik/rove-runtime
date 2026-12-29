@@ -16,6 +16,7 @@ class Gate:
         self.epoch = 0
         self.active = False
         self.used = {}
+        self.versions = {}
 
     def activate(self, session, records):
         with self.lock:
@@ -25,6 +26,7 @@ class Gate:
             self.rows = tuple(records)
             self.active = True
             self.used.clear()
+            self.versions.clear()
 
     def grant(self, reader, session):
         with self.lock:
@@ -37,15 +39,32 @@ class Gate:
             self.active = False
             self.rows = self.session = None
 
+    def _record(self, key, state):
+        # Called under the gate lock. Four transitions at most per local request.
+        trace = self.versions.setdefault(key, [])
+        require(len(trace) < 4, "version bound")
+        trace.append((len(trace)+1, state))
+        self.used[key] = state
+
+    def request_cancel(self, ticket, operation):
+        with self.lock:
+            if type(operation) is not int or not self.active:
+                return "unavailable"
+            key = ticket, operation
+            if self.used.get(key) != "pending":
+                return "terminal" if key in self.used else "unknown"
+            self._record(key, "requested")
+            return "requested"
+
     def cancel(self, ticket, operation):
         with self.lock:
             if not self.active or type(operation) is not int:
                 return "unavailable"
             key = ticket, operation
             state = self.used.get(key)
-            if state != "pending":
+            if state not in ("pending", "requested"):
                 return "terminal" if state else "unknown"
-            self.used[key] = "cancelled"
+            self._record(key, "cancelled")
             return "cancelled"
 
     def read(self, reader, ticket, checkpoint, operation=1):
@@ -59,7 +78,7 @@ class Gate:
             key = ticket, operation
             if key in self.used:
                 return "duplicate", ()
-            self.used[key] = "pending"
+            self._record(key, "pending")
             snapshot = self.rows
         # Immutable scalar tuples only. Work and any blocking happen outside the lock.
         result = tuple(row for row in snapshot)
@@ -69,7 +88,7 @@ class Gate:
                 return "revoked", ()
             if self.used[key] == "cancelled":
                 return "cancelled", ()
-            self.used[key] = "history"
+            self._record(key, "history")
             return "history", result
 
 
@@ -156,6 +175,64 @@ def same_reader(gate, ticket, expected):
                 rows=[12,12,0,12], duplicateDenied=4, unmatched=4, retry=False)
 
 
+def cancellation_order(gate, ticket, expected, operation):
+    """The reader and local cancellation dispatcher run on distinct threads."""
+    key = ticket, operation
+    ready, resume = Event(), Event()
+    audit, replies = Queue(1), Queue(2)
+    lose = operation == 4
+
+    def pause():
+        ready.set()
+        require(resume.wait(4), "read release timeout")
+
+    def reader():
+        status, rows = gate.read(ticket[0], ticket, pause, operation)
+        if not lose:
+            replies.put_nowait((key, "read", status))
+        audit.put_nowait((status, rows))
+
+    def dispatch():
+        outcome = gate.cancel(ticket, operation)
+        if not lose:
+            replies.put_nowait((key, "cancel", outcome))
+        return outcome
+
+    worker = Thread(target=reader)
+    worker.start()
+    try:
+        require(ready.wait(4), "no pending read")
+        request = gate.request_cancel(ticket, operation)
+        require(request == "requested" and replies.empty(), "request is not confirmation")
+        if operation == 2:
+            decision = dispatch()
+        resume.set()
+        status, rows = audit.get(timeout=4)
+        if operation != 2:
+            decision = dispatch()
+    finally:
+        resume.set()
+        worker.join(5)
+    require(not worker.is_alive(), "unreclaimed reader")
+    cancelled = operation == 2
+    require((decision, status, rows) == (("cancelled", "cancelled", ()) if cancelled
+            else ("terminal", "history", expected)), "commit boundary")
+    with gate.lock:
+        trace = list(gate.versions[key])
+    require(trace == [(1,"pending"), (2,"requested"), (3,status)], "terminal changed")
+    observed = {"read":"unknown", "cancel":"unknown"}
+    while not replies.empty():
+        identity, channel, value = replies.get_nowait()
+        require(identity == key and observed[channel] == "unknown", "wrong receipt")
+        observed[channel] = value
+    require(observed == ({"read":"unknown", "cancel":"unknown"} if lose else
+                         {"read":status, "cancel":decision}), "observer")
+    require(gate.read(ticket[0], ticket, lambda: None, operation) == ("duplicate", ()),
+            "duplicate read")
+    return dict(operation=operation, versions=trace, auditRows=len(rows), decision=decision,
+                intent=request, observed=observed, retry=False)
+
+
 class Trial:
     """One held reader spans the native deactivate callback. Swap roles on reopen."""
     def __init__(self):
@@ -210,6 +287,8 @@ class Trial:
         if epoch == 2:
             self.pending = [self.delayed.get_nowait() for _ in range(2)]
             self.observe_late(0)
+            self.cancel_orders = [cancellation_order(gate, tickets[self.fast], self.expected, i)
+                                  for i in (2,3,4)]
         require(gate.read(self.fast, tickets[self.fast], lambda: None) == ("duplicate", ()), "duplicate")
 
     def observe_late(self, index):
