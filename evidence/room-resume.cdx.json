@@ -1,0 +1,101 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "rove-room-resume-lab",
+      "version": "RSC1-3197f8a",
+      "author": "TechABJ",
+      "description": "Four source files and one acceptance harness. RSR1 harness dependencies and SDK Preview 2 retain their own SBOMs. External Python and compiler are not bundled."
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "examples/room_consumer.cpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67b543744fa14500a57da37a6a66d31ab0790a56b6de6c87eca5e939ad88df1e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_paced.cpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c32eb61eadd33bd6f476e34ec1da7c922ae05dee524f95c167cad0fa2d501345"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_resume.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "579a3defc017e4a20ca3f2ab118d68b1d33c43f8fadb41dbbd3721f980a38093"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_lifecycle.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9e4573c8052c2ce13144e57495c5e4b0418c753655bdaf4f62b114cc711cdbf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_resume.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb6f159310504415af81d9a6651de83849d0f4d833ca6cdbe73863b694a04212"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ]
+}

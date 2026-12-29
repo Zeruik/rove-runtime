@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[Subscriber interruption and rejoin](docs/ROOM-RESUME.md) · Fixed local C++ and Python example with a surviving recorder.
+
 [Restart and inspect history](docs/ROOM-RESTART.md) · Read-only pages and optional closed-session receipts.
 
 [Ordinary subscription lifecycle](docs/ROOM-LIFECYCLE.md) · C++17 and Python source overlay for Preview 2.

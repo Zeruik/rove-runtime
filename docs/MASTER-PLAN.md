@@ -206,3 +206,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [RSL1](ROOM-LIFECYCLE.md) · Local lifecycle overlay complete. Evaluate hosted cross-platform packaging separately before any candidate.
 
 [RSR1](ROOM-RESTART.md) · Post-close paging verified across processes. Live crash resumption and independent progress witnesses remain out of scope.
+
+[RSC1](ROOM-RESUME.md) · Surviving-owner replacement passed. Source or recorder restart and recovery of interrupted work remain unsupported.

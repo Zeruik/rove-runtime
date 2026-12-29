@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[订阅进程中断与重连](docs/ROOM-RESUME.md) · 本地 C++ 与 Python 示例，记录进程持续运行。
+
 [跨进程续读](docs/ROOM-RESTART.md) · 只读历史分页与可选会话回执核验。
 
 [普通订阅生命周期](docs/ROOM-LIFECYCLE.md) · Preview 2 可选 C++17 与 Python 源码扩展。
