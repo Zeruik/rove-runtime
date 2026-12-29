@@ -54,3 +54,5 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [RWH1](ROOM-HANDOFF.md) · 九条窗口改为到达即处理后，两平台慢端尾延迟与吞吐均退步，未达标。
 
 [Event provenance](ROOM-EVENT-ORIGIN.md) · Humble / Jazzy 各 4 条标准事件共 624 B，可选本地文件加 439 B。可核对两份历史共 4 条变更，单条回执会话仍为未知。
+
+[Room CSV](ROOM-CSV.md) · 离线历史表格逐字节还原已验。没有验证动态插件 ABI 或在线桥接。

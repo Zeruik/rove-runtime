@@ -137,3 +137,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Historical ParameterEvent](ROOM-ROS-EVENTS.md) · Humble and Jazzy consumed standard ParameterEvent on a dedicated historical topic. The snapshot query alone has no live event stream. Session and revision remain local.
 
 [Action inventory](ROOM-ROS-ACTION.md) · Native arithmetic Action tests blocked by the fixed image inventories. No actionlib or ROS 2 Action parity claim.
+
+[Room CSV](ROOM-CSV.md) · Optional source-only RN1-HISTORY to canonical CSV and back. Temperature and humidity only. No dynamic loading or change to the original SDK.

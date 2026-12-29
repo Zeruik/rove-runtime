@@ -247,3 +247,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Event provenance](ROOM-EVENT-ORIGIN.md) · Local pins and their co-staged export reference cannot authenticate publishers or prove a reconnect. Keep ordinary historical messages independent and do not assign callbacks by arrival order.
 
 [Action inventory](ROOM-ROS-ACTION.md) · Keep RAJ1 separate. Never reinterpret transform lookup as archive statistics. An inventory pass cannot establish Action compatibility.
+
+[Room CSV](ROOM-CSV.md) · Use a built-in bounded table profile with a separate expected archive digest. Keep raw simulator visibility distinct from subscriber evidence. No automatic plugin installation.
