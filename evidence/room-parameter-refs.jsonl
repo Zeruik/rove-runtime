@@ -1,0 +1,12 @@
+{"repository":"ros2/rcl_interfaces","branch":"humble","path":"rcl_interfaces/srv/GetParameters.srv","blob":"1822479bca1c947446fda9b4a158cfdb723b8e61"}
+{"repository":"ros2/rcl_interfaces","branch":"humble","path":"rcl_interfaces/msg/ParameterValue.msg","blob":"4fba1bd26b687514c4ee298c91fea269189651b4"}
+{"repository":"ros2/rcl_interfaces","branch":"humble","path":"rcl_interfaces/msg/ParameterType.msg","blob":"e3c4f26b9ab77440854ef767992392c72b2f315f"}
+{"repository":"ros2/rclpy","branch":"humble","path":"rclpy/rclpy/node.py","blob":"2531903735f80fa16d7f347b2701009b2b8cc69f"}
+{"repository":"ros2/rclpy","branch":"humble","path":"rclpy/rclpy/parameter_service.py","blob":"ecabd08aa3637be2e71b63a7892157cb2feebb97"}
+{"repository":"ros2/rclpy","branch":"humble","path":"rclpy/rclpy/client.py","blob":"b30e9f3ce91ae4d27171666e0be2f8e9559cd40f"}
+{"repository":"ros2/rcl_interfaces","branch":"jazzy","path":"rcl_interfaces/srv/GetParameters.srv","blob":"1822479bca1c947446fda9b4a158cfdb723b8e61"}
+{"repository":"ros2/rcl_interfaces","branch":"jazzy","path":"rcl_interfaces/msg/ParameterValue.msg","blob":"4fba1bd26b687514c4ee298c91fea269189651b4"}
+{"repository":"ros2/rcl_interfaces","branch":"jazzy","path":"rcl_interfaces/msg/ParameterType.msg","blob":"e3c4f26b9ab77440854ef767992392c72b2f315f"}
+{"repository":"ros2/rclpy","branch":"jazzy","path":"rclpy/rclpy/node.py","blob":"1cace64a22670e3bb3cd9da7fc05e6d42faeff29"}
+{"repository":"ros2/rclpy","branch":"jazzy","path":"rclpy/rclpy/parameter_service.py","blob":"bc8035245f264d221b9fe7d994644e81bcda761d"}
+{"repository":"ros2/rclpy","branch":"jazzy","path":"rclpy/rclpy/client.py","blob":"e0fa355be945edccd4e5dc598db14c085202e457"}

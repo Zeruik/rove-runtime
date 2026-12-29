@@ -239,3 +239,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Two-room application](ROOM-APP.md) · Keep one RLD1 owner per source. Explicit history captures the bounded sequence after close. Archive withdrawal invalidates a directory edge without deleting historical evidence. A computed result still leaves consumption unknown.
 
 [Room review](ROOM-REVIEW.md) · Keep the 9-row historical ROS fixture separate from the two 12-row local sources. RNX1 does not exercise RLD1, RQS1 or RAJ1 as native ROS interfaces. Do not promote narrow timings or historical callbacks to parity.
+
+[ROS 2 GetParameters](ROOM-ROS-PARAMETERS.md) · Expose four fixed historical names only in the isolated test. Preserve NOT_SET positions and duplicate names. Client cancellation does not establish remote cancellation. Never retry unknown results automatically.

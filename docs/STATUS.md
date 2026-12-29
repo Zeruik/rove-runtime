@@ -258,3 +258,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Two-room hosted result](https://github.com/Zeruik/rove-runtime/actions/runs/52472662617) · Attempt 1 tested 4c625f80651af9e1c263516a9f7973f4b65d9254. Windows 2025 job 162327822504 and Ubuntu 24.04 job 162327822933 matched the [local results](../evidence/room-app.jsonl). The scoped audit and application workflow passed, resolving the pending check. No ROS test or new release. See the [sanitized Windows report](../evidence/room-app.txt).
 
 [Room review](ROOM-REVIEW.md) · At 45bc79b, run 52472992147 job 162328919486 passed the unchanged default Noetic, Humble and Jazzy history tests. Summary fields matched 854d59d excluding run metadata. Separate Windows and WSL cold reads retained 50 files, both unknown receipts and crossed-pin refusal. No release or runtime change.
+
+[ROS 2 GetParameters](ROOM-ROS-PARAMETERS.md) · 9893f2c passed isolated run 52473997726. Humble and Jazzy each returned two typed results for three callbacks. One deliberately delayed result remained unknown per client. All three RNX1 summaries matched baseline. No release.

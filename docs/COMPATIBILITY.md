@@ -131,3 +131,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [RNP1](ROOM-PROFILE.md) · Optional local C++/Python profile for transactional period and age validation, pause and resume. No ROS parameter or lifecycle services. 本地成组改参与生命周期已验，ROS 互操作待验。
 
 [RPE1](ROOM-CHANGES.md) · Local only. Two predefined integer parameters with change history, no ROS parameter services or DDS event topic. ROS 互操作未验。
+
+[ROS 2 GetParameters](ROOM-ROS-PARAMETERS.md) · Humble and Jazzy read a closed RPJ1 snapshot through an explicit rclpy GetParameters adapter. The local RNP1 and RPE1 paths remain standalone. No native event stream, live synchronization, mutation or ROS 1 parameter bridge.

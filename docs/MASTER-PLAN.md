@@ -240,3 +240,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Two-room application](ROOM-APP.md) · Unify explicit dual-source registrations, historical queries and goal readback with a runnable local report.
 
 [Room review](ROOM-REVIEW.md) · Use the parity matrix and independent review to separate local workflows from fixed historical transport. Native graph, parameter, service and action equivalence remain open.
+
+[ROS 2 GetParameters](ROOM-ROS-PARAMETERS.md) · Keep historical ROS 2 reads separate from live parameter, event and lifecycle parity. Require explicit evidence for each.
