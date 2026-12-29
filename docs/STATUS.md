@@ -146,3 +146,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [Local SDK scan](HISTORY-SCAN.md) · Full scan 4096/4096 on Windows and WSL, bounded slower and +2268 B. Integrated local SDK handoff to H4 at 131, no new release or ROS CI.
 
 [H5](HISTORY-SCAN.md) · H5 Preview 1 local checks passed on Windows and WSL. Exact tag, CI and public checks belong to the independent SDK release record.
+
+[RGD1](RFC-008.md) · H5 preview published. RGD1 discovery verified locally on Windows and WSL, 96 identical rows, 90 timely, +361 B. No new release.

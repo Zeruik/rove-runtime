@@ -141,3 +141,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [Local SDK scan](HISTORY-SCAN.md) · Explicit whole-snapshot transfer on the continuous cursor for long reads. No automatic threshold from a single scan. H4 and alpha.5 remain frozen. D6 still fails.
 
 [H5](HISTORY-SCAN.md) · H5 ships only local simulation and history source. Bounded by default, whole by request, predictions off. No D6 or runtime alpha.6 release.
+
+[RGD1](RFC-008.md) · RGD1 is scoped to one trusted synthetic recorder, local filtering after recording, explicit hints and separate remote completion. H5 unchanged and D6 still held.
