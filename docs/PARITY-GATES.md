@@ -60,3 +60,5 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [Late room readers](ROOM-QOS.md) · Humble / Jazzy 深度 3 双方 transient local 可回读第 3–5 对，模拟加入时第 3、4 对已过期。实时 QoS 和性能持平未证。
 
 [Writer lifespan](ROOM-LIFESPAN.md) · 两版存活长时限读回 4、5，短时限和已退出发布者均未见历史。独立归档原样保留，实时性能未验。
+
+[Room choices](ROOM-CHOICES.md) · 单核双进程逐条接入各组 12/12，管道开销较低，DDS 和适配职责不同，不计总体领先。

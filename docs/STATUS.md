@@ -282,3 +282,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Late room readers](ROOM-QOS.md) · Run 52481778684 at 2e9594f passed both late-reader fixtures and matched 13 earlier summaries. No release.
 
 [Writer lifespan](ROOM-LIFESPAN.md) · 52482526826 failed on Humble writer count API. 52482969577 at 5c587ae passed both isolated ROS 2 cases with 15 unchanged prior results. No release.
+
+[Room choices](ROOM-CHOICES.md) · 52483881121 failed warm-up on history envelope comparison. 52484252552 at 03df7e4 passed 48 classifications and retained nine summaries. No release.
