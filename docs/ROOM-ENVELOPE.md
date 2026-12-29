@@ -7,3 +7,27 @@ Two independent trusted local replay publishers read the same frozen indoor arch
 Never pair a standard callback to an envelope. Bare standard message fields alone cannot select either replay publisher. The result is unknown even after another callback resolves. No use of callback order, graph identity, transport metadata or Header.seq. The envelope carries a declared source, recording and replay identity inside one message. It is trusted lab metadata only. No identity guarantee across untrusted senders.
 
 Cancel A's second humidity admission while unresolved, reconnect only A for the subsequent rows, reject late old-generation evidence and duplicate admissions without retransmission. Keep raw archive bytes and local outcomes unchanged. Compare received message counts, serialization bytes and temporary length-prefixed storage plus original files. Do not infer network bytes, timing superiority or real-time availability. No new SDK, device, command interface or prediction.
+
+## ROE1 fixed record / 固定格式
+
+[Implementation](../tools/room_envelope.py) · big-endian, 106 bytes. Fixed simulated nanoseconds. Only pinned RN1 room history, never an instruction, prediction or live measurement. The owner supplies the expected recording and fresh replay IDs before accepting any packet.
+
+| Byte range (inclusive) | Field |
+|---|---|
+| 0–3 | ASCII ROE1, reject other versions |
+| 4–19, 20–35 | 16-byte recording session, distinct 16-byte replay scope |
+| 36–67 | SHA-256 of the fixed 389-byte RN1 file |
+| 68, 69–72, 73 | Publisher 1 or 2, nonzero uint32 generation, kind 1 temperature or 2 humidity |
+| 74–81, 82–89, 90–97 | uint64 original per-kind sequence, capture and source visibility |
+| 98–101 | int32 mC or m%RH |
+| 102–105 | CRC32 of preceding bytes, accidental damage detection only |
+
+The receiver verifies the complete archive and the row tuple. One owner opens one two-slot window for each successive archived row. Pending can become history_match, cancelled_unknown or unresolved_unknown. A second acceptance never advances state. Reconnection changes one generation after closing the previous window. A new owner needs a fresh replay scope. No durable duplicate filter across process restarts. A source label describes the replay publisher, not an independent sensor. This diagnostic has no independent authentication. A local counterexample changes the publisher byte and recomputes the checksum, producing exactly the other publisher's packet.
+
+## Local baseline / 本地对照
+
+[Windows and WSL experiment](../tests/room_packet.py) · two independently spawned publishers, one bounded queue, one receiver. Both systems recorded 18 RN1 body lines (616 bytes) and 18 ROE1 records (1908 bytes). Each temporary file adds 18 four-byte length prefixes. Measured storage 688 vs 1980 bytes, or 1077 vs 2369 including one common 389-byte archive. The archive is retained once, not copied per publisher. This compares logical application data without Python IPC framing or memory overhead. Both had 17 historical matches plus one cancelled unknown on the envelope path. The ordinary rows retain the lab source but no replay publisher label. No inference of individual ownership from order.
+
+## Discovery boundary / 发现边界
+
+[First run](https://github.com/Zeruik/rove-runtime/actions/runs/52455449818) at dc030ca failed on Humble before the first exchange. Its Subscription lacks get_publisher_count. Noetic and Jazzy completed. Both ROS 2 profiles now use Node.count_publishers on the fixed topic for graph counts. Publisher-side link checks and actual received records remain required. ROS 1 counts connections. Discovery alone never acknowledges a row.

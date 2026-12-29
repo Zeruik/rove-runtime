@@ -64,8 +64,8 @@ class Shared(Peer):
 
     def publishers(self,count):
         deadline=time.monotonic()+12
-        while any((s.get_num_connections() if LEGACY else s.get_publisher_count())!=count
-                  for s in self.subs.values()):
+        while any((s.get_num_connections() if LEGACY else self.node.count_publishers(TOPICS[k]))!=count
+                  for k,s in self.subs.items()):
             check(time.monotonic()<deadline,"publisher count")
             self.step()
 
