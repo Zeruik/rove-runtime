@@ -234,3 +234,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [RAJ1](ROOM-JOB.md) · Verify goal lifecycle on sealed sources, preserving earlier session IDs, raw records and unresolved outcomes. No runtime release.
 
 [Room workflow](ROOM-FLOW.md) · Verify the integrated CLI and Python SDK with a common pinned source. Keep the original fresh-service and interrupted-job tests in the scoped native workflow.
+
+[RLD1](ROOM-DIRECTORY.md) · Check explicit directory diagnostics across sealed and current sources without altering the ordinary subscription path.

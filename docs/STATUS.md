@@ -248,3 +248,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Room workflow](ROOM-FLOW.md) · Local Windows and WSL passed. Identical raw RN1 bytes produced different late counts under different parameter histories. No job database until explicit start. Hosted checks pending.
 
 [Room workflow hosted verification](https://github.com/Zeruik/rove-runtime/actions/runs/52470807381) · Attempt 1 at 870a94d172829889dac187b2c785171506cd4253 passed Ubuntu 24.04 job 162321766800 and Windows 2025 job 162321767269. This resolves the previous hosted check. The original RQS1 and RAJ1 checks and common-source workflow passed on both runners. The 517 B RN1 counterexample yielded two and zero late records per field respectively on both. Separate Windows execution of the Python guide returned humidity sum 180500 and seven progress reports, followed by a matching stored result and unknown receipt. Source only, no release or ROS test.
+
+[RLD1](ROOM-DIRECTORY.md) · Windows and WSL passed the source overlay. Real child exits became unknown. Archive replacement invalidated the earlier dependency. Hosted run pending.

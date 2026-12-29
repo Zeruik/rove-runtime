@@ -36,3 +36,5 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [RQS1](ROOM-STATS.md) · Local bounded historical requests and pre-computation cancellation only. No ROS service parity or benchmark.
 
 [RAJ1](ROOM-JOB.md) · Historical statistics with feedback, cancellation and stored results on a trusted local kit. Native ROS actions and performance parity unverified.
+
+[RLD1](ROOM-DIRECTORY.md) · Explicit kit-owned roles and local dependencies only. Dynamic ROS graph discovery and equivalent availability guarantees remain unverified.
