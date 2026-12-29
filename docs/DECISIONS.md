@@ -215,3 +215,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RBQ1](ROOM-BURST.md) · Keep Node default. Ordinary stays opt-in. Reject overflow and abort unknown callbacks without retries.
 
 [RWH1](ROOM-HANDOFF.md) · Keep ordinary defaults and stop tuning this branch. Unconfirmed prefixes remain unknown with no retry.
+
+[RNP1](ROOM-PROFILE.md) · Pair period and age under session and revision guards. Snapshot does not restore missed responses. No automatic retries.

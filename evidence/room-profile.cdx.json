@@ -1,0 +1,84 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "rove-room-profile",
+      "version": "RNP1",
+      "author": "TechABJ",
+      "description": "Local simulation profile overlay and tests. Preview 2 has its own manifest. No compiler, interpreter or external dependency bundled."
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "include/rove/room_profile.hpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d6856c1af928584b3a0af260632340f5c95f27d9c13562ac0115a49a3a9de973"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_profile.cpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c4445a2552528d027918c7fe9d6d1ed1bdfe58bef60ac4e60d6fc9ea3498f74"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_profile.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "938736d26af7422a44468b4e2a16a4a5309f0972e4849cb50c0cc8d852dbd781"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_profile.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f25f8011d483c1e9b17b58f655bdb199f1957897b0478045ae197dd7d7f07bc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ]
+}
