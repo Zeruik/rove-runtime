@@ -22,6 +22,58 @@ def call(data,op,pin,profile="room-csv/1",error=None):
         return p.stdout
 
 
+def preview_checks(raw,data,pin,manifest):
+    assert manifest["preview"]=="room-preview/1" and manifest["builtin"]
+    assert manifest["unknownOnly"]==["subscriber_visible_ns","processing"]
+    assert "session" in manifest["unavailable"] and "unit" in manifest["known"]
+
+    def inspect(source,op="restore",needs=(),profile="room-csv/1",ok=False):
+        args=[profile,op,pin,*needs]
+        p=subprocess.run(CLI+["preview",*args],input=source,capture_output=True,timeout=15)
+        report=json.loads(p.stdout)
+        assert p.returncode==(0 if ok else 2) and not p.stderr
+        assert report["eligible"] is ok and report["retry"] is False
+        assert report["selected"]==("room-csv/1" if ok else None)
+        if not ok:
+            assert "firstRecorded" not in report and "outputSha256" not in report
+            refusal=subprocess.run(CLI+args,input=source,capture_output=True,timeout=15)
+            assert refusal.returncode==2 and not refusal.stdout
+            assert json.loads(refusal.stderr)["error"]==report["error"]
+        return report
+
+    for source,target,op in ((raw,data,"export"),(data,raw,"restore")):
+        report=inspect(source,op,("clock","value","unit","recorded_visible_ns"),ok=True)
+        assert report["outputSha256"]==sha256(target).hexdigest()
+        assert report["outputBytes"]==len(target) and report["inputBytes"]==len(source)
+        assert report["counts"]==dict(temperature=6,relative_humidity=len(raw.splitlines())-8)
+        assert report["firstRecorded"]["recorded_visible_ns"]==int(raw.splitlines()[1].split()[5])
+    if len(raw.splitlines())!=11:
+        return
+    cases=[]
+    for old,new,field in [(b",sim_ns,",b",,","missing_clock_2"),
+                          (b",sim_ns,",b",utc,","unsupported_clock_2"),
+                          (b",mC,",b",,","missing_unit_2"),
+                          (b",mC,",b",degC,","unsupported_unit_2"),
+                          (b",unknown,unknown",b",0,unknown","cannot_preserve_subscriber_visible_ns_2"),
+                          (b",unknown,unknown",b",unknown,ok","cannot_preserve_processing_2"),
+                          (b",capture_ns,",b",utc_ns,","missing_capture_ns"),
+                          (b",unit,",b",unit,session,","unavailable_session"),
+                          (b",clock,",b",clock,clock,","duplicate_column"),
+                          (b",lab,",b",,","missing_source_2")]:
+        result=inspect(data.replace(old,new,1))
+        assert field in result["fields"],result
+        cases.append(field)
+    for need,error in [("session","unavailable_session"),("processing","unknown_only_processing"),
+                       ("subscriber_visible_ns","unknown_only_subscriber_visible_ns"),
+                       ("anything","unsupported_field")]:
+        assert inspect(data,needs=[need])["error"]==error
+        cases.append(error)
+    assert inspect(data,profile="room-csv/2")["error"]=="unsupported_profile"
+    cases.append("unsupported_profile")
+    print("RoomPreview",json.dumps(dict(platform=sys.platform,refusals=cases,
+          previousArchive=pin,verifiedDirections=2,retry=False)),flush=True)
+
+
 def verify(old,record):
     raw=record.read_bytes()
     pin=sha256(raw).hexdigest()
@@ -32,6 +84,7 @@ def verify(old,record):
     assert reader.fieldnames==manifest["columns"]
     rows=list(reader)
     rebuilt=call(data,"restore",pin)
+    preview_checks(raw,data,pin,manifest)
     assert rebuilt==raw==record.read_bytes()
     code="""import sys,json
 from pathlib import Path

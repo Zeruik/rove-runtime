@@ -26,7 +26,10 @@ def capabilities():
     return dict(profile=PROFILE,media="text/csv",columns=list(FIELDS),units=dict(UNITS),
                 schema="RN1-HISTORY",operations=["export","restore"],clock="sim_ns",
                 rows=ROWS,bytes=LIMIT,source="lab",scope="history",live=False,
-                subscriber_visible_ns="unknown",processing="unknown",requiresArchiveDigest=True)
+                subscriber_visible_ns="unknown",processing="unknown",requiresArchiveDigest=True,
+                preview="room-preview/1",known=list(KNOWN),unknownOnly=list(UNKNOWN),
+                unavailable=list(UNAVAILABLE),builtin=True,requiredLimit=16,
+                formats={"export":["RN1-HISTORY",PROFILE],"restore":[PROFILE,"RN1-HISTORY"]})
 
 
 def require(ok,reason):
@@ -75,17 +78,92 @@ def restore(data,pin):
     return raw
 
 
-def convert(data,*,profile,operation,pin):
+UNKNOWN=("subscriber_visible_ns","processing")
+UNAVAILABLE=("session","publisher","generation","utc_ns","variance","deadline_ns","prediction")
+KNOWN=tuple(FIELDS[1:-2])
+
+
+def select(profile,operation,required=()):
     require(profile==PROFILE,"unsupported_profile")
+    require(operation in ("export","restore"),"unsupported_operation")
+    require(type(required) in (list,tuple) and len(required)<=16,"requirements")
+    for field in required:
+        require(type(field) is str and field in KNOWN+UNKNOWN+UNAVAILABLE,"unsupported_field")
+        require(field not in UNKNOWN,"unknown_only_"+field)
+        require(field not in UNAVAILABLE,"unavailable_"+field)
+    return PROFILE
+
+
+def diagnostics(data):
+    """Location hints only. convert() remains the acceptance authority."""
+    try:
+        rows=list(csv.reader(io.StringIO(data.decode("ascii"),newline=""),strict=True))
+    except (UnicodeError,csv.Error):
+        return ["csv_syntax"]
+    if not rows or rows[0]!=FIELDS:
+        header=rows[0] if rows else []
+        issues=["missing_"+f for f in FIELDS if f not in header]
+        issues.extend("unavailable_"+f for f in UNAVAILABLE if f in header)
+        if any(f not in FIELDS+list(UNAVAILABLE) for f in header):
+            issues.append("unrecognized_column")
+        if len(header)!=len(set(header)):
+            issues.append("duplicate_column")
+        return issues or ["column_order"]
+    if len(rows)>ROWS+1:
+        return ["row_count"]
+    for i,row in enumerate(rows[1:],2):
+        if len(row)!=len(FIELDS):
+            return [f"width_{i}"]
+        item=dict(zip(FIELDS,row))
+        issues=[]
+        for key in FIELDS:
+            if not item[key]:
+                issues.append(f"missing_{key}_{i}")
+            elif key in UNKNOWN and item[key]!="unknown":
+                issues.append(f"cannot_preserve_{key}_{i}")
+            elif key in ("clock","source","unit","kind","profile"):
+                expected=dict(clock="sim_ns",source="lab",profile=PROFILE,
+                              kind=item["kind"] if item["kind"] in UNITS else None,
+                              unit=UNITS.get(item["kind"]))
+                if expected[key]!=item[key]:
+                    issues.append(f"unsupported_{key}_{i}")
+        if issues:
+            return issues
+    return []
+
+
+def preview(data,*,profile,operation,pin,required=()):
+    report=dict(schema="room-preview/1",selected=None,eligible=False,retry=False)
+    try:
+        select(profile,operation,required)
+        result=convert(data,profile=profile,operation=operation,pin=pin)
+    except ValueError as exc:
+        hints=[]
+        if profile==PROFILE and operation=="restore" and type(data) is bytes and len(data)<=LIMIT:
+            hints=diagnostics(data)
+        return dict(report,error=str(exc),fields=hints)
+    archive=data if operation=="export" else result
+    rows=list(rn.history(archive.splitlines(True)))
+    first=rows[0]
+    return dict(report,selected=PROFILE,eligible=True,operation=operation,
+                archive_sha256=pin,inputBytes=len(data),outputBytes=len(result),
+                outputSha256=sha256(result).hexdigest(),scope="history",clock="sim_ns",
+                unknownOnly=UNKNOWN,unavailable=UNAVAILABLE,
+                counts={name:sum(r["kind"]==k for r in rows) for k,name in enumerate(NAMES,1)},
+                firstRecorded=dict(source=first["source"],kind=NAMES[first["kind"]-1],
+                                   unit=first["unit"],sequence=first["seq"],capture_ns=first["capture"],
+                                   recorded_visible_ns=first["visible"],value=first["value"]))
+
+
+def convert(data,*,profile,operation,pin,required=()):
+    select(profile,operation,required)
     require(type(data) is bytes and len(data)<=LIMIT,"input_limit")
     require(type(pin) is str and re.fullmatch("[0-9a-f]{64}",pin),"expected_digest")
     if operation=="export":
         require(sha256(data).hexdigest()==pin,"archive_mismatch")
         result=table(data,pin)
-    elif operation=="restore":
-        result=restore(data,pin)
     else:
-        raise ValueError("unsupported_operation")
+        result=restore(data,pin)
     require(len(result)<=LIMIT,"output_limit")
     return result
 
@@ -93,11 +171,16 @@ def convert(data,*,profile,operation,pin):
 if __name__=="__main__":
     if sys.argv[1:]==["describe"]:
         print(json.dumps(capabilities()))
+    elif sys.argv[1:2]==["preview"] and len(sys.argv)>=5:
+        report=preview(sys.stdin.buffer.read(LIMIT+1),profile=sys.argv[2],
+                       operation=sys.argv[3],pin=sys.argv[4],required=sys.argv[5:])
+        print(json.dumps(report))
+        sys.exit(0 if report["eligible"] else 2)
     else:
         try:
-            require(len(sys.argv)==4,"usage: describe | room-csv/1 export|restore SHA256")
+            require(len(sys.argv)>=4,"usage: describe | room-csv/1 export|restore SHA256")
             result=convert(sys.stdin.buffer.read(LIMIT+1),profile=sys.argv[1],
-                           operation=sys.argv[2],pin=sys.argv[3])
+                           operation=sys.argv[2],pin=sys.argv[3],required=sys.argv[4:])
         except ValueError as exc:
             print(json.dumps(dict(error=str(exc),retry=False)),file=sys.stderr)
             sys.exit(2)
