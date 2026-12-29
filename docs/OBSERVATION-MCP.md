@@ -167,3 +167,22 @@ From this checkout run `py -3 -I -B -S tools/mcp_bundle.py`. The builder generat
 For maintainer acceptance run `py -3 -I -B -S tests/mcp_bundle.py` with the frozen H5 preview ZIP already in build/h5p1. Windows additionally needs Node 22 and the existing Ubuntu-demo WSL environment. Inside Ubuntu replace py -3 with python3. The standalone kit itself needs neither that ZIP nor WSL. The verifier rebuilds in memory, checks the file inventory, SBOM hashes, text privacy rules and manifest, then extracts under a fresh Unicode path. It compares complete decoded history with the original H5 reader and confirms the kit stays unchanged.
 
 Windows Python 3.12.10 and WSL Python 3.12.3 agreed on all 9 + 96 records. Windows Node 22.23.2 saw 99 queryable temperature and humidity rows per server, four clean EOFs per server and four suppressed replies per server. WSL emitted a diagnostic on stderr. No native Linux Node client, desktop host, public download, CI or hardware claim. D6 remains separate. Prediction remains off.
+
+## SDK companion
+
+[MCP 离线查询](MCP-KIT.md) 可选配 Observation SDK v1 Preview 1。分目录解压，两个包均无需改动。普通订阅、录制与回放不依赖 Node 或 MCP。仅查询包内 room、h5 两份合成快照。不能查询任意 SDK 录制，也没有读者回执。源端过期不等于读者过期。
+
+**摘要不可互换。** MCP 的 fileSha256 覆盖整个文件。Observation SDK 的 expected_sha256 只认 RN1 正文摘要，不包含头和 END 行。用独立可信的固定值核对两者。从待验文件本身读出的 END 不能证明来源。两份归档传错摘要都返回 receipt_mismatch。
+
+Keep the optional kit separate from the SDK. Match MCP fileSha256 to a trusted whole-file pin. Pass only a trusted body receipt to SDK history. The following example assumes the extracted SDK is on the import path and the working directory is the lab root.
+
+```python
+from rove_observation import history
+rows = history("build/observation-input/room.rn1",
+               expected_sha256="5c1b1d10530eba14e2b1d10729cdd8e458f42379bf6a2080b3a2fc847fcda7aa")
+assert len(rows) == 9
+```
+
+[Integration results](../evidence/mcp-companion.jsonl) · From the checkout run `py -3 -I -B -S tests/mcp_companion.py` with the pinned lab, Observation Preview 1 (build/obs-release/final.zip) and H5 ZIPs. Use python3 in Ubuntu WSL for the archive comparison. The Windows run also uses Windows Node and the existing Ubuntu-demo WSL environment. The test starts the packaged client against both Python servers, compares all 99 exposed observations to frozen SDK decoders and ends stdin with two requests in the final write per session. All eight replies arrived in four clean sessions. This does not establish when the server observed EOF or guarantee delivery after abnormal termination.
+
+Both Python environments checked the three package manifests and file SBOMs. The lab passed local text privacy checks and matched the SDK MIT license. All extracted files remained unchanged. No native Linux Node, desktop integration, older MCP protocol, release CI or public download verified for the lab. No new distribution.

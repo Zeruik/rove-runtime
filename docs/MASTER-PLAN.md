@@ -162,3 +162,5 @@ H4 Preview 1 · 专用源码附件独立验收，不发 alpha.6。公开前核�
 [Independent MCP client](OBSERVATION-MCP.md#independent-client) · 跨语言客户端验证已完成。下一步在获准且已有的第三方宿主中核对能力发现。保留离线和固定数据范围。
 
 MCP kit · [离线复验](MCP-KIT.md) 已完成。下一步只在已有授权、隔离且免费的宿主上验证工具发现与关闭。无可用宿主时保持本地。
+
+[MCP companion](OBSERVATION-MCP.md#sdk-companion) · 已完成独立实包交叉对照。下一项核心研究拟验证按归档正文摘要、读者会话和主题序号关联的可选交付回执。固定双读者合成流，对照正常、取消、崩溃及重启，测缺失、重复、额外字节和尾延迟。缺回执保留未知，不改旧档、不改变普通订阅默认行为。

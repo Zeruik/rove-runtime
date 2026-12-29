@@ -159,3 +159,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [Independent MCP client](OBSERVATION-MCP.md#independent-client) · Require a mutually supported version, full LF frames and matching fixture digest. Separate suppressed replies from proof of cancellation. Unknown reader outcomes remain unknown.
 
 [Offline MCP kit](MCP-KIT.md) · Ship only fixed regenerated RN1 fixtures and exclude the recorder CLI. Verify the old H5 reader separately by pinned package hash. Keep unknown reader outcomes distinct from source expiry.
+
+[MCP companion](OBSERVATION-MCP.md#sdk-companion) · Keep the lab optional and separate. Pin whole-file identity and RN1 body receipt independently. Neither proves reader delivery. Do not infer recovery from complete archive coverage.
