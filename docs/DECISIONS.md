@@ -223,3 +223,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RPJ1](ROOM-LEDGER.md) · A sealed local history is never a current state claim. Use a separate session for deliberate settings reuse. No automatic retry or simultaneous writer.
 
 [room/1](ROOM-CLI.md) · Lock STEP or PAIR per session. Classify completeness by ticks, never by number of rows. Keep history opt-in.
+
+[room/1](ROOM-CLI.md) · Keep workflow SHA distinct from tested source. A hosted overlay pass cannot substitute for final package, tag and anonymous asset checks.

@@ -77,4 +77,18 @@ observe accepts history=True and cancel_after=3. inspect(session, pin) is synchr
 
 History includes 517 B of RN1 data and 6,949 B additional evidence. Earlier temperature-only RPJ1 measured 7,216 B including 297 B of RN1 under a different sequence. Neither payload totals nor single-run times include a comparison of network traffic. Elapsed times include interpreter and child startup, with no speed claim.
 
-实际 Windows 和 WSL 独立解包、编译、运行。旧 Preview 2 读取 12 条双类型归档，旧生产者的 9 条归档摘要保持一致。另将 834792b 阶段两份温度历史的副本交给两端新检查器，修订 13 和 9 各六轮，原内容未变。取消三轮的六条记录与完整六轮温度旧档按轮次区分。共同回退、断电和 ROS 2 服务或多客户端互通未验。现有托管任务依赖公开提交且未覆盖此入口，本地候选未推送或触发托管任务。性能分支暂停，原 WSL 超时仍未归因。
+实际 Windows 和 WSL 独立解包、编译、运行。旧 Preview 2 读取 12 条双类型归档，旧生产者的 9 条归档摘要保持一致。另将 834792b 阶段两份温度历史的副本交给两端新检查器，修订 13 和 9 各六轮，原内容未变。取消三轮的六条记录与完整六轮温度旧档按轮次区分。共同回退、断电和 ROS 2 服务或多客户端互通未验。后续托管复验见下节。性能分支暂停，原 WSL 超时仍未归因。
+
+
+## 5 · Independent hosted native checks / 独立托管验收
+
+[Run 52467177369](https://github.com/Zeruik/rove-runtime/actions/runs/52467177369) · [Windows 2025](https://github.com/Zeruik/rove-runtime/actions/runs/52467177369/job/162309907778) · [Ubuntu 24.04](https://github.com/Zeruik/rove-runtime/actions/runs/52467177369/job/162309907410) · [sanitized results](../evidence/room-cli-hosted.jsonl).
+
+Attempt 1 passed. Workflow head 41ee15b20e85014ee009b279251e06be2f159689 checked out **7b6a8dab00571a9bbe56b6436775bd4867b7bbc1** separately and asserted its full SHA on both runners. The [driver](../tests/room_hosted.py) checked the candidate manifest, license notices and overlay SBOM file digests, reproduced the pinned Preview 2 source ZIP, installed the overlay into a fresh directory containing a space, compiled with g++, ran the original example, room/1 CLI and guide snippet and checked the original extracted files again. These are hosted native results, separate from the laptop measurements in section 4.
+
+|Runner|Python|Plain / events / history wall ms, one invocation each|File payload B|
+|---|---|---|---|
+|Windows 2025|3.12.10|231.81 / 232.51 / 258.62|0 / 0 / 7466|
+|Ubuntu 24.04|3.12.3|80.45 / 79.99 / 97.33|0 / 0 / 7466|
+
+两端各读取 12 条，其中 2 条过期。取消三轮的记录拒绝完整恢复，完整配置以 20 / 8 在新会话启动。旧包及原九条归档摘要与本地一致。仅运行 room_cli_only 选项，未运行整套运行时、ROS 或性能作业。单次耗时不支持性能结论。以上验证的是指定源码覆盖层，尚未形成独立发布压缩包，未进行最终标签、自动归档或匿名附件回下载验收。未发版。

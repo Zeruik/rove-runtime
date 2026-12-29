@@ -230,3 +230,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RPJ1](ROOM-LEDGER.md) · Windows and WSL cold inspection and explicit new-session restore passed. 7216 B including 297 B RN1. Nine damaged copies per platform rejected, eviction and unknown remain terminal. ROC1 unresolved and RWH1 paused.
 
 [room/1](ROOM-CLI.md) · Windows and WSL verified 12 paired rows per run. No retained files in plain or events modes. History 7466 B including 517 B RN1. Cancelled three ticks refused for restore. ROC1 unresolved and RWH1 paused.
+
+[room/1](ROOM-CLI.md) · Hosted 52467177369 attempt 1 passed Windows 2025 and Ubuntu 24.04. Workflow 41ee15b checked out source 7b6a8da explicitly. No packaged release or ROS parameter test.
