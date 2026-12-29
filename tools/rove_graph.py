@@ -61,7 +61,8 @@ class Graph:
         self.used = self.cancelled = self.remote_closed = self.complete = False
         self.active_since = 0
         self._reading = asyncio.Lock()
-        self._closing = None
+        self._closing = self._launch = None
+        self._fanout = None
 
     async def _read(self):
         async with self._reading:
@@ -78,10 +79,12 @@ class Graph:
 
     async def __aenter__(self):
         require(self.state=="new","single_session")
-        self.child = await asyncio.create_subprocess_exec(
+        self.state = "starting"
+        self._launch = asyncio.create_task(asyncio.create_subprocess_exec(
             str(self.exe),*self.args,stdin=asyncio.subprocess.PIPE,
-            stdout=asyncio.subprocess.PIPE,limit=512)
+            stdout=asyncio.subprocess.PIPE,limit=512))
         try:
+            self.child = await asyncio.shield(self._launch)
             proto,source,state,clock,n = self._update(await self._read()).split(" ")
             require((proto,source,state,clock)==("RGD1","/lab/source","configured","sim_ns")
                     and 1<=number(n)<=3,"unsupported_graph")
@@ -115,12 +118,14 @@ class Graph:
         require(not self.cancelled,"session_cancelled")
 
     async def list_only(self):
+        require(self._fanout is None,"recorder_reserved")
         await self._grant(b"LIST\n")
         await self._finish()
         self.state = "closed"
         return tuple(self.topics.values())
 
     def revoke(self,name):
+        require(not self._fanout,"use_reader_stop")
         require(self.node is not None and name in self.topics,"no_subscription")
         return self.node.revoke(self.topics[name].kind)
 
@@ -143,9 +148,10 @@ class Graph:
                            state=state,revision=self.revision,at=now))
         return events
 
-    async def subscribe(self, requests, archive):
+    async def subscribe(self, requests, archive, *, _owner=None):
         """requests maps topic name to (expected schema, Intent). Await final receipt."""
         require(self.state=="configured" and not self.used,"already_granted")
+        require(self._fanout is _owner,"recorder_reserved")
         intents = {}
         for name,(schema,intent) in requests.items():
             t = self.topics.get(name)
@@ -193,6 +199,12 @@ class Graph:
             await self.close()
 
     async def _reap(self):
+        if self._launch is not None:
+            try:
+                self.child = await self._launch
+            except Exception:
+                # The entering task reports the launch failure. No child to reap.
+                return
         child = self.child
         if child is None:
             return

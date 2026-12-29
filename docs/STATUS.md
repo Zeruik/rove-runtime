@@ -148,3 +148,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [H5](HISTORY-SCAN.md) · H5 Preview 1 local checks passed on Windows and WSL. Exact tag, CI and public checks belong to the independent SDK release record.
 
 [RGD1](RFC-008.md) · H5 preview published. RGD1 discovery verified locally on Windows and WSL, 96 identical rows, 90 timely, +361 B. No new release.
+
+[RFM1](RFC-009.md) · Windows and WSL verified 96 archived, 90 timely ordinary and eager, slow 12/60, rejoin 53/60 plus 5 history. Local only. No new ROS run or release. D6 remains held.
