@@ -136,3 +136,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [H4 Preview 1](LOCAL-SDK.md) · Independent unsigned source kit. Exact package and switch results in [local evidence](../evidence/h4-preview.jsonl). See the SDK prerelease for final CI and asset status. Runtime alpha.6 remains held.
 
 [RN1](NODE-V1.md) · H4 preview published. RN1 Windows + WSL 90/96 simulated timely each, assisted 50997 vs ordinary 24427 B. Next verify producer completion and isolate receiver resources.
+
+[RN1 completion](NODE-V1.md) · Windows + WSL sealed sessions, 90/96 timely. Fixed same-batch revocation leak. H4 two independent journals cost 591608 vs 1182284 B for eight unique rows. No release or new ROS CI.

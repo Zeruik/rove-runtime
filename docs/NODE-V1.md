@@ -107,3 +107,97 @@ deadline verdict. This source experiment is outside the H4 kit and D6.
 55 个，54 个在声明容差内。阶跃误差 2.01°C。辅助总字节超过普通两倍。
 仅比较同一发布订阅路径上增加本地旁路的代价。历史不计及时，进程累计内存
 不能当成单模式内存。预测默认关，D6 和现有发布保持不变。
+
+## Verified producer completion / 生产端完整回执
+
+Use this entry for the fixed local lab trace. Recompile examples/node.cpp
+using the command above. Run one of these with a new archive path. Use only
+a trusted executable you built yourself. No shell or network service is needed.
+
+```
+py -3 -I -B tools/rove_session.py build/rn1/node.exe day.rn1 --stats
+python3 -I -B tools/rove_session.py build/rn1/node day.rn1 --stats
+```
+
+Add `--assist` for the local side channel. The old direct pipe is unchanged
+and still cannot certify producer completion. The new launcher adds
+`--sealed` to the child command. The child declares RN1-BEGIN lab 60 30 6,
+sends the original RN1 bytes and ends with RN1-END lab and decimal CRC32 of
+the data lines including LF. The receiver pins the count per type and checks
+sequence, monotone times, CRC, EOF, clean child exit and archive close. A
+30-second timer attempts to kill a stuck direct child. It cannot bound
+downstream writes, OS stalls or descendants.
+
+Only commit the batch after one final JSON receipt with state complete
+and successful launcher exit. Counts certify source rows, including late
+and revoked rows held by the separately authorized recorder. They do not
+certify downstream processing. Receipt sha256 covers only data lines.
+A missing seal, broken line or nonzero exit leaves the result unknown.
+Invalid schema, interior gaps, wrong counts, checksum mismatch or extra
+bytes are rejected. No final receipt also means unknown. On failure retain
+the partial file for diagnosis and start a new session in a fresh path.
+Do not promote partial archives to history. A valid archived prefix from
+the old pipe is not a receipt. No authentication, durability across power
+loss, replay protection or exactly-once guarantee.
+
+Python SDK callers can import rove_session with tools on the import path,
+then call `run(Path(exe), Path(new_archive), rn.lab(), binary_output)`
+with rove_node imported as rn. It returns a separate success receipt or
+raises. The lower-level receive iterator needs a caller-owned child wait,
+archive and output cleanup. In a single-threaded callback, revoke a kind
+via node.revoke(kind). Remaining notifications and hints in that same
+batch must also stop. Separate archive access is for the recorder only.
+
+优先用上面的独立启动命令，仅读取自编译可信程序。默认关闭预测。
+生产者声明温度 60、湿度 30、批次 6。只有收到最终 complete 回执且启动程序
+成功退出才确认整批完整。缺尾、截断、异常退出或没有最终回执时按未知处理，
+缺帧、校验失败或多余数据明确拒绝。不要用旧管道的文件摘要推断生产者完整。
+回执只确认源记录，不保证下游处理。撤权只作用于该订阅者，独立录制权限另计。
+
+### Verification / 验证
+
+Create build/seal and run `python -I -B tests/node_session.py PATH_TO_NODE`.
+Run `python -I -B tests/sdk_reconnect.py PATH_TO_EXTRACTED_H4` with the
+trusted H4 directory containing rove_sdk and the compiled room-pull program.
+[Raw measurements](../evidence/node-session.jsonl) include pre-fix and
+corrected runs. Independent review and reproduction showed measurement,
+revoked, notify, hint on immediate revocation. Per-event permission checks
+now yield only measurement, revoked. The other 36 observations remain and
+the authorized archive contains 96. A real child exiting 7 after a valid
+seal produced no success or finalized history. Other protocol faults use
+controlled in-memory input.
+
+Windows and WSL Ubuntu-demo, two runs per mode in fresh processes, order
+ordinary, assisted, assisted, ordinary. Same fixed 8 ms simulation target.
+Both still delivered 90/96 on time and 15 delta notifications, byte-identical
+ordinary events and archived measurements. Assisted 55/59 corrected,
+54/59 in tolerance, step error 2.01°C. No physical deadline claim.
+
+| Logical bytes | Ordinary | Assisted |
+|---|---:|---:|
+| Child pipe with framing | 3685 | 3685 |
+| Archive | 3721 | 3721 |
+| Event output including receipt | 17259 | 43829 |
+| Total | 24665 | 51235 |
+
+Stderr adds 35–38 B in corrected runs. Parent start to first output was
+203–218 ms on Windows and 81–89 ms on WSL. Reader peak working set or
+VmHWM was 21.62–21.79 MB and 19.70–19.73 MB respectively. Reader process CPU
+includes interpreter startup through receipt output. Producer CPU and peak
+are separate. One host, few trials, coarse CPU counters. No speed ranking.
+
+H4 comparison uses a fixed 4096-row RVR1 archive and two separate journals.
+Each fresh client reads 196624 B locally, uploads 196624 B and receives
+196628 B of verification echo before credit. A confirms 1–8 with 192 B of
+credit and 576 B of replies, total 591608 B including journal. B exits
+without confirming 5. A new process refuses implicit retry, then explicitly
+retries 5 and finishes through 8. B totals 1182284 B, including 216 B of
+credit and 648 B of replies. Same eight unique rows, one repeated reply.
+This tests a small prefix, not consumption of all 4096 rows. Timings include
+fresh client wall time and separate in-client setup through verification.
+Report bytes, fixture preparation and post-test comparisons are outside
+data-path totals. This was a local pipe. No network savings demonstrated.
+
+双平台同一模拟时限下普通与辅助均及时 90/96。普通 24665 B、辅助 51235 B。
+H4 对同一 4096 条档案仅消费前 8 条，两个日志分别花费 591608 B 和
+1182284 B，后者仅第 5 条显式重试。重连仍需全档核验，没有证明节流。
