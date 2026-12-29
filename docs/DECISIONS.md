@@ -289,3 +289,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Audit review](ROOM-AUDIT-REVIEW.md) · Compare two bounded views, require explicit reselection on change and keep caller evidence separate. Exclusive hard-link publication applies only to this example. Joint rollback remains undetectable.
 
 [Package scope](ROOM-PACKAGE-SCOPE.md) · Keep the experimental receipt fix scoped to its checkout. Published SDK ZIPs never shipped this operation book. Do not relabel the unchanged suite.
+
+[Receipt rules v1](ROOM-RECEIPTS-V1.md) · Factor byte verification into a standard-library module with a sibling RN1 reader. Keep OperationBook as a separate comparison and file selection with the host.

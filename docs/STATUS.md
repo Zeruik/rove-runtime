@@ -310,3 +310,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Audit review](ROOM-AUDIT-REVIEW.md) · Windows and WSL agree on partial body, partial staged commit, change during review, explicit fresh selection and truncated copy. Prior five rejections, both late orders and twelve old rows checked. No new native run.
 
 [Package scope](ROOM-PACKAGE-SCOPE.md) · Three cached public ZIPs matched release digests, manifests and SBOM hashes. None includes the experimental OperationBook or audit_view. No new SDK, hosted run or download claim.
+
+[Receipt rules v1](ROOM-RECEIPTS-V1.md) · Windows and WSL imported the v1 candidate beside a temporary preview.1 reader. Twelve rows, five refused bad receipts and a confirmed history. No release or native rerun.

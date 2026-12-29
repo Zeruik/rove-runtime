@@ -11,6 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT/"tests")]
 from room_managed import PIN, load
+from tools.rove_receipts_v1 import verify_rows
 from room_read_cut import Gate, OperationBook, require
 from room_hosted import PY, run
 from room_kit import PIN as KIT
@@ -55,12 +56,8 @@ def writer(folder, archive, identity, cut, channel, *, checkpoint=lambda: None, 
 
 
 def classify(identity, rows, body, commit, receipt):
-    # Independently reconstruct the exact admissible bytes, including the expected operation.
-    if (body != encode(["result/1", identity, PIN, rows]) or
-            commit != encode(["commit/1", identity, digest(body), [[1,"pending"],[2,"history"]]])):
-        return "unknown", "unknown"
-    known = receipt == encode(["receipt/1", identity, digest(commit), "history"])
-    return "committed", "history" if known else "unknown"
+    result = verify_rows(identity, PIN, rows, body, commit, receipt)
+    return result.audit, result.caller
 
 
 def inspect_only(folder, archive, identity, channel):
