@@ -27,3 +27,5 @@ RFM1 stays unchanged. RDR1 adds processed and history events with matching sessi
 两个温度读者各有独立队列，普通容量 6，慢端容量 2。湿度容量 6。温度第 2 条展示同一条记录的三种事实：已归档、普通读者已收到但处理结果未知、慢读者仅历史补读。无回执基线保留所有未知，不能从应用值反推回执。
 
 Compact JSON event snapshots alone added 4393 bytes on Windows and 4399 on WSL, for 4782 and 4788 bytes including the archive. This excludes the derived report, Python memory and storage overhead. These are diagnostic sizes for one fixture, not bandwidth or latency benchmarks. Clocks and session IDs vary. No claim about crash persistence, independent processes, timing guarantees, ROS interoperability or exactly-once processing.
+
+[RDJ1 · 退出与重启 / process restart](RECEIPT-RESTART.md) extends this local experiment without changing RDR1.

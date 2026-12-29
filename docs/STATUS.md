@@ -170,3 +170,5 @@ Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release 
 [MCP companion](OBSERVATION-MCP.md#sdk-companion) · 105 SDK rows, 99 exposed, four EOF sessions and eight final replies. Windows Node only. Local integration checkpoint, no new release. D6 remains held.
 
 [RDR1](READER-RECEIPTS.md) · Windows and WSL frozen SDK, 18 invalid cases rejected each. 389 B archive plus 4393/4399 B diagnostic events. In-memory only, no publication or D6 change.
+
+[RDJ1](RECEIPT-RESTART.md) · Seven cases per OS including five abnormal reader exits. Normal stored bytes 5640/5644 plus 1887 pipe bytes. No power-loss or live reconnect claim. D6 held, prediction off.

@@ -163,3 +163,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [MCP companion](OBSERVATION-MCP.md#sdk-companion) · Keep the lab optional and separate. Pin whole-file identity and RN1 body receipt independently. Neither proves reader delivery. Do not infer recovery from complete archive coverage.
 
 [RDR1](READER-RECEIPTS.md) · Preserve ordinary SDK reads and RN1 bytes. Track handoff, processing and history separately. Missing confirmation permits no automatic replay. Keep verbose diagnostics opt-in.
+
+[RDJ1](RECEIPT-RESTART.md) · Separate sender evidence, reader receipt and processing marker. Ignore unmarked bytes and reject inconsistent committed data. Matched prefix rollback remains indistinguishable without another witness.
