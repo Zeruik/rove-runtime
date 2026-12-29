@@ -1,0 +1,253 @@
+{
+  "win": {
+    "archive": {
+      "control_B": 0,
+      "copies": 0,
+      "cpu_ns": 0,
+      "elapsed_ns": 98100,
+      "peak_python_B": 3346,
+      "total_B": 976
+    },
+    "archive_sha256": "abbd2a6d188edf4625963577ebfe143bf909eb8637e196ba0e2ad3743b17cb21",
+    "decline": {
+      "control_B": 144,
+      "copies": 0,
+      "cpu_ns": 0,
+      "elapsed_ns": 100300,
+      "peak_python_B": 2415,
+      "total_B": 1120
+    },
+    "explicit_fallback": {
+      "control_B": 144,
+      "copies": 18,
+      "cpu_ns": 0,
+      "elapsed_ns": 177200,
+      "peak_python_B": 2800,
+      "total_B": 1984
+    },
+    "hold": {
+      "control_B": 576,
+      "copies": 6,
+      "cpu_ns": 0,
+      "elapsed_ns": 175000,
+      "peak_python_B": 3624,
+      "total_B": 1840
+    },
+    "oracle_rejections": 34,
+    "ordinary": {
+      "control_B": 0,
+      "copies": 18,
+      "cpu_ns": 0,
+      "elapsed_ns": 92800,
+      "peak_python_B": 2376,
+      "total_B": 1840
+    },
+    "platform": "win32",
+    "python": "3.12.10",
+    "velocity": {
+      "control_B": 864,
+      "copies": 6,
+      "cpu_ns": 0,
+      "elapsed_ns": 175800,
+      "peak_python_B": 4616,
+      "total_B": 2128
+    },
+    "writer": "4b1e567eed68cd60f6a75f6928252163a6e6e2be80e585ed287edffbf6f3490d"
+  },
+  "linux": {
+    "archive": {
+      "control_B": 0,
+      "copies": 0,
+      "cpu_ns": 78842,
+      "elapsed_ns": 181607,
+      "peak_python_B": 3346,
+      "total_B": 976
+    },
+    "archive_sha256": "abbd2a6d188edf4625963577ebfe143bf909eb8637e196ba0e2ad3743b17cb21",
+    "decline": {
+      "control_B": 144,
+      "copies": 0,
+      "cpu_ns": 53540,
+      "elapsed_ns": 53857,
+      "peak_python_B": 2623,
+      "total_B": 1120
+    },
+    "explicit_fallback": {
+      "control_B": 144,
+      "copies": 18,
+      "cpu_ns": 81267,
+      "elapsed_ns": 81310,
+      "peak_python_B": 3194,
+      "total_B": 1984
+    },
+    "hold": {
+      "control_B": 576,
+      "copies": 6,
+      "cpu_ns": 86587,
+      "elapsed_ns": 86592,
+      "peak_python_B": 3832,
+      "total_B": 1840
+    },
+    "oracle_rejections": 34,
+    "ordinary": {
+      "control_B": 0,
+      "copies": 18,
+      "cpu_ns": 43533,
+      "elapsed_ns": 43132,
+      "peak_python_B": 2570,
+      "total_B": 1840
+    },
+    "platform": "linux",
+    "python": "3.12.3",
+    "velocity": {
+      "control_B": 864,
+      "copies": 6,
+      "cpu_ns": 82977,
+      "elapsed_ns": 83009,
+      "peak_python_B": 4824,
+      "total_B": 2128
+    },
+    "writer": "f5fa9ef09cb94245c75295c6e489bf6f5ed1949b4ea605fbe1dda010fa2585d7"
+  },
+  "win-peer": {
+    "reader": "win32",
+    "qualified": {
+      "ordinary": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "hold": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "velocity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "decline": []
+    }
+  },
+  "linux-peer": {
+    "reader": "linux",
+    "qualified": {
+      "ordinary": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "hold": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "velocity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "decline": []
+    }
+  },
+  "files": {
+    "decline.rdn": "62566fcf5b6da36d113a4774137947ebec69a6e305f9c88f632bd325f1faeb60",
+    "hold.rdn": "2623f0057bec600a5cd4b23e0e7d9925b9d66beb11a8276e96dc484f20c52bee",
+    "ordinary.rvf": "fc91dc3cee02bd9b57cde7ec2234898eb0ac86e81cae84152404138b1e1da7fc",
+    "room.rvf": "373cd409e23d22826f3a7fef4701a23c473a9b58abe69241bb230b2e0da1894f",
+    "room.rvr": "abbd2a6d188edf4625963577ebfe143bf909eb8637e196ba0e2ad3743b17cb21",
+    "velocity.rdn": "378fb756e5e88158498dcc30ec51b051335352010eac316d0357850395e4fb3e",
+    "velocity.rvf": "373cd409e23d22826f3a7fef4701a23c473a9b58abe69241bb230b2e0da1894f"
+  }
+}
