@@ -104,7 +104,9 @@ def main():
         run([cxx,*flags,"examples/ppc.cpp",*(["-lpsapi"] if WIN else []),"-o",ppc])
         run([ppc,"check"],timeout=30)
         run([worker,"50"],timeout=30)
-        for stem,source in (("worker_edges","tests/worker_edges.cpp"),("worker_sdk","examples/worker_sdk.cpp")):
+        run([worker,"50","--event"],timeout=30)
+        for stem,source in (("wake_edges","tests/wake_edges.cpp"),("wake_sdk","examples/wake_sdk.cpp"),
+                            ("worker_edges","tests/worker_edges.cpp"),("worker_sdk","examples/worker_sdk.cpp")):
             target = out / (stem+EXT)
             run([cxx,*flags,"-pthread",source,"-o",target])
             run([target],timeout=30)

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include <rove/worker.hpp>
+#include <rove/wake.hpp>
 #include "../src/local_wait.hpp"
 #include "../src/platform.hpp"
 #include <atomic>
@@ -163,17 +164,61 @@ public:
         std::cout<<"]}";
     }
 };
+struct Timing {
+    std::array<U,60> ready{},woke{},done{};
+    U idle_checks{},idle_elapsed{},checks{};
+    double idle_cpu{};
+    void idle(bool event) {
+        platform::LocalWait timer(true);
+        std::atomic<unsigned> tick{0};
+        auto before=platform::cpu_seconds();
+        auto start=Clock::now();
+        auto deadline=start+std::chrono::seconds(2);
+        if(event) {
+            d::WorkerSignal signal;
+            ++idle_checks;
+            check(signal.wait_until(0,deadline).reason==d::Wake::timeout);
+        } else {
+            while(Clock::now()<deadline) {
+                ++idle_checks;
+                check(tick.load()==0);
+                timer.until(Clock::now()+Ns(ms));
+            }
+        }
+        idle_elapsed=std::chrono::duration_cast<Ns>(Clock::now()-start).count();
+        idle_cpu=platform::cpu_seconds()-before;
+    }
+    void print() const {
+        std::cout<<",\"idle_ns\":"<<idle_elapsed<<",\"idle_cpu_s\":"<<idle_cpu
+                 <<",\"idle_checks\":"<<idle_checks<<",\"checks\":"<<checks<<",\"ticks\":[";
+        for(unsigned k=0;k<60;++k) {
+            if(k) std::cout<<",";
+            std::cout<<"["<<lead+k*step<<","<<ready[k]<<","<<woke[k]<<","<<done[k]<<"]";
+        }
+        std::cout<<"]";
+    }
+};
 }
 
 int main(int argc,char** argv) try {
-    std::string mode=argc==2?argv[1]:"";
-    if(mode=="--help" || (mode!="ordinary" && mode!="0" && mode!="50" && mode!="100")) {
-        std::cout<<"rove-worker ordinary|0|50|100\nSynthetic room. Select ordinary or history request percentage.\n";
+    std::string mode=argc>=2?argv[1]:"";
+    const std::string backend=argc>=3?argv[2]:"--poll";
+    const bool event=backend=="--event", profile=argc==4 && std::string(argv[3])=="--profile";
+    const bool ordinary=mode=="ordinary";
+    if((mode!="0" && mode!="50" && mode!="100" && !ordinary) || argc>4 ||
+       (ordinary && argc!=2) || (!event && backend!="--poll") || (argc==4 && !profile)) {
+        std::cout<<"rove-worker ordinary | 0|50|100 [--poll|--event [--profile]]\n"
+                 <<"Synthetic room. Select ordinary or history request percentage.\n"
+                 <<"--profile adds 2 s idle measurement and raw batch timing.\n";
         return mode=="--help"?0:2;
     }
-    const bool ordinary=mode=="ordinary";
     const unsigned uptake=mode=="100"?100:mode=="50"?50:0;
+    Timing timing;
+    if(profile) timing.idle(event);
+    std::unique_ptr<d::WorkerSignal> signal;
+    if(event) signal=std::make_unique<d::WorkerSignal>();
     auto origin=Clock::now();
+    auto now=[&]() -> U { return std::chrono::duration_cast<Ns>(Clock::now()-origin).count(); };
     TopicRun<Temperature> temp(origin,ordinary,"/lab/temperature");
     TopicRun<Humidity> rh(origin,ordinary,"/lab/humidity");
     platform::LocalWait timer(true);
@@ -184,19 +229,33 @@ int main(int argc,char** argv) try {
     auto cpu=platform::cpu_seconds();
     if(!ordinary) consumer=std::thread([&] {
         try {
-            platform::LocalWait wake(true);
+            platform::LocalWait wake(!event);
             unsigned seen=0,ordinal=0;
             while(!stop.load()) {
-                unsigned current=tick.load();
-                if(current==seen) {
-                    wake.until(Clock::now()+Ns(ms));
-                    continue;
+                ++timing.checks;
+                unsigned current;
+                if(event) {
+                    auto r=signal->wait_until(seen,Clock::now()+std::chrono::seconds(3));
+                    if(r.reason==d::Wake::cancelled || r.reason==d::Wake::failed) {
+                        if(stop.load()) break;
+                        throw std::runtime_error("worker_signal_closed");
+                    }
+                    if(r.reason!=d::Wake::ready) throw std::runtime_error("worker_timeout");
+                    current=static_cast<unsigned>(r.generation);
+                } else {
+                    current=tick.load();
+                    if(current==seen) {
+                        wake.until(Clock::now()+Ns(ms));
+                        continue;
+                    }
                 }
+                if(profile) timing.woke.at(current-1)=now();
                 seen=current;
                 if(!paused(current-1)) {
                     temp.poll(uptake,ordinal);
                     rh.poll(uptake,ordinal);
                 }
+                if(profile) timing.done.at(current-1)=now();
                 if(current==60) break;
             }
         } catch(...) { failure=std::current_exception(); }
@@ -212,20 +271,25 @@ int main(int argc,char** argv) try {
                 temp.baseline();
                 rh.baseline();
             }
-            tick.store(k+1);
+            if(profile) timing.ready[k]=now();
+            if(event) check(signal->pulse());
+            else tick.store(k+1);
         }
     } catch(...) {
         stop.store(true);
+        if(signal) signal->fail();
         if(consumer.joinable()) consumer.join();
         throw;
     }
     if(consumer.joinable()) consumer.join();
     if(failure) std::rethrow_exception(failure);
     cpu=platform::cpu_seconds()-cpu;
-    auto elapsed=std::chrono::duration_cast<Ns>(Clock::now()-origin).count();
+    auto elapsed=now();
     std::cout<<"{\"mode\":\""<<mode<<"\",\"total_B\":"<<temp.total()+rh.total()
-             <<",\"elapsed_ns\":"<<elapsed<<",\"cpu_s\":"<<cpu<<",\"peak_B\":"<<platform::peak_bytes()
-             <<",\"temperature\":";
+             <<",\"elapsed_ns\":"<<elapsed<<",\"cpu_s\":"<<cpu<<",\"peak_B\":"<<platform::peak_bytes();
+    if(profile || event) std::cout<<",\"wake\":\""<<(event?"event":"poll")<<"\"";
+    if(profile) timing.print();
+    std::cout<<",\"temperature\":";
     temp.report(57);
     std::cout<<",\"humidity\":";
     rh.report(19);

@@ -111,3 +111,5 @@ N7 · Keep changed receipts separate from one-shot historical replies. A local g
 D1 · Keep grant issuance and all channel calls under one trusted owner. Keep authoritative recording on the ordinary bus. Separate latest receipts, requested history and optional one-step hints. [Costs and limits](DELIVERY.md) rule out claiming a traffic improvement. No new dependency or default forecast.
 
 D2 · Keep the owner bus authoritative. Each slow worker gets a separate bounded inbox with explicit busy refusal, revocation and a non-accumulating query budget. No archive bypass. [Measured costs](WORKER.md) include failed requests.
+
+D3 · Keep [event wake](WAKE.md) opt-in. A shared generation across one worker’s inboxes conveys readiness only. Revoke authority separately before stopping. Keep D2 polling, default-off prediction and all negative trials.

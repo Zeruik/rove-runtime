@@ -56,10 +56,11 @@ def audit(row):
           (round(min(ages), 2), round(max(ages), 2)) if ages else None)
 
 
-for os_name in ("windows", "linux"):
-    print(os_name)
-    path = Path(__file__).resolve().parents[1]/"evidence"/f"worker-{os_name}.jsonl"
-    rows = [json.loads(line) for line in path.read_text(encoding="utf8").splitlines()]
-    assert [row["mode"] for row in rows] == "ordinary 0 50 100 100 50 0 ordinary".split()
-    for data in rows:
-        audit(data)
+if __name__ == "__main__":
+    for os_name in ("windows", "linux"):
+        print(os_name)
+        path = Path(__file__).resolve().parents[1]/"evidence"/f"worker-{os_name}.jsonl"
+        rows = [json.loads(line) for line in path.read_text(encoding="utf8").splitlines()]
+        assert [row["mode"] for row in rows] == "ordinary 0 50 100 100 50 0 ordinary".split()
+        for data in rows:
+            audit(data)
