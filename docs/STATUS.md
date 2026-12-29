@@ -300,3 +300,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Bounded model](ROOM-MODEL.md) · 20b8858 / 52489841757 fixed premature operation receipts. Five negative records retained, 7,380 bounded traces agreed on Windows, WSL and isolated CI. All 27 prior behaviors retained.
 
 [Receipt review](ROOM-RECEIPT-REVIEW.md) · Windows and WSL independently replayed five original failures against the fixed observer. Room preview.1 and .2 agreed on two closed archives. Saved native evidence only.
+
+[Worker exit](ROOM-COMMIT-REVIEW.md) · Windows and WSL verified three worker exits. Body alone unknown, marker without receipt committed with caller unknown, normal history confirmed. 337/558/760 additional bytes. No native rerun.

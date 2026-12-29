@@ -280,3 +280,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Bounded model](ROOM-MODEL.md) · Checkpoint per-operation bounded oracle. Independent delayed older-session annotations remain outside this state space.
 
 [Receipt review](ROOM-RECEIPT-REVIEW.md) · Preserve the offline two-kit recipe. Require independent durable session and commit evidence before extending receipt claims across supervisor restart.
+
+[Worker exit](ROOM-COMMIT-REVIEW.md) · Worker restart checked with a surviving parent. Next unresolved boundary is recovering the expected original request identity after supervisor loss without trusting a leftover result.
