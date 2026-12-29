@@ -291,3 +291,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Package scope](ROOM-PACKAGE-SCOPE.md) · Keep the experimental receipt fix scoped to its checkout. Published SDK ZIPs never shipped this operation book. Do not relabel the unchanged suite.
 
 [Receipt rules v1](ROOM-RECEIPTS-V1.md) · Factor byte verification into a standard-library module with a sibling RN1 reader. Keep OperationBook as a separate comparison and file selection with the host.
+
+[Cancellation v1](ROOM-RECEIPTS-V1.md) · Bind one distinct cancellation ID to the selected read. Only a separate matching cancellation acknowledgement confirms the caller outcome. A late cancellation does not confirm row delivery.

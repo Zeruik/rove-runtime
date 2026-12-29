@@ -312,3 +312,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Package scope](ROOM-PACKAGE-SCOPE.md) · Three cached public ZIPs matched release digests, manifests and SBOM hashes. None includes the experimental OperationBook or audit_view. No new SDK, hosted run or download claim.
 
 [Receipt rules v1](ROOM-RECEIPTS-V1.md) · Windows and WSL imported the v1 candidate beside a temporary preview.1 reader. Twelve rows, five refused bad receipts and a confirmed history. No release or native rerun.
+
+[Cancellation v1](ROOM-RECEIPTS-V1.md) · Windows and WSL verified four persisted cancellation outcomes with the preview.1 reader. 275/511/1288/416 bytes plus prior intent and pin. No hosted or native ROS rerun.

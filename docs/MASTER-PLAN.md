@@ -292,3 +292,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Package scope](ROOM-PACKAGE-SCOPE.md) · Hold e82e2df as checkout evidence. Require independent packaging free of test imports and old ZIP assumptions before new SDK qualification.
 
 [Receipt rules v1](ROOM-RECEIPTS-V1.md) · Keep the candidate internal pending immutable selection, packaging and clean installation. Cancellation has no persisted format.
+
+[Cancellation v1](ROOM-RECEIPTS-V1.md) · Cancellation evidence now has an internal format. Keep stable snapshot selection, independent installation, migration and exact source qualification pending.
