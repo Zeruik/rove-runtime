@@ -2,6 +2,10 @@ name: Isolated room history
 on:
   workflow_dispatch:
     inputs:
+      lifespan:
+        description: "Compare live and ended transient writers after the late reader test"
+        type: boolean
+        default: false
       late_history:
         description: "Check reliable late readers after the managed history test"
         type: boolean
@@ -48,6 +52,9 @@ jobs:
           python3 -I -B -S tests/room_stamp.py
           python3 -I -B -S tests/room_identity.py
           python3 -I -B -S tests/room_packet.py
+          if [[ "${{ inputs.lifespan }}" == true ]]; then
+            test "${{ inputs.late_history }}" = true
+          fi
           if [[ "${{ inputs.late_history }}" == true ]]; then
             test "${{ inputs.managed_history }}" = true
           fi
@@ -99,7 +106,10 @@ jobs:
                   if [[ "${{ inputs.managed_history }}" == true ]]; then
                     timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_managed.py
                     if [[ "${{ inputs.late_history }}" == true ]]; then
-                      exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_qos.py
+                      timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_qos.py
+                      if [[ "${{ inputs.lifespan }}" == true ]]; then
+                        exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_lifespan.py
+                      fi
                     fi
                   fi
                 fi
@@ -128,7 +138,10 @@ jobs:
                   if [[ "${{ inputs.managed_history }}" == true ]]; then
                     timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_managed.py
                     if [[ "${{ inputs.late_history }}" == true ]]; then
-                      exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_qos.py
+                      timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_qos.py
+                      if [[ "${{ inputs.lifespan }}" == true ]]; then
+                        exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_lifespan.py
+                      fi
                     fi
                   fi
                 fi
