@@ -308,3 +308,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Late commit](ROOM-LATE-REVIEW.md) · Windows and WSL agreed on both late commits. Old caller unknown throughout. 1030 additional logical bytes per case. No native CI rerun.
 
 [Audit review](ROOM-AUDIT-REVIEW.md) · Windows and WSL agree on partial body, partial staged commit, change during review, explicit fresh selection and truncated copy. Prior five rejections, both late orders and twelve old rows checked. No new native run.
+
+[Package scope](ROOM-PACKAGE-SCOPE.md) · Three cached public ZIPs matched release digests, manifests and SBOM hashes. None includes the experimental OperationBook or audit_view. No new SDK, hosted run or download claim.

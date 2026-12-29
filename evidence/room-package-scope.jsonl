@@ -1,0 +1,3 @@
+{"asset":"rove-observation-sdk-v1-preview.2.zip","sha256":"a4b39f767a0b2b1243bb7770f445c675ea09f6c48dc1a4b4d6aa0e2891142367","entries":32,"fileManifest":true,"sbomHashes":true,"operationBook":false,"auditView":false,"roomReviews":false}
+{"asset":"rove-room-sdk-1.0.0-preview.1.zip","sha256":"b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a","entries":18,"fileManifest":true,"sbomHashes":true,"operationBook":false,"auditView":false,"roomReviews":false}
+{"asset":"rove-room-sdk-1.0.0-preview.2.zip","sha256":"7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237","entries":26,"fileManifest":true,"sbomHashes":true,"operationBook":false,"auditView":false,"roomReviews":false}

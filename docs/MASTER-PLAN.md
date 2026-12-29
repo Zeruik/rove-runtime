@@ -288,3 +288,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Late commit](ROOM-LATE-REVIEW.md) · Close the two ordered late-commit schedules here. Inspection during partial writes and joint rollback remain outside these observations.
 
 [Audit review](ROOM-AUDIT-REVIEW.md) · Close finite receipt recovery experiments at this checkpoint. Before runtime adoption specify immutable selection and filesystem capabilities.
+
+[Package scope](ROOM-PACKAGE-SCOPE.md) · Hold e82e2df as checkout evidence. Require independent packaging free of test imports and old ZIP assumptions before new SDK qualification.
