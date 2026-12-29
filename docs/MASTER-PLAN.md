@@ -270,3 +270,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Room compatibility v1](ROOM-COMPAT-V1.md) · Freeze the serial room example. Next define read/deactivation interleaving and unknown outcome acceptance before testing concurrency.
 
 [Two local readers](ROOM-READ-CUT.md) · Next isolate delayed acknowledgements crossing a reactivation after a committed read.
+
+[Late receipts](ROOM-LATE-ACK.md) · Checkpoint two trusted readers, one request per reader per activation. Multiple same-generation requests would require explicit operation identifiers.

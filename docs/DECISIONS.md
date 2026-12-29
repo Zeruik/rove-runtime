@@ -269,3 +269,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Room compatibility v1](ROOM-COMPAT-V1.md) · Version the offline review independently. Never equate an evidence check with a new native ROS execution.
 
 [Two local readers](ROOM-READ-CUT.md) · Order read completion and stop under one lock. Never infer a missing acknowledgement from local completion.
+
+[Late receipts](ROOM-LATE-ACK.md) · Keep close-time unknown immutable. Annotate only the matching historical grant and never retry unknown.

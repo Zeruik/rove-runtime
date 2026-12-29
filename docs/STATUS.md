@@ -290,3 +290,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Room compatibility v1](ROOM-COMPAT-V1.md) · Offline v1 verified 19 pinned summaries and rejected five mutations on Windows and WSL. Existing run 52485097177 retained. No new native run or release.
 
 [Two local readers](ROOM-READ-CUT.md) · Run 52486417367 at ef4fa2f passed two local-reader schedules under Humble and Jazzy. Windows and WSL verified the local fixture and 19 prior behaviors. No release.
+
+[Late receipts](ROOM-LATE-ACK.md) · Run 52487260888 at c62928b passed both late orders in Humble and Jazzy. Windows and WSL checked the local trial and 21 prior behaviors. No release.
