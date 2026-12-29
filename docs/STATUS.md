@@ -186,3 +186,5 @@ Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release 
 [Room SDK](ROOM-SDK-ACCEPTANCE.md) · RQS1 · Identical local kits, Windows and WSL C++/Python, Windows Node for both. Higher CPU and wall time. No Linux-native Node test or public release.
 
 Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen SDK and evidence compatibility passed. Hosted verification tracked outside the tag. D6 remains held.
+
+[Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · Equal ROS temperature fields straddle the exclusive 8 ms local deadline by 1 ns. Windows and WSL confirmed the mismatch. No live ROS test, no release.

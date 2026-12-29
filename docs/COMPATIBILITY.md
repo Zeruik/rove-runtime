@@ -117,3 +117,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [RDN1 v1.0](RFC-004.md) · Separate optional byte stream with independent [local tests](NOTIFY.md). RVF1/RVR1 unchanged. No ROS mapping or shared-library ABI. Old clients use only measurements.
 
 [RRH1](ROOM-FIELDS.md) · RelativeHumidity in Noetic and Jazzy has offline field checks only. No live publisher, subscriber, serialization or lifecycle equivalence claimed.
+
+[Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · Preview 2 offline temperature and humidity comparison. Noetic/Jazzy file pins checked, Humble fields provisional. Visibility and callback results cannot be inferred from Header.

@@ -179,3 +179,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [Room SDK](ROOM-SDK-ACCEPTANCE.md) · RQS1 · Keep history and receipt profiles separate. Bind one session before starting stdio. Missing counters remain unknown even with valid processing receipts. No replay.
 
 Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Require native CI peers separately from Windows-to-WSL interop. No runtime tag.
+
+[Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · Keep ROS visibility and processing unknown. Correlate local facts by exact scoped archive and reader evidence only. Never join on header time alone.

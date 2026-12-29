@@ -182,3 +182,5 @@ MCP kit · [离线复验](MCP-KIT.md) 已完成。下一步只在已有授权、
 [Room SDK](ROOM-SDK-ACCEPTANCE.md) · RQS1 · 已完成原 SDK 普通入口与可选回执的独立实包整合。后续优先处理写线程长期不返回时的可解释退出边界，不声称限时关闭。
 
 Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独立源码预览门槛核验。
+
+[Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · 本地跨平台历史对照完成。下一步在已有隔离环境中验证 Humble 原始定义和原生字段序列化，未验证前仅列离线候选。
