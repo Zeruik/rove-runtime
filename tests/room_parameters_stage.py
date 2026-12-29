@@ -67,7 +67,13 @@ def prepare(kit):
         raise AssertionError("ambiguous source")
     projected=project(traces[0])+project(traces[1])
     print("Local origins",sys.platform,exercise(projected,body,reference))
-    return snapshot,traces,body,reference
+    from room_atomic import START,VALID,HELD,INVALID,counts,eligible
+    raw=(kit/"build/profile-history"/meta["session"]/"room.rn1").read_bytes()
+    assert all(not eligible(v) for v in (INVALID,[True,1],[9,7],[0,1],[1]))
+    totals=[counts(raw,v) for v in (START,VALID,HELD)]
+    assert totals==[[5,5],[3,3],[0,0]]
+    print("View filter",sys.platform,sha256(raw).hexdigest(),totals)
+    return snapshot,traces,body,reference,raw
 
 
 if __name__=="__main__":
@@ -81,7 +87,7 @@ if __name__=="__main__":
         if not package.exists():
             package=room_kit.save(folder)
         unpack(package,PIN,kit)
-        snapshot,traces,body,reference=prepare(kit)
+        snapshot,traces,body,reference,archive=prepare(kit)
     raw=json.dumps(snapshot,sort_keys=True,separators=(",",":"))
     print("Rove parameters",sys.platform,raw)
     if sys.argv[1:]:
@@ -95,7 +101,9 @@ if __name__=="__main__":
             json.dump(traces,out)
         with (lab/"tests/room_events.py").open("xb") as out:
             out.write((ROOT/"tests/room_events.py").read_bytes())
-        for name,data in (("events.origin",body),("events.ref",reference),
+        for name,data in (("filter.rn1",archive),
+                          ("tests/room_atomic.py",(ROOT/"tests/room_atomic.py").read_bytes()),
+                          ("events.origin",body),("events.ref",reference),
                           ("tests/room_event_origin.py",(ROOT/"tests/room_event_origin.py").read_bytes())):
             with (lab/name).open("xb") as out:
                 out.write(data)

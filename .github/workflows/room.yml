@@ -2,6 +2,10 @@ name: Isolated room history
 on:
   workflow_dispatch:
     inputs:
+      atomic_view:
+        description: "Use only the disposable ROS 2 history filter with parameters enabled"
+        type: boolean
+        default: false
       parameters:
         description: "Also check a fixed read-only ROS 2 GetParameters snapshot and ParameterEvent replay after RNX1"
         type: boolean
@@ -36,6 +40,9 @@ jobs:
           python3 -I -B -S tests/room_stamp.py
           python3 -I -B -S tests/room_identity.py
           python3 -I -B -S tests/room_packet.py
+          if [[ "${{ inputs.atomic_view }}" == true ]]; then
+            test "${{ inputs.parameters }}" = true
+          fi
           if [[ "${{ inputs.parameters }}" == true ]]; then
             test "${{ inputs.shared }}" = false
             test "${{ inputs.overlap }}" = false
@@ -72,7 +79,10 @@ jobs:
               source /opt/ros/humble/setup.bash
               timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
               if [[ "${{ inputs.parameters }}" == true ]]; then
-                exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
+                timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
+                if [[ "${{ inputs.atomic_view }}" == true ]]; then
+                  exec timeout --kill-after=5s 50 python3 -s -B -u /lab/tests/room_atomic.py
+                fi
               fi
             '
       - name: Jazzy room loopback
@@ -92,6 +102,9 @@ jobs:
               source /opt/ros/jazzy/setup.bash
               timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
               if [[ "${{ inputs.parameters }}" == true ]]; then
-                exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
+                timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
+                if [[ "${{ inputs.atomic_view }}" == true ]]; then
+                  exec timeout --kill-after=5s 50 python3 -s -B -u /lab/tests/room_atomic.py
+                fi
               fi
             '
