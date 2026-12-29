@@ -217,3 +217,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RWH1](ROOM-HANDOFF.md) · Keep ordinary defaults and stop tuning this branch. Unconfirmed prefixes remain unknown with no retry.
 
 [RNP1](ROOM-PROFILE.md) · Pair period and age under session and revision guards. Snapshot does not restore missed responses. No automatic retries.
+
+[RPE1](ROOM-CHANGES.md) · Distinct parameter index and node revision. A snapshot can rebase after loss but cannot prove prior receipt or replace missing history.

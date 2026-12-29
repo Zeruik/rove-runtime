@@ -20,7 +20,14 @@ static bool number(const std::string& s, unsigned& n) {
     return result.ec==std::errc{} && result.ptr==end;
 }
 
-static Profile::Reply request(Profile& p,const std::string& id,const std::string& line) {
+struct Observer {
+    bool watching=false, query=false;
+    unsigned read=0;
+};
+
+static Profile::Reply request(Profile& p,const std::string& id,const std::string& line,Observer& obs) {
+    obs.query=false;
+    obs.read=0;
     if (line=="GET") return {"ok"};
     if (line.empty() || line.front()==' ' || line.back()==' ' ||
         line.find("  ")!=std::string::npos) return {"syntax"};
@@ -28,7 +35,23 @@ static Profile::Reply request(Profile& p,const std::string& id,const std::string
     std::istringstream input(line);
     std::string ver,session,rev,op,a,b,extra;
     unsigned revision=0,period=0,age=0;
-    if (!(input>>ver>>session>>rev>>op)) return {"syntax"};
+    if (!(input>>ver>>session>>rev)) return {"syntax"};
+    if (ver=="RPE1") {
+        if (id!=session) return {"session"};
+        unsigned index=0;
+        if (rev=="READ" && (!(input>>a) || !number(a,index) || !index)) return {"arguments"};
+        if (input>>extra) return {"arguments"};
+        obs.query=true;
+        if (rev=="WATCH") obs.watching=true;
+        else if (rev=="STOP") obs.watching=false;
+        else if (rev=="READ") {
+            if (index<p.oldest()) return {"evicted"};
+            if (index>p.head()) return {"ahead"};
+            obs.read=index;
+        } else if (rev!="STATE") return {"operation"};
+        return {"ok"};
+    }
+    if (!(input>>op)) return {"syntax"};
     if (ver!="RNP1") return {"version"};
     if (id!=session) return {"session"};
     if (!number(rev,revision)) return {"revision"};
@@ -47,12 +70,26 @@ int main() try {
     std::ostringstream tag;
     for (int i=0;i<4;++i) tag<<std::hex<<std::setw(8)<<std::setfill('0')<<std::uint32_t(random());
     const auto session=tag.str();
-    auto emit=[&](Profile::Reply r) {
+    Observer obs;
+    auto emit=[&](Profile::Reply r, unsigned previous=0) {
         std::cout<<"{\"schema\":\"RNP1\",\"session\":\""<<session<<"\",\"runtime\":\""
             <<rove::version<<"\",\"api\":"<<rove::api_version<<",\"revision\":"<<p.revision()
             <<",\"status\":\""<<r.status<<"\",\"state\":\""<<rove::label(p.node().state)
             <<"\",\"period_ms\":"<<p.node().period_ms<<",\"max_age_ms\":"<<p.age_ms()
             <<",\"sequence\":"<<p.sequence();
+        if (obs.watching || obs.query) {
+            std::cout<<",\"parameters\":{\"schema\":\"RPE1\",\"source\":\"/lab/room\""
+                <<",\"watching\":"<<(obs.watching?"true":"false")
+                <<",\"head\":"<<p.head()<<",\"oldest\":"<<p.oldest();
+            const auto index=obs.read ? obs.read : (obs.watching && previous!=p.head() ? p.head() : 0);
+            if (const auto c=p.change(index)) {
+                std::cout<<",\"delivery\":\""<<(obs.read?"history":"live")
+                    <<"\",\"change\":{\"index\":"<<c->index<<",\"revision\":"<<c->revision
+                    <<",\"before\":["<<c->old_period<<','<<c->old_age
+                    <<"],\"after\":["<<c->period<<','<<c->age<<"]}";
+            }
+            std::cout<<'}';
+        }
         if (r.sample) {
             const auto& s=*r.sample;
             std::cout<<",\"event\":\""<<(r.late?"late":"measurement")
@@ -68,7 +105,9 @@ int main() try {
         if (std::cin.eof()) return 2;
         std::string line(raw,static_cast<std::size_t>(std::cin.gcount()-1));
         if (!line.empty() && line.back()=='\r') line.pop_back();
-        emit(request(p,session,line));
+        const auto previous=p.head();
+        const auto result=request(p,session,line,obs);
+        emit(result,previous);
     }
     return std::cin.eof() && !std::cin.gcount() ? 0 : 2;
 } catch (...) { return 3; }

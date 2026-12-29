@@ -127,3 +127,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Shared results](ROOM-ENVELOPE.md) · ROE1 shared history · Noetic, Humble, Jazzy · standard fields preserved without replay attribution. Explicit replay identity requires a custom decoder and trusted publishers.
 
 [RNP1](ROOM-PROFILE.md) · Optional local C++/Python profile for transactional period and age validation, pause and resume. No ROS parameter or lifecycle services. 本地成组改参与生命周期已验，ROS 互操作待验。
+
+[RPE1](ROOM-CHANGES.md) · Local only. Two predefined integer parameters with change history, no ROS parameter services or DDS event topic. ROS 互操作未验。

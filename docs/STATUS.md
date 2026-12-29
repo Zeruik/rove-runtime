@@ -224,3 +224,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RWH1](ROOM-HANDOFF.md) · 25,920 verified responses. Immediate dispatch improved sparse delivery, regressed slow p99 and ACK p99 on both platforms. ROC1 timeout still unknown.
 
 [RNP1](ROOM-PROFILE.md) · Windows and WSL Preview 2 overlays passed local process checks, six temperature rows and original nine-row archive. No ROS runtime, no release. RWH1 paused, ROC1 unresolved.
+
+[RPE1](ROOM-CHANGES.md) · Windows and WSL Preview 2 passed. Eight retained of eleven, stale session refused, optional explicit restore to new head 1. ROC1 timeout open, performance branch paused.

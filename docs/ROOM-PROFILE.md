@@ -85,3 +85,5 @@ These are conceptual comparisons. Neither ROS 1 nor ROS 2 was available on check
 [Process test](../tests/room_profile.py) · [Windows and WSL results](../evidence/room-profile.jsonl) · [source inventory](../evidence/room-profile.cdx.json). With the original pinned ZIP at build/obs-preview2/public/rove-observation-sdk-v1-preview.2.zip run `python3 -I -B -S tests/room_profile.py` or `py -3 -I -B -S tests/room_profile.py` from the source root. Each run extracts into a fresh build/room-profile directory, checks the manifest and SBOM, compiles the profile and original producer separately, and rechecks all original files.
 
 两端均验证 16 个参数及状态拒绝、旧修订、两个跨会话请求、格式错误与截断。独立客户端刻意丢弃一次回复，仅查询状态，随后终止测试子进程并重启。原 Python 读者解析六条温度，原版生产者另生成九条历史，摘要与既有固定档一致。未验证掉电、并发写、恶意输入隔离或分布式保证。运行时版本字段来自编译头文件，不能据此推断 alpha.6 已放行。
+
+[RPE1](ROOM-CHANGES.md) · Optional attached parameter changes and bounded history. Default RNP1 responses unchanged.

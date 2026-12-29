@@ -4,7 +4,13 @@
 
 // Single owner. All times are simulation nanoseconds. No background sampling.
 namespace rove::room::v1 {
+struct Change {
+    unsigned index, revision, old_period, old_age, period, age;
+};
+
 class Profile {
+    std::array<Change, 8> history_{};
+    unsigned head_ = 0;
     TypedRuntime<Temperature, MessageTraits<Temperature>, InlineStorage<Temperature>> graph;
     Id source, sink, topic;
     SamplingJob job{6};
@@ -24,6 +30,13 @@ public:
     unsigned age_ms() const { return age_; }
     std::uint64_t sequence() const { return job.progress(); }
 
+    unsigned head() const noexcept { return head_; }
+    unsigned oldest() const noexcept { return head_ > 8 ? head_-7 : 1; }
+    std::optional<Change> change(unsigned index) const noexcept {
+        if (index < oldest() || index > head_) return {};
+        return history_[(index-1)%history_.size()];
+    }
+
     struct Reply {
         const char* status;
         std::optional<Temperature> sample = {};
@@ -41,7 +54,13 @@ public:
             // Visibility lag reaches 8 ms. Keep simulated visibility monotonic.
             if (period < 8 || period > 60000) return {"period_ms"};
             if (!age || age > 60000) return {"max_age_ms"};
+            const auto before = node().period_ms;
             graph.period(source,period);
+            // Fixed storage, no fallible operation after validation and graph update.
+            if (before != period || age_ != age) {
+                history_[head_%history_.size()] = {head_+1,revision_+1,before,age_,period,age};
+                ++head_;
+            }
             age_ = age;
         } else if (op == "STEP") {
             if (state != State::active) return {"inactive"};
