@@ -1,0 +1,182 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "rove-room-sdk",
+      "version": "1.0.0-preview.1",
+      "author": "TechABJ",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "LICENSE",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2bceaf08536dc38c3d7c4051036549e8e5d1b30af79b3bfd1020718008a3a5e2"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "NOTICE",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "113d6a2fcafa51a9ba32df7bf07332a95f7c2a13e598366733ed97d754fa25cf"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "README.md",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "587d5170c68f71f4a9ba5c08baceee2012d428344493fdba2aca95364054fb28"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "VERSION",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "48c0efcf24dcd3631950e8ad428d698186c87558d3e4c7a3d8eff4471809b2ad"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_changes.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1d0da9cdbeb136a53c74e8a3e4703bd81468faf9735fba891061f1e526bb413"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_cli.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0430d7d10c4b41193e158572585aee5e2348f80c87310e23948634010710ba49"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_ledger.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4c499d2400c3bc160b9c63bde839f9f14cb065dc621382060a1e7a2f41c05780"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_profile.cpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce48ff1a5c2a6ff204104ac5aa7f9292bb1bb75c930e76f244f36f7c7ced4240"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_profile.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "938736d26af7422a44468b4e2a16a4a5309f0972e4849cb50c0cc8d852dbd781"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "include/rove/local_graph.hpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f97ca78853e50fc062842263ed78c2698bdf931c88edb6b2f31291f38bf9ebe3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "include/rove/room_profile.hpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec5d11c54912ec586f0920aa3fcbf2494b2fc9d31a2877fcfaf2e538de050fe5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "include/rove/runtime.hpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bfb8aec790c0f7c284789f2e249dc8744edbdf6bfc363e6d52a3e7e760a70d97"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "include/rove/wire.hpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "971c3a8e98dadb4f8bd0a9ab85a4d81d1da37d4a6bd2877d2f2fb6a4ab24d3ad"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "rove_observation/__init__.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5be230fa13a76b43315ce684e1e849c7104db7aa30af69f7d91144b4b665e2d3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "rove_observation/rove_node.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "691d7d2ac854f5ec8db63c629ef8ffd587a7cee1da8e91b4d8540179bab74ee2"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_cli.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7c1a42a574adb00254cd0f3de26cea3909d01ea913a35076cc767fd3ff43fc6f"
+        }
+      ]
+    }
+  ]
+}
