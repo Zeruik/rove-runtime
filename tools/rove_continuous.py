@@ -99,17 +99,22 @@ class _Segments:
 
 class Continuous(log.Progress):
     """One full validation per open. Reopen after any transport failure."""
-    def __init__(self, archive, pin, source, consumer, path, *, create=False):
+    def __init__(self, archive, pin, source, consumer, path, *, create=False, whole=False):
+        w.require(type(whole) is bool, "whole_option")
+        self.whole = whole
         raw = verified(archive,source,pin)
         super().__init__(raw,binding(source,consumer),path,create=create)
-        self._reader = _Segments(self._reader)
+        if not whole:
+            self._reader = _Segments(self._reader)
 
     def connect(self, exe, generation, *, retry_unknown=False):
         super().connect(exe,generation,snapshot=True,retry_unknown=retry_unknown)
 
     def status(self):
         state = super().status()
-        state.update(blocks=self._reader.blocks, scope="full",
+        state.update(blocks=int(bool(self._reader.uploaded)) if self.whole else self._reader.blocks,
+                     transfer=("whole" if self.whole else "bounded") if self._active else None,
+                     scope="full",
                      logical_B=sum(v for k,v in state.items() if k.endswith("_B")))
         return state
 
@@ -168,6 +173,7 @@ def main():
     r.add_argument("producer",type=Path)
     r.add_argument("generation",type=int)
     r.add_argument("--limit",type=int,default=64)
+    r.add_argument("--whole",action="store_true",help="upload entire verified snapshot to one peer")
     r.add_argument("--create",action="store_true")
     r.add_argument("--retry-unknown",action="store_true")
     a = p.parse_args()
@@ -176,7 +182,8 @@ def main():
         if a.action=="migrate":
             print(json.dumps(migrate(*params,a.old,a.old_pin,a.journal)))
             return
-        with Continuous(*params,a.journal,create=getattr(a,"create",False)) as reader:
+        with Continuous(*params,a.journal,create=getattr(a,"create",False),
+                        whole=getattr(a,"whole",False)) as reader:
             if a.action=="read":
                 w.require(1<=a.limit<=100000,"limit")
                 reader.connect(a.producer,a.generation,retry_unknown=a.retry_unknown)

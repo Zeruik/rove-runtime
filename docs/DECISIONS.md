@@ -137,3 +137,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [RWI1](WINDOW.md) · RWI1 defaults to full verification, requires independently pinned catalog for partial reads, and binds per-chunk journals to the consumer. H4 stays unchanged.
 
 [RCS1](RCS1.md) · Keep a global consumer-bound RCP1 log and report key changes on pinned legacy import. No implicit merge of per-block logs. D6 remains held.
+
+[Local SDK scan](HISTORY-SCAN.md) · Explicit whole-snapshot transfer on the continuous cursor for long reads. No automatic threshold from a single scan. H4 and alpha.5 remain frozen. D6 still fails.

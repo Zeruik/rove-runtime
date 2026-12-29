@@ -142,3 +142,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [RWI1](WINDOW.md) · RWI1 Win/WSL verified. Full-archive checking with bounded IPC cost 204536 B for eight rows. Window-only grants cannot detect distant damage. No runtime release.
 
 [RCS1](RCS1.md) · Concurrent readers crossed 64 and 128 on Windows and WSL. Pinned H4 migration preserved unknown 5. H4 resumed at 66. No release or new ROS CI.
+
+[Local SDK scan](HISTORY-SCAN.md) · Full scan 4096/4096 on Windows and WSL, bounded slower and +2268 B. Integrated local SDK handoff to H4 at 131, no new release or ROS CI.

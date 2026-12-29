@@ -8,9 +8,11 @@ import threading
 import time
 import zlib
 
-if __name__ == "__main__":
+if __package__:
+    from . import rove_node as rn
+else:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-import rove_node as rn
+    import rove_node as rn
 
 
 class Incomplete(Exception):
