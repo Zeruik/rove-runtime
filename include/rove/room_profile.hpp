@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-#include <rove/runtime.hpp>
+#include <rove/local_graph.hpp>
 
 // Single owner. All times are simulation nanoseconds. No background sampling.
 namespace rove::room::v1 {
@@ -14,6 +14,7 @@ class Profile {
     TypedRuntime<Temperature, MessageTraits<Temperature>, InlineStorage<Temperature>> graph;
     Id source, sink, topic;
     SamplingJob job{6};
+    std::optional<graph::v1::Route<2>> humidity_;
     unsigned revision_ = 0, age_ = 8;
 public:
     Profile() {
@@ -42,6 +43,7 @@ public:
         std::optional<Temperature> sample = {};
         std::uint64_t visible = 0;
         bool late = false;
+        std::string humidity = {};
     };
     Reply apply(unsigned expected, const std::string& op, unsigned period=0, unsigned age=0) {
         if (expected != revision_) return {"stale_revision"};
@@ -62,9 +64,14 @@ public:
                 ++head_;
             }
             age_ = age;
-        } else if (op == "STEP") {
+        } else if (op == "STEP" || op == "PAIR") {
             if (state != State::active) return {"inactive"};
             if (job.state() != JobState::running) return {"exhausted"};
+            if (sequence() && bool(humidity_) != (op=="PAIR")) return {"sample_mode"};
+            if (!humidity_ && op=="PAIR") {
+                humidity_.emplace("/room/humidity");
+                humidity_->transition(State::active);
+            }
             auto next = job;
             const auto value = next.step(node().period_ms);
             if (graph.publish(topic,value) != Result::accepted) return {"refused"};
@@ -73,16 +80,22 @@ public:
             job = next;
             ++revision_;
             const unsigned lag = row->sequence == 4 ? 8 : 1;
-            return {"ok",row,row->stamp_ns+lag*1000000ULL,lag>=age_};
+            Reply result{"ok",row,row->stamp_ns+lag*1000000ULL,lag>=age_};
+            if (humidity_) result.humidity=humidity_->sample(row->stamp_ns,result.visible,
+                45000+50*static_cast<int>(row->sequence-1));
+            return result;
         } else if (op == "START") {
             if (state == State::active) return {"already_active"};
             if (job.state() != JobState::running) return {"exhausted"};
             graph.transition(source,State::active);
+            if (humidity_) humidity_->transition(State::active);
         } else if (op == "PAUSE") {
             if (state != State::active) return {"inactive"};
             graph.transition(source,State::paused);
+            if (humidity_) humidity_->transition(State::paused);
         } else if (op == "CLOSE") {
             graph.transition(source,State::closed);
+            if (humidity_) humidity_->transition(State::closed);
             job.cancel();
         } else return {"operation"};
         ++revision_;

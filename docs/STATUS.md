@@ -228,3 +228,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RPE1](ROOM-CHANGES.md) · Windows and WSL Preview 2 passed. Eight retained of eleven, stale session refused, optional explicit restore to new head 1. ROC1 timeout open, performance branch paused.
 
 [RPJ1](ROOM-LEDGER.md) · Windows and WSL cold inspection and explicit new-session restore passed. 7216 B including 297 B RN1. Nine damaged copies per platform rejected, eviction and unknown remain terminal. ROC1 unresolved and RWH1 paused.
+
+[room/1](ROOM-CLI.md) · Windows and WSL verified 12 paired rows per run. No retained files in plain or events modes. History 7466 B including 517 B RN1. Cancelled three ticks refused for restore. ROC1 unresolved and RWH1 paused.

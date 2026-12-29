@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[Local temperature and humidity SDK / CLI](docs/ROOM-CLI.md) · Source candidate with optional history and explicit restart.
+
 [Recorder interruption lab](docs/ROOM-CUTS.md) · Verify prior history and distinguish recording gaps from callback loss.
 
 [Subscriber interruption and rejoin](docs/ROOM-RESUME.md) · Fixed local C++ and Python example with a surviving recorder.

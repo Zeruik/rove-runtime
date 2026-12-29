@@ -221,3 +221,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RPE1](ROOM-CHANGES.md) · Distinct parameter index and node revision. A snapshot can rebase after loss but cannot prove prior receipt or replace missing history.
 
 [RPJ1](ROOM-LEDGER.md) · A sealed local history is never a current state claim. Use a separate session for deliberate settings reuse. No automatic retry or simultaneous writer.
+
+[room/1](ROOM-CLI.md) · Lock STEP or PAIR per session. Classify completeness by ticks, never by number of rows. Keep history opt-in.

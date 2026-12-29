@@ -63,6 +63,8 @@ class Replay:
         self.snap=Snapshot(sid,0,0,(100,8))
         self.state="configured"
         self.rows=[]
+        self.ticks=0
+        self.mode=None
         self.capture=0
         self.changes=[]
         self.chain=digest(encode(["RPJ1","/lab/room",sid]))
@@ -87,13 +89,15 @@ class Replay:
         else:
             require(not events and count==1,"missing_revision")
             if op=="START":
-                require(self.state in ("configured","paused") and len(self.rows)<6,"start")
+                require(self.state in ("configured","paused") and self.ticks<6,"start")
                 self.state="active"
             elif op=="PAUSE":
                 require(self.state=="active","pause")
                 self.state="paused"
-            elif op=="STEP":
-                n=len(self.rows)+1
+            elif op in ("STEP","PAIR"):
+                require(self.mode in (None,op),"sample_mode")
+                self.mode=op
+                n=self.ticks+1
                 require(self.state=="active" and n<=6,"step")
                 self.capture+=end.values[0]*1000000
                 lag=8 if n==4 else 1
@@ -101,12 +105,17 @@ class Replay:
                 require(row["row"]==line and row["variance_C2"]==0.04 and
                         row["event"]==("late" if lag>=end.values[1] else "measurement"),"sample")
                 self.rows.append((line+"\n").encode())
+                if op=="PAIR":
+                    humidity=f"RN1 lab 2 {n} {self.capture} {self.capture+lag*1000000} {45000+(n-1)*50}"
+                    require(row["humidity_row"]==humidity,"humidity")
+                    self.rows.append((humidity+"\n").encode())
+                self.ticks=n
             elif op=="CLOSE":
                 self.state="closed"
             else:
                 raise ValueError("operation")
-        require(row["state"]==self.state and number(row["sequence"],len(self.rows),len(self.rows)),"state")
-        require(("row" in row)==(op=="STEP"),"unexpected_row")
+        require(row["state"]==self.state and number(row["sequence"],self.ticks,self.ticks),"state")
+        require(("row" in row)==(op in ("STEP","PAIR")) and ("humidity_row" in row)==(op=="PAIR"),"unexpected_row")
         self.snap=end
         self.chain=digest(raw)
 
@@ -163,7 +172,7 @@ def inspect(sid,pin=None):
         require(pin==digest(seal),"pin_mismatch")
     return dict(schema="RPJ1",session=sid,source="/lab/room",scope="closed_history",
                 revision=view.snap.revision,head=view.snap.head,values=view.snap.values,
-                events=view.changes,samples=len(view.rows),pin=digest(seal),
+                events=view.changes,samples=len(view.rows),ticks=view.ticks,mode=view.mode,pin=digest(seal),
                 current=False,independentWitness=False,retry=False)
 
 
@@ -232,6 +241,8 @@ def main():
         command.add_argument("--pin",required=name=="restore-demo")
     a=parser.parse_args()
     prior=None if a.action=="record" else inspect(a.session,a.pin)
+    if a.action=="restore-demo":
+        require(prior["ticks"]==6 and prior["mode"]=="STEP","requires_complete_temperature_session")
     if a.action=="inspect":
         return prior
     return asyncio.run(asyncio.wait_for(record(prior),30))

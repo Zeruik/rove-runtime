@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[本地温湿度 SDK 与命令行指南](docs/ROOM-CLI.md) · 源码候选，默认不写历史，支持显式配置恢复。
+
 [记录器中断实验](docs/ROOM-CUTS.md) · 区分记录缺口、写入回执和处理未知，独立验证旧档。
 
 [订阅进程中断与重连](docs/ROOM-RESUME.md) · 本地 C++ 与 Python 示例，记录进程持续运行。

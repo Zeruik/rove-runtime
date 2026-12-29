@@ -224,3 +224,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [RPE1](ROOM-CHANGES.md) · Parameter observation now covers a single trusted client. Independent durable history and ROS interoperation remain unverified.
 
 [RPJ1](ROOM-LEDGER.md) · Bounded closed history integrates lifecycle and RN1. Independent witness and multi-client services remain outside scope.
+
+[room/1](ROOM-CLI.md) · Local candidate integrated. Hosted exact-source acceptance and ROS parameter interoperation remain unverified.

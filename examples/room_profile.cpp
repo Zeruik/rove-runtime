@@ -90,6 +90,7 @@ int main() try {
             }
             std::cout<<'}';
         }
+        if (!r.humidity.empty()) std::cout<<",\"humidity_row\":\""<<r.humidity<<"\"";
         if (r.sample) {
             const auto& s=*r.sample;
             std::cout<<",\"event\":\""<<(r.late?"late":"measurement")

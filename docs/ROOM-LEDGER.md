@@ -44,3 +44,5 @@ Replay validates lifecycle, increasing revisions, old/new pairs, simulation time
 Run `python3 -I -B -S tests/room_ledger.py` from the source checkout with the pinned ZIP cached as described in RNP1. Windows and Ubuntu under WSL each used a separate kit, C++ build and Python processes. After adding overlapping-file rejection, the Windows observer tests used a fresh copy of the verified build and the final Python sources. Nine damaged copies per platform were refused without changes. Old readers consumed both six-row archives and the original nine-row archive. Both operating systems produced the same original six-row digest. A completed first session used 7,216 file payload bytes, including 297 B RN1 and 6,919 B extra. This excludes filesystem allocation and rereads.
 
 仅本地合成实验。当前没有可用 ROS 环境，不声称 ROS 2 参数服务、参数事件主题、多客户端或实机互操作。普通路径未启用额外日志，预测关闭。原 24 秒超时仍未归因，性能实验继续暂停。未发布新版。
+
+[room/1](ROOM-CLI.md) · PAIR extension replays two RN1 rows per tick. Older STEP records remain readable.
