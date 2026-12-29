@@ -158,3 +158,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [Observation v1](OBSERVATION-ACCEPTANCE.md) · Local observation SDK v1 only. Windows and WSL compiled both source packages, compared 96 and 9 history rows and retained both archives after rollback. No tag or upload. D6 held.
 
 Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release record for external checks. No alpha.6 runtime release.
+
+[RRH1](ROOM-FIELDS.md) · Observation SDK v1 Preview 1 published at a2879af. [CLI inventory](ENTRY-POINTS.md). RRH1 verified offline on Windows and WSL with six pinned definitions. No new release.

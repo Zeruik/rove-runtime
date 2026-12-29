@@ -1,0 +1,2 @@
+{"platform": "win32", "archive_rows": 9, "profile": "RRH1", "ros_live": false, "noetic_fields": 3, "jazzy_fields": 3, "ratios": [0.45, 0.451, 0.452], "sha256": "820140ad08a68bb65303e1c8e534ce2c4f1b073e752c6c46e4abab645aa2810f", "pinned_definitions": 6}
+{"platform": "linux", "archive_rows": 9, "profile": "RRH1", "ros_live": false, "noetic_fields": 3, "jazzy_fields": 3, "ratios": [0.45, 0.451, 0.452], "sha256": "820140ad08a68bb65303e1c8e534ce2c4f1b073e752c6c46e4abab645aa2810f", "pinned_definitions": 6}
