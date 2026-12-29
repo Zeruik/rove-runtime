@@ -3,6 +3,7 @@
 #include <rove/room.hpp>
 #include <charconv>
 #include <iostream>
+#include <sstream>
 #include <string_view>
 #ifdef _WIN32
 #include <fcntl.h>
@@ -34,7 +35,24 @@ int main(int argc,char** argv) try {
     std::vector<Temperature> rows;
     for (U i=1;i<=20;++i)
         rows.push_back({i,i*step,i<=7?20+0.125*double(i):23,0.04});
-    if (argc==4 && std::string_view(argv[1])=="pull") {
+    if (argc==4 && std::string_view(argv[1])=="snapshot") {
+        // One bounded RVR1 prefix, followed by ordinary RQP1 credits.
+        wire::Header h{};
+        if (!wire::read_block(std::cin,h)) return 2;
+        auto count=static_cast<std::size_t>(wire::get(h.data()+8,4));
+        if (h!=wire::record_header(count)) return 2;
+        std::string bytes(reinterpret_cast<const char*>(h.data()),h.size());
+        bytes.resize(h.size()+48*count);
+        if (!std::cin.read(bytes.data()+h.size(),static_cast<std::streamsize>(48*count))) return 2;
+        std::istringstream input(bytes);
+        rows=wire::read_record(input);
+        // The owner compares the complete echo before issuing any credit.
+        std::cout.write("RSX1",4).write(bytes.data(),static_cast<std::streamsize>(bytes.size()));
+        if (!std::cout.flush()) return 2;
+        auto after=number(argv[3]);
+        if (after>=rows.size()) return 2;
+        pull::v1::serve(std::cin,std::cout,rows,number(argv[2]),static_cast<std::size_t>(after));
+    } else if (argc==4 && std::string_view(argv[1])=="pull") {
         auto after=number(argv[3]);
         if (after>=rows.size()) return 2;
         pull::v1::serve(std::cin,std::cout,rows,number(argv[2]),static_cast<std::size_t>(after));

@@ -130,3 +130,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [H2](RFC-006.md) · Windows and WSL C++ producer + Python reader. 20 confirmations, interruption after 7 repeated 7 on regrant. Optional history remains separate. No packaging, new ROS or CI claims. D6 still held.
 
 [H3](RFC-007.md) · Both hosts confirmed all 20 after consumer restart. Unknown 7 requires explicit retry. Reopen sync barrier added after injected fsync failure. No power-loss, package or ROS claim. D6 held.
+
+[H4](H4-ACCEPTANCE.md) · Local unsigned source kit only. Windows and WSL independently built and cross-tested. 20/20 and lesson 30/30. 7064 logical B for 20. No public release. D6 remains held.

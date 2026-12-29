@@ -37,19 +37,48 @@ class Reader:
         self._raw = archive
         self._generation = self._confirmed = 0
         self._pending = self._child = None
-        self.sent = self.received = 0
+        self.sent = self.received = self.uploaded = self.echoed = 0
 
     @property
     def confirmed(self):
         return self._confirmed
 
-    def connect(self, exe, generation):
+    def connect(self, exe, generation, *, snapshot=False):
+        require(type(snapshot) is bool, "snapshot_option")
         require(self._child is None and self.confirmed < len(self._samples), "session")
         require(type(generation) is int and self._generation < generation < 2**64, "generation")
         self._generation = generation
         self._child = subprocess.Popen(
-            [str(Path(exe).resolve(strict=True)), "pull", str(generation), str(self.confirmed)],
+            [str(Path(exe).resolve(strict=True)), "snapshot" if snapshot else "pull", str(generation), str(self.confirmed)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0)
+
+        if snapshot:
+            p = self._child
+            timer = threading.Timer(5, p.kill)
+            timer.start()
+            try:
+                remaining = memoryview(self._raw)
+                while remaining:
+                    n = p.stdin.write(remaining)
+                    if not n:
+                        raise BrokenPipeError("snapshot")
+                    self.uploaded += n
+                    remaining = remaining[n:]
+                for expected in (b"RSX1", self._raw):
+                    start = 0
+                    while start < len(expected):
+                        block = p.stdout.read(min(65536,len(expected)-start))
+                        if not block:
+                            raise BrokenPipeError("snapshot_echo")
+                        self.echoed += len(block)
+                        require(block == expected[start:start+len(block)], "snapshot_mismatch")
+                        start += len(block)
+            except BaseException:
+                self.close(abort=True)
+                raise
+            finally:
+                timer.cancel()
+                timer.join()
 
     def next(self):
         require(self._child is not None, "disconnected")

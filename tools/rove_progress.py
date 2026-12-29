@@ -168,15 +168,17 @@ class Progress:
                     unknown=n+1 if self._unknown else None, total=len(self._reader._samples),
                     archive_B=len(self._reader._raw), journal_read_B=self._read,
                     journal_written_B=self._written, credit_B=self._reader.sent,
-                    reply_B=self._reader.received)
+                    reply_B=self._reader.received, snapshot_B=self._reader.uploaded,
+                    echo_B=self._reader.echoed)
 
-    def connect(self, exe, generation, *, retry_unknown=False):
+    def connect(self, exe, generation, *, retry_unknown=False, snapshot=False):
+        require(type(snapshot) is bool, "snapshot_option")
         self._check()
         require(not self._active and self.confirmed<len(self._reader._samples), "session")
         require(type(generation) is int and self._generation<generation<2**64, "generation")
         require(retry_unknown is True or not self._unknown, "unknown_requires_explicit_retry")
         self._append(ENTRY.pack(b"OPEN",generation,self.confirmed,ZERO))
-        self._reader.connect(exe,generation)
+        self._reader.connect(exe,generation,snapshot=snapshot)
         self._active = True
 
     def next(self):

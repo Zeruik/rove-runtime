@@ -125,3 +125,5 @@ D6 · [Supervisor contract](SUPERVISOR.md). Separate in-age, latest, local grant
 [H2](RFC-006.md) · One credit per immutable sample. Advance on local receipt identity only. At the cancellation timestamp account refusal separately from delivery. Keep optional history grants independent.
 
 [H3](RFC-007.md) · Bind RCP1 to the whole RVR1 archive and owner source. Sync before delivery and before confirming. On reopen validate and sync before exposing results. Preserve ambiguity across process loss.
+
+[H4](H4-ACCEPTANCE.md) · Snapshot upload and RSX1 echo are opt-in at the RQP1 layer. Verify the pinned bytes before any credit. Preserve legacy pull. Historical queries have no implicit grant. Keep SDK packaging independent of runtime release tooling.
