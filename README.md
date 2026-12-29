@@ -3,7 +3,7 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
-[Delivery v1 SDK and CLI · source only](docs/DELIVERY.md)
+[Delivery v1 SDK and CLI · source only](docs/DELIVERY.md) · [Threaded slow reader](docs/WORKER.md)
 
 [简体中文](README.zh-CN.md) · [SDK](docs/SDK.md) · [Hands-on SDK lesson](docs/LESSON.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/Zeruik/rove-runtime/releases)
 

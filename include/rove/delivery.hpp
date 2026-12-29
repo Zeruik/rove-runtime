@@ -9,7 +9,7 @@ struct Grant {
     Time max_age_ns = 0, lease_until = 0;
     bool history = false, hints = false;
 };
-enum class Code { empty, live, stale, history, evicted, denied, clock, missing };
+enum class Code { empty, live, stale, history, evicted, denied, clock, missing, limited };
 template<class T> struct Receipt {
     Code code;
     std::optional<T> value{};

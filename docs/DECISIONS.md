@@ -109,3 +109,5 @@ N6 · Prefer independent current state plus an explicitly authorized original pa
 N7 · Keep changed receipts separate from one-shot historical replies. A local grant and a specific request are both required in demand mode. Clear on the next pulse, revoke or expiry. [Results](DEMAND.md) do not establish network savings.
 
 D1 · Keep grant issuance and all channel calls under one trusted owner. Keep authoritative recording on the ordinary bus. Separate latest receipts, requested history and optional one-step hints. [Costs and limits](DELIVERY.md) rule out claiming a traffic improvement. No new dependency or default forecast.
+
+D2 · Keep the owner bus authoritative. Each slow worker gets a separate bounded inbox with explicit busy refusal, revocation and a non-accumulating query budget. No archive bypass. [Measured costs](WORKER.md) include failed requests.

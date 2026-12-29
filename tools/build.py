@@ -61,6 +61,8 @@ def main():
         run([windres,"-I.","-i","brand/preview.rc","-O","coff","-o",res])
         preview_links = [res,"-lpsapi"]
     run([cxx,*flags,"src/preview.cpp",*preview_links,"-o",preview])
+    worker = out / ("rove-worker"+EXT)
+    run([cxx,*flags,"-pthread","examples/worker.cpp",*(["-lpsapi"] if WIN else []),"-o",worker])
     delivery = out / ("rove-delivery"+EXT)
     run([cxx,*flags,"examples/delivery.cpp",*(["-lpsapi"] if WIN else []),"-o",delivery])
     notify = out / ("rove-notify"+EXT)
@@ -101,6 +103,11 @@ def main():
         ppc = out/("rove-ppc"+EXT)
         run([cxx,*flags,"examples/ppc.cpp",*(["-lpsapi"] if WIN else []),"-o",ppc])
         run([ppc,"check"],timeout=30)
+        run([worker,"50"],timeout=30)
+        for stem,source in (("worker_edges","tests/worker_edges.cpp"),("worker_sdk","examples/worker_sdk.cpp")):
+            target = out / (stem+EXT)
+            run([cxx,*flags,"-pthread",source,"-o",target])
+            run([target],timeout=30)
         run([delivery,"--trace"],timeout=30)
         for name,source in (("delivery_edges","tests/delivery_edges.cpp"),
                             ("delivery_sdk","examples/delivery_sdk.cpp"),
