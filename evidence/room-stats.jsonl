@@ -1,0 +1,2 @@
+{"platform":"win32","api":"RQS1","ordinary":12,"stats":[{"field":"temperature","unit":"mC","first":1,"last":6,"count":6,"minimum":20000,"maximum":21000,"total":123000,"late":1,"scope":"history"},{"field":"humidity","unit":"m%RH","first":2,"last":5,"count":4,"minimum":45050,"maximum":45200,"total":180500,"late":1,"scope":"history"}],"expired":1,"cancelled":28,"pendingLimit":2,"ledgerLimit":32,"refusedBusy":1,"restart":"stale_session","lost":"unknown","heldReply":"unknown","historyFiles":0,"duplicate":"duplicate","changed":"conflict","retry":false}
+undefined

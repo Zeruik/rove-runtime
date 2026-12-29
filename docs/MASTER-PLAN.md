@@ -228,3 +228,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [room/1](ROOM-CLI.md) · Local candidate integrated. Hosted exact-source acceptance and ROS parameter interoperation remain unverified.
 
 [Room SDK 1.0.0-preview.1](ROOM-KIT.md) · Separate package acceptance from the earlier hosted overlay pass. Check both native runners against the same source ZIP and recheck public bytes before promotion.
+
+[RQS1](ROOM-STATS.md) · Add read-only room statistics with bounded admission, explicit terminal state, and independent process-loss checks. Reuse ordinary observation.
