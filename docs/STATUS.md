@@ -212,3 +212,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RSR1](ROOM-RESTART.md) · Scoped CI 52459067562 at c4ef0eb passed Windows and Ubuntu. Nine historical rows, five verified prior confirmations with evidence. 6908 vs 11835 logical B.
 
 [RSC1](ROOM-RESUME.md) · Scoped native CI 52459764420 on 3197f8a. Gap 3, expiry 4, generation two took 5 and 6. Source history intact. Receipts added 211 logical bytes.
+
+[RRC1](ROOM-CUTS.md) · Scoped CI 52460844830 at 3097095. Windows and Ubuntu each passed 12 arms and 6 bad file checks. Initial Windows serial replacement deadline miss retained.

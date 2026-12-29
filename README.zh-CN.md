@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[记录器中断实验](docs/ROOM-CUTS.md) · 区分记录缺口、写入回执和处理未知，独立验证旧档。
+
 [订阅进程中断与重连](docs/ROOM-RESUME.md) · 本地 C++ 与 Python 示例，记录进程持续运行。
 
 [跨进程续读](docs/ROOM-RESTART.md) · 只读历史分页与可选会话回执核验。

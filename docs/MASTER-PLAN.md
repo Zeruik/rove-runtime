@@ -208,3 +208,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [RSR1](ROOM-RESTART.md) · Post-close paging verified across processes. Live crash resumption and independent progress witnesses remain out of scope.
 
 [RSC1](ROOM-RESUME.md) · Surviving-owner replacement passed. Source or recorder restart and recovery of interrupted work remain unsupported.
+
+[RRC1](ROOM-CUTS.md) · Source continuity and recorder interruption separated. Owner loss and physical storage durability remain outside the contract.

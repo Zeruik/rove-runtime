@@ -205,3 +205,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RSR1](ROOM-RESTART.md) · Keep page position separate from processing. Pin the closed trace externally and leave missing or incompatible outcomes unknown. No retry.
 
 [RSC1](ROOM-RESUME.md) · Revoke after callback exit unless rejoin explicitly authorized. Never redeliver interrupted work or use history as live evidence.
+
+[RRC1](ROOM-CUTS.md) · Preserve prior recording, withhold incomplete current archive. A verified final row can coexist with an unknown original write acknowledgement.
