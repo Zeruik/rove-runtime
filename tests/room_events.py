@@ -57,7 +57,7 @@ def send(pipe):
         pipe.close()
 
 
-def observe():
+def observe(*,compare_origin=False):
     guard()
     import rclpy
     from rcl_interfaces.msg import ParameterEvent
@@ -95,6 +95,13 @@ def observe():
               sessionsStaged=2,localRevisions=[1,6],received=received,
               uniquePayloads=len(set(encoded)),sessionFromMessage="unknown",stamp="unknown",
               freshness="unknown",current=False,retry=False),separators=(",",":")),flush=True)
+        if compare_origin:
+            from room_event_origin import exercise
+            report=exercise(received,(ROOT/"events.origin").read_bytes(),(ROOT/"events.ref").read_bytes())
+            sizes=[len(buf) for buf in encoded]
+            print("EventOrigin "+json.dumps(dict(report,distro=lab.DIST,bodyBytes=sizes,
+                  ordinaryBytes=sum(sizes),combinedBytes=sum(sizes)+report["sidecarBytes"]+
+                  report["referenceBytes"]),separators=(",",":")),flush=True)
     finally:
         owner.close()
         if worker.is_alive():

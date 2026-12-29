@@ -13,6 +13,8 @@ from room_hosted import PY,run
 from room_kit import PIN
 from tools import room_kit
 from room_events import project
+from room_event_origin import exercise, export
+from hashlib import sha256
 from room_parameters import REQUESTS,EXPECTED,typed,guard
 
 
@@ -55,7 +57,17 @@ def prepare(kit):
             continue
         raise AssertionError("invalid event chain")
     print("Rove events",sys.platform,"two sealed sessions",project(traces[0]))
-    return snapshot,traces
+    body=export([meta,next_meta],project)
+    reference=sha256(body).digest()
+    for wrong in (meta,dict(next_meta,pin=meta["pin"]),dict(next_meta,current=True)):
+        try:
+            export([meta,wrong],project)
+        except ValueError:
+            continue
+        raise AssertionError("ambiguous source")
+    projected=project(traces[0])+project(traces[1])
+    print("Local origins",sys.platform,exercise(projected,body,reference))
+    return snapshot,traces,body,reference
 
 
 if __name__=="__main__":
@@ -69,7 +81,7 @@ if __name__=="__main__":
         if not package.exists():
             package=room_kit.save(folder)
         unpack(package,PIN,kit)
-        snapshot,traces=prepare(kit)
+        snapshot,traces,body,reference=prepare(kit)
     raw=json.dumps(snapshot,sort_keys=True,separators=(",",":"))
     print("Rove parameters",sys.platform,raw)
     if sys.argv[1:]:
@@ -83,3 +95,7 @@ if __name__=="__main__":
             json.dump(traces,out)
         with (lab/"tests/room_events.py").open("xb") as out:
             out.write((ROOT/"tests/room_events.py").read_bytes())
+        for name,data in (("events.origin",body),("events.ref",reference),
+                          ("tests/room_event_origin.py",(ROOT/"tests/room_event_origin.py").read_bytes())):
+            with (lab/name).open("xb") as out:
+                out.write(data)
