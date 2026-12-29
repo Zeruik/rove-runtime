@@ -41,7 +41,8 @@ def stage():
         (LAB/sub/"__init__.py").touch()
     for mod in MODULES:
         shutil.copyfile(WORK/"rove_observation"/(mod+".py"),LAB/"tools"/(mod+".py"))
-    for rel in ("examples/room_ros_history.py","tests/room_nodes.py"):
+    for rel in ("examples/room_ros_history.py","tests/room_nodes.py",
+                "tests/room_case.py","tests/room_overlap.py","tools/room_identity.py"):
         shutil.copyfile(ROOT/rel,LAB/rel)
     for p in LAB.rglob("*.py"):
         ast.parse(p.read_text(encoding="utf8"),feature_version=(3,8))

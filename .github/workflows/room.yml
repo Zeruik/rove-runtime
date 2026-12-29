@@ -1,6 +1,11 @@
 name: Isolated room history
 on:
   workflow_dispatch:
+    inputs:
+      overlap:
+        description: "Two fixed history lanes and cancellation instead of RNX1 echo"
+        type: boolean
+        default: false
 permissions: {}
 jobs:
   room:
@@ -21,6 +26,7 @@ jobs:
           (cd build/room-source && g++ -std=c++17 -O2 -Iinclude examples/room_observe.cpp -o room && python3 -I -B -S examples/room_delivery.py --evidence >/dev/null)
           python3 -I -B -S tests/room_ros_stage.py stage
           python3 -I -B -S tests/room_stamp.py
+          python3 -I -B -S tests/room_identity.py
       - name: Noetic room loopback
         run: |
           set -euo pipefail
@@ -30,12 +36,12 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 100 --memory 640m --cpus 1 \
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=48m,mode=1777 --workdir /tmp \
             --mount "type=bind,source=$PWD/build/room-lab,target=/lab,readonly" \
-            -e HOME=/tmp -e ROS_HOME=/tmp/ros -e ROS_LOG_DIR=/tmp/log \
+            -e ROVE_OVERLAP=${{ inputs.overlap }} -e HOME=/tmp -e ROS_HOME=/tmp/ros -e ROS_LOG_DIR=/tmp/log \
             -e ROS_IP=127.0.0.1 -e ROS_MASTER_URI=http://127.0.0.1:11311 \
             -e ROS_ROOT=/opt/ros/noetic/share/ros -e ROS_PACKAGE_PATH=/opt/ros/noetic/share \
             -e PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages -e LD_LIBRARY_PATH=/opt/ros/noetic/lib \
             -e ROS_VERSION=1 -e ROS_PYTHON_VERSION=3 -e PYTHONDONTWRITEBYTECODE=1 \
-            --entrypoint /usr/bin/timeout "$image" --kill-after=5s 65 /usr/bin/python3 -s -B -u /lab/tests/room_nodes.py
+            --entrypoint /usr/bin/timeout "$image" --kill-after=5s 65 /usr/bin/python3 -s -B -u /lab/tests/room_case.py
       - name: Humble room loopback
         if: success() || (failure() && steps.staged.outcome == 'success')
         run: |
@@ -46,11 +52,11 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 768m --cpus 1 \
             --tmpfs /tmp:rw,nosuid,nodev,size=80m,mode=1777 --shm-size=64m \
             --mount "type=bind,source=$PWD/build/room-lab,target=/lab,readonly" \
-            -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 -e ROS_LOCALHOST_ONLY=1 \
+            -e ROVE_OVERLAP=${{ inputs.overlap }} -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 -e ROS_LOCALHOST_ONLY=1 \
             -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
             --entrypoint /bin/bash "$image" -ec '
               source /opt/ros/humble/setup.bash
-              exec timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_nodes.py
+              exec timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
             '
       - name: Jazzy room loopback
         if: success() || (failure() && steps.staged.outcome == 'success')
@@ -62,10 +68,10 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 768m --cpus 1 \
             --tmpfs /tmp:rw,nosuid,nodev,size=80m,mode=1777 --shm-size=64m \
             --mount "type=bind,source=$PWD/build/room-lab,target=/lab,readonly" \
-            -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 \
+            -e ROVE_OVERLAP=${{ inputs.overlap }} -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 \
             -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e ROS_STATIC_PEERS= \
             -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
             --entrypoint /bin/bash "$image" -ec '
               source /opt/ros/jazzy/setup.bash
-              exec timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_nodes.py
+              exec timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
             '

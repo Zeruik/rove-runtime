@@ -192,3 +192,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Room exchange](ROOM-NODES.md) · RNX1 · Offline preflight passed using eleven pinned definitions and frozen Preview 2. Node evidence pending.
 
 [Room exchange](ROOM-NODES.md) · RNX1 · 854d59d / 52453734703 passed all three loopback steps. Two processes per distro, nine rows each way. No SDK or runtime publication.
+
+[Room overlap](ROOM-OVERLAP.md) · RNX2 · Windows and WSL offline identity checks passed on all nine rows for each mapping. Isolated ROS runs pending.

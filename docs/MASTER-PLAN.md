@@ -188,3 +188,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Room exchange](ROOM-NODES.md) · RNX1 · 固定官方消息定义与两端本地预验，隔离 CI 单独核对三版真实回环。
 
 [Room exchange](ROOM-NODES.md) · RNX1 · 三套隔离原生环境均实测往返。后续聚焦多在途乱序及撤销竞态，不以单条在途结果外推。
+
+[Room overlap](ROOM-OVERLAP.md) · RNX2 · 单在途基线保留，新增有界双发布者、回调内取消及不同代主题重连验收。

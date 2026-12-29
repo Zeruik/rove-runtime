@@ -185,3 +185,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Room exchange](ROOM-NODES.md) · RNX1 · Only one outstanding observation per closed lab, with local order and topic correlation. ROS callbacks leave original history and receipt state unchanged.
 
 [Room exchange](ROOM-NODES.md) · RNX1 · Noetic rewrote both sentinel sequences. Preserve application identity separately. The replay path must leave original delivery, expiry and unknown facts untouched.
+
+[Room overlap](ROOM-OVERLAP.md) · RNX2 · Require an independent source key and a dedicated generation lane. Do not guess ownership from field equality, header sequence or arrival order.
