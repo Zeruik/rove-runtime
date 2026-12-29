@@ -204,3 +204,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RCT1](ROOM-TIME.md) · Windows and WSL each replayed 9/9. Five hints across seven transitions, three settled before expiry. Added storage, Windows CPU unresolved.
 
 [RCP1](ROOM-PAIR.md) · Paired Windows and WSL outputs identical. Both arms 28/42 measured, 26 hold previews, 15 timely comparisons, no timely humidity checks.
+
+[RHA1](ROOM-HINT.md) · Windows and WSL contract tests passed. Seven explicit budgets abstain. Independent verifier refused 18 mutations. No release.

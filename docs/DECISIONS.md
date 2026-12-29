@@ -197,3 +197,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RCT1](ROOM-TIME.md) · No simulation-to-host clock inference. A late historical settlement cannot revive a hint. Preserve ordinary RN1 without evidence by default.
 
 [RCP1](ROOM-PAIR.md) · Retain ordinary measurements. All estimates duplicated matched persistence, with extra storage and a 2.1 °C step miss.
+
+[RHA1](ROOM-HINT.md) · Pin prior evidence and audit only. Keep ordinary selected, distinguish clock bounds from model confidence, never infer processing.

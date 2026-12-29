@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[观测提示只读审计](docs/ROOM-HINT.md) · 仅供源码实验，默认普通观测。
+
 [观测 SDK v1 预览 2](docs/ROOM-SDK.md) · [独立实包验收](docs/ROOM-SDK-ACCEPTANCE.md) · C++17 发布、Python 订阅和可选 Node 只读 MCP 客户端。默认只记录原始归档。
 
 [观测 SDK v1 源码预览](docs/OBSERVATION-SDK.md) · [独立包验收](docs/OBSERVATION-ACCEPTANCE.md) · 默认普通本地订阅，历史补读单独计数。

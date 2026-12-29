@@ -200,3 +200,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [RCT1](ROOM-TIME.md) · Fixed simulated clock bounds and independent reader complete. Independent clock calibration, arbitrary streams and native Linux timing remain unverified.
 
 [RCP1](ROOM-PAIR.md) · Six fixed paired scenarios complete. Any further forecast study needs independent information and observable humidity outcomes.
+
+[RHA1](ROOM-HINT.md) · Close hold research. Next verify ordinary receipt ownership across cancellation, reconnect and epoch changes.

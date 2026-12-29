@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[Read-only hint audit](docs/ROOM-HINT.md) · Source lab only. Ordinary observations stay selected.
+
 [Observation SDK v1 Preview 2](docs/ROOM-SDK.md) · [Package checks](docs/ROOM-SDK-ACCEPTANCE.md) · C++17 publisher, Python subscriber and optional read-only Node MCP client. Ordinary subscriptions write no receipts.
 
 [Observation SDK v1 source preview](docs/OBSERVATION-SDK.md) · [Package verification](docs/OBSERVATION-ACCEPTANCE.md) · Ordinary local subscriptions by default. History is separate from live delivery.
