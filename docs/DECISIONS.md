@@ -117,3 +117,5 @@ D3 路 Keep [event wake](WAKE.md) opt-in. A shared generation across one worker鈥
 D4 路 Use a separate software renderer clock per slow topic. Distinguish receipt, paint, expiry observation and clear completion. Keep poll default. All strict clears failed. Preserve this evidence.
 
 D5 路 Separate availability from observable contents. Time-bracket reads of the raw parent surface, not access-filtered queries. Keep entire clock envelopes and early withdrawals. [Results](VISIBILITY-GUARD.md) do not justify changing defaults.
+
+D6 路 [Supervisor contract](SUPERVISOR.md). Separate in-age, latest, local grant, observed blank and unknown. No observation can be refreshed by reauthorization. A fixed replay schedule only supports source diagnostics.

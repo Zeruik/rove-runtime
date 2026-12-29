@@ -7,7 +7,7 @@ class Grant:
     def __init__(self):
         self.generation = 0
         self.state = "closed"
-        self.lower = self.upper = self.floor = 0
+        self.reference = self.lower = self.upper = self.floor = 0
         self.high = {"t": (0, -1), "h": (0, -1)}
 
     def open(self, generation, floor_ns):
@@ -16,7 +16,7 @@ class Grant:
                 floor_ns < self.upper):
             return False
         self.generation = generation
-        self.floor = self.lower = self.upper = floor_ns
+        self.reference = self.floor = self.lower = self.upper = floor_ns
         self.state = "active"
         return True
 
@@ -35,8 +35,11 @@ class Grant:
         """
         if self.state=="active" and (
                 any(type(x) is not int for x in (reference,lower,upper))
+                or reference < self.reference or lower < self.lower or upper < self.upper
                 or not lower <= reference <= upper or upper-lower >= AGE):
-            self.fault()
+            return self.fault()
+        if self.state == "active":
+            self.reference, self.lower, self.upper = reference, lower, upper
         return self.state
 
     def check(self, generation, topic, seq, stamp, deadline, lower, upper, kind="live"):
@@ -45,9 +48,11 @@ class Grant:
         if self.state != "active":
             return self.state
         if (type(lower) is not int or type(upper) is not int or
-                lower < self.lower or upper < self.upper or lower > upper):
+                lower < self.lower or upper < self.upper or lower > upper
+                or upper-lower >= AGE or upper < self.reference):
             return self.fault()
         self.lower, self.upper = lower, upper
+        self.reference = max(self.reference, lower)
         if kind != "live":
             return "nonlive"
         if (topic not in self.high or any(type(x) is not int for x in (seq, stamp, deadline))

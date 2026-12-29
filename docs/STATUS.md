@@ -122,3 +122,5 @@ D3 · [WorkerSignal and CLI](WAKE.md). Windows and WSL P/E/E/P. WSL CPU gate met
 D4 · [Unsigned alpha.6 development candidate](DISPLAY-LEASE.md). Both systems retained all observations. All 215 strict clears late. Not eligible for release. Verify lifecycle against the frozen alpha.5 archive using the new external manager.
 
 D5 · D4 bcb185b native packages passed Win and WSL upgrade from alpha.5, rollback, uninstall, cross-replay and isolated SDK checks. Local evidence dist/d4/local-acceptance.json. D4 remains held. [D5 source](VISIBILITY-GUARD.md) deadline path blank observed during all 12 post-expiry stalls but 0/108 strict removals timely. Early withdrawal loses coverage. No new package or release.
+
+D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven superseded paints removed in the targeted replays. Strict retirements still 0/68. Keep alpha.6 held and alpha.5 frozen. No package or ROS regression claim.

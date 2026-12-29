@@ -43,6 +43,11 @@ def sync():
         print("S",clock(),flush=True)
 
 
+def newer_ready(pending, topic, seq, now):
+    """A snapshot cannot replace a newer input already due on this topic."""
+    return any(at <= now and k == topic and v[0] > seq for at,k,v in pending)
+
+
 def supervisor(case):
     # A single-thread process. No independent cleanup in this process while asleep.
     paints=trace()
@@ -64,7 +69,8 @@ def supervisor(case):
                 del due[topic]
         while pending and pending[0][0]<=now:
             _,topic,v=pending.pop(0)
-            if clock()-epoch>=v[2]:
+            dispatch = clock()-epoch
+            if dispatch >= v[2] or newer_ready(pending, topic, v[0], dispatch):
                 continue
             print("P",topic,*v,flush=True)
             due[topic]=v[2]
@@ -106,6 +112,7 @@ def trial(case,policy):
     children=[]
     app=None
     gate=Grant()
+    schedule=trace()
     states=[]
     checks=[]
     clocks=[]
@@ -163,7 +170,12 @@ def trial(case,policy):
                 elif op=="P":
                     topic=args[0]
                     seq,stamp,due=map(int,args[1:4])
+                    previous=gate.state
                     decision=gate.check(generation,topic,seq,stamp,due,at,at)
+                    if previous != gate.state:
+                        states.append([at,generation,gate.state,"admission"])
+                    if decision=="accept" and newer_ready(schedule, topic, seq, at):
+                        decision="superseded"
                     if decision=="accept":
                         if not app.paint(topic,seq,stamp,due,float(args[4])):
                             decision="refused"

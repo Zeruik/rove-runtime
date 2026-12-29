@@ -3,7 +3,7 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
-[交付契约 v1 SDK 与命令行](docs/DELIVERY.md) · [跨线程慢读者](docs/WORKER.md) · [批量事件唤醒](docs/WAKE.md) · [独立显示观测 · 仅源码](docs/VISIBILITY-GUARD.md)
+[交付契约 v1 SDK 与命令行](docs/DELIVERY.md) · [跨线程慢读者](docs/WORKER.md) · [批量事件唤醒](docs/WAKE.md) · [独立显示观测 · 仅源码](docs/VISIBILITY-GUARD.md) · [监督者失效与恢复 · 仅源码](docs/SUPERVISOR.md)
 
 [English](README.md) · [SDK](docs/SDK.md) · [安装后订阅、录制、回放与诊断](docs/LESSON.md) · [兼容矩阵](docs/COMPATIBILITY.md) · [实测报告](docs/RESULTS.md) · [下载版本](https://github.com/Zeruik/rove-runtime/releases)
 
