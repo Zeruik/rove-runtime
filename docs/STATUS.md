@@ -110,3 +110,5 @@ Alpha.5 was released at 14e57a3. Both CI runs, 52234542328 and 52234546735, pass
 [N5](TIMER.md) · Windows normal 181/228 to 228/228 with a local waitable timer, WSL 228/228 for both. Slow consumer missed every #8. No default timer change, no release or new ROS claim. Prior ROS CI applies to the earlier tag only.
 
 [N6](RECOVERY.md) · Windows and Ubuntu under WSL completed 18 trials. Change pairs passed recovery 6/6 and live dual-reader delivery 0/6. No release, no hard deadline guarantee. Existing alpha.5 assets and prior negative results remain frozen.
+
+[N7](DEMAND.md) · Windows and WSL each completed three CD pairs. Requested delivery 3792 B versus 3848 B eager. Recovery 6/6 per policy. Slow live display still 13/19 every time. No new release.

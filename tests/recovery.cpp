@@ -17,6 +17,7 @@ using Ns=std::chrono::nanoseconds;
 constexpr U ms=1000000,step=100*ms,age=350*ms,until=1950*ms;
 using A=display::Latest;
 using B=rove::recovery::v1::Inbox<Policy::backlog>;
+using D=rove::recovery::v1::Inbox<Policy::demand>;
 using C=rove::recovery::v1::Inbox<Policy::changes>;
 void check(bool ok) { if (!ok) throw std::logic_error("recovery invariant"); }
 
@@ -60,6 +61,12 @@ template<class Box> struct Reader {
     }
     Box box;
     std::array<Row,20> rows{};
+    struct Fetch {
+        U begin{},finish{};
+        Reply status{};
+        std::array<wire::Frame,2> pair{};
+    };
+    std::array<Fetch,20> fetches{};
     U wake{},payload{};
     explicit Reader(U id):route{1,id,1},box(make(route)) {}
     void pulse(U i,const wire::Frame* f) {
@@ -82,6 +89,15 @@ template<class Box> struct Reader {
             i=d.tick;
             auto& r=rows[i];
             r.returned=returned; r.sampled=d.sampled; r.current=d.current;
+            if constexpr (std::is_same_v<Box,D>) {
+                check(!d.count);
+                if (d.notice && (d.notice->flags & skipped) && (d.notice->flags & changed)) {
+                    auto& f=fetches[i];
+                    f.begin=now();
+                    f.status=box.request({route,d.notice->tick},f.pair,now);
+                    f.finish=now();
+                }
+            }
             r.receipt=d.notice; r.count=d.count;
             for (std::size_t j=0;j<d.count;j++) r.history[j]=d.history[j];
         }
@@ -96,6 +112,19 @@ template<class Box> struct Reader {
         for (U i=1;i<=19;i++) {
             if (i!=1) std::cout<<",";
             rows[i].dump();
+        }
+        std::cout<<R"(],"fetches":[)";
+        bool comma=false;
+        for (U i=1;i<=19;++i) {
+            const auto& f=fetches[i];
+            if (!f.begin) continue;
+            if (comma) std::cout<<",";
+            comma=true;
+            std::cout<<"["<<i<<","<<f.begin<<","<<f.finish<<","<<U(f.status);
+            if (f.status==Reply::ok) {
+                for (auto& frame:f.pair) { std::cout<<",\""; hex(frame); std::cout<<'"'; }
+            } else check(f.pair==std::array<wire::Frame,2>{});
+            std::cout<<"]";
         }
         std::cout<<"]}";
     }
@@ -149,6 +178,7 @@ template<class Box> void trial(char policy) {
         }
     }
     a.join(); b.join();
+    static_assert(sizeof(Request)==32 && sizeof(Reply)==8);
     U last=19;
     check(!fast.take(last,now) && !slow.take(last,now));
     auto wall=now();
@@ -173,6 +203,7 @@ int main(int argc,char** argv) {
     switch(argv[1][0]) {
         case 'A': trial<A>('A'); break;
         case 'B': trial<B>('B'); break;
+        case 'D': trial<D>('D'); break;
         case 'C': trial<C>('C'); break;
         default:return 2;
     }

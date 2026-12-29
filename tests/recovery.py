@@ -30,7 +30,7 @@ def audit_reader(row,name):
     r=row[name]
     slow=name=="slow"
     p=row["policy"]
-    check(r["history_slots"]=={"A":0,"B":3,"C":2}[p])
+    check(r["history_slots"]=={"A":0,"B":3,"C":2,"D":2}[p])
     check(r["object"]>0 and len(r["reads"])==19)
     absent={5,13,14,15,16} if slow else {5}
     sent=[i for i in range(1,20) if i not in absent]
@@ -87,7 +87,7 @@ def audit_reader(row,name):
         check(history==[frame(k) for k in retained])
         notices+=bool(note)
         copies+=len(history)
-        peak=max(peak,len(history))
+        peak=max(peak,len(history),2 if p=="D" and jump else 0)
         if slow and i>6 and recovery is None and r["resume"]:
             check(at>=r["resume"])
             recovery=dict(tick=i,ref=ref,elapsed=ret-r["resume"],skipped=skipped,

@@ -11,7 +11,9 @@ using U=std::uint64_t;
 // cross-routing. The trusted owner, not a peer, decides access.
 struct Route { U session,reader,generation; };
 struct Grant { Route route; U until,age,deadline; bool history=false; };
-enum class Policy { backlog, changes };
+enum class Policy { backlog, changes, demand };
+struct Request { Route route; U tick; };
+enum class Reply : U { ok, denied, unavailable, expired };
 enum Flag : U {
     skipped=1, disconnected=2, unavailable=4, late=8, changed=16,
     overflow=32, restored=64, expired=128
@@ -26,7 +28,7 @@ struct Receipt {
 
 template<Policy P>
 class Inbox final {
-    static constexpr bool events=P==Policy::changes;
+    static constexpr bool events=P!=Policy::backlog;
 public:
     static constexpr std::size_t capacity=events?2:3;
     struct Delivery {
@@ -103,6 +105,11 @@ public:
         if (!matches(route) || stopped_) return false;
         if (tick!=tick_+1 || tick>max_sequence || (tick_ && capture<=target_) ||
             capture>=grant_.until) { stop(); return false; }
+        // A receipt can be redeemed only until the next producer pulse.
+        // Unread changes still participate in the existing overflow accounting.
+        if constexpr (P==Policy::demand) {
+            if (seen_==tick_) { history_={}; size_=0; }
+        }
         if (f) {
             try {
                 auto m=wire::decode(*f);
@@ -128,6 +135,22 @@ public:
         tick_=tick;
         ready_.notify_one();
         return true;
+    }
+
+    // Synchronous, one-shot local response. Never returns current state.
+    template<class Clock>
+    Reply request(Request req,std::array<wire::Frame,2>& out,Clock now) {
+        out={};
+        std::lock_guard<std::mutex> guard(lock_);
+        if constexpr (P!=Policy::demand) return Reply::denied;
+        if (!matches(req.route) || !grant_.history) return Reply::denied;
+        if (!accept_time(now())) return Reply::expired;
+        if (seen_!=tick_ || req.tick!=seen_ || size_!=2) return Reply::unavailable;
+        out[0]=history_[0];
+        out[1]=history_[1];
+        history_={};
+        size_=0;
+        return Reply::ok;
     }
 
     // Sample the monotonic clock inside the lock. Client rendering must
@@ -161,10 +184,12 @@ public:
             note_.tick=tick_;
             out.notice=note_;
         }
-        out.count=size_;
-        for (std::size_t i=0;i<size_;++i) out.history[i]=history_[i];
-        history_={};
-        size_=0;
+        if constexpr (P!=Policy::demand) {
+            out.count=size_;
+            for (std::size_t i=0;i<size_;++i) out.history[i]=history_[i];
+            history_={};
+            size_=0;
+        }
         note_={};
         pending_=false;
         seen_=tick_;
