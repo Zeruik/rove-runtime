@@ -121,3 +121,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [RRH1](ROOM-FIELDS.md) · RelativeHumidity in Noetic and Jazzy has offline field checks only. No live publisher, subscriber, serialization or lifecycle equivalence claimed.
 
 [Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · Preview 2 offline temperature and humidity comparison. Noetic/Jazzy file pins checked, Humble definitions subsequently checked under RNX1. Visibility and callback results cannot be inferred from Header.
+
+[Room overlap](ROOM-OVERLAP.md) · RNX2 · Two independent publishers on dedicated generation topics. One outstanding per publisher. Callback cancellation leaves the processing result unknown. No shared-topic identity guarantee.
