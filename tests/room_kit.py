@@ -61,6 +61,9 @@ assert [r['seq'] for r in rows]==[i for i in range(1,7) for _ in range(2)]
     legacy=run(*PY,"examples/room_observe.py",old/("room"+EXT),old/"prior.rn1",cwd=old)
     assert sha256((old/"prior.rn1").read_bytes()).hexdigest()==PRIOR
     assert [json.loads(x)["event"] for x in legacy.splitlines()]==["observation"]*3+["expired"]+["observation"]*2+["receipt"]
+    from room_csv_check import verify
+    verify(old,old/"prior.rn1")
+    verify(old,record)
     assert saved==record.read_bytes()
     for folder,archive in ((kit,package),(old,original)):
         with ZipFile(archive) as z:
