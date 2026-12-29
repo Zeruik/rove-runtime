@@ -180,3 +180,5 @@ Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release 
 [Live progress](LIVE-PROGRESS.md) · Windows/WSL cold queries before ack, 20 matching sampled states per platform and 14 rejections. Synchronous append delayed the loop. Local only, no release.
 
 [RLA1](ASYNC-EVIDENCE.md) · Four rotations per OS. Reader completion earlier than sync append, CPU higher, WSL drain slower. Nonterminal prefixes, pending windows and failures retained. No new release.
+
+[RLC1](RECOVERY-COUNTS.md) · Windows / WSL local probes recovered seven refusals only after the first cut. Ten uncertain events after storage failure. No retry or release. Shared-volume rollback remains unknowable.

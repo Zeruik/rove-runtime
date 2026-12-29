@@ -15,6 +15,7 @@ from examples.room_receipts import Room,BODY
 from tools import live_progress as live, rove_graph, rove_fanout
 from tools.observation_evidence import Scope
 from tools.async_evidence import AsyncEvidence
+from tools import recovery_counts as counters
 
 BASE=ROOT/"build"/"room-live"
 READERS=(("ordinary",1),("lagging",1),("humidity",2))
@@ -25,7 +26,10 @@ def summary(v):
 
 
 async def run(mode,base=BASE,graph=rove_graph,fanout=rove_fanout,observe=None,
-              *,writer_factory=AsyncEvidence,readers_done=None):
+              *,writer_factory=AsyncEvidence,readers_done=None,counts=False,cut_sink=None):
+    if counts and mode!="async":
+        raise ValueError("counts_require_async")
+    cuts=count_error=None
     if mode not in ("ordinary","snapshot","append","async"):
         raise ValueError("invalid_mode")
     source=Room(graph)
@@ -86,6 +90,17 @@ async def run(mode,base=BASE,graph=rove_graph,fanout=rove_fanout,observe=None,
         source_elapsed=perf_counter_ns()-started
         if readers_done:
             readers_done(writer,values)
+        if counts:
+            offered=writer.status()
+            try:
+                if not await asyncio.to_thread(writer.directory_ready.wait,10) or not writer.created:
+                    raise ValueError("directory_unavailable")
+                cuts=counters.Cuts(root,scope)
+                first=await asyncio.to_thread(cuts.offered,offered)
+                if cut_sink:
+                    cut_sink(first)
+            except (OSError,ValueError) as exc:
+                count_error=str(exc) if type(exc) is ValueError else type(exc).__name__
     finally:
         if writer is not None:
             closed=await asyncio.to_thread(writer.close,10)
@@ -100,6 +115,8 @@ async def run(mode,base=BASE,graph=rove_graph,fanout=rove_fanout,observe=None,
         raise ValueError("unexpected_fixture")
     report=dict(mode=mode,session=hub.session,values=values,archiveBytes=len(raw),
                 elapsedNs=elapsed,sourceNs=source_elapsed,readers={},journalBytes=sum(m.used for m in monitors.values()))
+    if counts:
+        report["counts"]=dict(error=count_error,cost=cuts.cost if cuts else [])
     if closed is not None:
         report["persistence"]=closed
         report["journalBytes"]=sum(slot["committedBytes"] for slot in closed["readers"].values())
@@ -111,6 +128,13 @@ async def run(mode,base=BASE,graph=rove_graph,fanout=rove_fanout,observe=None,
         with (root/"archive.rn1").open("xb") as f:
             live.j.sync(f,raw)
         report["archiveStored"]=True
+        if counts and not count_error:
+            try:
+                final=await asyncio.to_thread(cuts.joined,closed)
+                if cut_sink:
+                    cut_sink(final)
+            except (OSError,ValueError) as exc:
+                report["counts"]["error"]=str(exc) if type(exc) is ValueError else type(exc).__name__
     if closed is not None:
         for name,slot in closed["readers"].items():
             if slot["failure"] or slot["rejected"] or slot["terminal"]=="open":
@@ -141,24 +165,29 @@ def main():
     mode.add_argument("--mode",choices=["ordinary","snapshot","append","async"],default="ordinary")
     mode.add_argument("--inspect",metavar="SESSION")
     p.add_argument("--reader",choices=list(dict(READERS)),default="ordinary")
+    p.add_argument("--counts",action="store_true",help="store async counters or query a closed session")
     args=p.parse_args()
     if args.inspect is not None:
         scope=Scope(BODY,args.inspect,READERS)
         root=BASE/scope.session
         if root.resolve()!=root:
             raise ValueError("unexpected_root")
+        if args.counts:
+            return counters.inspect(root,scope)
         prefix=live.poll(root/args.reader,scope.binding(args.reader))
         return dict(progress=summary(prefix.view),ignoredTail=prefix.trailing)
     def observe(name,v,root,sealed):
         if name==args.reader:
             print(json.dumps(dict(progress=v if isinstance(v,dict) else summary(v))),flush=True)
-    return asyncio.run(run(args.mode,observe=observe))
+    return asyncio.run(run(args.mode,observe=observe,counts=args.counts))
 
 
 if __name__=="__main__":
     try:
         result=main()
         print(json.dumps(result))
+        if result.get("counts",{}).get("error"):
+            sys.exit("Counter evidence unavailable. No retry.")
         if "persistence" in result and not result["persistence"]["complete"]:
             sys.exit("Incomplete evidence. No retry.")
     except (OSError,ValueError) as exc:

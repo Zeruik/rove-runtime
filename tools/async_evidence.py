@@ -31,6 +31,7 @@ class AsyncEvidence:
         self._capacity=capacity
         self._root=root
         self.created=False
+        self.directory_ready=threading.Event()
         self._condition=threading.Condition()
         self._queue=deque()
         self._unresolved={name:[] for name in self._slots}
@@ -80,6 +81,7 @@ class AsyncEvidence:
             live.check(self._root.resolve()==self._root,"unexpected_root")
             self._root.mkdir(parents=True)
             self.created=True
+            self.directory_ready.set()
             for name,s in self._slots.items():
                 try:
                     writer=self._open(s.committed.binding,self._root/name)
@@ -116,6 +118,7 @@ class AsyncEvidence:
             for name in self._slots:
                 self._fail(name,exc)
         finally:
+            self.directory_ready.set()
             for name,writer in writers.items():
                 try:
                     writer.close()
