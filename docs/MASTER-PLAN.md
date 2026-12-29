@@ -282,3 +282,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Receipt review](ROOM-RECEIPT-REVIEW.md) · Preserve the offline two-kit recipe. Require independent durable session and commit evidence before extending receipt claims across supervisor restart.
 
 [Worker exit](ROOM-COMMIT-REVIEW.md) · Worker restart checked with a surviving parent. Next unresolved boundary is recovering the expected original request identity after supervisor loss without trusting a leftover result.
+
+[Supervisor restart](ROOM-SUPERVISOR-REVIEW.md) · Keep the ordered supervisor exit checkpoint. A surviving worker committing after owner loss and independent intent custody remain unverified.

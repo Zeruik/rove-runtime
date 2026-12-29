@@ -281,3 +281,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Receipt review](ROOM-RECEIPT-REVIEW.md) · Keep sealed source, gate commit and caller knowledge separate. A withheld reply stays unknown even for twelve internally committed rows. No automatic retry.
 
 [Worker exit](ROOM-COMMIT-REVIEW.md) · Check exact expected identity and source, result, commit and caller receipt separately. Keep unknown if evidence is incomplete. No automatic replay or power-loss guarantee.
+
+[Supervisor restart](ROOM-SUPERVISOR-REVIEW.md) · Persist the intended old identity before dispatch. Replacement sessions may inspect only. Never infer old intent from results or convert an absent reply to confirmation.

@@ -302,3 +302,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Receipt review](ROOM-RECEIPT-REVIEW.md) · Windows and WSL independently replayed five original failures against the fixed observer. Room preview.1 and .2 agreed on two closed archives. Saved native evidence only.
 
 [Worker exit](ROOM-COMMIT-REVIEW.md) · Windows and WSL verified three worker exits. Body alone unknown, marker without receipt committed with caller unknown, normal history confirmed. 337/558/760 additional bytes. No native rerun.
+
+[Supervisor restart](ROOM-SUPERVISOR-REVIEW.md) · Three old supervisor exits on Windows and WSL. Recovered committed/confirmed, unknown/unknown and committed/unknown. Same-volume evidence only, no native CI rerun.
