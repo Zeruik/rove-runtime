@@ -314,3 +314,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Receipt rules v1](ROOM-RECEIPTS-V1.md) · Windows and WSL imported the v1 candidate beside a temporary preview.1 reader. Twelve rows, five refused bad receipts and a confirmed history. No release or native rerun.
 
 [Cancellation v1](ROOM-RECEIPTS-V1.md) · Windows and WSL verified four persisted cancellation outcomes with the preview.1 reader. 275/511/1288/416 bytes plus prior intent and pin. No hosted or native ROS rerun.
+
+[Receipt checkpoint](ROOM-RECEIPT-CHECKPOINT.md) · Windows Python 3.12.10 isolated three-file import passed. Both Room kits share identical reader bytes. Twelve rows read, nine cancellation files refused as RN1, five false outcomes rejected and four cancellation states confirmed against expectations. No new WSL or CI run.

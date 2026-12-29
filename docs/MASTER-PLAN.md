@@ -294,3 +294,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Receipt rules v1](ROOM-RECEIPTS-V1.md) · Keep the candidate internal pending immutable selection, packaging and clean installation. Cancellation has no persisted format.
 
 [Cancellation v1](ROOM-RECEIPTS-V1.md) · Cancellation evidence now has an internal format. Keep stable snapshot selection, independent installation, migration and exact source qualification pending.
+
+[Receipt checkpoint](ROOM-RECEIPT-CHECKPOINT.md) · Freeze b253a0d and the three import hashes. Resume at stable snapshot selection and clean package qualification when resources permit.
