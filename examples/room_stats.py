@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
+import secrets
 import sys
 from time import monotonic_ns
 
@@ -79,7 +80,7 @@ class Table:
         values = [r["value"] for r in rows]
         result = dict(field=field, unit=FIELDS[field], first=lo, last=hi, count=len(rows),
                       minimum=min(values), maximum=max(values), total=sum(values),
-                      late=sum(r["event"] == "late" for r in rows), scope="history")
+                      late=sum(r.get("original_event",r["event"]) == "late" for r in rows), scope="history")
         if monotonic_ns() >= job[1]:
             job[2] = "expired"
             return reply + ["expired"]
@@ -87,11 +88,47 @@ class Table:
         return reply + ["result", result]
 
 
-def serve():
+def archive(session, pin):
+    """Reconstruct per-pair lateness from the original sealed parameter revisions."""
+    sys.path.insert(0, str(HERE.parent))
+    import room_ledger as ledger
+    from room_changes import require
+    require(isinstance(pin,str) and re.fullmatch("[0-9a-f]{64}",pin), "pin")
+    meta = ledger.inspect(session,pin)
+    require(meta["ticks"]==6 and meta["mode"]=="PAIR", "incomplete_pair")
+    path = ledger.folder(session)
+    view = ledger.Replay(session)
+    labels = []
+    while view.snap.revision < meta["revision"]:
+        raw = ledger.load(path/f"{view.snap.revision+1:02}.json")
+        view.accept(raw)
+        entry = json.loads(raw)
+        if entry["op"]=="PAIR":
+            labels.extend([entry["snapshot"]["event"]]*2)
+    raw = ledger.load(path/"room.rn1")
+    seal = ledger.load(path/"sealed")
+    require(ledger.digest(seal)==pin and view.seal()==seal and ledger.history(view.rows)==raw,
+            "source_changed")
+    rows = list(ledger.rn.history(raw.splitlines(True)))
+    require(len(rows)==len(labels)==12,"count")
+    # Preserve RN1 history classification separately from original simulated freshness.
+    return [dict(row,original_event=label) for row,label in zip(rows,labels)]
+
+
+def serve(selection=()):
     sys.path.insert(0, str(HERE.parent))
     from room_cli import observe
-    table = Table(asyncio.run(observe()))
-    print(json.dumps([API, table.session, 0, "ready"]), flush=True)
+    if selection:
+        try:
+            rows = archive(*selection)
+        except (ValueError, KeyError, TypeError, IndexError, OSError, RecursionError) as exc:
+            reason = str(exc) if type(exc) is ValueError and re.fullmatch("[a-z_]{1,40}",str(exc)) else "archive"
+            print(json.dumps([API,None,0,"refused",reason]),flush=True)
+            return
+        table = Table(dict(session=secrets.token_hex(16),status="complete",samples=rows))
+    else:
+        table = Table(asyncio.run(observe()))
+    print(json.dumps([API, table.session, 0, "ready", *selection]), flush=True)
     for _ in range(128):
         line = sys.stdin.buffer.readline(513)
         if not line or len(line) > 512 or not line.endswith(b"\n"):
@@ -114,6 +151,7 @@ class Client:
         self.process, self.session = process, sid
         self.closed = self.waiting = False
         self.pending = {}
+        self.source = None
 
     async def _call(self, ticket, op, query=(), timeout=5):
         if self.closed:
@@ -177,6 +215,8 @@ class Client:
                 self.pending[key] = tuple(query[:3])
             if status in ("cancelled","terminal","result","expired","gap"):
                 self.pending.pop(key,None)
+            if self.source:
+                out["source"] = dict(session=self.source[0],pin=self.source[1])
             return out
         except asyncio.CancelledError:
             self.closed = True
@@ -203,16 +243,25 @@ class Client:
 
 
 @asynccontextmanager
-async def connect():
-    p = await asyncio.create_subprocess_exec(sys.executable,"-I","-B","-S",str(HERE),"--serve",
+async def connect(*, source=None):
+    selection = () if source is None else source
+    if source is not None and (type(source) is not tuple or len(source)!=2 or
+            not all(type(v) is str and re.fullmatch("[0-9a-f]{%d}" % n,v)
+                    for v,n in zip(source,(32,64)))):
+        raise ValueError("source")
+    p = await asyncio.create_subprocess_exec(sys.executable,"-I","-B","-S",str(HERE),"--serve",*selection,
                                             stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,limit=1024)
     client = None
     try:
         hello = json.loads(await asyncio.wait_for(p.stdout.readline(), 15))
-        if (type(hello) is not list or len(hello)!=4 or hello[0]!=API or hello[2:]!=[0,"ready"]
+        if type(hello) is list and len(hello)==5 and hello[:4]==[API,None,0,"refused"]:
+            raise ValueError(hello[4])
+        if (type(hello) is not list or len(hello)!=4+len(selection) or hello[0]!=API
+                or hello[2:]!=[0,"ready",*selection] or not isinstance(hello[1],str)
                 or not re.fullmatch("[0-9a-f]{32}",hello[1])):
             raise ValueError("handshake")
         client = Client(p, hello[1])
+        client.source = source
         yield client
     finally:
         if client:
@@ -243,7 +292,7 @@ async def main():
 
 
 if __name__=="__main__":
-    if sys.argv[1:]==["--serve"]:
-        serve()
+    if sys.argv[1:2]==["--serve"] and len(sys.argv) in (2,4):
+        serve(sys.argv[2:])
     else:
         sys.exit(asyncio.run(main()))

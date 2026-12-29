@@ -244,3 +244,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RAJ1](ROOM-JOB.md) · Windows and WSL verified after correcting an initial test driver quoting failure. The fixture retains 16 jobs in 24576 B. Both three and six segment interruptions are unknown. Hosted check pending.
 
 [RAJ1 hosted acceptance](https://github.com/Zeruik/rove-runtime/actions/runs/52469990795) · Attempt 1 at 52e824369c1b078d5eeb3b65010e316ce9273070 passed on Windows 2025 (162319066145) and Ubuntu 24.04 (162319066483). Both reproduced the pinned Room SDK and matched the [local records](../evidence/room-job.jsonl) with the source additions. This resolves the pending hosted check above. The separate Windows paced CLI walkthrough observed progress, cancel_requested and finally cancelled before segment one. Only the offline job and source audit ran. No ROS action check, release or speed claim.
+
+[Room workflow](ROOM-FLOW.md) · Local Windows and WSL passed. Identical raw RN1 bytes produced different late counts under different parameter histories. No job database until explicit start. Hosted checks pending.

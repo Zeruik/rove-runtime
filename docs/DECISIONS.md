@@ -231,3 +231,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RQS1](ROOM-STATS.md) · Ticket identity includes the snapshot session. Keep busy IDs until close, refuse stale tickets and abandon uncertain exchanges without automatic retries. No change to public kits or runtime.
 
 [RAJ1](ROOM-JOB.md) · Keep cancellation intent separate from acknowledged cancellation and computed results separate from consumer receipts. Inspect incomplete outcomes without re-executing. SQLite is an optional local Python prerequisite for this example only.
+
+[Room workflow](ROOM-FLOW.md) · Reuse the verified RPJ1 replay in both historical statistics and segmented tasks. Distinguish a source session from every new service connection. Never silently substitute fresh simulation on archive failure.

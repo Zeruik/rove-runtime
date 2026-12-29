@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import room_ledger as ledger
 from room_changes import require
-from room_stats import FIELDS, integer
+from room_stats import FIELDS, integer, archive as source
 
 ROOT = HERE.parent / "build" / "room-jobs"
 DB = ROOT / "jobs.sqlite"
@@ -29,18 +29,6 @@ def open_db(path, mode):
     if mode != "ro":
         db.execute("PRAGMA synchronous=FULL")
     return db
-
-
-def source(session, pin):
-    require(isinstance(pin,str) and re.fullmatch("[0-9a-f]{64}",pin), "pin")
-    meta = ledger.inspect(session,pin)
-    require(meta["ticks"] == 6 and meta["mode"] == "PAIR", "incomplete_pair")
-    raw = ledger.load(ledger.folder(session)/"room.rn1")
-    seal = ledger.load(ledger.folder(session)/"sealed")
-    require(json.loads(seal)[-1] == ledger.digest(raw) and ledger.digest(seal) == pin, "source_changed")
-    rows = list(ledger.rn.history(raw.splitlines(True)))
-    require(len(rows)==12, "count")
-    return rows
 
 
 def summary(rows, count):
