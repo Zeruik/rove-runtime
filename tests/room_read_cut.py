@@ -10,12 +10,12 @@ def require(ok, message):
 
 
 class Gate:
-    """At most one request per reader and activation in this fixed example."""
+    """IDs 1..5 per reader per activation. ID 1 preserves the original call."""
     def __init__(self):
         self.lock = Lock()
         self.epoch = 0
         self.active = False
-        self.used = set()
+        self.used = {}
 
     def activate(self, session, records):
         with self.lock:
@@ -37,15 +37,29 @@ class Gate:
             self.active = False
             self.rows = self.session = None
 
-    def read(self, reader, ticket, checkpoint):
+    def cancel(self, ticket, operation):
+        with self.lock:
+            if not self.active or type(operation) is not int:
+                return "unavailable"
+            key = ticket, operation
+            state = self.used.get(key)
+            if state != "pending":
+                return "terminal" if state else "unknown"
+            self.used[key] = "cancelled"
+            return "cancelled"
+
+    def read(self, reader, ticket, checkpoint, operation=1):
         with self.lock:
             if not self.active:
                 return "inactive", ()
             if reader not in ("A", "B") or ticket != (reader, self.epoch, self.session):
                 return "stale", ()
-            if reader in self.used:
+            if type(operation) is not int or not 1 <= operation <= 5:
+                return "invalid", ()
+            key = ticket, operation
+            if key in self.used:
                 return "duplicate", ()
-            self.used.add(reader)
+            self.used[key] = "pending"
             snapshot = self.rows
         # Immutable scalar tuples only. Work and any blocking happen outside the lock.
         result = tuple(row for row in snapshot)
@@ -53,6 +67,9 @@ class Gate:
         with self.lock:
             if not self.active or ticket != (reader, self.epoch, self.session):
                 return "revoked", ()
+            if self.used[key] == "cancelled":
+                return "cancelled", ()
+            self.used[key] = "history"
             return "history", result
 
 
@@ -72,7 +89,7 @@ class ReceiptBook:
         self.closed, self.open = self.open, {}
 
     def accept(self, key, status):
-        if status not in ("history", "revoked"):
+        if status not in ("history", "revoked", "cancelled"):
             return "invalid"
         if key in self.open:
             target, decision = self.open, "current"
@@ -85,6 +102,58 @@ class ReceiptBook:
             return "duplicate" if known == status else "conflict"
         target[key] = status
         return decision
+
+
+class OperationBook(ReceiptBook):
+    """Single trusted observer, four additional IDs in this activation."""
+    def __init__(self, ticket):
+        super().__init__()
+        self.open = {(ticket, i): "unknown" for i in range(2, 6)}
+
+    def accept(self, key, status):
+        if not isinstance(key, tuple) or len(key) != 2 or type(key[1]) is not int:
+            return "unmatched"
+        return super().accept(key, status)
+
+
+def same_reader(gate, ticket, expected):
+    name = ticket[0]
+    book = OperationBook(ticket)
+    entries = []
+
+    def read(i, cancel=False):
+        def checkpoint():
+            entries.append(i)
+            if cancel:
+                require(gate.cancel(ticket, i) == "cancelled", "cancel pending")
+        status, rows = gate.read(name, ticket, checkpoint, i)
+        require((status, rows) == (("cancelled", ()) if cancel else ("history", expected)),
+                "operation result")
+        return (ticket, i), status
+
+    first = read(2)
+    read(3)  # suppress this receipt only
+    cancelled = read(4, True)
+    require(book.accept(*cancelled) == "current", "cancel receipt")
+    fresh = read(5)
+    require(book.accept(*fresh) == "current", "fresh receipt")
+    before = list(book.open.values())
+    require(before == ["unknown", "unknown", "cancelled", "history"], "premature receipt")
+    require(book.accept(*first) == "current", "delayed exact receipt")
+    require(book.accept(*first) == "duplicate" and
+            book.accept(cancelled[0], "history") == "conflict", "receipt protection")
+    for key in (ticket, (ticket, 3.0), (ticket, 6), (("B",)+ticket[1:], 3)):
+        require(book.accept(key, "history") == "unmatched", "unissued identity")
+    for i in range(2, 6):
+        require(gate.read(name, ticket, lambda: entries.append(i), i) == ("duplicate", ()),
+                "executed twice")
+    require(gate.cancel(ticket, 5) == "terminal" and
+            gate.read(name, ticket, lambda: None, 6) == ("invalid", ()), "bounds")
+    after = list(book.open.values())
+    require(entries == [2,3,4,5] and after == ["history","unknown","cancelled","history"],
+            "receipt alias")
+    return dict(reader=name, epoch=ticket[1], ids=entries, before=before, after=after,
+                rows=[12,12,0,12], duplicateDenied=4, unmatched=4, retry=False)
 
 
 class Trial:
@@ -136,6 +205,8 @@ class Trial:
             worker.start()
         require(self.done[self.fast].get(timeout=5) == ("history", self.expected), "early completion")
         require(self.ready[self.held].is_set() and self.done[self.held].empty(), "held")
+        if epoch == 1:
+            self.operations = same_reader(gate, tickets[self.fast], self.expected)
         if epoch == 2:
             self.pending = [self.delayed.get_nowait() for _ in range(2)]
             self.observe_late(0)
