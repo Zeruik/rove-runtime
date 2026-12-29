@@ -40,3 +40,5 @@ Each row pools two six-record trials. Trace tuples contain sequence, simulated c
 两版容器内本地管道的分类中位数、CPU 时间和进程峰值内存均较低。适用范围限于固定档案、单一来源和逐条确认。需要标准 ROS 2 订阅时仍选标准消息，并独立保留来源与时钟依据。不能据此认定 Rove 与 ROS 2 整体性能、调度或可靠性已持平。
 
 [Managed session binding](ROOM-BINDING.md) · Use the selected session, sealed revision and active cache together for historical reads.
+
+[Room compatibility v1](ROOM-COMPAT-V1.md) · 离线复核步骤、实际验收范围与未支持项。

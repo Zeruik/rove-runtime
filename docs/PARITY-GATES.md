@@ -64,3 +64,5 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [Room choices](ROOM-CHOICES.md) · 单核双进程逐条接入各组 12/12，管道开销较低，DDS 和适配职责不同，不计总体领先。
 
 [Managed session binding](ROOM-BINDING.md) · 停用后旧 active 拒读，重新配置后旧会话拒读。仅限串行历史检查。
+
+[Room compatibility v1](ROOM-COMPAT-V1.md) · Serial history only. Dynamic discovery, Action, live synchronization and concurrency remain open.

@@ -153,3 +153,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Room choices](ROOM-CHOICES.md) · Select snapshot, event, atomic update, managed reader, late history and expiry by evidence requirement.
 
 [Managed session binding](ROOM-BINDING.md) · Humble and Jazzy native readback plus private local inspection of sealed Room sessions only.
+
+[Room compatibility v1](ROOM-COMPAT-V1.md) · Pinned checklist, native API limits and standalone standard-library review.

@@ -266,3 +266,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Room choices](ROOM-CHOICES.md) · Recorded developer selection table and small local application traces. Equivalent general middleware workloads remain open.
 
 [Managed session binding](ROOM-BINDING.md) · Linked managed reads to two sealed SDK sessions. Concurrent transition and live synchronization remain open.
+
+[Room compatibility v1](ROOM-COMPAT-V1.md) · Freeze the serial room example. Next define read/deactivation interleaving and unknown outcome acceptance before testing concurrency.

@@ -286,3 +286,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Room choices](ROOM-CHOICES.md) · 52483881121 failed warm-up on history envelope comparison. 52484252552 at 03df7e4 passed 48 classifications and retained nine summaries. No release.
 
 [Managed session binding](ROOM-BINDING.md) · Run 52485097177 at 55c6482 passed both distributions. Each returned history 3 times, withheld data 23 times. Fifteen earlier summaries and two lifespan outcomes preserved.
+
+[Room compatibility v1](ROOM-COMPAT-V1.md) · Offline v1 verified 19 pinned summaries and rejected five mutations on Windows and WSL. Existing run 52485097177 retained. No new native run or release.

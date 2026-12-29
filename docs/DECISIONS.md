@@ -265,3 +265,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Room choices](ROOM-CHOICES.md) · Classify historical receipt unknown separately from the measured local ACK. No transport ranking from the two ingestion paths.
 
 [Managed session binding](ROOM-BINDING.md) · Keep the closed source separate from reader availability. Check session and seal even with identical RN1 bytes.
+
+[Room compatibility v1](ROOM-COMPAT-V1.md) · Version the offline review independently. Never equate an evidence check with a new native ROS execution.
