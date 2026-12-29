@@ -125,19 +125,29 @@ class ReceiptBook:
 
 class OperationBook(ReceiptBook):
     """Single trusted observer, four additional IDs in this activation."""
-    def __init__(self, ticket):
+    def __init__(self, ticket, gate):
+        self.gate = gate
         super().__init__()
         self.open = {(ticket, i): "unknown" for i in range(2, 6)}
 
     def accept(self, key, status):
         if not isinstance(key, tuple) or len(key) != 2 or type(key[1]) is not int:
             return "unmatched"
-        return super().accept(key, status)
+        with self.gate.lock:
+            if key not in self.open:
+                return "unmatched"
+            if self.open[key] == "unknown":
+                final = self.gate.used.get(key)
+                if final not in ("history", "cancelled"):
+                    return "unconfirmed"
+                if final != status:
+                    return "conflict"
+            return super().accept(key, status)
 
 
 def same_reader(gate, ticket, expected):
     name = ticket[0]
-    book = OperationBook(ticket)
+    book = OperationBook(ticket, gate)
     entries = []
 
     def read(i, cancel=False):

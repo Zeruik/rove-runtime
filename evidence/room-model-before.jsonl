@@ -1,0 +1,5 @@
+{"base":"b6339968c4d27ec5b7702a80334d28cdb74fa345","events":["history2"],"expected":[1,["idle","idle"],["unknown","unknown"]],"actual":[1,["idle","idle"],["history","unknown"]]}
+{"base":"b6339968c4d27ec5b7702a80334d28cdb74fa345","events":["cancelled2"],"expected":[1,["idle","idle"],["unknown","unknown"]],"actual":[1,["idle","idle"],["cancelled","unknown"]]}
+{"base":"b6339968c4d27ec5b7702a80334d28cdb74fa345","events":["history3"],"expected":[1,["idle","idle"],["unknown","unknown"]],"actual":[1,["idle","idle"],["unknown","history"]]}
+{"base":"b6339968c4d27ec5b7702a80334d28cdb74fa345","events":["cancel2","history2"],"expected":[1,["cancelled","idle"],["unknown","unknown"]],"actual":[1,["cancelled","idle"],["history","unknown"]]}
+{"base":"b6339968c4d27ec5b7702a80334d28cdb74fa345","events":["read2","cancelled2"],"expected":[1,["history","idle"],["unknown","unknown"]],"actual":[1,["history","idle"],["cancelled","unknown"]]}

@@ -149,6 +149,8 @@ def main():
     probes=[]
     cuts=[]
     generations=tickets()
+    from room_read_model import verify
+    verify(generations,expected,lab.DIST)
     generation=0
 
     def probe(name,state,ticket,want):
