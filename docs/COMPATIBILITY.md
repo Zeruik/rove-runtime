@@ -159,3 +159,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Two local readers](ROOM-READ-CUT.md) · Two trusted local threads with one native lifecycle client. No general concurrent ROS endpoint.
 
 [Late receipts](ROOM-LATE-ACK.md) · Local receipt ordering only. No general concurrent or durable ROS receipt service.
+
+[Operation IDs](ROOM-OPERATIONS.md) · Same-activation reads are local to the managed fixture. No native ROS cancellation API claim.

@@ -272,3 +272,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Two local readers](ROOM-READ-CUT.md) · Next isolate delayed acknowledgements crossing a reactivation after a committed read.
 
 [Late receipts](ROOM-LATE-ACK.md) · Checkpoint two trusted readers, one request per reader per activation. Multiple same-generation requests would require explicit operation identifiers.
+
+[Operation IDs](ROOM-OPERATIONS.md) · Bounded local read IDs complete. Concurrent cancellation across a commit remains outside the checkpoint.

@@ -292,3 +292,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Two local readers](ROOM-READ-CUT.md) · Run 52486417367 at ef4fa2f passed two local-reader schedules under Humble and Jazzy. Windows and WSL verified the local fixture and 19 prior behaviors. No release.
 
 [Late receipts](ROOM-LATE-ACK.md) · Run 52487260888 at c62928b passed both late orders in Humble and Jazzy. Windows and WSL checked the local trial and 21 prior behaviors. No release.
+
+[Operation IDs](ROOM-OPERATIONS.md) · Run 52488104452 at d641e0d passed four sequential operation IDs on Humble and Jazzy. Windows and WSL checked the local schedule and all 23 prior behaviors. No release.
