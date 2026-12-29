@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/"tests")]
 from room_parameters import guard,lab,check
 from tools.rove_node import history
+from room_binding import identities,project
 
 NAME="rove_lab_history_reader"
 PIN="1eb7612f074e9ea90b638ce948f6ac80ceef2df8aaaea386f82a13d69e383c5d"
@@ -31,6 +32,11 @@ def load(raw):
     return [(r["kind"],r["seq"],r["value"]) for r in rows]
 
 
+def tickets():
+    return identities([(ROOT/name).read_bytes() for name in ("first.seal","second.seal")],
+                      (ROOT/"events.origin").read_bytes(),(ROOT/"events.ref").read_bytes(),PIN)
+
+
 def serve(pipe):
     guard()
     import rclpy
@@ -43,8 +49,12 @@ def serve(pipe):
             self.records=None
             self.readable=False
             self.trace=[]
+            self.bound=None
+            self.generation=0
 
         def on_configure(self,state):
+            self.bound=tickets()[self.generation]
+            self.generation+=1
             self.records=load(path.read_bytes())
             self.trace.append("configure")
             return TransitionCallbackReturn.SUCCESS
@@ -63,12 +73,14 @@ def serve(pipe):
         def on_cleanup(self,state):
             self.readable=False
             self.records=None
+            self.bound=None
             self.trace.append("cleanup")
             return TransitionCallbackReturn.SUCCESS
 
         def on_shutdown(self,state):
             self.readable=False
             self.records=None
+            self.bound=None
             self.trace.append("shutdown")
             return TransitionCallbackReturn.SUCCESS
 
@@ -84,8 +96,10 @@ def serve(pipe):
                 if query=="finish":
                     pipe.send(node.trace)
                     break
-                check(query=="sample","test query")
-                pipe.send((node.records is not None,node.records if node.readable else None))
+                op,state,ticket=query
+                check(op=="sample","test query")
+                status,rows=project(node.bound,node.records,node.readable,state,ticket)
+                pipe.send((node.records is not None,status,rows))
     finally:
         node.destroy_node()
         rclpy.shutdown()
@@ -119,6 +133,17 @@ def main():
     rclpy.init(args=[])
     client=rclpy.create_node("rove_lab_lifecycle_reader",enable_rosout=False,start_parameter_services=False)
     results=[]
+    probes=[]
+    generations=tickets()
+    generation=0
+
+    def probe(name,state,ticket,want):
+        owner.send(("sample",state,ticket))
+        check(owner.poll(4),"unknown data availability")
+        loaded,status,rows=owner.recv()
+        check(status==want and rows==(expected if want=="history" else None),name)
+        probes.append([len(results),generation,name,state,status,0 if rows is None else len(rows)])
+        return loaded,rows
 
     def request(service,message):
         future=service.call_async(message)
@@ -136,9 +161,20 @@ def main():
                 req=ChangeState.Request(transition=Transition(label=label))
                 response=request(change,req).success
             state=request(read,GetState.Request()).current_state
-            owner.send("sample")
-            check(owner.poll(4),"unknown data availability")
-            loaded,rows=owner.recv()
+            check((state.id,state.label)==(states[want],want),"state readback")
+            if label=="configure" and response:
+                generation+=1
+            token=generations[max(0,generation-1)]
+            loaded,rows=probe("selected",state.label,token,
+                              "history" if want=="active" else "unavailable")
+            if label=="activate" and response:
+                probe("missing_state",None,token,"unknown")
+                probe("missing_ticket",state.label,None,"unknown")
+                probe("wrong_revision",state.label,token[:3]+(11,)+token[4:],"mismatch")
+                probe("wrong_schema",state.label,("RPJ2",)+token[1:],"mismatch")
+                probe("other_session",state.label,generations[2-generation],"mismatch")
+            if label=="deactivate":
+                probe("cached_active","active",token,"unavailable")
             record=[label,response,state.id,state.label,loaded,len(rows) if rows is not None else None]
             results.append(record)
             check(response==accepted and (state.id,state.label)==(states[want],want),str(record))
@@ -150,6 +186,10 @@ def main():
         check(callbacks==[label for label,ok,_ in PLAN if ok],"callback trace")
         worker.join(5)
         check(worker.exitcode==0 and raw==path.read_bytes(),"exit or archive")
+        check(generation==2 and generations==tickets(),"session continuity")
+        print("RoomBinding "+json.dumps(dict(distro=lab.DIST,archive=PIN,trace=probes,
+              schema="RPJ1",revision=12,head=2,sourceState="closed",current=False,
+              processing="unknown",retry=False),separators=(",",":")),flush=True)
         print("RoomLifecycle "+json.dumps(dict(distro=lab.DIST,archive=PIN,trace=results,
               callbacks=callbacks,unchanged=True,retry=False,processing="unknown"),
               separators=(",",":")),flush=True)

@@ -83,7 +83,15 @@ def prepare(kit):
     totals=[counts(raw,v) for v in (START,VALID,HELD)]
     assert totals==[[5,5],[3,3],[0,0]]
     print("View filter",sys.platform,sha256(raw).hexdigest(),totals)
-    return snapshot,traces,body,reference,raw
+    from room_binding import exercise as verify_binding
+    seals=[]
+    for run_info,info in ((original,meta),(restarted,next_meta)):
+        assert run_info["state"]=="closed" and info["current"] is False
+        directory=kit/"build/profile-history"/info["session"]
+        assert (directory/"room.rn1").read_bytes()==raw
+        seals.append((directory/"sealed").read_bytes())
+    verify_binding(seals,body,reference,sha256(raw).hexdigest())
+    return snapshot,traces,body,reference,raw,seals
 
 
 if __name__=="__main__":
@@ -97,7 +105,7 @@ if __name__=="__main__":
         if not package.exists():
             package=room_kit.save(folder)
         unpack(package,PIN,kit)
-        snapshot,traces,body,reference,archive=prepare(kit)
+        snapshot,traces,body,reference,archive,seals=prepare(kit)
     raw=json.dumps(snapshot,sort_keys=True,separators=(",",":"))
     print("Rove parameters",sys.platform,raw)
     if sys.argv[1:]:
@@ -112,6 +120,8 @@ if __name__=="__main__":
         with (lab/"tests/room_events.py").open("xb") as out:
             out.write((ROOT/"tests/room_events.py").read_bytes())
         for name,data in (("filter.rn1",archive),
+                          ("first.seal",seals[0]),("second.seal",seals[1]),
+                          ("tests/room_binding.py",(ROOT/"tests/room_binding.py").read_bytes()),
                           ("tests/room_qos.py",(ROOT/"tests/room_qos.py").read_bytes()),
                           ("tests/room_application_pair.py",(ROOT/"tests/room_application_pair.py").read_bytes()),
                           ("tests/room_lifespan.py",(ROOT/"tests/room_lifespan.py").read_bytes()),
