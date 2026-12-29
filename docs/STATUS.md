@@ -278,3 +278,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Atomic parameter lab](ROOM-ATOMIC.md) · Run 52479856206 at 34d4360 passed both native ROS 2 filter checks and all nine legacy summaries. One rejection, one success and one missing response despite application per distribution. No release.
 
 [Managed history](ROOM-MANAGED.md) · Run 52480725665 at 3989a65 passed 14 state checks per ROS 2 distribution, 9 accepted and 4 refused changes. All 11 prior summaries matched. Windows and WSL verified the archive offline. No release.
+
+[Late room readers](ROOM-QOS.md) · Run 52481778684 at 2e9594f passed both late-reader fixtures and matched 13 earlier summaries. No release.

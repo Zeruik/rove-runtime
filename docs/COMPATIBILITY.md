@@ -145,3 +145,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Atomic parameter lab](ROOM-ATOMIC.md) · Humble and Jazzy applied a native atomic parameter pair to a disposable historical row filter only. RNP1 and RPE1 remain standalone.
 
 [Managed history](ROOM-MANAGED.md) · Humble and Jazzy native lifecycle labels and state readback passed for one isolated historical reader. The data gate is application logic. No RAJ1 or Action equivalence.
+
+[Late room readers](ROOM-QOS.md) · Humble and Jazzy reliable late subscription with live Fast DDS writer, depths 1 and 3 and volatile readers tested on fixed room history only.

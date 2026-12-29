@@ -258,3 +258,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Atomic parameter lab](ROOM-ATOMIC.md) · Require readback, applied filter checks and native event evidence separately from request acknowledgement.
 
 [Managed history](ROOM-MANAGED.md) · Verify response, primary state, callbacks and data access independently. Keep managed state separate from processing receipts.
+
+[Late room readers](ROOM-QOS.md) · Completed fixed live-writer history depth checks. Writer exit and DDS lifespan remain open.

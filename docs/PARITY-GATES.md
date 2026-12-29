@@ -56,3 +56,5 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [Event provenance](ROOM-EVENT-ORIGIN.md) · Humble / Jazzy 各 4 条标准事件共 624 B，可选本地文件加 439 B。可核对两份历史共 4 条变更，单条回执会话仍为未知。
 
 [Room CSV](ROOM-CSV.md) · 离线历史表格逐字节还原已验。没有验证动态插件 ABI 或在线桥接。
+
+[Late room readers](ROOM-QOS.md) · Humble / Jazzy 深度 3 双方 transient local 可回读第 3–5 对，模拟加入时第 3、4 对已过期。实时 QoS 和性能持平未证。

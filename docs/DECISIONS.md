@@ -257,3 +257,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Atomic parameter lab](ROOM-ATOMIC.md) · Do not infer rollback from local cancellation, infer receipt from later reads or retry unknown updates. The archived Action inventory remains deferred.
 
 [Managed history](ROOM-MANAGED.md) · Use label-based transitions on a disposable synthetic reader only. Withhold rows outside active, drop cache on cleanup, and keep receipt unknown.
+
+[Late room readers](ROOM-QOS.md) · Separate matched delivery from age eligibility. Never infer original visibility or downstream completion from retained samples.
