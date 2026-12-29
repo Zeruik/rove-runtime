@@ -280,3 +280,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Managed history](ROOM-MANAGED.md) · Run 52480725665 at 3989a65 passed 14 state checks per ROS 2 distribution, 9 accepted and 4 refused changes. All 11 prior summaries matched. Windows and WSL verified the archive offline. No release.
 
 [Late room readers](ROOM-QOS.md) · Run 52481778684 at 2e9594f passed both late-reader fixtures and matched 13 earlier summaries. No release.
+
+[Writer lifespan](ROOM-LIFESPAN.md) · 52482526826 failed on Humble writer count API. 52482969577 at 5c587ae passed both isolated ROS 2 cases with 15 unchanged prior results. No release.

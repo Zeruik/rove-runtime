@@ -58,3 +58,5 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [Room CSV](ROOM-CSV.md) · 离线历史表格逐字节还原已验。没有验证动态插件 ABI 或在线桥接。
 
 [Late room readers](ROOM-QOS.md) · Humble / Jazzy 深度 3 双方 transient local 可回读第 3–5 对，模拟加入时第 3、4 对已过期。实时 QoS 和性能持平未证。
+
+[Writer lifespan](ROOM-LIFESPAN.md) · 两版存活长时限读回 4、5，短时限和已退出发布者均未见历史。独立归档原样保留，实时性能未验。
