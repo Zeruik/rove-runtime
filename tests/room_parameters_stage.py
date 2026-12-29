@@ -71,6 +71,8 @@ def prepare(kit):
     raw=(kit/"build/profile-history"/meta["session"]/"room.rn1").read_bytes()
     assert all(not eligible(v) for v in (INVALID,[True,1],[9,7],[0,1],[1]))
     from room_managed import load
+    from room_qos import fixture
+    print("Late history",fixture(raw)[1])
     assert len(load(raw))==12
     try:
         load(raw[:-1])
@@ -110,6 +112,7 @@ if __name__=="__main__":
         with (lab/"tests/room_events.py").open("xb") as out:
             out.write((ROOT/"tests/room_events.py").read_bytes())
         for name,data in (("filter.rn1",archive),
+                          ("tests/room_qos.py",(ROOT/"tests/room_qos.py").read_bytes()),
                           ("tests/room_managed.py",(ROOT/"tests/room_managed.py").read_bytes()),
                           ("tests/room_atomic.py",(ROOT/"tests/room_atomic.py").read_bytes()),
                           ("events.origin",body),("events.ref",reference),
