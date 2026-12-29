@@ -242,3 +242,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Room review](ROOM-REVIEW.md) · Use the parity matrix and independent review to separate local workflows from fixed historical transport. Native graph, parameter, service and action equivalence remain open.
 
 [ROS 2 GetParameters](ROOM-ROS-PARAMETERS.md) · Keep historical ROS 2 reads separate from live parameter, event and lifecycle parity. Require explicit evidence for each.
+
+[Historical ParameterEvent](ROOM-ROS-EVENTS.md) · Require separate evidence for historical mapping, live parameter changes and lifecycle compatibility.

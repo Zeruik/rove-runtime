@@ -260,3 +260,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Room review](ROOM-REVIEW.md) · At 45bc79b, run 52472992147 job 162328919486 passed the unchanged default Noetic, Humble and Jazzy history tests. Summary fields matched 854d59d excluding run metadata. Separate Windows and WSL cold reads retained 50 files, both unknown receipts and crossed-pin refusal. No release or runtime change.
 
 [ROS 2 GetParameters](ROOM-ROS-PARAMETERS.md) · 9893f2c passed isolated run 52473997726. Humble and Jazzy each returned two typed results for three callbacks. One deliberately delayed result remained unknown per client. All three RNX1 summaries matched baseline. No release.
+
+[Historical ParameterEvent](ROOM-ROS-EVENTS.md) · At cabd459 run 52474819508, Humble and Jazzy each received 4/4 projected changes with only two distinct bodies. Query and RNX1 baseline summaries matched. Windows and WSL checked local history offline.
