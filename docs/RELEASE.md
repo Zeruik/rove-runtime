@@ -56,3 +56,5 @@ Require exact source and binary hashes, SBOM, both lifecycle runs, CI and indepe
 Observation SDK v1 preview requires pinned H5 and observation ZIP tests, cross-read, explicit gap and unknown accounting, both exact-SHA workflows, tree and hosted archive checks. Publish only as a separate unsigned source prerelease. D6 remains held.
 
 Observation SDK 1.0.0-preview.2 · Pin the source ZIP, validate the unchanged preview 1 core and older receipt reader, run native stdio acceptance and fault probes on both hosted OS images. Verify both workflows on the same SHA, both generated source formats and all anonymous downloads. No runtime release.
+
+[Room SDK 1.0.0-preview.2](ROOM-KIT-2.md) · Require identical deterministic ZIP, bilingual guide, file SBOM, pin and archive verification, isolated native builds on both hosted platforms, kit migration and prior reader checks. Verify candidate attachments anonymously, compare both automatic tag trees and recheck every published attachment. Keep the runtime and all earlier releases frozen.

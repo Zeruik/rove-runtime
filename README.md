@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[Room SDK 1.0.0-preview.2](docs/ROOM-KIT-2.md) · Standalone local source kit, two synthetic rooms, read-only statistics, cancellable jobs and CSV preview.
+
 [Local temperature and humidity SDK / CLI](docs/ROOM-CLI.md) · Source candidate with optional history and explicit restart.
 
 [Recorder interruption lab](docs/ROOM-CUTS.md) · Verify prior history and distinguish recording gaps from callback loss.

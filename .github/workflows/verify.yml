@@ -62,9 +62,9 @@ jobs:
       - name: Explicit room directory source audit
         if: inputs.room_app_only || inputs.room_directory_only
         run: python -I -B -S tools/audit.py --committed
-      - name: Two synthetic room sources and report
+      - name: Extracted Room SDK, two-source report and rollback
         if: inputs.room_app_only
-        run: python -I -B -S tests/room_app.py
+        run: python -I -B -S tests/room_suite_check.py
       - name: Owned child lifecycles and sealed dependencies
         if: inputs.room_directory_only
         run: python -I -B -S tests/room_directory.py
@@ -146,9 +146,9 @@ jobs:
       - name: Explicit room directory source audit
         if: inputs.room_app_only || inputs.room_directory_only
         run: python3 -I -B -S tools/audit.py --committed
-      - name: Two synthetic room sources and report
+      - name: Extracted Room SDK, two-source report and rollback
         if: inputs.room_app_only
-        run: python3 -I -B -S tests/room_app.py
+        run: python3 -I -B -S tests/room_suite_check.py
       - name: Owned child lifecycles and sealed dependencies
         if: inputs.room_directory_only
         run: python3 -I -B -S tests/room_directory.py

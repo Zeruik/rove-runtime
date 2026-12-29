@@ -270,3 +270,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Room CSV](ROOM-CSV.md) · bc49d38 passed local Windows and WSL plus hosted Windows and Ubuntu run 52476955985. Preview 2 read 9 and 12 rows after exact restoration. CSV grew from 389 to 1439 B and 537 to 1938 B. Seventeen invalid inputs refused. Action remains deferred.
 
 [Read-only preview](ROOM-PREVIEW.md) · 945b25b passed local Windows and WSL and hosted Windows and Ubuntu run 52477734152. All four prior archive summaries matched. Fifteen paired refusals. No release.
+
+[Room SDK 1.0.0-preview.2](ROOM-KIT-2.md) · Windows and WSL passed the extracted 141354 B kit with SHA-256 7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237. The first Windows driver imported its namesake test instead of the application. Isolated driver loading now asserts the actual module path. Both systems read 12 rows in Observation Preview 2, preserved the prior 9 and exchanged 517 B histories between Room versions with 1918 B CSV. Hosted and anonymous gates pending.
