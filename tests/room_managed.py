@@ -12,6 +12,7 @@ sys.path[:0]=[str(ROOT),str(ROOT/"tests")]
 from room_parameters import guard,lab,check
 from tools.rove_node import history
 from room_binding import identities,project
+from room_read_cut import Trial
 
 NAME="rove_lab_history_reader"
 PIN="1eb7612f074e9ea90b638ce948f6ac80ceef2df8aaaea386f82a13d69e383c5d"
@@ -51,6 +52,7 @@ def serve(pipe):
             self.trace=[]
             self.bound=None
             self.generation=0
+            self.trial=Trial()
 
         def on_configure(self,state):
             self.bound=tickets()[self.generation]
@@ -61,11 +63,13 @@ def serve(pipe):
 
         def on_activate(self,state):
             check(self.records is not None,"no history")
+            self.trial.gate.activate(self.bound,self.records)
             self.readable=True
             self.trace.append("activate")
             return TransitionCallbackReturn.SUCCESS
 
         def on_deactivate(self,state):
+            self.trial.gate.deactivate()
             self.readable=False
             self.trace.append("deactivate")
             return TransitionCallbackReturn.SUCCESS
@@ -96,6 +100,15 @@ def serve(pipe):
                 if query=="finish":
                     pipe.send(node.trace)
                     break
+                if query=="begin_cut":
+                    check(node.readable,"inactive")
+                    node.trial.begin(node.bound,node.records)
+                    pipe.send("held")
+                    continue
+                if query=="end_cut":
+                    check(not node.readable,"active")
+                    pipe.send(node.trial.finish())
+                    continue
                 op,state,ticket=query
                 check(op=="sample","test query")
                 status,rows=project(node.bound,node.records,node.readable,state,ticket)
@@ -134,6 +147,7 @@ def main():
     client=rclpy.create_node("rove_lab_lifecycle_reader",enable_rosout=False,start_parameter_services=False)
     results=[]
     probes=[]
+    cuts=[]
     generations=tickets()
     generation=0
 
@@ -173,7 +187,12 @@ def main():
                 probe("wrong_revision",state.label,token[:3]+(11,)+token[4:],"mismatch")
                 probe("wrong_schema",state.label,("RPJ2",)+token[1:],"mismatch")
                 probe("other_session",state.label,generations[2-generation],"mismatch")
+                owner.send("begin_cut")
+                check(owner.poll(7) and owner.recv()=="held","read start unknown")
             if label=="deactivate":
+                owner.send("end_cut")
+                check(owner.poll(5),"read end unknown")
+                cuts.append(owner.recv())
                 probe("cached_active","active",token,"unavailable")
             record=[label,response,state.id,state.label,loaded,len(rows) if rows is not None else None]
             results.append(record)
@@ -187,6 +206,9 @@ def main():
         worker.join(5)
         check(worker.exitcode==0 and raw==path.read_bytes(),"exit or archive")
         check(generation==2 and generations==tickets(),"session continuity")
+        check(len(cuts)==2,"cut count")
+        print("RoomReadCut "+json.dumps(dict(distro=lab.DIST,archive=PIN,rounds=cuts,
+              current=False,originalProcessing="unknown"),separators=(",",":")),flush=True)
         print("RoomBinding "+json.dumps(dict(distro=lab.DIST,archive=PIN,trace=probes,
               schema="RPJ1",revision=12,head=2,sourceState="closed",current=False,
               processing="unknown",retry=False),separators=(",",":")),flush=True)

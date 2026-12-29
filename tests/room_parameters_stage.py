@@ -91,6 +91,15 @@ def prepare(kit):
         assert (directory/"room.rn1").read_bytes()==raw
         seals.append((directory/"sealed").read_bytes())
     verify_binding(seals,body,reference,sha256(raw).hexdigest())
+    from room_binding import identities
+    from room_read_cut import Trial
+    race=Trial()
+    for ticket in identities(seals,body,reference,sha256(raw).hexdigest()):
+        rows=load(raw)
+        race.gate.activate(ticket,rows)
+        race.begin(ticket,rows)
+        race.gate.deactivate()
+        print("Local reader cut",sys.platform,json.dumps(race.finish()))
     return snapshot,traces,body,reference,raw,seals
 
 
@@ -122,6 +131,7 @@ if __name__=="__main__":
         for name,data in (("filter.rn1",archive),
                           ("first.seal",seals[0]),("second.seal",seals[1]),
                           ("tests/room_binding.py",(ROOT/"tests/room_binding.py").read_bytes()),
+                          ("tests/room_read_cut.py",(ROOT/"tests/room_read_cut.py").read_bytes()),
                           ("tests/room_qos.py",(ROOT/"tests/room_qos.py").read_bytes()),
                           ("tests/room_application_pair.py",(ROOT/"tests/room_application_pair.py").read_bytes()),
                           ("tests/room_lifespan.py",(ROOT/"tests/room_lifespan.py").read_bytes()),
