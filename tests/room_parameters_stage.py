@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: MIT
+"""Validate the fixed Room SDK source before staging its read-only parameter snapshot."""
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT),str(ROOT/"tests")]
+from observation_package import EXT,unpack
+from room_hosted import PY,run
+from room_kit import PIN
+from tools import room_kit
+from room_parameters import REQUESTS,EXPECTED,typed,guard
+
+
+def prepare(kit):
+    run("g++","-std=c++17","-O2","-Iinclude","examples/room_profile.cpp","-o","profile"+EXT,cwd=kit)
+    def cli(*args):
+        return json.loads(run(*PY,"examples/room_cli.py",*args,cwd=kit))
+    original=cli("run","--history","--change","20","9")
+    meta=cli("inspect",original["session"],"--pin",original["history"]["pin"])
+    assert original["values"]==meta["values"]==[20,9]
+    assert original["snapshots"][0]["period_ms"]==10 and len(original["samples"])==12
+    assert meta["status"]=="complete" and meta["session"]==original["session"]
+    snapshot={k:meta[k] for k in ("schema","mode","ticks","source","values","samples","scope","current")}
+    for names,result in zip(REQUESTS,EXPECTED):
+        assert typed(snapshot,names)==result
+    for bad in (dict(values=[True,9]),dict(values=[20,0]),dict(current=True),dict(ticks=3)):
+        try:
+            typed({**snapshot,**bad},REQUESTS[0])
+        except RuntimeError:
+            continue
+        raise AssertionError("invalid snapshot")
+    try:
+        guard()
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("desktop refused")
+    return snapshot
+
+
+if __name__=="__main__":
+    if not __debug__ or sys.argv[1:] not in ([],["stage"]):
+        raise SystemExit("optional stage only")
+    (ROOT/"build").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=ROOT/"build") as tmp:
+        folder=Path(tmp)
+        kit=folder/"Profile"
+        package=ROOT/"build"/("room-kit-"+room_kit.VERSION)/room_kit.NAME
+        if not package.exists():
+            package=room_kit.save(folder)
+        unpack(package,PIN,kit)
+        snapshot=prepare(kit)
+    raw=json.dumps(snapshot,sort_keys=True,separators=(",",":"))
+    print("Rove parameters",sys.platform,raw)
+    if sys.argv[1:]:
+        lab=ROOT/"build/room-lab"
+        assert lab.resolve()==lab and (lab/"tests/room_nodes.py").is_file()
+        with (lab/"room.json").open("x",encoding="ascii") as out:
+            out.write(raw)
+        with (lab/"tests/room_parameters.py").open("xb") as out:
+            out.write((ROOT/"tests/room_parameters.py").read_bytes())

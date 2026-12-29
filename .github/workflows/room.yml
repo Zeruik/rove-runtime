@@ -2,6 +2,10 @@ name: Isolated room history
 on:
   workflow_dispatch:
     inputs:
+      parameters:
+        description: "Also check a fixed read-only ROS 2 GetParameters snapshot after RNX1"
+        type: boolean
+        default: false
       shared:
         description: "Shared topics with plain messages and optional ROE1 identity"
         type: boolean
@@ -32,6 +36,11 @@ jobs:
           python3 -I -B -S tests/room_stamp.py
           python3 -I -B -S tests/room_identity.py
           python3 -I -B -S tests/room_packet.py
+          if [[ "${{ inputs.parameters }}" == true ]]; then
+            test "${{ inputs.shared }}" = false
+            test "${{ inputs.overlap }}" = false
+            python3 -I -B -S tests/room_parameters_stage.py stage
+          fi
       - name: Noetic room loopback
         run: |
           set -euo pipefail
@@ -61,7 +70,10 @@ jobs:
             -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
             --entrypoint /bin/bash "$image" -ec '
               source /opt/ros/humble/setup.bash
-              exec timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
+              timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
+              if [[ "${{ inputs.parameters }}" == true ]]; then
+                exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
+              fi
             '
       - name: Jazzy room loopback
         if: success() || (failure() && steps.staged.outcome == 'success')
@@ -78,5 +90,8 @@ jobs:
             -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
             --entrypoint /bin/bash "$image" -ec '
               source /opt/ros/jazzy/setup.bash
-              exec timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
+              timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
+              if [[ "${{ inputs.parameters }}" == true ]]; then
+                exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
+              fi
             '
