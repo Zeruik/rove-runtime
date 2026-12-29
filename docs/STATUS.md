@@ -232,3 +232,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [room/1](ROOM-CLI.md) · Windows and WSL verified 12 paired rows per run. No retained files in plain or events modes. History 7466 B including 517 B RN1. Cancelled three ticks refused for restore. ROC1 unresolved and RWH1 paused.
 
 [room/1](ROOM-CLI.md) · Hosted 52467177369 attempt 1 passed Windows 2025 and Ubuntu 24.04. Workflow 41ee15b checked out source 7b6a8da explicitly. No packaged release or ROS parameter test.
+
+[Room SDK 1.0.0-preview.1](ROOM-KIT.md) · Windows and WSL built identical 87,139 B source ZIPs. Both passed independent Preview 2 readback, guide and cancellation checks. See [local results](../evidence/room-kit.jsonl). Hosted ZIP and anonymous gates pending at this checkpoint. Run python3 -I -B -S tools/room_kit.py and python3 -I -B -S tests/room_kit.py from a clean checkout with g++.

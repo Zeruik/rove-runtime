@@ -225,3 +225,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [room/1](ROOM-CLI.md) · Lock STEP or PAIR per session. Classify completeness by ticks, never by number of rows. Keep history opt-in.
 
 [room/1](ROOM-CLI.md) · Keep workflow SHA distinct from tested source. A hosted overlay pass cannot substitute for final package, tag and anonymous asset checks.
+
+[Room SDK 1.0.0-preview.1](ROOM-KIT.md) · Separate local source supplement. Plain and events retain 0 file bytes, history 7,466 B including 517 B RN1. No ROS parameter claim, runtime update, prediction or change to D6. Keep the WSL 24 s timeout unresolved.

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       room_cli_only:
-        description: "Only offline room/1 Preview 2 acceptance at the pinned source commit"
+        description: "Only offline Room SDK ZIP and independent Preview 2 acceptance"
         type: boolean
         default: false
       cuts_only:
@@ -43,17 +43,9 @@ jobs:
           git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$GITHUB_SHA"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Pinned room CLI and original Preview 2
+      - name: Room SDK ZIP and independent Preview 2
         if: inputs.room_cli_only
-        shell: bash
-        run: |
-          set -euo pipefail
-          subject=7b6a8dab00571a9bbe56b6436775bd4867b7bbc1
-          git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$subject"
-          git worktree add --quiet --detach subject "$subject"
-          cd subject
-          test "$(git rev-parse HEAD)" = "$subject"
-          python -I -B -S ../tests/room_hosted.py
+        run: python -I -B -S tests/room_kit.py
       - name: Fixed local room restart and receipt lifecycle
         if: inputs.room_cli_only != true && inputs.restart_only
         run: python -I -B -S tests/room_restart.py
@@ -110,17 +102,9 @@ jobs:
           git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$GITHUB_SHA"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Pinned room CLI and original Preview 2
+      - name: Room SDK ZIP and independent Preview 2
         if: inputs.room_cli_only
-        shell: bash
-        run: |
-          set -euo pipefail
-          subject=7b6a8dab00571a9bbe56b6436775bd4867b7bbc1
-          git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$subject"
-          git worktree add --quiet --detach subject "$subject"
-          cd subject
-          test "$(git rev-parse HEAD)" = "$subject"
-          python3 -I -B -S ../tests/room_hosted.py
+        run: python3 -I -B -S tests/room_kit.py
       - name: Fixed local room restart and receipt lifecycle
         if: inputs.room_cli_only != true && inputs.restart_only
         run: python3 -I -B -S tests/room_restart.py
