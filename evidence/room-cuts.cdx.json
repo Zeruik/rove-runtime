@@ -1,0 +1,101 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "rove-room-cuts-lab",
+      "version": "RRC1",
+      "author": "TechABJ",
+      "description": "Local synthetic recorder interruption overlay and harness. Base SDK Preview 2 and RSR1 have separate manifests. External Python and compiler not bundled."
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "examples/room_paced.cpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c32eb61eadd33bd6f476e34ec1da7c922ae05dee524f95c167cad0fa2d501345"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_cuts.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "57f3a7385b1eafce7172c832158b62d057e11cd836e485aac00a6b67d95e17aa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_cut_worker.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b501738671e57e4665ecbdfed1c2f039b4821fa6ae6785be0f25c1fbc1e1eb2b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_scan.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "138ad81ba36ded1b9dcea174229017554867589880f11b4bb518f7a78e19e027"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_cuts.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1598cc16448c9f66ccf979fcca68d595f5eb4c5bf5d49e18d86e57d6a6cf079d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,10 @@ name: Native and ROS simulation
 on:
   workflow_dispatch:
     inputs:
+      cuts_only:
+        description: "Only disposable local source, recorder and subscriber cuts"
+        type: boolean
+        default: false
       resume_only:
         description: "Only fixed room subscriber interruption and explicit rejoin"
         type: boolean
@@ -41,8 +45,11 @@ jobs:
       - name: Fixed subscriber interruption and rejoin
         if: inputs.resume_only
         run: python -I -B -S tests/room_resume.py
+      - name: Local recorder interruption and independent scan
+        if: inputs.cuts_only
+        run: python -I -B -S tests/room_cuts.py
       - name: Verify the release manifest and build with MSVC
-        if: inputs.restart_only != true && inputs.resume_only != true
+        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -94,8 +101,11 @@ jobs:
       - name: Fixed subscriber interruption and rejoin
         if: inputs.resume_only
         run: python3 -I -B -S tests/room_resume.py
+      - name: Local recorder interruption and independent scan
+        if: inputs.cuts_only
+        run: python3 -I -B -S tests/room_cuts.py
       - name: Build and test on a separate Linux VM
-        if: inputs.restart_only != true && inputs.resume_only != true
+        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         run: |
           set -euo pipefail
           python3 -I -B tools/verify.py
@@ -124,7 +134,7 @@ jobs:
           python3 -I -B -S tests/room_faults.py
           python3 -I -B tools/report.py
       - name: Isolated Jazzy sensor and health test
-        if: inputs.restart_only != true && inputs.resume_only != true
+        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         env:
           SENSOR_COUNT: ${{ inputs.sensor_count }}
         run: |
@@ -151,7 +161,7 @@ jobs:
               exec timeout 210 python3 -s -B -u /lab/tests/jazzy.py --exe /lab/rove-runtime --lesson /lab/temperature.rvr --count "$SENSOR_COUNT"
             '
       - name: Isolated Jazzy IMU exchange and paired local benchmark
-        if: inputs.restart_only != true && inputs.resume_only != true
+        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         run: |
           set -euo pipefail
           image='docker.io/library/ros@sha256:5d9ea0b0c69ebbedb74ca51a841bbbfdcbae373bf3f6721480c56004606499aa'
@@ -180,7 +190,7 @@ jobs:
               exec timeout 180 python3 -I -B -u /lab/tests/compare.py /tmp/build/compare
             '
       - name: Isolated Humble Temperature and health smoke (30 per direction)
-        if: inputs.restart_only != true && inputs.resume_only != true
+        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         run: |
           set -euo pipefail
           image='docker.io/library/ros@sha256:d36111ed657a123a8fc14cdb8affe2c57c54bca584402ffc2d7b9bd7aa7d09c8'
