@@ -28,3 +28,5 @@ CI 是提交后的自动构建和测试。CLI 供人在终端运行。MCP 供 AI
 建议先限于只读归档查询，并让历史和实时数据有明确的不同标记。
 
 [MCP stdio](OBSERVATION-MCP.md) · Local source experiment after a2879af. Not included in any published package.
+
+[Independent MCP client](OBSERVATION-MCP.md#independent-client) · Local independent Node stdio client example. Not bundled in the public SDK.

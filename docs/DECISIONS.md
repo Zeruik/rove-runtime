@@ -155,3 +155,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [RRH1](ROOM-FIELDS.md) · Map humidity as a fraction, require explicit simulation context, reject nonrepresentable variance and precision. Ordinary subscriptions only. Preserve D6 failures.
 
 [MCP stdio](OBSERVATION-MCP.md) · Choose one digest-pinned snapshot before initialize. Separate archive coverage and simulated age from unknown reader delivery and recovery. No paths or commands in tool calls.
+
+[Independent MCP client](OBSERVATION-MCP.md#independent-client) · Require a mutually supported version, full LF frames and matching fixture digest. Separate suppressed replies from proof of cancellation. Unknown reader outcomes remain unknown.

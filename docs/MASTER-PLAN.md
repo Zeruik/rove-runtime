@@ -158,3 +158,5 @@ H4 Preview 1 · 专用源码附件独立验收，不发 alpha.6。公开前核�
 [RRH1](ROOM-FIELDS.md) · 先固定离线湿度单位和时钟契约。下一步在隔离官方环境检查序号重写与侧记录关联，实际消息验证前不升级兼容等级。
 
 [MCP stdio](OBSERVATION-MCP.md) · 本地 MCP 只读实验已接入两个固定合成快照。后续评估独立规范客户端的互操作和显式授权的读者回执。禁用远程和执行入口。
+
+[Independent MCP client](OBSERVATION-MCP.md#independent-client) · 跨语言客户端验证已完成。下一步在获准且已有的第三方宿主中核对能力发现。保留离线和固定数据范围。

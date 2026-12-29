@@ -102,3 +102,58 @@ current freshness or D6 display state. Prediction is off.
 不启动发布进程，不执行命令。只按模拟采集到可见的时间差判定是否达到
 8 毫秒期限。归档里没缺号，仍可能有读者漏收。回调、补读、实际显示
 和读者过期状态均不得凭归档猜测。本地原型未发布，未接入外部 AI 客户端。
+
+## Independent client
+
+Use the checkout and the fixed snapshots prepared above. Node.js 22 and
+Python 3.10+ must already be installed. The example starts only the fixed
+local server via the system Python launcher. No npm dependencies, shell
+arguments, account, model, remote connection or global settings required.
+Use trusted local interpreters. These commands read history and print JSON.
+
+    node examples/observation_client.js room temperature
+    node examples/observation_client.js h5 humidity
+
+Select room or h5, then temperature or humidity. The output contains
+coverage, number of pages and rows. The example asks for seven per page.
+The [independent test](../tests/stdio_peer.js) uses four per page and
+derives the expected traces directly from the fixture definitions.
+It does not import Python implementation code or open the source archives.
+Run node tests/stdio_peer.js to test the native server. The optional
+--wsl test harness uses only the existing Ubuntu-demo WSL distribution
+from a Windows host. It does not install or configure it.
+
+[Observed sessions](../evidence/stdio-peer.jsonl) used Node 22.23.2 on
+Windows for both servers. No native Linux Node client was available.
+The Windows and WSL Python servers each returned the two expected
+read-only tools. Every field of all 99 accessible rows matched the
+independent reference. Coverage, unknown outcomes, empty last page,
+text versus structured output, bad arguments and unsupported resources
+were checked. The [SDK comparison](../evidence/observation-mcp.jsonl)
+agrees on counts, fixture hashes and visibility expiry. Six H5 batch
+markers remain out of scope. A WSL startup diagnostic stayed on stderr.
+
+|Fixture|Temperature pages / rows|Humidity pages / rows|Visible at or beyond 8 ms|
+|---|---|---|---|
+|room|2 / 6|1 / 3|Temperature 4|
+|h5|15 / 60|8 / 30|Temperature 21, 41 and humidity 11, 21|
+
+Each server had four clean EOF exits with code zero, including draining
+an outstanding request in each fixture session. Negotiating 2025-11-25
+worked. Offering 2025-06-18 received a counteroffer of 2025-11-25.
+The older-only client disconnected before initialized. A client supporting
+both continued at the newer version. No 2025-06-18 support is claimed.
+
+Eight cancelled calls produced no response before the subsequent FIFO
+barrier or EOF. This demonstrates suppression only. A previously committed
+reply may win the race. If all replies win the race the check reports
+inconclusive. The separate Python probe holds an in-flight call and a
+queued call during cancellation. An unterminated client reply is rejected.
+The watchdog is a failure guard, not evidence of process-tree cleanup
+on a hard hang. No power interruption test or third-party MCP host,
+official SDK, model integration or general conformance certification.
+D6 is excluded and no new tools are advertised.
+
+本地示例只需 Node 和 Python。客户端不能指定路径或命令。两次查询分别
+查看新版温度和旧版湿度。读者漏收、补读及实际回调状态仍为未知。
+本轮只验证独立协议客户端，不代表已接入第三方桌面客户端或已公开发行。
