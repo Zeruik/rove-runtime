@@ -196,3 +196,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Room overlap](ROOM-OVERLAP.md) · RNX2 · Windows and WSL offline identity checks passed on all nine rows for each mapping. Isolated ROS runs pending.
 
 [Room overlap](ROOM-OVERLAP.md) · RNX2 · All three isolated runs at 0703b15 matched 17 historical records with one cancelled outcome unknown per distro. Dedicated topics plus source keys required in this model.
+
+[Shared observations](ROOM-ENVELOPE.md) · ROE1 · Windows and WSL local two-process publishers passed. Larger carrier payloads. Isolated shared topic evidence pending.

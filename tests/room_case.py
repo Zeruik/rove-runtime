@@ -10,7 +10,12 @@ import room_nodes as lab
 
 if __name__=="__main__":
     lab.isolation()
-    if os.environ.get("ROVE_OVERLAP")=="true":
+    if os.environ.get("ROVE_SHARED")=="true":
+        if os.environ.get("ROVE_OVERLAP")=="true":
+            raise SystemExit("select one comparison")
+        from room_shared import main
+        main()
+    elif os.environ.get("ROVE_OVERLAP")=="true":
         from room_overlap import main
         main()
     else:

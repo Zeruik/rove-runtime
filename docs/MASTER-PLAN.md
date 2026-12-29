@@ -192,3 +192,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Room overlap](ROOM-OVERLAP.md) · RNX2 · 单在途基线保留，新增有界双发布者、回调内取消及不同代主题重连验收。
 
 [Room overlap](ROOM-OVERLAP.md) · RNX2 · 双发布者、在途撤销和代际重连已分环境记录。后续研究同主题缺少可信来源时的拒绝边界。
+
+[Shared observations](ROOM-ENVELOPE.md) · ROE1 · 共享普通观测主题与独立消息包，专用主题和单条基线均保留。

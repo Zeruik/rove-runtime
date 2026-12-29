@@ -2,6 +2,10 @@ name: Isolated room history
 on:
   workflow_dispatch:
     inputs:
+      shared:
+        description: "Shared topics with plain messages and optional ROE1 identity"
+        type: boolean
+        default: false
       overlap:
         description: "Two fixed history lanes and cancellation instead of RNX1 echo"
         type: boolean
@@ -27,6 +31,7 @@ jobs:
           python3 -I -B -S tests/room_ros_stage.py stage
           python3 -I -B -S tests/room_stamp.py
           python3 -I -B -S tests/room_identity.py
+          python3 -I -B -S tests/room_packet.py
       - name: Noetic room loopback
         run: |
           set -euo pipefail
@@ -36,7 +41,7 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 100 --memory 640m --cpus 1 \
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=48m,mode=1777 --workdir /tmp \
             --mount "type=bind,source=$PWD/build/room-lab,target=/lab,readonly" \
-            -e ROVE_OVERLAP=${{ inputs.overlap }} -e HOME=/tmp -e ROS_HOME=/tmp/ros -e ROS_LOG_DIR=/tmp/log \
+            -e ROVE_SHARED=${{ inputs.shared }} -e ROVE_OVERLAP=${{ inputs.overlap }} -e HOME=/tmp -e ROS_HOME=/tmp/ros -e ROS_LOG_DIR=/tmp/log \
             -e ROS_IP=127.0.0.1 -e ROS_MASTER_URI=http://127.0.0.1:11311 \
             -e ROS_ROOT=/opt/ros/noetic/share/ros -e ROS_PACKAGE_PATH=/opt/ros/noetic/share \
             -e PYTHONPATH=/opt/ros/noetic/lib/python3/dist-packages -e LD_LIBRARY_PATH=/opt/ros/noetic/lib \
@@ -52,7 +57,7 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 768m --cpus 1 \
             --tmpfs /tmp:rw,nosuid,nodev,size=80m,mode=1777 --shm-size=64m \
             --mount "type=bind,source=$PWD/build/room-lab,target=/lab,readonly" \
-            -e ROVE_OVERLAP=${{ inputs.overlap }} -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 -e ROS_LOCALHOST_ONLY=1 \
+            -e ROVE_SHARED=${{ inputs.shared }} -e ROVE_OVERLAP=${{ inputs.overlap }} -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 -e ROS_LOCALHOST_ONLY=1 \
             -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
             --entrypoint /bin/bash "$image" -ec '
               source /opt/ros/humble/setup.bash
@@ -68,7 +73,7 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 768m --cpus 1 \
             --tmpfs /tmp:rw,nosuid,nodev,size=80m,mode=1777 --shm-size=64m \
             --mount "type=bind,source=$PWD/build/room-lab,target=/lab,readonly" \
-            -e ROVE_OVERLAP=${{ inputs.overlap }} -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 \
+            -e ROVE_SHARED=${{ inputs.shared }} -e ROVE_OVERLAP=${{ inputs.overlap }} -e HOME=/tmp -e ROS_LOG_DIR=/tmp/log -e ROS_DOMAIN_ID=47 \
             -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -e ROS_STATIC_PEERS= \
             -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp -e PYTHONDONTWRITEBYTECODE=1 \
             --entrypoint /bin/bash "$image" -ec '

@@ -189,3 +189,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Room overlap](ROOM-OVERLAP.md) · RNX2 · Require an independent source key and a dedicated generation lane. Do not guess ownership from field equality, header sequence or arrival order.
 
 [Room overlap](ROOM-OVERLAP.md) · RNX2 · Treat cancellation as an irreversible unknown outcome for that admission. A fresh lane cannot claim an old callback. Preserve full ambiguity before consulting source evidence.
+
+[Shared observations](ROOM-ENVELOPE.md) · ROE1 · Keep source identity inside each replay packet. No position-based join to a separate ROS stream. Trust the local writers only.
