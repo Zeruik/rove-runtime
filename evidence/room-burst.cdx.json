@@ -1,0 +1,84 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "rove-room-burst-lab",
+      "version": "RBQ1",
+      "author": "TechABJ",
+      "description": "Offline Python subscription FIFO and synthetic IPC comparison. No bundled interpreter or third-party runtime."
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "tools/room_inbox.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "224c1da2097dae527fe4f7036f252e6a4cb4abf76f6133e136475943690e5754"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tools/rove_node.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "691d7d2ac854f5ec8db63c629ef8ffd587a7cee1da8e91b4d8540179bab74ee2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_ipc.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1f86c80001c973025f3f168034e546178248458b7362076a1a554ea42688c6ec"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_burst.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d9e902b7637d4da8f1d01ac1f96e50293709986574c7208bbe0a07b4fb44e43"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ]
+}

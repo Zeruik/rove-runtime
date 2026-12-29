@@ -214,3 +214,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Parity gates](PARITY-GATES.md) · Require every key scenario to match separately. Next compare equivalent dispatch and recovery duties. No aggregate parity claim.
 
 [RIP1](ROOM-IPC.md) · Isolate generic dispatch and bounded backlog next. Compare ROS only with matched responsibilities in an available isolated environment.
+
+[RBQ1](ROOM-BURST.md) · Test work-conserving FIFO dispatch under fixed arrivals next. Keep ACK semantics.
