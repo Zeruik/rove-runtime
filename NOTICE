@@ -1,0 +1,4 @@
+Rove Room SDK 1.0.0-preview.2. Unsigned MIT source.
+Copyright (c) 2026 TechABJ. Contact zeruik@qq.com.
+External prerequisites are Python 3.10+ including sqlite3 and a C++17 compiler.
+No third-party runtime, ROS, device or display software bundled.
