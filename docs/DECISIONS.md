@@ -153,3 +153,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [Observation v1](OBSERVATION-ACCEPTANCE.md) · Preserve direct subscription as the default. Explicit isolated callbacks and history only. Reject unterminated grants, wake readers on exit before start, and optionally pin replay to a receipt. All-worker burst failures remain.
 
 [RRH1](ROOM-FIELDS.md) · Map humidity as a fraction, require explicit simulation context, reject nonrepresentable variance and precision. Ordinary subscriptions only. Preserve D6 failures.
+
+[MCP stdio](OBSERVATION-MCP.md) · Choose one digest-pinned snapshot before initialize. Separate archive coverage and simulated age from unknown reader delivery and recovery. No paths or commands in tool calls.

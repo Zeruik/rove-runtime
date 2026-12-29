@@ -160,3 +160,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release record for external checks. No alpha.6 runtime release.
 
 [RRH1](ROOM-FIELDS.md) · Observation SDK v1 Preview 1 published at a2879af. [CLI inventory](ENTRY-POINTS.md). RRH1 verified offline on Windows and WSL with six pinned definitions. No new release.
+
+[MCP stdio](OBSERVATION-MCP.md) · Windows and WSL matched SDK history for two pinned synthetic RN1 snapshots. Local stdio prototype only. No registration, release or external MCP host verification.

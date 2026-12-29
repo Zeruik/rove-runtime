@@ -26,3 +26,5 @@ See [H5](LOCAL-CANDIDATE.md) and [Observation](OBSERVATION-SDK.md) for builds.
 CI 是提交后的自动构建和测试。CLI 供人在终端运行。MCP 供 AI 客户端
 发现和调用工具。当前没有核实到公开的 Rove MCP 服务。若以后提供，
 建议先限于只读归档查询，并让历史和实时数据有明确的不同标记。
+
+[MCP stdio](OBSERVATION-MCP.md) · Local source experiment after a2879af. Not included in any published package.
