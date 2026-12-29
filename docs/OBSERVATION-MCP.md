@@ -157,3 +157,13 @@ D6 is excluded and no new tools are advertised.
 本地示例只需 Node 和 Python。客户端不能指定路径或命令。两次查询分别
 查看新版温度和旧版湿度。读者漏收、补读及实际回调状态仍为未知。
 本轮只验证独立协议客户端，不代表已接入第三方桌面客户端或已公开发行。
+
+## Offline kit
+
+[Standalone bilingual instructions](MCP-KIT.md) · [Local evidence](../evidence/mcp-kit.jsonl)
+
+From this checkout run `py -3 -I -B -S tools/mcp_bundle.py`. The builder generates both synthetic fixtures and checks their original hashes. Output `build/mcp-kit/rove-history-mcp-lab.zip` is unsigned, 55165 bytes, SHA-256 `8ecc93919291963bf9bcd9ba1cd8c509a2a3a62c9de4712ee9cef3805fbe05af`. Different existing output is never replaced. Only the RN1 library prefix is included. The command-line recorder is omitted.
+
+For maintainer acceptance run `py -3 -I -B -S tests/mcp_bundle.py` with the frozen H5 preview ZIP already in build/h5p1. Windows additionally needs Node 22 and the existing Ubuntu-demo WSL environment. Inside Ubuntu replace py -3 with python3. The standalone kit itself needs neither that ZIP nor WSL. The verifier rebuilds in memory, checks the file inventory, SBOM hashes, text privacy rules and manifest, then extracts under a fresh Unicode path. It compares complete decoded history with the original H5 reader and confirms the kit stays unchanged.
+
+Windows Python 3.12.10 and WSL Python 3.12.3 agreed on all 9 + 96 records. Windows Node 22.23.2 saw 99 queryable temperature and humidity rows per server, four clean EOFs per server and four suppressed replies per server. WSL emitted a diagnostic on stderr. No native Linux Node client, desktop host, public download, CI or hardware claim. D6 remains separate. Prediction remains off.

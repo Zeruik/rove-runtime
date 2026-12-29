@@ -164,3 +164,5 @@ Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release 
 [MCP stdio](OBSERVATION-MCP.md) · Windows and WSL matched SDK history for two pinned synthetic RN1 snapshots. Local stdio prototype only. No registration, release or external MCP host verification.
 
 [Independent MCP client](OBSERVATION-MCP.md#independent-client) · Node 22.23.2 on Windows queried native and WSL Python servers. Eight normal exits. No installed external MCP host tested. Development checkout only.
+
+[Offline MCP kit](OBSERVATION-MCP.md#offline-kit) · ZIP rebuilt identically on Windows and WSL. Frozen H5 reader agreed on 105 records. No desktop host, publication or change to D6.

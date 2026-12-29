@@ -11,7 +11,7 @@ import threading
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 from tools import observation_mcp as m
-from tools.observation_entry import history
+from tools.rove_node import history
 
 CMD = [sys.executable, "-I", "-B", "-S", str(BASE/"tools/observation_mcp.py")]
 INIT = dict(protocolVersion="2025-11-25", capabilities={}, clientInfo=dict(name="lab", version="1"))
@@ -31,7 +31,7 @@ def call(rid, name="rove_observations", **args):
 def client(alias):
     file = m.ROOT/(alias+".rn1")
     raw = file.read_bytes()
-    rows = history(file)
+    rows = list(history(raw.splitlines(keepends=True)))
     sha = hashlib.sha256(raw).hexdigest()
     p = sp.Popen(CMD+[alias], stdin=sp.PIPE, stdout=sp.PIPE, stderr=sp.PIPE, cwd=BASE)
     guard = threading.Timer(12, p.kill)
