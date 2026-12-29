@@ -150,7 +150,7 @@ class Subscription:
         return None if self._ledger is None else self._ledger.copy()
 
 
-async def lesson(receipts=False, exercise=False):
+async def lesson(receipts=False, exercise=False, *, metrics=None):
     exe = ROOT/("room.exe" if sys.platform == "win32" else "room")
     check(exe.resolve() == exe and exe.is_file(), "compile_room_first")
     base = ROOT/"build"/"room-lifecycle"
@@ -204,6 +204,8 @@ async def lesson(receipts=False, exercise=False):
         await asyncio.gather(drain(readers[0], 1), drain(readers[1], 2))
         receipt = await owner.finish()
         check(receipt["sha256"] == BODY and receipt["counts"] == {1:6,2:3}, "incomplete")
+    if metrics is not None:
+        metrics.update(rx=receipt["rx_B"], tx=receipt["tx_B"])
     rows = history(path, expected_sha256=BODY)
     check(len(rows)==9 and all(r["event"]=="history" for r in rows), "history")
     return dict(schema="RSL1", session=sid, receiptMode=receipts, retry=False,
