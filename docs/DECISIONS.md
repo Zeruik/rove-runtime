@@ -263,3 +263,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Writer lifespan](ROOM-LIFESPAN.md) · Treat late callback, simulated eligibility and independent replay separately. Topic graph counts alone cannot prove delivery.
 
 [Room choices](ROOM-CHOICES.md) · Classify historical receipt unknown separately from the measured local ACK. No transport ranking from the two ingestion paths.
+
+[Managed session binding](ROOM-BINDING.md) · Keep the closed source separate from reader availability. Check session and seal even with identical RN1 bytes.

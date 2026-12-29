@@ -38,3 +38,5 @@ Each row pools two six-record trials. Trace tuples contain sequence, simulated c
 首轮 [52483881121](https://github.com/Zeruik/rove-runtime/actions/runs/52483881121) 两版在首个管道预热时均因 RN1 content or order 中止，零有效样本。原校验把正文与含 schema、source、event 的归档记录直接比较。本地复现后恢复三个固定归档字段再严格比较，未更改时限或输入。新运行的九份旧摘要与上轮逐项相同，忽略运行编号、任务编号和提交标识。
 
 两版容器内本地管道的分类中位数、CPU 时间和进程峰值内存均较低。适用范围限于固定档案、单一来源和逐条确认。需要标准 ROS 2 订阅时仍选标准消息，并独立保留来源与时钟依据。不能据此认定 Rove 与 ROS 2 整体性能、调度或可靠性已持平。
+
+[Managed session binding](ROOM-BINDING.md) · Use the selected session, sealed revision and active cache together for historical reads.
