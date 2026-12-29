@@ -82,3 +82,5 @@ if os.environ.get("GITHUB_ACTIONS")=="true":
     here=Path(__file__).resolve().parent
     subprocess.run([sys.executable,"-I","-B",here/"sdk_preview.py",record.resolve()],
                    check=True,timeout=240)
+    subprocess.run([sys.executable,"-I","-B",here/"h5_preview.py"],
+                   check=True,timeout=270)

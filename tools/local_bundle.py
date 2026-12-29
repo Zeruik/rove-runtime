@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Deterministic, local-only source candidate. H4 packaging stays separate."""
+"""Deterministic, portable source preview. H4 packaging stays separate."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -26,14 +26,14 @@ def build(target):
         if path.resolve()!=path or not path.is_file():
             raise ValueError("invalid input")
         entries[name] = path.read_text(encoding="utf8").encode()
-    entries["NOTICE"] = b"""Rove Local SDK development candidate. Unsigned. MIT.
+    entries["NOTICE"] = b"""Rove Local SDK H5 Preview 1. Unsigned. MIT.
 Copyright (c) 2026 TechABJ. Contact zeruik@qq.com.
 External compiler and Python interpreter not included. No runtime release.
 Shared runtime headers retain their development version. D6 is excluded.
 """
     def sha(data):
         return hashlib.sha256(data).hexdigest()
-    component = dict(type="library",name="rove-local-sdk",version="dev-rcs1",author="TechABJ",
+    component = dict(type="library",name="rove-local-sdk",version="H5-preview.1",author="TechABJ",
                      licenses=[dict(license=dict(id="MIT"))])
     sbom = dict(bomFormat="CycloneDX",specVersion="1.5",version=1,metadata=dict(component=component),
                 components=[dict(type="file",name=k,hashes=[dict(alg="SHA-256",content=sha(v))])

@@ -1,6 +1,6 @@
-# Rove Local SDK · 本地源码候选
+# Rove Local SDK H5 Preview 1 · 本地源码预览
 
-Unsigned development build by TechABJ · zeruik@qq.com · MIT.
+Unsigned portable source kit by TechABJ · zeruik@qq.com · MIT.
 Python 3.10+ and C++17 required separately. Use only trusted local software
 simulation and immutable inputs. No hardware, drivers, ROS adapters or
 D6 supervisor. The shared runtime header retains its alpha.6 development
@@ -8,7 +8,10 @@ string. That runtime remains blocked. No live display timing guarantee.
 
 ## Start / 启动
 
-Check SHA256SUMS against an independently trusted ZIP. Extract into a fresh
+Use rove-local-sdk-h5-preview.1.zip. Compare its SHA-256 with the published
+SHA256SUMS.txt before extracting. The ZIP contains an internal SHA256SUMS.
+GitHub automatic source archives include the complete research tree, including
+the failed D6 display study. The dedicated SDK excludes it. Extract into a fresh
 directory. The quick commands below use disposable synthetic files in that
 directory. Move any data you wish to retain outside it before removing the
 kit. For continuing work invoke run.py and both producers by absolute path
@@ -37,6 +40,29 @@ exit and a final complete receipt for counts 60, 30, 6. Six rows are late
 by design. Predictions default off. Optional --assist adds historical
 simulation hints, never observations. Replay is provisional until successful
 digest verification at EOF. RN1 is separate from RVR1 temperature history.
+
+## Choosing the transfer / 传输选择
+
+Both history strategies load and verify the whole pinned RVR1 file on each
+open. The default sends blocks of at most 64 to the child. Use --whole for
+a planned long scan. It changes transfer only, with no automatic threshold.
+Use the same consumer, source, journal and archive digest and increase the
+generation. Omit --create on resume. The next sequence follows the last
+confirmation. A new status process has no active transfer. An interrupted
+pending row stays unknown until reconciled and explicitly retried.
+
+Measured local logical I/O, H4 vs bounded, for the same 4096 synthetic rows:
+8-row prefix 591608 vs 204536 B. Full scan 1409208 vs 1411476 B, Windows
+6.76 vs 10.05 s, WSL 13.78 vs 14.87 s. Both delivered all 4096 correctly.
+Single runs, no network comparison. These are H4 baseline timings, not
+timings for the new --whole switch. The local snapshot, journal and pipe
+counts exclude filesystem overhead. No distributed exactly-once guarantee.
+
+短读默认向子进程分块发送，长扫描可以显式加 --whole。两种方式每次打开
+都读取并核验整个原档，切换时沿用原消费者、来源、日志及档案摘要，提高
+代次且去掉 --create。接续从最后确认条目的下一条开始。未知回执先对账再
+决定是否重试。短读的本地逻辑字节下降，完整扫描多 2268 B，两端都更慢。
+显式局部核验不保证未读块完整。独立源码包不含 D6，运行时 alpha.6 仍拒发。
 
 ## Temperature history / 温度历史
 

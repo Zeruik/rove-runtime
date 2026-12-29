@@ -33,10 +33,24 @@ def test(package, pin, kit, work):
         assert not any("lease" in n or "supervis" in n or n.endswith((".exe",".dll",".so")) for n in names)
         z.extractall(kit)
     ext = ".exe" if os.name=="nt" else ""
-    for src, name in [("node","node"),("pull","room-pull")]:
-        libs = ["-lpsapi"] if ext and src=="node" else []
-        sp.run(["g++","-std=c++17","-O2","-Iinclude",f"examples/{src}.cpp","-o",name+ext]+libs,
-               cwd=kit,check=True,timeout=150)
+    if ext and os.environ.get("GITHUB_ACTIONS")=="true":
+        import shutil
+        (kit/"CMakeLists.txt").write_text(
+            "cmake_minimum_required(VERSION 3.16)\nproject(kit LANGUAGES CXX)\n"
+            "set(CMAKE_CXX_STANDARD 17)\ninclude_directories(include)\n"
+            "add_compile_options(/utf-8)\nadd_executable(room-pull examples/pull.cpp)\n"
+            "add_executable(node examples/node.cpp)\ntarget_link_libraries(node PRIVATE psapi)\n",
+            encoding="ascii")
+        for args in (["-S",".","-B","native","-A","x64"],
+                     ["--build","native","--config","Release","--parallel","1"]):
+            sp.run(["cmake",*args],cwd=kit,check=True,timeout=120,stdout=sys.stderr)
+        for name in ("node.exe","room-pull.exe"):
+            shutil.copyfile(kit/"native"/"Release"/name,kit/name)
+    else:
+        for src, name in [("node","node"),("pull","room-pull")]:
+            libs = ["-lpsapi"] if ext and src=="node" else []
+            sp.run(["g++","-std=c++17","-O2","-Iinclude",f"examples/{src}.cpp","-o",name+ext]+libs,
+                   cwd=kit,check=True,timeout=150)
     return exercise(kit,work,pin)
 
 

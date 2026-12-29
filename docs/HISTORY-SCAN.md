@@ -55,7 +55,21 @@ Neither mode needs a catalog. [Prior catalog evidence](WINDOW.md) counts
 read saving does not extend to a full scan. Local logical I/O excludes
 memory copies and physical filesystem overhead. No network benchmark.
 
-## Source candidate / 本地候选
+## H5 Preview 1 / 独立实包验收
+
+The dedicated unsigned H5 ZIP has SHA-256
+`fa42a2cdda1f7beab7709a47d1ce2ce67277b4342005b5687a03cff57f003f38`.
+[Windows and WSL package and handoff evidence](../evidence/h5-preview.jsonl).
+Each extraction built both producers independently, exercised SDK and CLI,
+removed the portable program directory and retained all eight external data
+files byte for byte. H4 rollback reached 131. The developer preview excludes
+D6. Runtime alpha.6 remains blocked. The timings above remain scoped to
+the measured H4 and bounded paths. No new timing run is implied.
+
+H5 独立源码包已在 Windows 与 WSL 解包编译、运行并移除。外部八个文件
+保持原样，旧 H4 回退确认到 131。以下旧候选摘要只用于保留历史记录。
+
+## Earlier development candidate / 先前本地候选
 
 Build with python tools/local_bundle.py NEW.zip. Both Windows and WSL
 produced 26 files and SHA-256

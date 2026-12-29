@@ -3,7 +3,7 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
-[Delivery v1 SDK and CLI](docs/DELIVERY.md) · [Threaded slow reader](docs/WORKER.md) · [Batch wakeups](docs/WAKE.md) · [Independent visibility study · source only](docs/VISIBILITY-GUARD.md) · [Supervisor failure and recovery · source only](docs/SUPERVISOR.md) · [Python archive and notification reader](docs/HANDOFF.md) · [C++ to Python local pull](docs/RFC-006.md) · [Persistent receipts](docs/RFC-007.md) · [Local source SDK candidate](docs/LOCAL-SDK.md)
+[Delivery v1 SDK and CLI](docs/DELIVERY.md) · [Threaded slow reader](docs/WORKER.md) · [Batch wakeups](docs/WAKE.md) · [Independent visibility study · source only](docs/VISIBILITY-GUARD.md) · [Supervisor failure and recovery · source only](docs/SUPERVISOR.md) · [Python archive and notification reader](docs/HANDOFF.md) · [C++ to Python local pull](docs/RFC-006.md) · [Persistent receipts](docs/RFC-007.md) · [H4](docs/LOCAL-SDK.md) · [H5 local SDK preview](docs/LOCAL-CANDIDATE.md) · [Full scan and limits](docs/HISTORY-SCAN.md)
 
 [简体中文](README.zh-CN.md) · [SDK](docs/SDK.md) · [Hands-on SDK lesson](docs/LESSON.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/Zeruik/rove-runtime/releases)
 
