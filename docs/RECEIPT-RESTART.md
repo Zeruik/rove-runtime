@@ -41,3 +41,5 @@ Normal run, logical bytes only. The event and marker files include the header. T
 原 RDR1 三读者诊断快照额外 4393 / 4399 字节，归档仅 389 字节。本轮单温度读者加发送副本、会话和持久记录，额外存储 5251 / 5255 字节。工作量不同，不能声称节省。此原型逐条重新核验前缀，开销随记录数平方增长，限小型可信样例。未测尾延迟分布。
 
 A missing whole end marker leaves an unsealed prefix. Losing the last ACK marker as well leaves processing unknown even when its bytes remain. Removing both files back to a matching earlier prefix can be indistinguishable from a genuine early stop. There is no independent high-water witness, adversarial integrity, power-loss guarantee, directory sync guarantee, distributed exactly-once processing or live reconnection. WSL used the shared project volume. No physical power interruption or native Linux disk test was performed.
+
+[RDW1 · 共同回退反例 / matched rollback](RECEIPT-WITNESS.md) compares a retained reference with local-only progress.

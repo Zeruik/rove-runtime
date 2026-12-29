@@ -67,9 +67,15 @@ class Writer:
 
 def recover(root, raw, binding, sent):
     """Cold read only. sent is independent evidence, not an acknowledgement."""
-    body,session,reader,kind = binding
     with (root/"events").open("rb") as data, (root/"marks").open("rb") as marks:
         blob, index = data.read(LIMIT+1), marks.read(LIMIT+1)
+    return recover_bytes(blob,index,raw,binding,sent)
+
+
+def recover_bytes(blob, index, raw, binding, sent):
+    """Validate one immutable capture. Never reread files during comparison."""
+    body,session,reader,kind = binding
+    check(type(blob) is bytes and type(index) is bytes, "invalid_snapshot")
     check(max(len(blob),len(index)) <= LIMIT, "log_full")
     check(len(index) >= MARK.size and len(index)%MARK.size == 0, "truncated_marker")
     offset = 0
