@@ -5,7 +5,10 @@
 #include "../src/local_wait.hpp"
 #include "../src/platform.hpp"
 #include <atomic>
+#include <iomanip>
 #include <iostream>
+#include <limits>
+#include <mutex>
 
 namespace {
 using namespace rove;
@@ -21,6 +24,30 @@ struct Humidity {
     bool valid() const { return sequence && percent>=0 && percent<=100; }
 };
 void check(bool ok) { if(!ok) throw std::logic_error("worker invariant"); }
+// One ASCII stream shared by both renderers. Only --frames enables this path.
+class FrameStream {
+    std::mutex gate;
+public:
+    template<class... Args> void line(char kind,Args... fields) {
+        std::lock_guard<std::mutex> lock(gate);
+        const auto precision=std::cout.precision();
+        std::cout<<kind<<std::setprecision(std::numeric_limits<double>::max_digits10);
+        ((std::cout<<' '<<fields),...);
+        std::cout.precision(precision);
+        std::cout<<'\n'<<std::flush;
+        check(bool(std::cout));
+    }
+    static auto absolute(Clock::time_point t) {
+        return std::chrono::duration_cast<Ns>(t.time_since_epoch()).count();
+    }
+    void sync() {
+        for(unsigned i=0;i<8;++i) {
+            std::string command;
+            check(std::getline(std::cin,command) && command=="sync");
+            line('S',absolute(Clock::now()));
+        }
+    }
+};
 bool paused(unsigned k) {
     return (k>=9 && k<=19)||(k>=27 && k<=29)||(k>=35 && k<=42);
 }
@@ -50,6 +77,8 @@ template<class T> class Surface {
         U seq,stamp,deadline,observed,committed;
     };
     const Clock::time_point origin;
+    FrameStream* const frames;
+    static constexpr char channel=std::is_same_v<T,Temperature>?'t':'h';
     d::WorkerInbox<T,1,0> inbox;
     d::WorkerSignal changed;
     d::DisplayLease<T> slot{45*ms};
@@ -71,11 +100,13 @@ template<class T> class Surface {
                 const auto cleared=now();
                 ++expiries;
                 events.push_back({"clear",seq,stamp,due,ack,cleared});
+                if(frames) frames->line('C',channel);
             }
             if(wake.reason==d::Wake::timeout) continue;
             if(wake.reason!=d::Wake::ready) {
                 slot.revoke();
                 events.push_back({"revoked",0,0,0,ack,now()});
+                if(frames) frames->line('C',channel);
                 check(wake.reason==d::Wake::cancelled);
                 return;
             }
@@ -92,10 +123,12 @@ template<class T> class Surface {
                 check(slot.advance(at)==d::Paint::expired);
                 ++expiries;
                 events.push_back({"clear",seq,stamp,due,at,now()});
+                if(frames) frames->line('C',channel);
                 at=now();
             }
             if(slot.present(r,at)!=d::Paint::shown) {
                 events.push_back({"unavailable",r.sequence,0,0,at,now()});
+                if(frames) frames->line('C',channel);
                 continue;
             }
             seq=r.sequence;
@@ -105,12 +138,20 @@ template<class T> class Surface {
             if(!slot.current(committed)) {
                 ++expiries;
                 events.push_back({"clear",seq,stamp,end,committed,now()});
+                if(frames) frames->line('C',channel);
                 continue;
             }
             events.push_back({"paint",seq,stamp,end,at,committed});
+            if(frames) {
+                if constexpr(std::is_same_v<T,Temperature>)
+                    frames->line('P',channel,seq,stamp,end,r.value->celsius);
+                else frames->line('P',channel,seq,stamp,end,r.value->percent);
+            }
             if(block) {
                 block=false;
+                const U begin=frames?now():0;
                 std::this_thread::sleep_for(std::chrono::milliseconds(85));
+                if(frames) frames->line('B',channel,begin,now());
             }
         }
     }
@@ -122,8 +163,8 @@ template<class T> class Surface {
         }
     }
 public:
-    explicit Surface(Clock::time_point start)
-        :origin(start),inbox({1,45*ms,max_time,false,false},origin),
+    Surface(Clock::time_point start,FrameStream* stream)
+        :origin(start),frames(stream),inbox({1,45*ms,max_time,false,false},origin),
          thread([this]{ try { run(); } catch(...) { failure=std::current_exception(); } }) {}
     ~Surface() { stop(); }
     void finish() { stop(); if(failure) std::rethrow_exception(failure); }
@@ -202,7 +243,7 @@ public:
         } else box=std::make_unique<Box>(d::Grant{1,45*ms,max_time,true,false},epoch);
         for(auto id:{source,sink,quick}) bus.transition(id,State::active);
     }
-    void start_screen() { surface=std::make_unique<Surface<T>>(start); }
+    void start_screen(FrameStream* stream) { surface=std::make_unique<Surface<T>>(start,stream); }
     void finish_screen() { surface->finish(); }
     void emit(unsigned k) {
         T v{};
@@ -322,7 +363,8 @@ int main(int argc,char** argv) try {
         std::cout<<rove::version<<"\nTechABJ <zeruik@qq.com>\n";
         return 0;
     }
-    const bool screen=argc>2 && std::string(argv[argc-1])=="--screen";
+    const bool frames=argc>2 && std::string(argv[argc-1])=="--frames";
+    const bool screen=frames || (argc>2 && std::string(argv[argc-1])=="--screen");
     if(screen) --argc;
     std::string mode=argc>=2?argv[1]:"";
     const std::string backend=argc>=3?argv[2]:"--poll";
@@ -330,8 +372,9 @@ int main(int argc,char** argv) try {
     const bool ordinary=mode=="ordinary";
     if((mode!="0" && mode!="50" && mode!="100" && !ordinary) || argc>4 ||
        (ordinary && argc!=2) || (!event && backend!="--poll") || (argc==4 && !profile)) {
-        std::cout<<"rove-worker ordinary | 0|50|100 [--poll|--event [--profile]] (append --screen for a display trace)\n"
+        std::cout<<"rove-worker ordinary | 0|50|100 [--poll|--event [--profile]] (append --screen or --frames)\n"
                  <<"Synthetic room. Select ordinary or history request percentage.\n"
+                 <<"--frames streams a display trace with 8 sync lines on stdin before and after the JSON.\n"
                  <<"--profile adds 2 s idle measurement and raw batch timing.\n";
         return mode=="--help"?0:2;
     }
@@ -340,7 +383,10 @@ int main(int argc,char** argv) try {
     if(profile) timing.idle(event);
     std::unique_ptr<d::WorkerSignal> signal;
     if(event) signal=std::make_unique<d::WorkerSignal>();
+    FrameStream stream;
+    if(frames) stream.sync();
     auto origin=Clock::now();
+    if(frames) stream.line('O',FrameStream::absolute(origin));
     auto now=[&]() -> U { return std::chrono::duration_cast<Ns>(Clock::now()-origin).count(); };
     TopicRun<Temperature> temp(origin,ordinary,"/lab/temperature");
     TopicRun<Humidity> rh(origin,ordinary,"/lab/humidity");
@@ -350,7 +396,10 @@ int main(int argc,char** argv) try {
     std::exception_ptr failure;
     std::thread consumer;
     auto cpu=platform::cpu_seconds();
-    if(screen) { temp.start_screen(); rh.start_screen(); }
+    if(screen) {
+        temp.start_screen(frames?&stream:nullptr);
+        rh.start_screen(frames?&stream:nullptr);
+    }
     if(!ordinary) consumer=std::thread([&] {
         try {
             platform::LocalWait wake(!event);
@@ -425,5 +474,10 @@ int main(int argc,char** argv) try {
     std::cout<<",\"humidity\":";
     rh.report(19);
     std::cout<<"}\n";
+    if(frames) {
+        std::cout.flush();
+        check(bool(std::cout));
+        stream.sync();
+    }
     return 0;
 } catch(const std::exception& e) { std::cerr<<e.what()<<"\n"; return 1; }

@@ -120,3 +120,5 @@ D2 · [Worker SDK and CLI](WORKER.md). Windows and WSL, 16 rows. Fast 76/76, slo
 D3 · [WorkerSignal and CLI](WAKE.md). Windows and WSL P/E/E/P. WSL CPU gate met. Windows E2 slow 49/76, one extra stale refusal, Windows total p99 worse. No change to defaults. Full release gates pending.
 
 D4 · [Unsigned alpha.6 development candidate](DISPLAY-LEASE.md). Both systems retained all observations. All 215 strict clears late. Not eligible for release. Verify lifecycle against the frozen alpha.5 archive using the new external manager.
+
+D5 · D4 bcb185b native packages passed Win and WSL upgrade from alpha.5, rollback, uninstall, cross-replay and isolated SDK checks. Local evidence dist/d4/local-acceptance.json. D4 remains held. [D5 source](VISIBILITY-GUARD.md) deadline path blank observed during all 12 post-expiry stalls but 0/108 strict removals timely. Early withdrawal loses coverage. No new package or release.

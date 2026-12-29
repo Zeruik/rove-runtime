@@ -114,6 +114,10 @@ def main():
         ppc = out/("rove-ppc"+EXT)
         run([cxx,*flags,"examples/ppc.cpp",*(["-lpsapi"] if WIN else []),"-o",ppc])
         run([ppc,"check"],timeout=30)
+        for check in ("visibility_edges.py","visibility_ledger.py"):
+            run([sys.executable,"-I","-B",ROOT/"tests"/check],timeout=30,stdout=subprocess.DEVNULL)
+        run([sys.executable,"-I","-B",ROOT/"tools/visibility.py","poll","deadline","--exe",worker],
+            timeout=30,stdout=subprocess.DEVNULL)
         run([worker,"50"],timeout=30)
         run([worker,"50","--event"],timeout=30)
         run([worker,"50","--event","--screen"],timeout=30)

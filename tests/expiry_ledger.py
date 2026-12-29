@@ -54,10 +54,11 @@ def check(row):
           tail(totals), tail(paint), tail(ack), tail(clear), round(row["cpu_s"]*1000,3),row["peak_B"])
 
 
-for system in ("windows","linux"):
-    print(system)
-    rows = [json.loads(x) for x in (Path(__file__).resolve().parents[1]/"evidence"/
-            f"expiry-{system}.jsonl").read_text(encoding="utf8").splitlines()]
-    assert [r["wake"] for r in rows] == "ordinary poll event event poll ordinary".split()
-    for data in rows:
-        check(data)
+if __name__=="__main__":
+    for system in ("windows","linux"):
+        print(system)
+        rows = [json.loads(x) for x in (Path(__file__).resolve().parents[1]/"evidence"/
+                f"expiry-{system}.jsonl").read_text(encoding="utf8").splitlines()]
+        assert [r["wake"] for r in rows] == "ordinary poll event event poll ordinary".split()
+        for data in rows:
+            check(data)

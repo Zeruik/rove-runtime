@@ -79,6 +79,12 @@ if(BUILD_TESTING)
   endforeach()
   find_package(Python3 3.9 QUIET COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
+    add_test(NAME guard-edges COMMAND "${Python3_EXECUTABLE}" -I -B
+      "${CMAKE_CURRENT_SOURCE_DIR}/tests/visibility_edges.py")
+    add_test(NAME guard-ledger COMMAND "${Python3_EXECUTABLE}" -I -B
+      "${CMAKE_CURRENT_SOURCE_DIR}/tests/visibility_ledger.py")
+    add_test(NAME guard-stream COMMAND "${Python3_EXECUTABLE}" -I -B
+      "${CMAKE_CURRENT_SOURCE_DIR}/tools/visibility.py" poll deadline --exe $<TARGET_FILE:rove-worker>)
     add_test(NAME notice COMMAND "${Python3_EXECUTABLE}" -I -B
       "${CMAKE_CURRENT_SOURCE_DIR}/tests/notice.py" $<TARGET_FILE:rove-notify>)
   endif()
@@ -159,3 +165,6 @@ include(CPack)
 
 install(FILES examples/expiry_sdk.cpp examples/wake_sdk.cpp examples/worker_sdk.cpp examples/delivery_sdk.cpp examples/notify.cpp examples/lesson.cpp examples/imu_csv.cpp examples/room.cpp DESTINATION share/rove-runtime/examples)
 install(FILES docs/DISPLAY-LEASE.md docs/WAKE.md docs/WORKER.md docs/DELIVERY.md docs/LESSON.md DESTINATION share/rove-runtime/docs)
+
+install(FILES tools/visibility.py DESTINATION tools)
+install(FILES docs/VISIBILITY-GUARD.md DESTINATION share/rove-runtime/docs)

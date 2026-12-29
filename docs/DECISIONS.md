@@ -115,3 +115,5 @@ D2 · Keep the owner bus authoritative. Each slow worker gets a separate bounded
 D3 · Keep [event wake](WAKE.md) opt-in. A shared generation across one worker’s inboxes conveys readiness only. Revoke authority separately before stopping. Keep D2 polling, default-off prediction and all negative trials.
 
 D4 · Use a separate software renderer clock per slow topic. Distinguish receipt, paint, expiry observation and clear completion. Keep poll default. All strict clears failed. Preserve this evidence.
+
+D5 · Separate availability from observable contents. Time-bracket reads of the raw parent surface, not access-filtered queries. Keep entire clock envelopes and early withdrawals. [Results](VISIBILITY-GUARD.md) do not justify changing defaults.
