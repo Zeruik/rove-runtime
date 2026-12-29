@@ -283,3 +283,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Worker exit](ROOM-COMMIT-REVIEW.md) · Check exact expected identity and source, result, commit and caller receipt separately. Keep unknown if evidence is incomplete. No automatic replay or power-loss guarantee.
 
 [Supervisor restart](ROOM-SUPERVISOR-REVIEW.md) · Persist the intended old identity before dispatch. Replacement sessions may inspect only. Never infer old intent from results or convert an absent reply to confirmation.
+
+[Late commit](ROOM-LATE-REVIEW.md) · Late commit updates the historical audit only. The replacement cannot inherit the original caller receipt or dispatch the request.

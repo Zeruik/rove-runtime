@@ -17,7 +17,7 @@ from examples.room_owner import create, load as bounded
 UNKNOWN = ("unknown", "unknown")
 
 
-def start(folder, op, cut, exit_code, channel):
+def prepare(folder, op):
     # Only the original supervisor chooses the two session keys.
     seal = bounded(folder/"source"/"sealed")
     sid = json.loads(seal)[1]
@@ -25,6 +25,11 @@ def start(folder, op, cut, exit_code, channel):
     request = encode(["request/1", PIN, key])
     create(folder/"intent", request)
     create(folder/"source-pin", digest(request).encode("ascii"))
+    return key
+
+
+def start(folder, op, cut, exit_code, channel):
+    key = prepare(folder, op)
     reply = child(writer, (folder/"results", folder/"source"/"room.rn1", key, cut), exit_code)
     if reply:
         create(folder/"results"/"ack", reply)
@@ -81,7 +86,7 @@ def tree(folder):
     return {p.relative_to(folder):p.read_bytes() for p in folder.rglob("*") if p.is_file()}
 
 
-def review(work):
+def fixture(work):
     # Generate the unchanged preview.1 fixture using the same isolated CLI as the worker review.
     kit = work/"kit"
     unpack(ROOT/"build/room-kit-1.0.0-preview.1/rove-room-sdk-1.0.0-preview.1.zip", KIT, kit)
@@ -96,6 +101,11 @@ def review(work):
     source = kit/"build/profile-history"/sid
     original = snapshot(source)
     require(digest(original["sealed"]) == seal and digest(original["room.rn1"]) == PIN, "pins")
+    return source, original
+
+
+def review(work):
+    source, original = fixture(work)
     reports = []
     for op, (cut, code, expected) in enumerate([
         ("confirmed", 0, ["committed", "history"]),

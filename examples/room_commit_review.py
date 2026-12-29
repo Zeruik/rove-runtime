@@ -32,14 +32,14 @@ def save(path, data):
         os.fsync(stream.fileno())
 
 
-def writer(folder, archive, identity, cut, channel):
+def writer(folder, archive, identity, cut, channel, *, checkpoint=lambda: None):
     session, seal, reader, epoch, op = identity
     gate = Gate()
     gate.activate((session, seal, PIN), load(archive.read_bytes()))
     ticket = gate.grant(reader, gate.session)
     require(ticket[1] == epoch, "epoch")
     observer = OperationBook(ticket, gate)
-    status, rows = gate.read(reader, ticket, lambda: None, op)
+    status, rows = gate.read(reader, ticket, checkpoint, op)
     require(status == "history" and gate.used[ticket, op] == status, "unfinished")
     payload = encode(["result/1", identity, PIN, rows])
     save(folder/"body", payload)
