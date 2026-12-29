@@ -44,7 +44,7 @@ def endpoint(idx,send,pipe):
         if ros:
             check(payload==message(Temperature,r),"temperature or order")
             payload=line(r)  # Fixed archive restores sequence and simulated visibility.
-        check(decode(payload)==r,"RN1 content or order")
+        check(dict(schema="RN1",source="lab",event="history",**decode(payload))==r,"RN1 content or order")
         event,=app.feed(payload)
         check(event["event"]==("late" if r["seq"]==4 else "measurement"),"age")
         trace.append([r["seq"],event["event"],clock()])
