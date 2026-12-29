@@ -24,14 +24,14 @@ def build(target):
         if path.resolve()!=path or not path.is_file():
             raise ValueError("invalid input")
         entries[name] = path.read_text(encoding="utf8").encode()
-    entries["NOTICE"] = b"""Rove Observation SDK v1 development checkpoint. Unsigned. MIT.
+    entries["NOTICE"] = b"""Rove Observation SDK v1 Preview 1. Unsigned. MIT.
 Copyright (c) 2026 TechABJ. Contact zeruik@qq.com.
 External compiler and Python interpreter not included.
 Shared headers retain their development version. No runtime or D6 release.
 """
     def sha(data):
         return hashlib.sha256(data).hexdigest()
-    component = dict(type="library",name="rove-observation-sdk",version="1-dev",author="TechABJ",
+    component = dict(type="library",name="rove-observation-sdk",version="1.0.0-preview.1",author="TechABJ",
                      licenses=[dict(license=dict(id="MIT"))])
     sbom = dict(bomFormat="CycloneDX",specVersion="1.5",version=1,metadata=dict(component=component),
                 components=[dict(type="file",name=k,hashes=[dict(alg="SHA-256",content=sha(v))])

@@ -1,6 +1,6 @@
-# Rove Observation SDK v1 · Local development / 本地开发
+# Rove Observation SDK v1 Preview 1 · 本地观测源码预览
 
-Unsigned source kit for trusted classroom simulations. MIT · TechABJ ·
+Version 1.0.0-preview.1. Unsigned source kit for trusted classroom simulations. MIT · TechABJ ·
 zeruik@qq.com. Requires Python 3.10+ and a C++17 compiler. No installation,
 network, ROS or hardware required. Extract to a new user-owned folder.
 Keep archives outside the kit. The shared runtime header retains its

@@ -1,10 +1,10 @@
 # Local observation v1 / 本地观测候选验收
 
-[Guide](OBSERVATION-SDK.md) · [Results](../evidence/observation-v1.jsonl) ·
+[Guide](OBSERVATION-SDK.md) · [Preview results](../evidence/observation-preview1.jsonl) · [Earlier local checkpoint](../evidence/observation-v1.jsonl) ·
 [Dispatch limits](RFC-011.md)
 
-Development only. Unsigned source ZIP SHA-256
-`b54c38917bc24ced2e2c389a0cebdda683caa42536b0a256ef036339ccaac3b6`.
+Independent source preview. Unsigned source ZIP SHA-256
+`55f9820509c91dfe27dd14aa1ed3873bd2cb000157d22a8527f82d683d4cfebc`.
 Rebuild into a fresh path from the checkout. Use the existing locally
 verified H5 ZIP. Both package hashes are pinned in the acceptance runner.
 
@@ -15,7 +15,7 @@ Windows MinGW and Ubuntu under WSL produced identical source archives.
 17 entries per ZIP checked locally for unexpected paths, credentials
 and contact data. Manifest and file SBOM verified. Only original source
 and documentation included with MIT and NOTICE. External compilers and
-interpreters excluded. No public artifact or signing step.
+interpreters excluded. Unsigned. Public checks are recorded separately.
 
 |Local test|Windows and WSL|
 |---|---|
@@ -39,8 +39,8 @@ grants. An archive's own digest alone does not prove session identity.
 
 No compatibility claim for live H5 startup, ROS interfaces, distributed
 delivery or physical displays. Earlier all-thread burst loss and D6
-failures stand. No final candidate CI, public source archive audit or
-anonymous download verification. Keep this candidate local.
+failures stand. Final CI, public source archive and anonymous download checks belong
+to the release record outside this immutable source tree.
 
 仅作为独立学习用源码候选。普通读者默认无回调线程。慢端补读不计及时。
-两个旧新程序只验证了 RN1 历史交换。未改旧发行，未发布本候选。
+两个旧新程序只验证了 RN1 历史交换。未改旧发行。公开校验结果以对应预发行记录为准。

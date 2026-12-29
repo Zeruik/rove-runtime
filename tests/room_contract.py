@@ -114,7 +114,17 @@ async def check(exe, root):
         assert events[0]["result"] in ("timeout", "invalidated")
         if events[0]["result"] == "timeout":
             assert worker.unknown_seq == 1
-        assert events[-1]["event"] == "end"
+        cursor = 1
+        for event in events[1:-1]:
+            if event["event"] == "gap":
+                assert event["first"] == cursor + 1
+                assert sum(event["causes"].values()) == event["last"] - cursor
+                cursor = event["last"]
+            else:
+                assert event["seq"] == cursor + 1
+                assert event["event"] == "expired" or event.get("result") == "quarantined"
+                cursor += 1
+        assert events[-1]["event"] == "end" and cursor == events[-1]["through"] == 6
         assert not any(t.name.startswith("rove-local") for t in threading.enumerate())
     print(json.dumps(dict(temperature=5, humidity=3, expired=1, archived=9,
                           slow_first=events[0]["result"], slow_entered=entered,

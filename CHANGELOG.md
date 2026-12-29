@@ -1,5 +1,13 @@
 # Changelog · 更新记录
 
+## Observation SDK v1 Preview 1 · independent source
+
+Ordinary typed local observation, optional isolated callback and bounded
+history with explicit unknown outcomes. Includes a C++17 producer and a
+Python consumer. H5 compatibility covers sealed RN1 records. No runtime
+release. [Guide](docs/OBSERVATION-SDK.md).
+
+
 ## 0.1.0-alpha.6 · Candidate / 候选
 
 - Add rove-delivery and rove-worker to native packages. [Independent display expiry](docs/DISPLAY-LEASE.md) separates live data, timed clears and history. Original recordings and ROS mappings stay unchanged.

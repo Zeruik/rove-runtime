@@ -156,3 +156,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [RFC 011](RFC-011.md) · 60 Windows/WSL runs. Bounded fast comparisons 24/24, slow 0 live, 59 history plus one unknown per trial. Warm all-worker burst still failed. Local source only.
 
 [Observation v1](OBSERVATION-ACCEPTANCE.md) · Local observation SDK v1 only. Windows and WSL compiled both source packages, compared 96 and 9 history rows and retained both archives after rollback. No tag or upload. D6 held.
+
+Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release record for external checks. No alpha.6 runtime release.

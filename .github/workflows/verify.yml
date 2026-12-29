@@ -51,6 +51,9 @@ jobs:
           python -I -B tests/adapters.py --exe $exe
           python -I -B tests/faults.py --exe $exe
           python -I -B tools/sample.py --exe $exe
+          python -I -B tools/local_bundle.py build/compat-h5.zip
+          python -I -B tools/observation_bundle.py build/observation.zip
+          python -I -B tests/observation_package.py build/observation.zip build/compat-h5.zip
   ubuntu:
     if: github.repository == 'Zeruik/rove-runtime' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-24.04
@@ -80,6 +83,9 @@ jobs:
           python3 -I -B tests/compare.py --verify
           python3 -I -B tools/queue_bench.py --check evidence/queues.jsonl
           python3 -I -B tools/sample.py --exe build/linux-native/rove-runtime
+          python3 -I -B tools/local_bundle.py build/compat-h5.zip
+          python3 -I -B tools/observation_bundle.py build/observation.zip
+          python3 -I -B tests/observation_package.py build/observation.zip build/compat-h5.zip
           python3 -I -B tools/report.py
       - name: Isolated Jazzy sensor and health test
         env:
