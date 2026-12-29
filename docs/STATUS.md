@@ -190,3 +190,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · Equal ROS temperature fields straddle the exclusive 8 ms local deadline by 1 ns. Windows and WSL confirmed the mismatch. No live ROS test, no release.
 
 [Room exchange](ROOM-NODES.md) · RNX1 · Offline preflight passed using eleven pinned definitions and frozen Preview 2. Node evidence pending.
+
+[Room exchange](ROOM-NODES.md) · RNX1 · 854d59d / 52453734703 passed all three loopback steps. Two processes per distro, nine rows each way. No SDK or runtime publication.

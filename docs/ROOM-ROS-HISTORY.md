@@ -1,5 +1,7 @@
 # RHC1 · Why the same measurement can have different delivery outcomes
 
+Follow-up · [RNX1](ROOM-NODES.md) subsequently verified the Humble definitions and separate native ROS history exchanges. The original offline evidence and its limitations below are preserved.
+
 ## Fixed comparison / 事先固定的验收条件
 
 Use the exact Preview 2 indoor archive (six temperatures, three humidity samples). Compare the same C++17 publisher with ordinary Python subscriptions and optional evidence. Project **history only** onto standard Temperature and RelativeHumidity fields. Compare Noetic and ROS 2 Header conventions. A recorded ROS stamp cannot establish reader visibility, time domain, session, freshness, processing or authorization. A raw field import must return unknown for those. No interpolation or prediction.

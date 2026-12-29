@@ -2,6 +2,8 @@
 
 Rove Runtime 0.1.0-alpha.6 · Native SDK and separate simulation labs. The native runtime has no ROS, DDS or Zenoh dependency. The published alpha.1 contains offline mappings only. A [post-release Jazzy test](ROS2.md) verified a narrow, separately hosted simulation bridge. No direct ROS wire, source drop-in or plugin ABI support. 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
 
+[RNX1 · Isolated history round trips](ROOM-NODES.md) · Actual native ROS callbacks on Noetic, Humble and Jazzy for the fixed Temperature and RelativeHumidity history. Separate tests within each distro, 6 + 3 each way. No wire implementation, cross-distro bridge, callback-time or full semantic equivalence. 三套环境分别回环，原始订阅可见时间不能从 ROS 消息头推断。
+
 ## Evidence levels / 证据分级
 
 |Evidence|Gate / 验收门槛|
@@ -118,4 +120,4 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 
 [RRH1](ROOM-FIELDS.md) · RelativeHumidity in Noetic and Jazzy has offline field checks only. No live publisher, subscriber, serialization or lifecycle equivalence claimed.
 
-[Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · Preview 2 offline temperature and humidity comparison. Noetic/Jazzy file pins checked, Humble fields provisional. Visibility and callback results cannot be inferred from Header.
+[Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · Preview 2 offline temperature and humidity comparison. Noetic/Jazzy file pins checked, Humble definitions subsequently checked under RNX1. Visibility and callback results cannot be inferred from Header.
