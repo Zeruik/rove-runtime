@@ -30,3 +30,5 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [Local IPC](ROOM-IPC.md) · 两端 P99 和吞吐点估计未打平最小参考实现，ROS 1 和 ROS 2 同职责对照待验。
 
 [RBQ1](ROOM-BURST.md) · 四组吞吐点估计低于最小参考，双平台九条窗口 P99 均高于原实现。
+
+[RWH1](ROOM-HANDOFF.md) · 九条窗口改为到达即处理后，两平台慢端尾延迟与吞吐均退步，未达标。

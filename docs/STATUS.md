@@ -220,3 +220,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [ROC1 / RIP1](ROOM-IPC.md) · Original WSL timeout unresolved. Windows and WSL each classified 14,400 events across both paths. RN1 p99 and throughput did not reach local reference point estimates. No ROS comparison.
 
 [RBQ1](ROOM-BURST.md) · Windows and WSL verified 64,800. Service median fell but depth-nine delivery p99 increased on both. No ROS measurement. Original ROC1 timeout open.
+
+[RWH1](ROOM-HANDOFF.md) · 25,920 verified responses. Immediate dispatch improved sparse delivery, regressed slow p99 and ACK p99 on both platforms. ROC1 timeout still unknown.

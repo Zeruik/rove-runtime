@@ -216,3 +216,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [RIP1](ROOM-IPC.md) · Isolate generic dispatch and bounded backlog next. Compare ROS only with matched responsibilities in an available isolated environment.
 
 [RBQ1](ROOM-BURST.md) · Test work-conserving FIFO dispatch under fixed arrivals next. Keep ACK semantics.
+
+[RWH1](ROOM-HANDOFF.md) · Pause window scheduling experiments. Retain interruption contract for future recovery work.

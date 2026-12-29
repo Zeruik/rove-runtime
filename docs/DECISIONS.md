@@ -213,3 +213,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [ROC1 tracing](ROOM-IPC.md) · Keep 24 s deadline and original unknown. Phase starts only bound a stall. No subscriber queue in cold recovery.
 
 [RBQ1](ROOM-BURST.md) · Keep Node default. Ordinary stays opt-in. Reject overflow and abort unknown callbacks without retries.
+
+[RWH1](ROOM-HANDOFF.md) · Keep ordinary defaults and stop tuning this branch. Unconfirmed prefixes remain unknown with no retry.
