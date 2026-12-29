@@ -1,0 +1,135 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "rove-room-ledger",
+      "version": "RPJ1",
+      "author": "TechABJ",
+      "description": "Local profile and history overlay on Preview 2. No interpreter, compiler or third-party runtime bundled."
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "include/rove/room_profile.hpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "03004717306d1764c69de7c378bafd48b79b9d97b29831ac501eee4a63dcf467"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_profile.cpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d7d2dc5146be1fd67ca51bed40036ab4cbbcd351de6483d24f52ea5fefdd152d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_profile.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "938736d26af7422a44468b4e2a16a4a5309f0972e4849cb50c0cc8d852dbd781"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_profile.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f25f8011d483c1e9b17b58f655bdb199f1957897b0478045ae197dd7d7f07bc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_changes.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1d0da9cdbeb136a53c74e8a3e4703bd81468faf9735fba891061f1e526bb413"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_ledger.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6f2a8ac50fe1fd0a6d578e2bcfddec6f4722ac74e2c4a5d43087c1f7af3de5ec"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_ledger.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b6fa7046407f30720b62a2770e0d8656b12ac05bd332e0b9cd5ff5fffb61180"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ]
+}

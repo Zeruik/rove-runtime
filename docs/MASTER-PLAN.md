@@ -222,3 +222,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [RNP1](ROOM-PROFILE.md) · Independent local typed parameter and lifecycle workflow. Future ROS parameter interoperation requires separate evidence.
 
 [RPE1](ROOM-CHANGES.md) · Parameter observation now covers a single trusted client. Independent durable history and ROS interoperation remain unverified.
+
+[RPJ1](ROOM-LEDGER.md) · Bounded closed history integrates lifecycle and RN1. Independent witness and multi-client services remain outside scope.

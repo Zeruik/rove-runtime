@@ -219,3 +219,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RNP1](ROOM-PROFILE.md) · Pair period and age under session and revision guards. Snapshot does not restore missed responses. No automatic retries.
 
 [RPE1](ROOM-CHANGES.md) · Distinct parameter index and node revision. A snapshot can rebase after loss but cannot prove prior receipt or replace missing history.
+
+[RPJ1](ROOM-LEDGER.md) · A sealed local history is never a current state claim. Use a separate session for deliberate settings reuse. No automatic retry or simultaneous writer.

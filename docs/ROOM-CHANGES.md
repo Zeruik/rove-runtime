@@ -62,3 +62,5 @@ Run `python3 -I -B -S tests/room_changes.py` (Windows `py -3`) with the [pinned 
 每端 11 次变化后只保留第 4–11 条。第 3 条已淘汰，持有第 3 条快照的读者可核验后续八条。九个独立读端反例覆盖少一条、多一条、前后值冲突、错误序号及修订、来源不符、快照变化与错误会话。故障采用本地副本修改和主动丢弃回执，未验证断电、磁盘持久化、多写者或外部网络。
 
 **ROS 2 comparison.** Like [node parameters](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html), the values belong to one node and a pair can be validated as a unit. [ParameterEvent](https://docs.ros.org/en/jazzy/p/rcl_interfaces/msg/ParameterEvent.html) describes a timestamp, node and new, changed and deleted parameters. RPE1 covers changes to two predefined integers and supplies bounded history and before/after values. It implements neither ROS parameter services nor /parameter_events, ROS stamps, DDS QoS or general creation and deletion. No local Noetic, Humble or Jazzy executable was available on checked paths. Their actual interoperability remains untested here. No performance, parity or release claim.
+
+[RPJ1](ROOM-LEDGER.md) · Optional independent local history and explicit cold restore.
