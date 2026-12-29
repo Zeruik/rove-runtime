@@ -229,3 +229,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Room SDK 1.0.0-preview.1](ROOM-KIT.md) · Separate local source supplement. Plain and events retain 0 file bytes, history 7,466 B including 517 B RN1. No ROS parameter claim, runtime update, prediction or change to D6. Keep the WSL 24 s timeout unresolved.
 
 [RQS1](ROOM-STATS.md) · Ticket identity includes the snapshot session. Keep busy IDs until close, refuse stale tickets and abandon uncertain exchanges without automatic retries. No change to public kits or runtime.
+
+[RAJ1](ROOM-JOB.md) · Keep cancellation intent separate from acknowledged cancellation and computed results separate from consumer receipts. Inspect incomplete outcomes without re-executing. SQLite is an optional local Python prerequisite for this example only.

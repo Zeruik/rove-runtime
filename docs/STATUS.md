@@ -240,3 +240,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RQS1](ROOM-STATS.md) · Local Windows and WSL passed. Both lost-service and withheld-result cases remained unknown. Hosted check pending. No ROS 2 installation found locally.
 
 [RQS1 hosted verification](https://github.com/Zeruik/rove-runtime/actions/runs/52469098213) · Attempt 1 for dddb83a830342fb9e7d48e04121d5f8f32c28197 passed Windows 2025 job 162316171412 and Ubuntu 24.04 job 162316171796. This resolves the pending hosted check above. Both reproduced the original Room SDK ZIP and matched the [local results](../evidence/room-stats.jsonl) after adding the separate example. The Windows guide snippet also cancelled the temperature ticket and returned humidity total 180500. Scope limited to the offline service and source audit. No ROS tests or new release.
+
+[RAJ1](ROOM-JOB.md) · Windows and WSL verified after correcting an initial test driver quoting failure. The fixture retains 16 jobs in 24576 B. Both three and six segment interruptions are unknown. Hosted check pending.

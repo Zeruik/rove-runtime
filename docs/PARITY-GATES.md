@@ -34,3 +34,5 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [RWH1](ROOM-HANDOFF.md) · 九条窗口改为到达即处理后，两平台慢端尾延迟与吞吐均退步，未达标。
 
 [RQS1](ROOM-STATS.md) · Local bounded historical requests and pre-computation cancellation only. No ROS service parity or benchmark.
+
+[RAJ1](ROOM-JOB.md) · Historical statistics with feedback, cancellation and stored results on a trusted local kit. Native ROS actions and performance parity unverified.
