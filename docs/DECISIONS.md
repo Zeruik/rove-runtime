@@ -121,3 +121,5 @@ D5 · Separate availability from observable contents. Time-bracket reads of the 
 D6 · [Supervisor contract](SUPERVISOR.md). Separate in-age, latest, local grant, observed blank and unknown. No observation can be refreshed by reauthorization. A fixed replay schedule only supports source diagnostics.
 
 [H1](HANDOFF.md) · Validate the entire optional transcript before exposing historical copies. Join residuals against archive sequence +1. Require separate fallback permission. Same-time cancellation wins in snapshots.
+
+[H2](RFC-006.md) · One credit per immutable sample. Advance on local receipt identity only. At the cancellation timestamp account refusal separately from delivery. Keep optional history grants independent.

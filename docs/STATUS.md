@@ -126,3 +126,5 @@ D5 · D4 bcb185b native packages passed Win and WSL upgrade from alpha.5, rollba
 D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven superseded paints removed in the targeted replays. Strict retirements still 0/68. Keep alpha.6 held and alpha.5 frozen. No package or ROS regression claim.
 
 [H1](HANDOFF.md) · Windows and WSL alpha.5 C++ writers, Python paired replay and reciprocal reads. After-cancel snapshots 18/19, decline 0/19. No saving or release. D6 remains standalone.
+
+[H2](RFC-006.md) · Windows and WSL C++ producer + Python reader. 20 confirmations, interruption after 7 repeated 7 on regrant. Optional history remains separate. No packaging, new ROS or CI claims. D6 still held.
