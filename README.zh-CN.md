@@ -9,9 +9,9 @@
 
 # 用本地仿真理解机器人消息传递
 
-[独立显示到期](docs/DISPLAY-LEASE.md) · 本地未签名候选。运行 `bin/rove-worker 50 --event --screen` 查看合成显示时间线，不保证实时性。
+**[H4 Preview 1 本地录制 SDK](docs/LOCAL-SDK.md)** · 独立、未签名的 C++17 与 Python 源码包。请使用专用附件 `rove-local-sdk-h4-preview.1.zip`。GitHub 自动源码包包含整个研发仓库。
 
-**0.1.0-alpha.6** · C++17 · Windows x64 与 Linux x86_64 · 未签名预览版
+运行时 **0.1.0-alpha.6** 仍拒发。[D6 显示实验](docs/SUPERVISOR.md) 未通过严格到期要求。H4 不包含该监督器或显示到期执行路径。已发布的运行时仍为 alpha.5。
 
 虚拟房间突然升温时，显示端和记录器分别看到了什么？显示端错过第 5 条观测，第 6 条重连，第 19 条后撤销订阅。记录器保留全部 20 条测量。整个过程离线运行，无需设备、ROS、监听端口或后台服务。
 

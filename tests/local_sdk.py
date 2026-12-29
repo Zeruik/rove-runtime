@@ -34,8 +34,21 @@ def main(bundle, lesson, target):
             k:v for k,v in hashes.items() if k!="SBOM.cdx.json"}
         z.extractall(kit)
     exe=kit/("room-pull.exe" if os.name=="nt" else "room-pull")
-    sp.run(["g++","-std=c++17","-O1","-Wall","-Wextra","-Werror","-Iinclude",
-            "examples/pull.cpp","-o",exe.name],cwd=kit,check=True,timeout=120)
+    if os.name=="nt" and os.environ.get("GITHUB_ACTIONS")=="true":
+        # Native Visual Studio runner. Build only the unpacked source.
+        (kit/"CMakeLists.txt").write_text(
+            "cmake_minimum_required(VERSION 3.16)\nproject(room LANGUAGES CXX)\n"
+            "add_executable(room-pull examples/pull.cpp)\n"
+            "target_include_directories(room-pull PRIVATE include)\n"
+            "target_compile_features(room-pull PRIVATE cxx_std_17)\n"
+            "target_compile_options(room-pull PRIVATE /utf-8)\n", encoding="ascii")
+        for args in (["-S",".","-B","native","-A","x64"],
+                     ["--build","native","--config","Release","--parallel","1"]):
+            sp.run(["cmake",*args],cwd=kit,check=True,timeout=120,stdout=sys.stderr)
+        exe=kit/"native"/"Release"/"room-pull.exe"
+    else:
+        sp.run(["g++","-std=c++17","-O1","-Wall","-Wextra","-Werror","-Iinclude",
+                "examples/pull.cpp","-o",exe.name],cwd=kit,check=True,timeout=120)
     info=dict(platform=sys.platform,python=sys.version.split()[0],kit_sha256=sha(bundle.read_bytes()),
               kit_bytes=bundle.stat().st_size,runs=[])
     def run(label,*args,error=None):

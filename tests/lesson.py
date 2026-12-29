@@ -75,3 +75,10 @@ for i, row in enumerate(samples, 1):
           int(row["source_ns"]) == (i-1)*12500000 and
           int(row["received_ns"]) == int(row["source_ns"])+1000000, "IMU fields")
 print(summary.decode().strip(), "RVR1", hashlib.sha256(original).hexdigest(), "IMU", len(samples))
+
+# The lesson recording is also the integration fixture for the portable SDK.
+# Source-only test. The packaged runtime has no SDK build dependency.
+if os.environ.get("GITHUB_ACTIONS")=="true":
+    here=Path(__file__).resolve().parent
+    subprocess.run([sys.executable,"-I","-B",here/"sdk_preview.py",record.resolve()],
+                   check=True,timeout=240)

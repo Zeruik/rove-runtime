@@ -9,9 +9,9 @@
 
 # A local robotics middleware for simulation
 
-[Independent expiry](docs/DISPLAY-LEASE.md) · Unsigned local candidate. Run `bin/rove-worker 50 --event --screen` for a synthetic display trace. No real-time guarantee.
+**[H4 Preview 1 local recording SDK](docs/LOCAL-SDK.md)** · Independent, unsigned C++17 and Python sources. Use the dedicated `rove-local-sdk-h4-preview.1.zip` attachment. GitHub's automatic source archives contain the full development repository.
 
-**0.1.0-alpha.6** · C++17 · Windows x64 and Linux x86_64 · Unsigned alpha
+Runtime **0.1.0-alpha.6** remains held. The [D6 display study](docs/SUPERVISOR.md) failed strict expiry. H4 excludes that supervisor and its display retirement path. The published runtime remains alpha.5.
 
 Watch what happens when a simulated room warms up and a display misses a reading. The recorder keeps all 20 measurements. The display loses sample 5, reconnects at 6 and gives up its subscription at 19. Everything runs locally without a device, ROS installation, network listener or background service.
 

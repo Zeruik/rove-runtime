@@ -132,3 +132,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [H3](RFC-007.md) · Both hosts confirmed all 20 after consumer restart. Unknown 7 requires explicit retry. Reopen sync barrier added after injected fsync failure. No power-loss, package or ROS claim. D6 held.
 
 [H4](H4-ACCEPTANCE.md) · Local unsigned source kit only. Windows and WSL independently built and cross-tested. 20/20 and lesson 30/30. 7064 logical B for 20. No public release. D6 remains held.
+
+[H4 Preview 1](LOCAL-SDK.md) · Independent unsigned source kit. Exact package and switch results in [local evidence](../evidence/h4-preview.jsonl). See the SDK prerelease for final CI and asset status. Runtime alpha.6 remains held.

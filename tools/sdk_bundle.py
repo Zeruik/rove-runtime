@@ -24,12 +24,12 @@ def build(path):
         if loc.resolve()!=loc or not loc.is_file():
             raise ValueError("redirected source")
         entries[name]=loc.read_text(encoding="utf8").encode("utf8")
-    entries["NOTICE"]=b"""Rove SDK H4 local source candidate, unsigned. Copyright (c) 2026 TechABJ
+    entries["NOTICE"]=b"""Rove SDK H4 Preview 1 source kit, unsigned. Copyright (c) 2026 TechABJ
 Contact zeruik@qq.com. MIT. Independent civilian software simulation.
 The included runtime.hpp retains the unreleased alpha.6 source version.
 No runtime release, executables, external interpreters or compilers included.
 """
-    component=dict(type="library",name="rove-local-sdk",version="H4",author="TechABJ",
+    component=dict(type="library",name="rove-local-sdk",version="H4-preview.1",author="TechABJ",
                    licenses=[dict(license=dict(id="MIT"))])
     def sha(data):
         return hashlib.sha256(data).hexdigest()
