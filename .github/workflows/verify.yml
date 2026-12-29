@@ -2,6 +2,10 @@ name: Native and ROS simulation
 on:
   workflow_dispatch:
     inputs:
+      room_app_only:
+        description: "Two local room sources and the offline application report"
+        type: boolean
+        default: false
       room_directory_only:
         description: "Offline explicit room directory and owned child lifecycles"
         type: boolean
@@ -56,41 +60,44 @@ jobs:
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Explicit room directory source audit
-        if: inputs.room_directory_only
+        if: inputs.room_app_only || inputs.room_directory_only
         run: python -I -B -S tools/audit.py --committed
+      - name: Two synthetic room sources and report
+        if: inputs.room_app_only
+        run: python -I -B -S tests/room_app.py
       - name: Owned child lifecycles and sealed dependencies
         if: inputs.room_directory_only
         run: python -I -B -S tests/room_directory.py
       - name: Read-only historical room jobs
-        if: inputs.room_directory_only != true && inputs.room_job_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only
         run: |
           python -I -B -S tools/audit.py --committed
           python -I -B -S tests/room_job.py
       - name: Verify the original room statistics contract
-        if: inputs.room_directory_only != true && inputs.room_job_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only
         run: python -I -B -S tests/room_stats.py
       - name: Verify a common sealed source across the room workflow
-        if: inputs.room_directory_only != true && inputs.room_job_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only
         run: python -I -B -S tests/room_flow.py
       - name: Local room statistics over standard streams
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only
         run: |
           python -I -B -S tools/audit.py --committed
           python -I -B -S tests/room_stats.py
       - name: Room SDK ZIP and independent Preview 2
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only
         run: python -I -B -S tests/room_kit.py
       - name: Fixed local room restart and receipt lifecycle
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only
         run: python -I -B -S tests/room_restart.py
       - name: Fixed subscriber interruption and rejoin
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.resume_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.resume_only
         run: python -I -B -S tests/room_resume.py
       - name: Local recorder interruption and independent scan
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.cuts_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.cuts_only
         run: python -I -B -S tests/room_cuts.py
       - name: Verify the release manifest and build with MSVC
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -137,41 +144,44 @@ jobs:
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Explicit room directory source audit
-        if: inputs.room_directory_only
+        if: inputs.room_app_only || inputs.room_directory_only
         run: python3 -I -B -S tools/audit.py --committed
+      - name: Two synthetic room sources and report
+        if: inputs.room_app_only
+        run: python3 -I -B -S tests/room_app.py
       - name: Owned child lifecycles and sealed dependencies
         if: inputs.room_directory_only
         run: python3 -I -B -S tests/room_directory.py
       - name: Read-only historical room jobs
-        if: inputs.room_directory_only != true && inputs.room_job_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only
         run: |
           python3 -I -B -S tools/audit.py --committed
           python3 -I -B -S tests/room_job.py
       - name: Verify the original room statistics contract
-        if: inputs.room_directory_only != true && inputs.room_job_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only
         run: python3 -I -B -S tests/room_stats.py
       - name: Verify a common sealed source across the room workflow
-        if: inputs.room_directory_only != true && inputs.room_job_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only
         run: python3 -I -B -S tests/room_flow.py
       - name: Local room statistics over standard streams
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only
         run: |
           python3 -I -B -S tools/audit.py --committed
           python3 -I -B -S tests/room_stats.py
       - name: Room SDK ZIP and independent Preview 2
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only
         run: python3 -I -B -S tests/room_kit.py
       - name: Fixed local room restart and receipt lifecycle
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only
         run: python3 -I -B -S tests/room_restart.py
       - name: Fixed subscriber interruption and rejoin
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.resume_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.resume_only
         run: python3 -I -B -S tests/room_resume.py
       - name: Local recorder interruption and independent scan
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.cuts_only
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.cuts_only
         run: python3 -I -B -S tests/room_cuts.py
       - name: Build and test on a separate Linux VM
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         run: |
           set -euo pipefail
           python3 -I -B tools/verify.py
@@ -200,7 +210,7 @@ jobs:
           python3 -I -B -S tests/room_faults.py
           python3 -I -B tools/report.py
       - name: Isolated Jazzy sensor and health test
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         env:
           SENSOR_COUNT: ${{ inputs.sensor_count }}
         run: |
@@ -227,7 +237,7 @@ jobs:
               exec timeout 210 python3 -s -B -u /lab/tests/jazzy.py --exe /lab/rove-runtime --lesson /lab/temperature.rvr --count "$SENSOR_COUNT"
             '
       - name: Isolated Jazzy IMU exchange and paired local benchmark
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         run: |
           set -euo pipefail
           image='docker.io/library/ros@sha256:5d9ea0b0c69ebbedb74ca51a841bbbfdcbae373bf3f6721480c56004606499aa'
@@ -256,7 +266,7 @@ jobs:
               exec timeout 180 python3 -I -B -u /lab/tests/compare.py /tmp/build/compare
             '
       - name: Isolated Humble Temperature and health smoke (30 per direction)
-        if: inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_app_only != true && inputs.room_directory_only != true && inputs.room_job_only != true && inputs.room_stats_only != true && inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         run: |
           set -euo pipefail
           image='docker.io/library/ros@sha256:d36111ed657a123a8fc14cdb8affe2c57c54bca584402ffc2d7b9bd7aa7d09c8'

@@ -252,3 +252,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RLD1](ROOM-DIRECTORY.md) · Windows and WSL passed the source overlay. Real child exits became unknown. Archive replacement invalidated the earlier dependency. Hosted run pending.
 
 [RLD1 hosted result](https://github.com/Zeruik/rove-runtime/actions/runs/52471772657) · Attempt 1 tested 675a2ceb8905717a29c53dc7099bbc742b41eae7. Windows 2025 job 162324930601 and Ubuntu 24.04 job 162324931028 passed the scoped source audit and directory checks. Both matched the [local observations](../evidence/room-directory.jsonl), resolving the pending check. This is a local developer example. No ROS discovery, performance comparison or new release.
+
+[Two-room application](ROOM-APP.md) · Windows and WSL passed. A and B yielded 12 and zero late observations. Only the opt-in task demo created a 12288 B database for two goals. Hosted check pending.

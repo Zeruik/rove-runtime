@@ -236,3 +236,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Room workflow](ROOM-FLOW.md) · Verify the integrated CLI and Python SDK with a common pinned source. Keep the original fresh-service and interrupted-job tests in the scoped native workflow.
 
 [RLD1](ROOM-DIRECTORY.md) · Check explicit directory diagnostics across sealed and current sources without altering the ordinary subscription path.
+
+[Two-room application](ROOM-APP.md) · Unify explicit dual-source registrations, historical queries and goal readback with a runnable local report.

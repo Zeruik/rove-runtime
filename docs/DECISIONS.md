@@ -235,3 +235,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Room workflow](ROOM-FLOW.md) · Reuse the verified RPJ1 replay in both historical statistics and segmented tasks. Distinguish a source session from every new service connection. Never silently substitute fresh simulation on archive failure.
 
 [RLD1](ROOM-DIRECTORY.md) · Observe only registered owner handles. A lease is bounded evidence of a report. Do not infer process health or retarget an edge on restart. Keep the directory opt-in and in memory.
+
+[Two-room application](ROOM-APP.md) · Keep one RLD1 owner per source. Explicit history captures the bounded sequence after close. Archive withdrawal invalidates a directory edge without deleting historical evidence. A computed result still leaves consumption unknown.

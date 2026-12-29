@@ -1,0 +1,29 @@
+Rove | two synthetic rooms | 两个合成环境
+RLD1 / RNP1 / RPE1 / RN1
+
+A  [omitted]  first pair / 首对 active
+  12 samples / 观测   age < 1 ms   late / 迟到 12
+  first / 首值 20 °C   45 %RH
+  RQS1 [omitted] -> RPJ1 A  5718 B
+  pin [omitted]
+  temperature  total 123000 mC / 6
+  humidity  total 270750 m%RH / 6
+  after A withdrawal / 注销 A 后 dependency_unknown
+  1 ms request TTL / 请求期限  expired
+  after service exit / 服务退出后 withdrawn
+  RAJ1 #1 [0, 1, 2, 3, 4, 5, 6]  reopened / 重开 computed  receipt / 回执 unknown
+
+B  [omitted]  first pair / 首对 active
+  12 samples / 观测   age < 9 ms   late / 迟到 0
+  first / 首值 20 °C   45 %RH
+  RQS1 [omitted] -> RPJ1 B  5760 B
+  pin [omitted]
+  temperature  total 123000 mC / 6
+  humidity  total 270750 m%RH / 6
+  after A withdrawal / 注销 A 后 answered
+  B verified again / B 再查询 123000 mC
+  after service exit / 服务退出后 withdrawn
+  RAJ1 #1 [0, 1, 2]  reopened / 重开 cancelled  receipt / 回执 unknown
+Kit DB / 整个任务库  12288 B
+5 s lease / 五秒租约   prediction off / 预测关   no retry / 不重试
+Unverified / 未验证  ROS 2, instant hang detection, authentication, power loss, performance parity
