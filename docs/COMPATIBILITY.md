@@ -165,3 +165,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Cancellation order](ROOM-CANCEL-ORDER.md) · Two local thread orderings in the isolated history fixture. No ROS Action claim.
 
 [Bounded model](ROOM-MODEL.md) · Bounded local differential checks only. No new ROS interface or release.
+
+[Receipt review](ROOM-RECEIPT-REVIEW.md) · Room SDK preview.1 writes and both previews inspect the same fixed history. The observer belongs to the checkout. Existing Humble/Jazzy lifecycle evidence was compared offline only.

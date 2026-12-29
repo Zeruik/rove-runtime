@@ -278,3 +278,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Cancellation order](ROOM-CANCEL-ORDER.md) · Checkpoint fixed asynchronous cancellation orders. Crash recovery and unconstrained schedules remain unverified.
 
 [Bounded model](ROOM-MODEL.md) · Checkpoint per-operation bounded oracle. Independent delayed older-session annotations remain outside this state space.
+
+[Receipt review](ROOM-RECEIPT-REVIEW.md) · Preserve the offline two-kit recipe. Require independent durable session and commit evidence before extending receipt claims across supervisor restart.

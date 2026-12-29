@@ -277,3 +277,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Cancellation order](ROOM-CANCEL-ORDER.md) · Keep cancellation intent visible at v2 and distinguish v3 internal commitment from observer evidence. Unknown is never retried.
 
 [Bounded model](ROOM-MODEL.md) · An operation reservation alone cannot establish completion. Require matching terminal evidence before accepting its first local receipt.
+
+[Receipt review](ROOM-RECEIPT-REVIEW.md) · Keep sealed source, gate commit and caller knowledge separate. A withheld reply stays unknown even for twelve internally committed rows. No automatic retry.
