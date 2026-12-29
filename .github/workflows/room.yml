@@ -2,6 +2,10 @@ name: Isolated room history
 on:
   workflow_dispatch:
     inputs:
+      managed_history:
+        description: "Check lifecycle services on the disposable historical room reader"
+        type: boolean
+        default: false
       atomic_view:
         description: "Use only the disposable ROS 2 history filter with parameters enabled"
         type: boolean
@@ -40,6 +44,9 @@ jobs:
           python3 -I -B -S tests/room_stamp.py
           python3 -I -B -S tests/room_identity.py
           python3 -I -B -S tests/room_packet.py
+          if [[ "${{ inputs.managed_history }}" == true ]]; then
+            test "${{ inputs.atomic_view }}" = true
+          fi
           if [[ "${{ inputs.atomic_view }}" == true ]]; then
             test "${{ inputs.parameters }}" = true
           fi
@@ -81,7 +88,10 @@ jobs:
               if [[ "${{ inputs.parameters }}" == true ]]; then
                 timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
                 if [[ "${{ inputs.atomic_view }}" == true ]]; then
-                  exec timeout --kill-after=5s 50 python3 -s -B -u /lab/tests/room_atomic.py
+                  timeout --kill-after=5s 50 python3 -s -B -u /lab/tests/room_atomic.py
+                  if [[ "${{ inputs.managed_history }}" == true ]]; then
+                    exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_managed.py
+                  fi
                 fi
               fi
             '
@@ -104,7 +114,10 @@ jobs:
               if [[ "${{ inputs.parameters }}" == true ]]; then
                 timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
                 if [[ "${{ inputs.atomic_view }}" == true ]]; then
-                  exec timeout --kill-after=5s 50 python3 -s -B -u /lab/tests/room_atomic.py
+                  timeout --kill-after=5s 50 python3 -s -B -u /lab/tests/room_atomic.py
+                  if [[ "${{ inputs.managed_history }}" == true ]]; then
+                    exec timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_managed.py
+                  fi
                 fi
               fi
             '

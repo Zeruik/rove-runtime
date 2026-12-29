@@ -70,6 +70,14 @@ def prepare(kit):
     from room_atomic import START,VALID,HELD,INVALID,counts,eligible
     raw=(kit/"build/profile-history"/meta["session"]/"room.rn1").read_bytes()
     assert all(not eligible(v) for v in (INVALID,[True,1],[9,7],[0,1],[1]))
+    from room_managed import load
+    assert len(load(raw))==12
+    try:
+        load(raw[:-1])
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("truncated source")
     totals=[counts(raw,v) for v in (START,VALID,HELD)]
     assert totals==[[5,5],[3,3],[0,0]]
     print("View filter",sys.platform,sha256(raw).hexdigest(),totals)
@@ -102,6 +110,7 @@ if __name__=="__main__":
         with (lab/"tests/room_events.py").open("xb") as out:
             out.write((ROOT/"tests/room_events.py").read_bytes())
         for name,data in (("filter.rn1",archive),
+                          ("tests/room_managed.py",(ROOT/"tests/room_managed.py").read_bytes()),
                           ("tests/room_atomic.py",(ROOT/"tests/room_atomic.py").read_bytes()),
                           ("events.origin",body),("events.ref",reference),
                           ("tests/room_event_origin.py",(ROOT/"tests/room_event_origin.py").read_bytes())):
