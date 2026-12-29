@@ -120,7 +120,8 @@ def main():
         for role in pipes:
             for key,k,t,name,q in endpoints(role,False):
                 seen[key]=[]
-                readers[key]=reader.create_subscription(t,name,callback(key,k),q)
+                readers[key]=name
+                reader.create_subscription(t,name,callback(key,k),q)
         live=pipes["live"]
         live.send("joined")
         lab.barrier(live,"matched")
@@ -136,7 +137,7 @@ def main():
         live.send("post")
         post=bounds("live")
         observe()
-        counts={key:s.get_publisher_count() for key,s in readers.items()}
+        counts={key:reader.count_publishers(name) for key,name in readers.items()}
         end=now()
         live.send("finish")
         workers["live"].join(5)
