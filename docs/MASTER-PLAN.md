@@ -244,3 +244,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [ROS 2 GetParameters](ROOM-ROS-PARAMETERS.md) · Keep historical ROS 2 reads separate from live parameter, event and lifecycle parity. Require explicit evidence for each.
 
 [Historical ParameterEvent](ROOM-ROS-EVENTS.md) · Require separate evidence for historical mapping, live parameter changes and lifecycle compatibility.
+
+[Event provenance](ROOM-EVENT-ORIGIN.md) · Separate archive provenance from receipt correlation. Require independent evidence before claiming session identity at the receiver.

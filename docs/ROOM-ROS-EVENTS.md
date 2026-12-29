@@ -36,3 +36,5 @@ In the existing isolated room workflow choose parameters=true, shared=false, ove
 两版均收到全部四条历史事件。第二个会话的消息逐条与第一个会话重序列化结果相同。仅按内容去重会丢掉第二轮两条真实变更。单凭消息无法判断重启或重放。localRevisions 来自固定本地测试契约。需要追溯时应回读各自的 RPJ1 归档。不能按到达顺序补造会话身份。
 
 Both query summaries retained the deliberately timed-out result as unknown after local cancellation. No event timeout was injected. The original nine historical observations per distribution still have unknown visibility times.
+
+[Event provenance](ROOM-EVENT-ORIGIN.md) · Compare the same standard receipts with optional local provenance.

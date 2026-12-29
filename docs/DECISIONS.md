@@ -243,3 +243,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [ROS 2 GetParameters](ROOM-ROS-PARAMETERS.md) · Expose four fixed historical names only in the isolated test. Preserve NOT_SET positions and duplicate names. Client cancellation does not establish remote cancellation. Never retry unknown results automatically.
 
 [Historical ParameterEvent](ROOM-ROS-EVENTS.md) · Do not deduplicate across sessions by content. A missing event clock or session stays unknown. Keep replay off the live parameter topic.
+
+[Event provenance](ROOM-EVENT-ORIGIN.md) · Local pins and their co-staged export reference cannot authenticate publishers or prove a reconnect. Keep ordinary historical messages independent and do not assign callbacks by arrival order.
