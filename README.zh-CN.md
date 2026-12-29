@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[普通订阅生命周期](docs/ROOM-LIFECYCLE.md) · Preview 2 可选 C++17 与 Python 源码扩展。
+
 [观测提示只读审计](docs/ROOM-HINT.md) · 仅供源码实验，默认普通观测。
 
 [观测 SDK v1 预览 2](docs/ROOM-SDK.md) · [独立实包验收](docs/ROOM-SDK-ACCEPTANCE.md) · C++17 发布、Python 订阅和可选 Node 只读 MCP 客户端。默认只记录原始归档。

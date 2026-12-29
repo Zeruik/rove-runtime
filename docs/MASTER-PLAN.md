@@ -202,3 +202,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [RCP1](ROOM-PAIR.md) · Six fixed paired scenarios complete. Any further forecast study needs independent information and observable humidity outcomes.
 
 [RHA1](ROOM-HINT.md) · Close hold research. Next verify ordinary receipt ownership across cancellation, reconnect and epoch changes.
+
+[RSL1](ROOM-LIFECYCLE.md) · Local lifecycle overlay complete. Evaluate hosted cross-platform packaging separately before any candidate.

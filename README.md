@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[Ordinary subscription lifecycle](docs/ROOM-LIFECYCLE.md) · C++17 and Python source overlay for Preview 2.
+
 [Read-only hint audit](docs/ROOM-HINT.md) · Source lab only. Ordinary observations stay selected.
 
 [Observation SDK v1 Preview 2](docs/ROOM-SDK.md) · [Package checks](docs/ROOM-SDK-ACCEPTANCE.md) · C++17 publisher, Python subscriber and optional read-only Node MCP client. Ordinary subscriptions write no receipts.

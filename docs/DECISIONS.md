@@ -199,3 +199,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RCP1](ROOM-PAIR.md) · Retain ordinary measurements. All estimates duplicated matched persistence, with extra storage and a 2.1 °C step miss.
 
 [RHA1](ROOM-HINT.md) · Pin prior evidence and audit only. Keep ordinary selected, distinguish clock bounds from model confidence, never infer processing.
+
+[RSL1](ROOM-LIFECYCLE.md) · Bind receipt to session, reader, kind, generation and sequence. Detach is resumable, revoke terminal. Never promote history to processing.
