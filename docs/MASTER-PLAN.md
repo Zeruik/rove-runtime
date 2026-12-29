@@ -196,3 +196,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Shared observations](ROOM-ENVELOPE.md) · ROE1 · 共享普通观测主题与独立消息包，专用主题和单条基线均保留。
 
 [Shared results](ROOM-ENVELOPE.md) · Shared-topic lab complete. Retain RNX1 and RNX2. General concurrent windows and untrusted publishers remain outside the contract.
+
+[RCT1](ROOM-TIME.md) · Fixed simulated clock bounds and independent reader complete. Independent clock calibration, arbitrary streams and native Linux timing remain unverified.

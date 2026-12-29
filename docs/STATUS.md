@@ -200,3 +200,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Shared observations](ROOM-ENVELOPE.md) · ROE1 · Windows and WSL local two-process publishers passed. Larger carrier payloads. See the completed run below.
 
 [Shared results](ROOM-ENVELOPE.md) · b05ac3c passed all three isolated shared profiles after the dc030ca Humble failure. 17 historical matches and one cancelled unknown per profile. +1404 serialized bytes.
+
+[RCT1](ROOM-TIME.md) · Windows and WSL each replayed 9/9. Five hints across seven transitions, three settled before expiry. Added storage, Windows CPU unresolved.

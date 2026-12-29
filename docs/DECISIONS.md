@@ -193,3 +193,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Shared observations](ROOM-ENVELOPE.md) · ROE1 · Keep source identity inside each replay packet. No position-based join to a separate ROS stream. Trust the local writers only.
 
 [Shared results](ROOM-ENVELOPE.md) · Keep the fields-only fallback unknown. Reconnection renews one replay generation. ROS 2 counts graph publishers via Node, never as a delivery receipt.
+
+[RCT1](ROOM-TIME.md) · No simulation-to-host clock inference. A late historical settlement cannot revive a hint. Preserve ordinary RN1 without evidence by default.
