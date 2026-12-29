@@ -107,3 +107,5 @@ N5 · Keep producer wait selection experimental and owned by the producer. An un
 N6 · Prefer independent current state plus an explicitly authorized original pair when explaining one missed adjacent change. Charge every receipt and copy. Multiple changes may evict a pair and must report overflow. Keep this local experiment out of the published protocol until lifetime, end-to-end presentation and cross-process semantics are qualified.
 
 N7 · Keep changed receipts separate from one-shot historical replies. A local grant and a specific request are both required in demand mode. Clear on the next pulse, revoke or expiry. [Results](DEMAND.md) do not establish network savings.
+
+D1 · Keep grant issuance and all channel calls under one trusted owner. Keep authoritative recording on the ordinary bus. Separate latest receipts, requested history and optional one-step hints. [Costs and limits](DELIVERY.md) rule out claiming a traffic improvement. No new dependency or default forecast.

@@ -61,6 +61,8 @@ def main():
         run([windres,"-I.","-i","brand/preview.rc","-O","coff","-o",res])
         preview_links = [res,"-lpsapi"]
     run([cxx,*flags,"src/preview.cpp",*preview_links,"-o",preview])
+    delivery = out / ("rove-delivery"+EXT)
+    run([cxx,*flags,"examples/delivery.cpp",*(["-lpsapi"] if WIN else []),"-o",delivery])
     notify = out / ("rove-notify"+EXT)
     notify_links = []
     if WIN:
@@ -99,7 +101,10 @@ def main():
         ppc = out/("rove-ppc"+EXT)
         run([cxx,*flags,"examples/ppc.cpp",*(["-lpsapi"] if WIN else []),"-o",ppc])
         run([ppc,"check"],timeout=30)
-        for name,source in (("room","examples/room.cpp"),("rove-tests","tests/runtime.cpp"),
+        run([delivery,"--trace"],timeout=30)
+        for name,source in (("delivery_edges","tests/delivery_edges.cpp"),
+                            ("delivery_sdk","examples/delivery_sdk.cpp"),
+                            ("room","examples/room.cpp"),("rove-tests","tests/runtime.cpp"),
                             ("visibility","tests/visibility.cpp"),("preview_review","tests/preview_review.cpp"),
                             ("display","tests/display.cpp"),("resume","tests/resume.cpp"),("imu","tests/imu.cpp")):
             target = out / (name+EXT)

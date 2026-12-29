@@ -112,3 +112,5 @@ Alpha.5 was released at 14e57a3. Both CI runs, 52234542328 and 52234546735, pass
 [N6](RECOVERY.md) · Windows and Ubuntu under WSL completed 18 trials. Change pairs passed recovery 6/6 and live dual-reader delivery 0/6. No release, no hard deadline guarantee. Existing alpha.5 assets and prior negative results remain frozen.
 
 [N7](DEMAND.md) · Windows and WSL each completed three CD pairs. Requested delivery 3792 B versus 3848 B eager. Recovery 6/6 per policy. Slow live display still 13/19 every time. No new release.
+
+D1 · [Source-only SDK and CLI](DELIVERY.md). Win and WSL local unsigned SDK subsets were archived, extracted under space-containing paths, checked byte for byte and exercised with a separately compiled reader and --trace. Eight paired-study rows reconciled. Fast 76/76, slow 50/76 live, 19 of 24 overwrites recovered, two stale refusals, 12136 vs 6112 B. No new ROS mappings, binary ABI or release. Full portable installer lifecycle and release SBOM remain pending.
