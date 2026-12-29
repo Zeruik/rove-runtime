@@ -129,3 +129,5 @@ D6 · [Supervisor contract](SUPERVISOR.md). Separate in-age, latest, local grant
 [H4](H4-ACCEPTANCE.md) · Snapshot upload and RSX1 echo are opt-in at the RQP1 layer. Verify the pinned bytes before any credit. Preserve legacy pull. Historical queries have no implicit grant. Keep SDK packaging independent of runtime release tooling.
 
 H4 Preview 1 · Release the portable source subset separately. Exclude D6, display retirement workers, binaries, installation services and ROS adapters. GitHub automatic archives contain the complete development tree. Runtime D6 failures and previous tags stay intact.
+
+[RN1](NODE-V1.md) · RN1 adds history framing after raw replay ambiguity. Local hints are opt-in. D6 strict 0/68 and runtime alpha.6 remain held.

@@ -134,3 +134,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [H4](H4-ACCEPTANCE.md) · Local unsigned source kit only. Windows and WSL independently built and cross-tested. 20/20 and lesson 30/30. 7064 logical B for 20. No public release. D6 remains held.
 
 [H4 Preview 1](LOCAL-SDK.md) · Independent unsigned source kit. Exact package and switch results in [local evidence](../evidence/h4-preview.jsonl). See the SDK prerelease for final CI and asset status. Runtime alpha.6 remains held.
+
+[RN1](NODE-V1.md) · H4 preview published. RN1 Windows + WSL 90/96 simulated timely each, assisted 50997 vs ordinary 24427 B. Next verify producer completion and isolate receiver resources.
