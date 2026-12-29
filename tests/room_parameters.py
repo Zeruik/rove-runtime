@@ -137,3 +137,5 @@ def main():
 
 if __name__=="__main__":
     main()
+    from room_events import observe
+    observe()

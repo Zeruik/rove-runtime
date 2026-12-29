@@ -12,6 +12,7 @@ from observation_package import EXT,unpack
 from room_hosted import PY,run
 from room_kit import PIN
 from tools import room_kit
+from room_events import project
 from room_parameters import REQUESTS,EXPECTED,typed,guard
 
 
@@ -39,7 +40,22 @@ def prepare(kit):
         pass
     else:
         raise AssertionError("desktop refused")
-    return snapshot
+    restarted=cli("run","--history","--change","20","9")
+    next_meta=cli("inspect",restarted["session"],"--pin",restarted["history"]["pin"])
+    assert next_meta["session"]!=meta["session"] and next_meta["pin"]!=meta["pin"]
+    assert all(next_meta[k]==v for k,v in snapshot.items())
+    assert cli("inspect",original["session"],"--pin",original["history"]["pin"])==meta
+    traces=[meta["events"],next_meta["events"]]
+    assert project(traces[0])==project(traces[1])
+    a,b=traces[0]
+    for bad in ([a],[b,a],[a,a],[a,dict(b,revision=2)],[a,dict(b,before=[100,8])]):
+        try:
+            project(bad)
+        except RuntimeError:
+            continue
+        raise AssertionError("invalid event chain")
+    print("Rove events",sys.platform,"two sealed sessions",project(traces[0]))
+    return snapshot,traces
 
 
 if __name__=="__main__":
@@ -53,7 +69,7 @@ if __name__=="__main__":
         if not package.exists():
             package=room_kit.save(folder)
         unpack(package,PIN,kit)
-        snapshot=prepare(kit)
+        snapshot,traces=prepare(kit)
     raw=json.dumps(snapshot,sort_keys=True,separators=(",",":"))
     print("Rove parameters",sys.platform,raw)
     if sys.argv[1:]:
@@ -63,3 +79,7 @@ if __name__=="__main__":
             out.write(raw)
         with (lab/"tests/room_parameters.py").open("xb") as out:
             out.write((ROOT/"tests/room_parameters.py").read_bytes())
+        with (lab/"events.json").open("x",encoding="ascii") as out:
+            json.dump(traces,out)
+        with (lab/"tests/room_events.py").open("xb") as out:
+            out.write((ROOT/"tests/room_events.py").read_bytes())

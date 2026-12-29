@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       parameters:
-        description: "Also check a fixed read-only ROS 2 GetParameters snapshot after RNX1"
+        description: "Also check a fixed read-only ROS 2 GetParameters snapshot and ParameterEvent replay after RNX1"
         type: boolean
         default: false
       shared:
