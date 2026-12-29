@@ -103,3 +103,5 @@ N3 · Separate per-reader observation delivery from optional hints. Close and cl
 N4 · Preserve both the [early wakeup](CONTINUOUS-ABORT.md) and [corrected results](CONTINUOUS.md). Recheck the steady clock after sleeps. Keep the mailbox experimental. No cross-platform or two-reader savings claim. The correction changed instrumentation only. No timer resolution change, priority boost, prediction default or notification ABI change.
 
 N5 · Keep producer wait selection experimental and owned by the producer. An unavailable timer falls back to standard waiting without granting data access. Keep the raw source, per-reader dispatch and return times. [RFC 005](RFC-005.md) separates future receipts from measurements and optional speculation. No wire format change.
+
+N6 · Prefer independent current state plus an explicitly authorized original pair when explaining one missed adjacent change. Charge every receipt and copy. Multiple changes may evict a pair and must report overflow. Keep this local experiment out of the published protocol until lifetime, end-to-end presentation and cross-process semantics are qualified.
