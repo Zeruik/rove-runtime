@@ -139,3 +139,10 @@ if __name__=="__main__":
     main()
     from room_events import observe
     observe(compare_origin=True)
+
+    # Inspect generated interface metadata in this isolated image only.
+    from rosidl_runtime_py.get_interfaces import get_action_interfaces
+    interfaces=get_action_interfaces()
+    print("RoomActionTypes "+json.dumps(dict(distro=lab.DIST,
+          actions=sorted(pkg+"/"+name for pkg,names in interfaces.items()
+                         for name in names))),flush=True)
