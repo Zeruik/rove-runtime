@@ -19,7 +19,15 @@ CMD=[sys.executable,"-I","-B","-S","examples/room_owner.py"]
 
 
 def call(*args,fail=False):
-    p=subprocess.run(CMD+list(args),input=b"",capture_output=True,cwd=KIT,timeout=24)
+    command=CMD+list(args)
+    if args[0] in ("inspect","recover"):
+        command.append("--trace")
+    try:
+        p=subprocess.run(command,input=b"",capture_output=True,cwd=KIT,timeout=24)
+    except subprocess.TimeoutExpired as exc:
+        phases=[line for line in (exc.stderr or b"").splitlines() if line.startswith(b"ROC1_PHASE ")]
+        print("ROC1 timeout",args[0],phases[-20:],flush=True)
+        raise
     if p.returncode!=(2 if fail else 0):
         raise RuntimeError((args[0],p.returncode,p.stderr.decode(errors="replace")[-400:]))
     return {} if fail else json.loads(p.stdout)

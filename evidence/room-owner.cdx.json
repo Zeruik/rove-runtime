@@ -18,7 +18,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9d589e7757084f2de3952faf721104018216ee1b2cea411820c710ff432da654"
+          "content": "2b34cf9588ede57bfe0dff3c96eac6dab5590d1540261ed3012a9bd96b517b3e"
         }
       ],
       "licenses": [
@@ -52,7 +52,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3b5e37a39bd0e58ee067cdb33acc2aad4dfaacde876ecaf3de299b49c6817892"
+          "content": "c9f1fc458a57745c3ef9981f45228a9ac52a820ba3ed6cd0249b5dbfd037bf95"
         }
       ],
       "licenses": [
@@ -60,6 +60,40 @@
           "license": {
             "id": "MIT"
           }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_timeline.py",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd98086b7f5fbb5fbc9ecd04cbd2bebc904096dd18aaeb80a2ab61c87ab3f6cd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_ipc.py",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1f86c80001c973025f3f168034e546178248458b7362076a1a554ea42688c6ec"
         }
       ]
     }

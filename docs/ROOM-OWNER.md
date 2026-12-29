@@ -44,3 +44,5 @@ The normal and callback cuts also ran without receipts, with zero processing con
 Normal retained file payload totals 1,522 B without receipts or 2,290 B with them, including prior, spool (529 B), claim, probe and commit. Callback cut with receipts grows from 1,331 to 1,720 B on recovery. Pipe counts cover the paced source exchange (491 B) and owner input (92 or 313 B), excluding the separate prior fixture, CLI, filesystem metadata and rereads. No savings claim. Single-use trusted sessions, bounded nine rows, at most 24 retained files under 4 KiB per successful fixture. No simultaneous writers, independent rollback witness, physical power loss, distributed exactly-once, live takeover or timing guarantee.
 
 Run `python3 -I -B -S tests/room_owner.py` with the original ZIP cached at `build/obs-preview2/public/rove-observation-sdk-v1-preview.2.zip`. The harness pins its hash, unpacks a new copy, compiles C++ separately, verifies package bytes again and keeps all sessions under build/roc1. Windows used MinGW and Linux used Ubuntu under WSL. No hosted jobs or release.
+
+[Follow-up diagnostics](ROOM-IPC.md) · Optional --trace, injected stalls and retained timeout.

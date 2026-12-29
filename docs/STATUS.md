@@ -216,3 +216,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RRC1](ROOM-CUTS.md) · Scoped CI 52460844830 at 3097095. Windows and Ubuntu each passed 12 arms and 6 bad file checks. Initial Windows serial replacement deadline miss retained.
 
 [ROC1](ROOM-OWNER.md) · Windows 10 completed, WSL 8 then a 24 s recovery timeout, two fresh sessions completed. Eight negative copies per platform. Root cause unknown. [Parity gaps](PARITY-GATES.md). Local only.
+
+[ROC1 / RIP1](ROOM-IPC.md) · Original WSL timeout unresolved. Windows and WSL each classified 14,400 events across both paths. RN1 p99 and throughput did not reach local reference point estimates. No ROS comparison.

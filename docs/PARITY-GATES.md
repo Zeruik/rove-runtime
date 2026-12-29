@@ -26,3 +26,5 @@
 4. 先补同职责端到端执行器和故障恢复，随后补发现、可靠传输和工具兼容。旧结果仅用于定位，不能代替当前版本验收。
 
 Every required scenario must pass independently. No weighted score, no parity claim on missing data. Current measurements only establish a specific historical fast path.
+
+[Local IPC](ROOM-IPC.md) · 两端 P99 和吞吐点估计未打平最小参考实现，ROS 1 和 ROS 2 同职责对照待验。

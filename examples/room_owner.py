@@ -193,17 +193,21 @@ async def simulate(cut,receipts):
                 await p.wait()
 
 
-def inspect(sid,rebuild=False):
+def inspect(sid,rebuild=False,mark=lambda stage: None):
+    mark("prior")
     root=folder(sid)
     prior=load(root/"prior.rn1")
     require(sha256(prior).hexdigest()==PIN and len(list(rn.history(prior.splitlines(True))))==9,"prior")
     header=key(sid,0)
+    mark("claim")
     claim=load(root/"claim")
     require(claim in (header+b"0\n",header+b"1\n"),"owner")
     enabled=claim==header+b"1\n"
+    mark("source")
     spool=load(root/"source.rgd")
     require(spool.startswith(header+b"SOURCE\n"),"other_source")
     expected=source(spool.split(b"\n",1)[1])
+    mark("live")
     part,final,seal=(root/x for x in ("live.part","live.rn1","commit"))
     require(part.exists()!=final.exists(),"ambiguous_archive")
     live=load(part if part.exists() else final)
@@ -217,6 +221,7 @@ def inspect(sid,rebuild=False):
     else:
         require(part.exists(),"bad_final")
         state="prefix" if live.endswith(b"\n") else "truncated"
+    mark("receipts")
     receipts=[]
     for n in range(1,10):
         intent,ack=root/f"{n}.intent",root/f"{n}.ack"
@@ -225,18 +230,35 @@ def inspect(sid,rebuild=False):
             if ack.exists():
                 require(load(ack)==key(sid,n)+b"DONE\n","bad_ack")
                 receipts.append(n)
+    mark("check_destination")
     recovered=root/"recovered.rn1"
     if rebuild and state!="committed" and not recovered.exists():
         tmp=root/"recovery.part"
-        create(tmp,expected)
+        mark("exclusive_open")
+        with tmp.open("xb") as f:
+            mark("write")
+            require(f.write(expected)==len(expected),"short_write")
+            mark("flush")
+            f.flush()
+            mark("fsync")
+            os.fsync(f.fileno())
+            mark("close")
+        mark("verify_temp")
         require(load(tmp)==expected,"recovery_write")
+        mark("rename")
         tmp.replace(recovered)
+    mark("verify_final")
     if recovered.exists():
         require(load(recovered)==expected,"bad_recovery")
+    mark("complete")
     return dict(schema="ROC1",session=sid,priorRows=9,sourceRows=9,ownerState=state,
                 fullRows=count,missingFromLive=list(range(count+1,10)),confirmed=receipts,
                 unknown=[n for n in range(1,10) if n not in receipts],sourceExpired=[6],
                 recoveredRows=9 if recovered.exists() else 0,retry=False,callbacksInvoked=0)
+
+
+def trace_phase(stage):
+    print("ROC1_PHASE",stage,perf_counter_ns(),file=sys.stderr,flush=True)
 
 
 def main():
@@ -251,9 +273,12 @@ def main():
     sim.add_argument("--cut",choices=CUTS,default="normal")
     sim.add_argument("--receipts",action="store_true")
     for op in ("inspect","recover"):
-        sub.add_parser(op).add_argument("session")
+        reader=sub.add_parser(op)
+        reader.add_argument("session")
+        reader.add_argument("--trace",action="store_true",help="write bounded phase timestamps to stderr")
     a=p.parse_args()
     result=(asyncio.run(asyncio.wait_for(simulate(a.cut,a.receipts),18)) if a.op=="simulate"
+            else inspect(a.session,a.op=="recover",trace_phase) if a.trace
             else inspect(a.session,a.op=="recover"))
     print(json.dumps(result,separators=(",",":")))
 
