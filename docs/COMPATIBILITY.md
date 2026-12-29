@@ -123,3 +123,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · Preview 2 offline temperature and humidity comparison. Noetic/Jazzy file pins checked, Humble definitions subsequently checked under RNX1. Visibility and callback results cannot be inferred from Header.
 
 [Room overlap](ROOM-OVERLAP.md) · RNX2 · Two independent publishers on dedicated generation topics. One outstanding per publisher. Callback cancellation leaves the processing result unknown. No shared-topic identity guarantee.
+
+[Shared results](ROOM-ENVELOPE.md) · ROE1 shared history · Noetic, Humble, Jazzy · standard fields preserved without replay attribution. Explicit replay identity requires a custom decoder and trusted publishers.
