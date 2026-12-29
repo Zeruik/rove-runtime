@@ -161,3 +161,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Late receipts](ROOM-LATE-ACK.md) · Local receipt ordering only. No general concurrent or durable ROS receipt service.
 
 [Operation IDs](ROOM-OPERATIONS.md) · Same-activation reads are local to the managed fixture. No native ROS cancellation API claim.
+
+[Cancellation order](ROOM-CANCEL-ORDER.md) · Two local thread orderings in the isolated history fixture. No ROS Action claim.

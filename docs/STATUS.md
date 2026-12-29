@@ -294,3 +294,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Late receipts](ROOM-LATE-ACK.md) · Run 52487260888 at c62928b passed both late orders in Humble and Jazzy. Windows and WSL checked the local trial and 21 prior behaviors. No release.
 
 [Operation IDs](ROOM-OPERATIONS.md) · Run 52488104452 at d641e0d passed four sequential operation IDs on Humble and Jazzy. Windows and WSL checked the local schedule and all 23 prior behaviors. No release.
+
+[Cancellation order](ROOM-CANCEL-ORDER.md) · Run 52488930790 at 4d4e016 passed two fixed cancellation orders and missing receipts on Humble and Jazzy. Windows and WSL verified the local test and 25 prior behaviors. No release.

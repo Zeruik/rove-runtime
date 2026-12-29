@@ -273,3 +273,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Late receipts](ROOM-LATE-ACK.md) · Keep close-time unknown immutable. Annotate only the matching historical grant and never retry unknown.
 
 [Operation IDs](ROOM-OPERATIONS.md) · An explicit new operation ID is required for a fresh read. Identical archived rows do not identify receipts.
+
+[Cancellation order](ROOM-CANCEL-ORDER.md) · Keep cancellation intent visible at v2 and distinguish v3 internal commitment from observer evidence. Unknown is never retried.
