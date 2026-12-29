@@ -96,3 +96,5 @@ Use the [separate preview program](../src/preview.cpp) for the [controlled study
 [Offline Python reader / Python 离线读取器](HANDOFF.md) · C++ RVR1 + optional RDN1 and RVF1 copies.
 
 [C++ producer and Python pull reader / 本地逐帧交接](RFC-006.md) · trusted finite replay, explicit confirmation and reconnection.
+
+[RCP1 durable local progress / 本地消费进度](RFC-007.md) · explicit retries and crash boundaries.

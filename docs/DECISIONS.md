@@ -123,3 +123,5 @@ D6 · [Supervisor contract](SUPERVISOR.md). Separate in-age, latest, local grant
 [H1](HANDOFF.md) · Validate the entire optional transcript before exposing historical copies. Join residuals against archive sequence +1. Require separate fallback permission. Same-time cancellation wins in snapshots.
 
 [H2](RFC-006.md) · One credit per immutable sample. Advance on local receipt identity only. At the cancellation timestamp account refusal separately from delivery. Keep optional history grants independent.
+
+[H3](RFC-007.md) · Bind RCP1 to the whole RVR1 archive and owner source. Sync before delivery and before confirming. On reopen validate and sync before exposing results. Preserve ambiguity across process loss.

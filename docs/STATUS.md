@@ -128,3 +128,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [H1](HANDOFF.md) · Windows and WSL alpha.5 C++ writers, Python paired replay and reciprocal reads. After-cancel snapshots 18/19, decline 0/19. No saving or release. D6 remains standalone.
 
 [H2](RFC-006.md) · Windows and WSL C++ producer + Python reader. 20 confirmations, interruption after 7 repeated 7 on regrant. Optional history remains separate. No packaging, new ROS or CI claims. D6 still held.
+
+[H3](RFC-007.md) · Both hosts confirmed all 20 after consumer restart. Unknown 7 requires explicit retry. Reopen sync barrier added after injected fsync failure. No power-loss, package or ROS claim. D6 held.
