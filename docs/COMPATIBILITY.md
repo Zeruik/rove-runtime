@@ -163,3 +163,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Operation IDs](ROOM-OPERATIONS.md) · Same-activation reads are local to the managed fixture. No native ROS cancellation API claim.
 
 [Cancellation order](ROOM-CANCEL-ORDER.md) · Two local thread orderings in the isolated history fixture. No ROS Action claim.
+
+[Bounded model](ROOM-MODEL.md) · Bounded local differential checks only. No new ROS interface or release.

@@ -296,3 +296,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Operation IDs](ROOM-OPERATIONS.md) · Run 52488104452 at d641e0d passed four sequential operation IDs on Humble and Jazzy. Windows and WSL checked the local schedule and all 23 prior behaviors. No release.
 
 [Cancellation order](ROOM-CANCEL-ORDER.md) · Run 52488930790 at 4d4e016 passed two fixed cancellation orders and missing receipts on Humble and Jazzy. Windows and WSL verified the local test and 25 prior behaviors. No release.
+
+[Bounded model](ROOM-MODEL.md) · 20b8858 / 52489841757 fixed premature operation receipts. Five negative records retained, 7,380 bounded traces agreed on Windows, WSL and isolated CI. All 27 prior behaviors retained.

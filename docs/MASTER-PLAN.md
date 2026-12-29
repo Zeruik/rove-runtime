@@ -276,3 +276,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Operation IDs](ROOM-OPERATIONS.md) · Bounded local read IDs complete. Concurrent cancellation across a commit remains outside the checkpoint.
 
 [Cancellation order](ROOM-CANCEL-ORDER.md) · Checkpoint fixed asynchronous cancellation orders. Crash recovery and unconstrained schedules remain unverified.
+
+[Bounded model](ROOM-MODEL.md) · Checkpoint per-operation bounded oracle. Independent delayed older-session annotations remain outside this state space.
