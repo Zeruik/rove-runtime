@@ -182,3 +182,5 @@ Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release 
 [RLA1](ASYNC-EVIDENCE.md) · Four rotations per OS. Reader completion earlier than sync append, CPU higher, WSL drain slower. Nonterminal prefixes, pending windows and failures retained. No new release.
 
 [RLC1](RECOVERY-COUNTS.md) · Windows / WSL local probes recovered seven refusals only after the first cut. Ten uncertain events after storage failure. No retry or release. Shared-volume rollback remains unknowable.
+
+[Room SDK](ROOM-SDK-ACCEPTANCE.md) · RQS1 · Identical local kits, Windows and WSL C++/Python, Windows Node for both. Higher CPU and wall time. No Linux-native Node test or public release.

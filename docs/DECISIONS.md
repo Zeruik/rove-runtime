@@ -175,3 +175,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [RLA1](ASYNC-EVIDENCE.md) · Charge in-flight frames to the slot quota. Stop admitting on first refusal. Never retry uncertain writes. A join timeout leaves an owned writer and cannot prove completion.
 
 [RLC1](RECOVERY-COUNTS.md) · Keep two bounded cuts outside the offer path. Reconcile open with legacy unsealed. Require archive and journal agreement for final counts. No inference of freshness from local files.
+
+[Room SDK](ROOM-SDK-ACCEPTANCE.md) · RQS1 · Keep history and receipt profiles separate. Bind one session before starting stdio. Missing counters remain unknown even with valid processing receipts. No replay.
