@@ -1,8 +1,10 @@
 # Compatibility ledger · 兼容性矩阵
 
-Rove Runtime 0.1.0-alpha.6 · Native SDK and separate simulation labs. The native runtime has no ROS, DDS or Zenoh dependency. The published alpha.1 contains offline mappings only. A [post-release Jazzy test](ROS2.md) verified a narrow, separately hosted simulation bridge. No direct ROS wire, source drop-in or plugin ABI support. 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
+Rove Runtime 0.1.0-alpha.6 development tree · Runtime release withheld. Native SDK and separate simulation labs. The native runtime has no ROS, DDS or Zenoh dependency. The published alpha.1 contains offline mappings only. A [post-release Jazzy test](ROS2.md) verified a narrow, separately hosted simulation bridge. No direct ROS wire, source drop-in or plugin ABI support. 纯软件验证仅覆盖表中明示的接口。ROS 1 与 ROS 2 分列验收，不能把离线字段验证当成真实通信。
 
 [RNX1 · Isolated history round trips](ROOM-NODES.md) · Actual native ROS callbacks on Noetic, Humble and Jazzy for the fixed Temperature and RelativeHumidity history. Separate tests within each distro, 6 + 3 each way. No wire implementation, cross-distro bridge, callback-time or full semantic equivalence. 三套环境分别回环，原始订阅可见时间不能从 ROS 消息头推断。
+
+[Parity matrix](PARITY-GATES.md) · [Independent checks](ROOM-REVIEW.md) · The current local directory, statistical requests and segmented jobs have separate software checks. RNX1 does not exercise their ROS counterparts.
 
 ## Evidence levels / 证据分级
 

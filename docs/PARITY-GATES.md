@@ -1,15 +1,35 @@
 # Rove 与 ROS 的逐项验收 / Parity gates
 
-目标是所有关键场景、每个关键指标至少打平，再争取领先。缺证据即待验，任何一项落后都不能用其他项抵消。当前未达到总体打平。
+**目前未全面打平。** 选用 Rove 的明确理由是需要在可信单机上区分历史、迟到、回执未知和任务取消，并可独立回读。若应用要求原生 ROS 动态发现、服务、Action 或直接加载已有插件，目前应保留相应 ROS 环境。
 
-|范围|现有证据|判定|
-|---|---|---|
-|单进程单读者 Temperature|[历史六组配对](PAIRED.md) · [原始记录](../evidence/paired-161422415373.jsonl)，各 1500 万条，零漏零重|在该路径上的延迟和吞吐实测领先 Jazzy，单核均约 100%|
-|来源、可见性和处理状态|[独立来源键](ROOM-ENVELOPE.md)，[主管退出](ROOM-OWNER.md) 后仍区分历史与处理|比裸消息头提供更多事实。有额外成本，未和带同等应用回执的 ROS 对照|
-|ROS 1 Noetic、ROS 2 Humble/Jazzy|[固定标准温湿度历史回环](ROOM-NODES.md)，[接口清单](COMPATIBILITY.md)|指定接口互通。未证明 ROS 1 性能持平或跨版本通用兼容|
-|跨进程、跨机、多订阅者、断线与持久化|局部仿真、存在超时和慢读者漏报|同等可靠性与资源尚未证明|
-|自动发现、QoS、生命周期、参数、动作、插件、调试及可视化生态|仅有部分本地实现与适配，不能直接加载原生插件|功能和生态落后|
-|预测和显示|提示未胜保持基线，D6 严格到期 0/68|默认关闭预测，继续隔离失败候选|
+[独立复验教程](ROOM-REVIEW.md) · [本地应用报告](../evidence/room-app.txt) · [旧节点回归](../evidence/room-nodes-regression.jsonl) · [详细映射](COMPATIBILITY.md)
+
+## 证据范围 / Evidence scope
+
+**原生回环**指真实 ROS 发布器与订阅者在同一个发行版内完成固定历史往返。**本地已验**只覆盖 Rove 自己的接口。**待验**表示没有同条件证据。每项分别验收，缺项和退步不能相互抵消。
+
+|能力|Rove 当前实证|ROS 1 Noetic 对应边界|ROS 2 Humble / Jazzy 对应边界|结论|
+|---|---|---|---|---|
+|温度和相对湿度|[RNX1](ROOM-NODES.md) 每方向 6 条 Temperature、3 条 RelativeHumidity，摄氏度、湿度比例、时间戳和方差均检查|rospy / TCPROS，发布器改写 Header.seq|两版 rclpy / Fast DDS，Header 无 seq|三版原生历史回环通过。单条在途，未证跨版本桥接|
+|来源与时间|[ROE1](ROOM-ENVELOPE.md) 共享主题历史标识另有实验，17 条匹配，1 条取消未知|序号不足以恢复来源|标准头缺少原始订阅者可见时间|标准字段不能独立归因。自定义载荷增加成本，来源键不提供认证|
+|普通订阅与 QoS|[双来源](ROOM-APP.md) 每源 12 条，普通模式不写历史。慢消费者曾漏关键变化|回环队列 4，未锁存|回环深度 4，volatile|指定消息可收发。未覆盖完整 QoS、持续负载和重连组合|
+|显式目录 RLD1|[两个独立目录](ROOM-DIRECTORY.md)，依赖绑定归档代次，旧句柄拒绝。租约 5 秒|未接 Master 注册与查找|未接 ROS graph 或 DDS 发现|本地已验。卡死可能在租约内未被发现|
+|生命周期与参数|[room/1](ROOM-CLI.md) 设置、启动、暂停、关闭、只读快照与 8 项事件环。RPJ1 可选保留|未接参数服务器|未验证参数服务、参数事件和 managed node 状态机|本地已验。旧配置仅用于新会话|
+|请求响应 RQS1|[历史区间统计](ROOM-STATS.md)，2 个待处理、32 个登记编号，计算前取消，等待超时未知|已有独立健康探针，未映射统计服务|已有 Jazzy Trigger 探针，未验证原生统计服务|本地已验。健康探针不能证明区间查询互通|
+|分段任务 RAJ1|[六段任务](ROOM-JOB.md)，单工作进程，每套 16 个编号，进度、取消意图、终态与回执分离|未接 actionlib|未验证原生 Action 类型、反馈及取消协议|本地已验。第 6 段后丢失终态仍为未知|
+|持久化与恢复|[主管退出](ROOM-OWNER.md)、[同源回读](ROOM-FLOW.md)，拒绝错误摘要，不重试未知|未证 rosbag 互读|未证 rosbag2 互读|有额外存储成本。同盘共同回退、断电和分布式去重未证|
+|开发生态|C++17、Python 示例和独立源码包|无通用源码替换和插件 ABI|无通用源码替换和插件 ABI|插件、可视化和调试生态仍落后|
+|预测、显示与性能|保持基线未被稳定超越，D6 严格到期 0/68|同职责跨进程性能待验|仅有下述历史快路径和本地对照|预测默认关，运行时 alpha.6 仍拒发，性能分支暂停|
+
+## 可复查的数字 / What the counts mean
+
+- [旧节点复验 52472992147](https://github.com/Zeruik/rove-runtime/actions/runs/52472992147/job/162328919486) 在 45bc79b 上运行既有隔离工作流。三个发行版的 RNX1 摘要逐字段与 [854d59d 基线](../evidence/room-nodes.jsonl) 一致，排除运行标识。每套 8 个文件未变，原始 9 条可见时间未知、1 条本地过期、慢读者 6 条缺口、末条湿度未知均保留。取消检查发生在回环完成后。
+- [本地应用 52472662617](https://github.com/Zeruik/rove-runtime/actions/runs/52472662617) 是另一份夹具。两源分别有 12 条观测，RN1 各 513 B，摘要与参数历史分开。每源历史合计 5718 / 5760 B，已经包含 RN1。两任务新库 12288 B，三者相加 23766 B。16 条任务时曾测得 24576 B。文件长度不含瞬时日志、内存或操作系统开销。
+- [本机跨进程](ROOM-IPC.md) Windows P99 为 36.15 对 34.45 µs，WSL 为 31.16 对 24.98 µs。两个平台吞吐点估计也较低。对照组是最小参考实现。WSL 早期 24 秒超时根因仍未知。
+
+## 历史单进程对照 / Historical in-process measurements
+
+[六组配对](PAIRED.md) · [原始记录](../evidence/paired-161422415373.jsonl)。各 1500 万条，零漏零重，单核均约 100%。在这条特定路径上，Rove 直接取队列的测量值更好。执行职责不同，不能用于本轮总体判定。
 
 历史版本 7e4215b，Ubuntu 单核、相同消息、深度 1、单条在途、尽力交付、不保留。六轮各项中位数如下。Rove 直接取队列，Jazzy 走单线程执行器，两者承担的调度工作不同。不能把比值用于整套系统。
 
@@ -32,9 +52,3 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [RBQ1](ROOM-BURST.md) · 四组吞吐点估计低于最小参考，双平台九条窗口 P99 均高于原实现。
 
 [RWH1](ROOM-HANDOFF.md) · 九条窗口改为到达即处理后，两平台慢端尾延迟与吞吐均退步，未达标。
-
-[RQS1](ROOM-STATS.md) · Local bounded historical requests and pre-computation cancellation only. No ROS service parity or benchmark.
-
-[RAJ1](ROOM-JOB.md) · Historical statistics with feedback, cancellation and stored results on a trusted local kit. Native ROS actions and performance parity unverified.
-
-[RLD1](ROOM-DIRECTORY.md) · Explicit kit-owned roles and local dependencies only. Dynamic ROS graph discovery and equivalent availability guarantees remain unverified.

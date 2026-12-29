@@ -238,3 +238,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [RLD1](ROOM-DIRECTORY.md) · Check explicit directory diagnostics across sealed and current sources without altering the ordinary subscription path.
 
 [Two-room application](ROOM-APP.md) · Unify explicit dual-source registrations, historical queries and goal readback with a runnable local report.
+
+[Room review](ROOM-REVIEW.md) · Use the parity matrix and independent review to separate local workflows from fixed historical transport. Native graph, parameter, service and action equivalence remain open.
