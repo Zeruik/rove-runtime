@@ -288,3 +288,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Managed session binding](ROOM-BINDING.md) · Run 52485097177 at 55c6482 passed both distributions. Each returned history 3 times, withheld data 23 times. Fifteen earlier summaries and two lifespan outcomes preserved.
 
 [Room compatibility v1](ROOM-COMPAT-V1.md) · Offline v1 verified 19 pinned summaries and rejected five mutations on Windows and WSL. Existing run 52485097177 retained. No new native run or release.
+
+[Two local readers](ROOM-READ-CUT.md) · Run 52486417367 at ef4fa2f passed two local-reader schedules under Humble and Jazzy. Windows and WSL verified the local fixture and 19 prior behaviors. No release.

@@ -155,3 +155,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Managed session binding](ROOM-BINDING.md) · Humble and Jazzy native readback plus private local inspection of sealed Room sessions only.
 
 [Room compatibility v1](ROOM-COMPAT-V1.md) · Pinned checklist, native API limits and standalone standard-library review.
+
+[Two local readers](ROOM-READ-CUT.md) · Two trusted local threads with one native lifecycle client. No general concurrent ROS endpoint.

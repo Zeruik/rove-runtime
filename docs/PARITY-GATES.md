@@ -66,3 +66,5 @@ Every required scenario must pass independently. No weighted score, no parity cl
 [Managed session binding](ROOM-BINDING.md) · 停用后旧 active 拒读，重新配置后旧会话拒读。仅限串行历史检查。
 
 [Room compatibility v1](ROOM-COMPAT-V1.md) · Serial history only. Dynamic discovery, Action, live synchronization and concurrency remain open.
+
+[Two local readers](ROOM-READ-CUT.md) · 停用前完成与停用后拒读分开，第二轮回执缺失保留未知。仅固定交错。
