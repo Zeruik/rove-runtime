@@ -2,6 +2,10 @@ name: Isolated room history
 on:
   workflow_dispatch:
     inputs:
+      application_pair:
+        description: "Bounded one-at-a-time temperature comparison after parameter staging"
+        type: boolean
+        default: false
       lifespan:
         description: "Compare live and ended transient writers after the late reader test"
         type: boolean
@@ -52,6 +56,9 @@ jobs:
           python3 -I -B -S tests/room_stamp.py
           python3 -I -B -S tests/room_identity.py
           python3 -I -B -S tests/room_packet.py
+          if [[ "${{ inputs.application_pair }}" == true ]]; then
+            test "${{ inputs.parameters }}" = true
+          fi
           if [[ "${{ inputs.lifespan }}" == true ]]; then
             test "${{ inputs.late_history }}" = true
           fi
@@ -101,6 +108,9 @@ jobs:
               timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
               if [[ "${{ inputs.parameters }}" == true ]]; then
                 timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
+                if [[ "${{ inputs.application_pair }}" == true ]]; then
+                  timeout --kill-after=5s 90 python3 -s -B -u /lab/tests/room_application_pair.py
+                fi
                 if [[ "${{ inputs.atomic_view }}" == true ]]; then
                   timeout --kill-after=5s 50 python3 -s -B -u /lab/tests/room_atomic.py
                   if [[ "${{ inputs.managed_history }}" == true ]]; then
@@ -133,6 +143,9 @@ jobs:
               timeout --kill-after=5s 65 python3 -s -B -u /lab/tests/room_case.py
               if [[ "${{ inputs.parameters }}" == true ]]; then
                 timeout --kill-after=5s 45 python3 -s -B -u /lab/tests/room_parameters.py
+                if [[ "${{ inputs.application_pair }}" == true ]]; then
+                  timeout --kill-after=5s 90 python3 -s -B -u /lab/tests/room_application_pair.py
+                fi
                 if [[ "${{ inputs.atomic_view }}" == true ]]; then
                   timeout --kill-after=5s 50 python3 -s -B -u /lab/tests/room_atomic.py
                   if [[ "${{ inputs.managed_history }}" == true ]]; then

@@ -113,6 +113,7 @@ if __name__=="__main__":
             out.write((ROOT/"tests/room_events.py").read_bytes())
         for name,data in (("filter.rn1",archive),
                           ("tests/room_qos.py",(ROOT/"tests/room_qos.py").read_bytes()),
+                          ("tests/room_application_pair.py",(ROOT/"tests/room_application_pair.py").read_bytes()),
                           ("tests/room_lifespan.py",(ROOT/"tests/room_lifespan.py").read_bytes()),
                           ("tests/room_managed.py",(ROOT/"tests/room_managed.py").read_bytes()),
                           ("tests/room_atomic.py",(ROOT/"tests/room_atomic.py").read_bytes()),
