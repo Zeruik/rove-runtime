@@ -1,0 +1,6 @@
+{"ref":"humble","repo":"rcl_interfaces","path":"rcl_interfaces/srv/SetParametersAtomically.srv","blob":"2df928a4fddd5a2accd9363821ca1bf9abe9b956"}
+{"ref":"humble","repo":"rclpy","path":"rclpy/rclpy/parameter_service.py","blob":"ecabd08aa3637be2e71b63a7892157cb2feebb97"}
+{"ref":"humble","repo":"rclpy","path":"rclpy/rclpy/node.py","blob":"2531903735f80fa16d7f347b2701009b2b8cc69f"}
+{"ref":"jazzy","repo":"rcl_interfaces","path":"rcl_interfaces/srv/SetParametersAtomically.srv","blob":"2df928a4fddd5a2accd9363821ca1bf9abe9b956"}
+{"ref":"jazzy","repo":"rclpy","path":"rclpy/rclpy/parameter_service.py","blob":"bc8035245f264d221b9fe7d994644e81bcda761d"}
+{"ref":"jazzy","repo":"rclpy","path":"rclpy/rclpy/node.py","blob":"1cace64a22670e3bb3cd9da7fc05e6d42faeff29"}

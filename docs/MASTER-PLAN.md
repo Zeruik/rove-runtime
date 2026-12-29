@@ -254,3 +254,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Read-only preview](ROOM-PREVIEW.md) · Check declared capabilities and actual history separately. Keep optional offline previews out of ordinary subscriptions.
 
 [Room SDK 1.0.0-preview.2](ROOM-KIT-2.md) · Require an isolated unpacked ZIP and original readers in both directions before publishing a local kit. Use tests/room_suite_check.py and verify.yml room_app_only.
+
+[Atomic parameter lab](ROOM-ATOMIC.md) · Require readback, applied filter checks and native event evidence separately from request acknowledgement.

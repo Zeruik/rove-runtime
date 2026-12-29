@@ -10,7 +10,7 @@
 |action_tutorials_interfaces|[action](https://github.com/ros2/demos/blob/humble/action_tutorials/action_tutorials_interfaces/action/Fibonacci.action)|[action](https://github.com/ros2/demos/blob/jazzy/action_tutorials/action_tutorials_interfaces/action/Fibonacci.action)|feedback uses partial_sequence|
 |rclpy|[client](https://github.com/ros2/rclpy/blob/humble/rclpy/rclpy/action/client.py) / [server](https://github.com/ros2/rclpy/blob/humble/rclpy/rclpy/action/server.py)|[client](https://github.com/ros2/rclpy/blob/jazzy/rclpy/rclpy/action/client.py) / [server](https://github.com/ros2/rclpy/blob/jazzy/rclpy/rclpy/action/server.py)|send_goal_async, cancel_goal_async, get_result_async and cooperative server cancellation|
 
-Reviewed action definition Git blobs were 80b94e13645c79b60640c90f9dae7180badd874f and 9183d9e2c24e3909f01c1312222fa1544411e2b5 respectively in both branches. Upstream definitions provide a contract only. Use the [fixed workflow](../.github/workflows/room.yml) with parameters=true, shared=false, overlap=false. Read RoomActionTypes from the installed rosidl_runtime_py action index after the room checks. Do not install packages, generate substitute types or point to an existing deployment.
+Reviewed action definition Git blobs were 80b94e13645c79b60640c90f9dae7180badd874f and 9183d9e2c24e3909f01c1312222fa1544411e2b5 respectively in both branches. Upstream definitions provide a contract only. At commit 1e3a158 use the [fixed workflow](../.github/workflows/room.yml) with parameters=true, shared=false, overlap=false. Later parameter tests omit this inventory. Read RoomActionTypes from the installed rosidl_runtime_py action index after the room checks. Do not install packages, generate substitute types or point to an existing deployment.
 
 ## Acceptance contract / 验收契约
 
@@ -26,7 +26,7 @@ Reviewed action definition Git blobs were 80b94e13645c79b60640c90f9dae7180badd87
 
 ## Installed scope / 实际可用范围
 
-[Run 52476128434](https://github.com/Zeruik/rove-runtime/actions/runs/52476128434/job/162339209930) checked 1e3a158, attempt 1. [All fixed summaries and inventories](../evidence/room-action-inventory.jsonl) are retained. The [index check](../tests/room_parameters.py) reads locally installed definitions inside each isolated ROS 2 image. It makes no graph or endpoint queries.
+[Run 52476128434](https://github.com/Zeruik/rove-runtime/actions/runs/52476128434/job/162339209930) checked 1e3a158, attempt 1. [All fixed summaries and inventories](../evidence/room-action-inventory.jsonl) are retained. The [historical index check](https://github.com/Zeruik/rove-runtime/blob/1e3a158/tests/room_parameters.py) reads locally installed definitions inside each isolated ROS 2 image. It makes no graph or endpoint queries.
 
 |Image in room.yml|Indexed action types|Arithmetic test status|
 |---|---|---|

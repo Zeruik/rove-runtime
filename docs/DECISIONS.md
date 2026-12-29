@@ -253,3 +253,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Read-only preview](ROOM-PREVIEW.md) · Known requirements fail on unknown-only placeholders. Preview validates full bytes in memory. Conversion repeats validation and never relies on a stale report.
 
 [Room SDK 1.0.0-preview.2](ROOM-KIT-2.md) · Reuse the pinned Room 1 core and add local source modules only. No mandatory history, live ROS, Action, automatic retries, prediction or D6 promotion. Side-by-side rollback covers sealed history only.
+
+[Atomic parameter lab](ROOM-ATOMIC.md) · Do not infer rollback from local cancellation, infer receipt from later reads or retry unknown updates. The archived Action inventory remains deferred.

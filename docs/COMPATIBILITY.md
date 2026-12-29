@@ -141,3 +141,5 @@ The public [recording profile](https://github.com/Zeruik/Kinet/blob/v0.2.2/docs/
 [Room CSV](ROOM-CSV.md) · Optional source-only RN1-HISTORY to canonical CSV and back. Temperature and humidity only. No dynamic loading or change to the original SDK.
 
 [Read-only preview](ROOM-PREVIEW.md) · room-preview/1 reports an exact built-in profile match, unknown-only fields and unrepresentable requirements. The CSV wire profile stays room-csv/1.
+
+[Atomic parameter lab](ROOM-ATOMIC.md) · Humble and Jazzy applied a native atomic parameter pair to a disposable historical row filter only. RNP1 and RPE1 remain standalone.
