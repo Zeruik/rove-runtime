@@ -3,13 +3,15 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
-[交付契约 v1 SDK 与命令行 · 仅源码](docs/DELIVERY.md) · [跨线程慢读者](docs/WORKER.md) · [批量事件唤醒](docs/WAKE.md)
+[交付契约 v1 SDK 与命令行](docs/DELIVERY.md) · [跨线程慢读者](docs/WORKER.md) · [批量事件唤醒](docs/WAKE.md)
 
 [English](README.md) · [SDK](docs/SDK.md) · [安装后订阅、录制、回放与诊断](docs/LESSON.md) · [兼容矩阵](docs/COMPATIBILITY.md) · [实测报告](docs/RESULTS.md) · [下载版本](https://github.com/Zeruik/rove-runtime/releases)
 
 # 用本地仿真理解机器人消息传递
 
-**0.1.0-alpha.5** · C++17 · Windows x64 与 Linux x86_64 · 未签名预览版
+[独立显示到期](docs/DISPLAY-LEASE.md) · 本地未签名候选。运行 `bin/rove-worker 50 --event --screen` 查看合成显示时间线，不保证实时性。
+
+**0.1.0-alpha.6** · C++17 · Windows x64 与 Linux x86_64 · 未签名预览版
 
 虚拟房间突然升温时，显示端和记录器分别看到了什么？显示端错过第 5 条观测，第 6 条重连，第 19 条后撤销订阅。记录器保留全部 20 条测量。整个过程离线运行，无需设备、ROS、监听端口或后台服务。
 

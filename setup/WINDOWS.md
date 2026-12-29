@@ -1,6 +1,6 @@
 # Rove Runtime · Windows setup / Windows 安装
 
-**0.1.0-alpha.5** · TechABJ · zeruik@qq.com
+**0.1.0-alpha.6** · TechABJ · zeruik@qq.com
 
 ## Start with the extracted package / 从解压包开始
 
@@ -45,7 +45,7 @@ windres -I . setup/windows.rc -O coff -o build/windows-setup-local/setup-res.o
 g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -municode -mwindows -static -s '-Wl,--no-insert-timestamp' setup/windows.cpp build/windows-setup-local/setup-res.o -lole32 -luuid -lshell32 -lcomctl32 -lgdi32 -luser32 -lbcrypt -o build/windows-setup-local/RoveSetup.exe
 ```
 
-Place `RoveSetup.exe` in the package root and `rove-runtime.exe`, `rove-manage.exe`, `rove-preview.exe` and `rove-notify.exe` in `bin/`. Include all five executables in the package checksum list. Setup invokes only the package-local manager via a full Unicode path, explicit argument quoting, a restricted handle list and no command shell. Manager diagnostics are bounded, parsed as data and never executed.
+Place `RoveSetup.exe` in the package root and `rove-runtime.exe`, `rove-manage.exe`, `rove-preview.exe` `rove-notify.exe`, `rove-worker.exe` and `rove-delivery.exe` in `bin/`. Include all seven executables in the package checksum list. Setup invokes only the package-local manager via a full Unicode path, explicit argument quoting, a restricted handle list and no command shell. Manager diagnostics are bounded, parsed as data and never executed.
 
 ## Isolated tests / 隔离验收
 
@@ -60,3 +60,5 @@ Supply the paths of trusted local binaries. Append `--previous` with the verifie
 The separate production probe uses an unactivated Windows desktop object. It checks the default choices, clears the path before capturing the release window, toggles language and closes. It never starts the manager. These tests do not establish real Windows logon behavior, redirected enterprise desktop support, Windows 10, ARM64, or an actual reboot.
 
 隔离测试使用真实窗口和管理程序，但三类快捷方式都在临时目录内。正式版启动探针只验证默认选项、语言和关闭，并在截图前清空目录。没有更改真实桌面、开始菜单、登录启动或注册表。真实登录与重启、企业重定向桌面、Windows 10 和 ARM64 仍待验。
+
+Use the new external manager for alpha.6 updates and rollback. 请使用新包内的外部管理器进行更新和回退。

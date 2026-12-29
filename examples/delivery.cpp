@@ -145,6 +145,10 @@ public:
 }
 
 int main(int argc,char** argv) try {
+    if(argc==2 && std::string(argv[1])=="--version") {
+        std::cout<<rove::version<<"\nTechABJ <zeruik@qq.com>\n";
+        return 0;
+    }
     bool extended=true,trace=false;
     for(int i=1;i<argc;++i) {
         std::string arg=argv[i];

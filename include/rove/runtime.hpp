@@ -15,7 +15,7 @@
 #include <vector>
 
 namespace rove {
-inline constexpr char version[] = "0.1.0-alpha.5";
+inline constexpr char version[] = "0.1.0-alpha.6";
 inline constexpr unsigned api_version = 0;
 inline constexpr auto max_time = std::uint64_t{0x7fffffffffffffffULL};
 inline constexpr auto max_sequence = std::uint64_t{0xfffffffffffffffeULL};

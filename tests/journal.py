@@ -19,6 +19,7 @@ files = {"LICENSE": b"test", "NOTICE": b"simulation", "README.md": b"instruction
 old = m.release(files, m.OLD)
 files[m.MANAGER] = normal.read_bytes()
 files[m.NOTIFY] = normal.read_bytes()
+files[m.WORKER] = files[m.DELIVERY] = normal.read_bytes()
 if m.WIN:
     files["RoveSetup.exe"] = normal.read_bytes()
 new = m.release(files, m.NEW)

@@ -3,13 +3,15 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
-[Delivery v1 SDK and CLI · source only](docs/DELIVERY.md) · [Threaded slow reader](docs/WORKER.md) · [Batch wakeups](docs/WAKE.md)
+[Delivery v1 SDK and CLI](docs/DELIVERY.md) · [Threaded slow reader](docs/WORKER.md) · [Batch wakeups](docs/WAKE.md)
 
 [简体中文](README.zh-CN.md) · [SDK](docs/SDK.md) · [Hands-on SDK lesson](docs/LESSON.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/Zeruik/rove-runtime/releases)
 
 # A local robotics middleware for simulation
 
-**0.1.0-alpha.5** · C++17 · Windows x64 and Linux x86_64 · Unsigned alpha
+[Independent expiry](docs/DISPLAY-LEASE.md) · Unsigned local candidate. Run `bin/rove-worker 50 --event --screen` for a synthetic display trace. No real-time guarantee.
+
+**0.1.0-alpha.6** · C++17 · Windows x64 and Linux x86_64 · Unsigned alpha
 
 Watch what happens when a simulated room warms up and a display misses a reading. The recorder keeps all 20 measurements. The display loses sample 5, reconnects at 6 and gives up its subscription at 19. Everything runs locally without a device, ROS installation, network listener or background service.
 

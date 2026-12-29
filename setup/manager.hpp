@@ -61,10 +61,18 @@ inline Version version(const std::string& name) {
 #ifdef _WIN32
 constexpr auto preview_file = "bin/rove-preview.exe";
 constexpr auto notify_file = "bin/rove-notify.exe";
+constexpr auto worker_file = "bin/rove-worker.exe";
+constexpr auto delivery_file = "bin/rove-delivery.exe";
 #else
 constexpr auto preview_file = "bin/rove-preview";
 constexpr auto notify_file = "bin/rove-notify";
+constexpr auto worker_file = "bin/rove-worker";
+constexpr auto delivery_file = "bin/rove-delivery";
 #endif
+inline bool program(const std::string& name) {
+    return name==runtime_file || name==preview_file || name==notify_file ||
+           name==manager_file || name==worker_file || name==delivery_file;
+}
 struct Manifest {
     Table hashes;
     std::set<std::string> dirs;
@@ -111,6 +119,9 @@ struct Manifest {
         require((hashes.count(manager_file)!=0)==standalone,"package_manager");
         require((hashes.count(notify_file)!=0)==(version(release)>=version("0.1.0-alpha.5")),
                 "package_notify");
+        const bool clients=version(release)>=version("0.1.0-alpha.6");
+        require((hashes.count(worker_file)!=0)==clients,"package_worker");
+        require((hashes.count(delivery_file)!=0)==clients,"package_delivery");
 #ifdef _WIN32
         require((hashes.count("RoveSetup.exe")!=0)==standalone,"package_setup");
 #else
@@ -119,7 +130,7 @@ struct Manifest {
         for (const auto& [name,hash]:hashes) {
             (void)hash;
             if (name.compare(0,4,"bin/")==0)
-                require(name==runtime_file || name==preview_file || name==notify_file || name==manager_file,"package_arch");
+                require(program(name),"package_arch");
         }
     }
     void inventory(const Directory& root,const std::string& prefix={}) const {
@@ -133,7 +144,7 @@ struct Manifest {
 };
 
 inline bool binary(const std::string& name) {
-    return name==runtime_file || name==preview_file || name==notify_file || name==manager_file || name=="RoveSetup.exe";
+    return program(name) || name=="RoveSetup.exe";
 }
 
 inline void check_binary(const std::string& bytes) {

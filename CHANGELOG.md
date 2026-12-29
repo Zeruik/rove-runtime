@@ -1,5 +1,11 @@
 # Changelog · 更新记录
 
+## 0.1.0-alpha.6 · Candidate / 候选
+
+- Add rove-delivery and rove-worker to native packages. [Independent display expiry](docs/DISPLAY-LEASE.md) separates live data, timed clears and history. Original recordings and ROS mappings stay unchanged.
+- 新增独立显示到期与回执。事件等待须显式选择，预测默认关闭。清空超时如实记录，不能保证实时性。
+- Keep [D1](docs/DELIVERY.md), [D2](docs/WORKER.md) and [D3](docs/WAKE.md) evidence including increased traffic, polling cost and the Windows deadline miss.
+
 ## 0.1.0-alpha.5 · Room notifications / 室温通知
 
 - [Display acceptance](docs/DISPLAY-ACCEPTANCE.md) preserves the failed first candidate. Refresh measured values independently of hints. Refuse an exhausted route unless --fallback is explicitly allowed. No byte savings on the fixed trace.

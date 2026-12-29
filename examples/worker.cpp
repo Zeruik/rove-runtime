@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include <rove/worker.hpp>
 #include <rove/wake.hpp>
+#include <rove/display_lease.hpp>
 #include "../src/local_wait.hpp"
 #include "../src/platform.hpp"
 #include <atomic>
@@ -42,12 +43,123 @@ struct Request {
     bool fallback;
 };
 
+// Independently scheduled software surface, separate from the slow subscriber.
+template<class T> class Surface {
+    struct Event {
+        const char* kind;
+        U seq,stamp,deadline,observed,committed;
+    };
+    const Clock::time_point origin;
+    d::WorkerInbox<T,1,0> inbox;
+    d::WorkerSignal changed;
+    d::DisplayLease<T> slot{45*ms};
+    std::vector<Event> events;
+    U offers{},busy{},replies{},payloads{},overwritten{},expiries{};
+    std::exception_ptr failure;
+    std::thread thread;
+    U now() const { return std::chrono::duration_cast<Ns>(Clock::now()-origin).count(); }
+    void run() {
+        U seen=0,seq=0,stamp=0;
+        bool block=true;
+        for(;;) {
+            auto due=slot.deadline();
+            auto limit=due?origin+Ns(due):Clock::now()+std::chrono::seconds(3);
+            auto wake=changed.wait_until(seen,limit);
+            auto ack=now();
+            if(due && ack>=due) {
+                check(slot.advance(ack)==d::Paint::expired);
+                const auto cleared=now();
+                ++expiries;
+                events.push_back({"clear",seq,stamp,due,ack,cleared});
+            }
+            if(wake.reason==d::Wake::timeout) continue;
+            if(wake.reason!=d::Wake::ready) {
+                slot.revoke();
+                events.push_back({"revoked",0,0,0,ack,now()});
+                check(wake.reason==d::Wake::cancelled);
+                return;
+            }
+            seen=wake.generation;
+            auto r=inbox.read();
+            if(r.code==d::Code::denied) continue;
+            if(r.code==d::Code::empty) continue;
+            ++replies;
+            overwritten+=r.skipped;
+            if(r.value) ++payloads;
+            auto at=now();
+            due=slot.deadline();
+            if(due && at>=due) {
+                check(slot.advance(at)==d::Paint::expired);
+                ++expiries;
+                events.push_back({"clear",seq,stamp,due,at,now()});
+                at=now();
+            }
+            if(slot.present(r,at)!=d::Paint::shown) {
+                events.push_back({"unavailable",r.sequence,0,0,at,now()});
+                continue;
+            }
+            seq=r.sequence;
+            stamp=r.value->stamp_ns;
+            auto committed=now();
+            const auto end=slot.deadline();
+            if(!slot.current(committed)) {
+                ++expiries;
+                events.push_back({"clear",seq,stamp,end,committed,now()});
+                continue;
+            }
+            events.push_back({"paint",seq,stamp,end,at,committed});
+            if(block) {
+                block=false;
+                std::this_thread::sleep_for(std::chrono::milliseconds(85));
+            }
+        }
+    }
+    void stop() {
+        if(thread.joinable()) {
+            inbox.cancel();
+            changed.cancel();
+            thread.join();
+        }
+    }
+public:
+    explicit Surface(Clock::time_point start)
+        :origin(start),inbox({1,45*ms,max_time,false,false},origin),
+         thread([this]{ try { run(); } catch(...) { failure=std::current_exception(); } }) {}
+    ~Surface() { stop(); }
+    void finish() { stop(); if(failure) std::rethrow_exception(failure); }
+    void offer(const T& item) {
+        ++offers;
+        const auto result=inbox.offer(item);
+        if(result==d::Offer::busy) { ++busy; return; }
+        check(result==d::Offer::accepted && changed.pulse());
+    }
+    U bytes() const {
+        return offers*(sizeof(T)+sizeof(d::Offer))+replies*status+payloads*sizeof(T)
+               +expiries*3*sizeof(U);
+    }
+    void print() const {
+        std::cout<<",\"surface\":{\"offers\":"<<offers<<",\"busy\":"<<busy
+                 <<",\"replies\":"<<replies<<",\"payloads\":"<<payloads
+                 <<",\"overwritten\":"<<overwritten<<",\"expiry_receipts\":"<<expiries
+                 <<",\"bytes\":"<<bytes()<<",\"events\":[";
+        bool comma=false;
+        for(auto& e:events) {
+            if(comma) std::cout<<",";
+            comma=true;
+            std::cout<<"[\""<<e.kind<<"\","<<e.seq<<","<<e.stamp<<","<<e.deadline
+                     <<","<<e.observed<<","<<e.committed<<"]";
+        }
+        std::cout<<"]}";
+    }
+};
+
 template<class T> class TopicRun {
     using Box=d::WorkerInbox<T,8,4>;
     using Bus=TypedRuntime<T,MessageTraits<T>,InlineStorage<T>>;
     Bus bus;
     Id topic{},recorder{},fast{},slow{};
     std::unique_ptr<Box> box;
+    std::unique_ptr<Surface<T>> surface;
     const Clock::time_point start;
     std::array<T,60> archive{};
     U n{},busy{},history_bytes{};
@@ -68,6 +180,7 @@ template<class T> class TopicRun {
         }
         if(item && age<=budget) {
             r.ages.push_back(age);
+            if(&r==&worker && surface) surface->offer(*item);
             auto stamp=item->stamp_ns-lead;
             if(stamp==12*step || stamp==39*step) ++r.spikes;
         } else ++r.stale;
@@ -89,6 +202,8 @@ public:
         } else box=std::make_unique<Box>(d::Grant{1,45*ms,max_time,true,false},epoch);
         for(auto id:{source,sink,quick}) bus.transition(id,State::active);
     }
+    void start_screen() { surface=std::make_unique<Surface<T>>(start); }
+    void finish_screen() { surface->finish(); }
     void emit(unsigned k) {
         T v{};
         v.sequence=n+1;
@@ -146,7 +261,7 @@ public:
         }
     }
     U handoff() const { return box?n*(sizeof(T)+sizeof(d::Offer)):0; }
-    U total() const { return n*sizeof(T)+handoff()+worker.bytes+normal.bytes+history_bytes; }
+    U total() const { return n*sizeof(T)+handoff()+worker.bytes+normal.bytes+history_bytes+(surface?surface->bytes():0); }
     void report(U expected) {
         check(n==expected);
         std::cout<<"{\"samples\":"<<n<<",\"archive_B\":"<<n*sizeof(T)<<",\"handoff_B\":"<<handoff()
@@ -161,7 +276,9 @@ public:
             comma=true;
             std::cout<<"["<<r.seq<<",\""<<r.result<<"\","<<r.capture<<","<<r.arrival<<","<<r.fallback<<"]";
         }
-        std::cout<<"]}";
+        std::cout<<"]";
+        if(surface) surface->print();
+        std::cout<<"}";
     }
 };
 struct Timing {
@@ -201,13 +318,19 @@ struct Timing {
 }
 
 int main(int argc,char** argv) try {
+    if(argc==2 && std::string(argv[1])=="--version") {
+        std::cout<<rove::version<<"\nTechABJ <zeruik@qq.com>\n";
+        return 0;
+    }
+    const bool screen=argc>2 && std::string(argv[argc-1])=="--screen";
+    if(screen) --argc;
     std::string mode=argc>=2?argv[1]:"";
     const std::string backend=argc>=3?argv[2]:"--poll";
     const bool event=backend=="--event", profile=argc==4 && std::string(argv[3])=="--profile";
     const bool ordinary=mode=="ordinary";
     if((mode!="0" && mode!="50" && mode!="100" && !ordinary) || argc>4 ||
        (ordinary && argc!=2) || (!event && backend!="--poll") || (argc==4 && !profile)) {
-        std::cout<<"rove-worker ordinary | 0|50|100 [--poll|--event [--profile]]\n"
+        std::cout<<"rove-worker ordinary | 0|50|100 [--poll|--event [--profile]] (append --screen for a display trace)\n"
                  <<"Synthetic room. Select ordinary or history request percentage.\n"
                  <<"--profile adds 2 s idle measurement and raw batch timing.\n";
         return mode=="--help"?0:2;
@@ -227,6 +350,7 @@ int main(int argc,char** argv) try {
     std::exception_ptr failure;
     std::thread consumer;
     auto cpu=platform::cpu_seconds();
+    if(screen) { temp.start_screen(); rh.start_screen(); }
     if(!ordinary) consumer=std::thread([&] {
         try {
             platform::LocalWait wake(!event);
@@ -249,13 +373,13 @@ int main(int argc,char** argv) try {
                         continue;
                     }
                 }
-                if(profile) timing.woke.at(current-1)=now();
+                if(profile || screen) timing.woke.at(current-1)=now();
                 seen=current;
                 if(!paused(current-1)) {
                     temp.poll(uptake,ordinal);
                     rh.poll(uptake,ordinal);
                 }
-                if(profile) timing.done.at(current-1)=now();
+                if(profile || screen) timing.done.at(current-1)=now();
                 if(current==60) break;
             }
         } catch(...) { failure=std::current_exception(); }
@@ -267,11 +391,13 @@ int main(int argc,char** argv) try {
                 temp.emit(k);
                 if(k%3==0) rh.emit(k);
             }
+            if(screen && ordinary) timing.woke[k]=now();
             if(ordinary && !paused(k)) {
                 temp.baseline();
                 rh.baseline();
             }
-            if(profile) timing.ready[k]=now();
+            if(screen && ordinary) timing.done[k]=now();
+            if(profile || screen) timing.ready[k]=ordinary?timing.woke[k]:now();
             if(event) check(signal->pulse());
             else tick.store(k+1);
         }
@@ -283,12 +409,17 @@ int main(int argc,char** argv) try {
     }
     if(consumer.joinable()) consumer.join();
     if(failure) std::rethrow_exception(failure);
+    if(screen) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(90));
+        temp.finish_screen();
+        rh.finish_screen();
+    }
     cpu=platform::cpu_seconds()-cpu;
     auto elapsed=now();
     std::cout<<"{\"mode\":\""<<mode<<"\",\"total_B\":"<<temp.total()+rh.total()
              <<",\"elapsed_ns\":"<<elapsed<<",\"cpu_s\":"<<cpu<<",\"peak_B\":"<<platform::peak_bytes();
-    if(profile || event) std::cout<<",\"wake\":\""<<(event?"event":"poll")<<"\"";
-    if(profile) timing.print();
+    if(profile || event || screen) std::cout<<",\"wake\":\""<<(ordinary?"ordinary":event?"event":"poll")<<"\"";
+    if(profile || screen) timing.print();
     std::cout<<",\"temperature\":";
     temp.report(57);
     std::cout<<",\"humidity\":";

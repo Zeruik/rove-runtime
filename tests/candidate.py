@@ -25,9 +25,9 @@ import notice
 WIN = os.name == "nt"
 EXT = ".exe" if WIN else ""
 TARGET = "windows-x86_64" if WIN else "linux-x86_64"
-OLD, NEW = "0.1.0-alpha.4", "0.1.0-alpha.5"
-PIN = ("b15b395eafbe4d66f47ab6f5c5271958d05ce3da10ee9060aa3884ba16992167" if WIN else
-       "5b80d9123c01749733a81901ce267973b7b573be09309ab3d30a0f64870dd79f")
+OLD, NEW = "0.1.0-alpha.5", "0.1.0-alpha.6"
+PIN = ("c2519361f8abbebeb2fadbf8f695781d1ed9f13e44cd495a75a95d8b37239b0f" if WIN else
+       "634ef8d83271f37c3f2908ac692439303492070e94c0877a39ff8867bb314c12")
 APP, MANAGER, NOTIFY = ("bin/rove-" + name + EXT for name in ("runtime", "manage", "notify"))
 stage = "preflight"
 
@@ -75,7 +75,9 @@ def verify_tree(folder, version):
     required = {APP, MANAGER, "bin/rove-preview"+EXT, "LICENSE", "NOTICE", "SBOM.cdx.json"}
     if WIN:
         required.add("RoveSetup.exe")
-    check(required <= entries.keys() and (NOTIFY in entries) == (version == NEW), "layout")
+    check(required <= entries.keys() and NOTIFY in entries, "layout")
+    for name in ("worker", "delivery"):
+        check(("bin/rove-"+name+EXT in entries) == (version == NEW), "client_layout")
     check((folder / "VERSION").read_bytes() == (version + "\n").encode(), "version")
     component = json.loads((folder / "SBOM.cdx.json").read_bytes())["metadata"]["component"]
     check(component["version"] == version and component["name"] == "rove-runtime"
@@ -99,11 +101,11 @@ def exercise(args):
     check(compiler and Path(compiler).is_absolute(), "compiler")
     hashes = {OLD: verify_tree(old, OLD), NEW: verify_tree(new, NEW)}
     timings = {}
-    with tempfile.TemporaryDirectory(dir=scratch, prefix="candidate5-") as temp:
+    with tempfile.TemporaryDirectory(dir=scratch, prefix="candidate6-") as temp:
         work = Path(temp)
         env = dict(os.environ, TMP=temp, TEMP=temp, TMPDIR=temp)
         root = work / "Rove SDK"
-        a4, a5 = (root / "versions" / v for v in (OLD, NEW))
+        old_image, new_image = (root / "versions" / v for v in (OLD, NEW))
         first = work / "旧记录 room.rvr"
         second = work / "room.rvr"
         marker = root / "retained.rvr"
@@ -160,18 +162,18 @@ def exercise(args):
 
         manage("install", OLD, source=old)
         active(OLD)
-        baseline = rows(run("capture4", a4 / APP, "demo", "--scene", "greenhouse",
+        baseline = rows(run("capture4", old_image / APP, "demo", "--scene", "greenhouse",
                             "--record", first, "--json"), 180, 180)
         original = first.read_bytes()
         check(len(original) == 8656 and original[:4] == b"RVR1", "old_recording")
         with marker.open("xb") as retained:
             retained.write(original)
-        replay("old_native", a4, first, baseline)
+        replay("old_native", old_image, first, baseline)
         manage("update", NEW, OLD, new)
         active(NEW, OLD)
-        replay("old_on_new", a5, first, baseline)
+        replay("old_on_new", new_image, first, baseline)
 
-        notify = a5 / NOTIFY
+        notify = new_image / NOTIFY
         stream = run("save5", notify, "--save", "--velocity", "--events")
         fresh = notice.recording()
         check(second.read_bytes() == fresh and stream == notice.events(True, 936), "velocity")
@@ -193,7 +195,7 @@ def exercise(args):
         check(second.read_bytes() == fresh, "overwrite")
         reference = [dict(event="sample", sequence=i, stamp_ns=i*100000000,
                           celsius=20+i/8 if i <= 7 else 23, variance=0.04) for i in range(1, 21)]
-        replay("new_native", a5, second, reference)
+        replay("new_native", new_image, second, reference)
         check(run("notify_version", notify, "--version").strip() == NEW.encode(), "notify_version")
         focus = run("focus8", notify, "--at", "8", "--velocity")
         check(focus.count(b"Measured #") == 1 and
@@ -203,10 +205,10 @@ def exercise(args):
         run("invalid_focus", notify, "--at", "21", code=2)
 
         # Build only from the installed images. No project source include path.
-        for src, label in ((a4 / "examples/room.cpp", "room"), (a5 / "examples/notify.cpp", "notify")):
+        for src, label in ((old_image / "examples/room.cpp", "room"), (new_image / "examples/notify.cpp", "notify")):
             exe = work / (label + EXT)
             run("compile_" + label, compiler, "-std=c++17", "-O2", "-ffp-contract=off",
-                "-I", a5 / "include", src, "-o", exe, timeout=180)
+                "-I", new_image / "include", src, "-o", exe, timeout=180)
             if label == "room":
                 check(run("sdk_room", exe).splitlines() ==
                       [b"3 750000000 ns 20.4 C", b"4 1000000000 ns 20.6 C", b"dropped=2"],
@@ -217,11 +219,28 @@ def exercise(args):
                 check(run("sdk_display", exe, "--velocity", "--display") == measured, "sdk_display")
                 run("sdk_inspect", exe, "--inspect", data=stream)
 
+        for name in ("delivery", "worker", "wake", "expiry"):
+            exe = work / (name + EXT)
+            run("build_" + name, compiler, "-std=c++17", "-pthread", "-I", new_image / "include",
+                new_image / "examples" / (name+"_sdk.cpp"), "-o", exe, timeout=180)
+            check(run("sdk_" + name, exe).strip(), "empty_sdk_output")
+        worker = new_image / ("bin/rove-worker"+EXT)
+        check(run("worker_version", worker, "--version").splitlines()[0] == NEW.encode(), "worker")
+        for name, flags in (("ordinary", ["ordinary"]), ("poll", ["50", "--poll"]),
+                            ("event", ["50", "--event"])):
+            report = json.loads(run("display_" + name, worker, *flags, "--screen"))
+            check(report["wake"] == name and report["temperature"]["samples"] == 57
+                  and report["humidity"]["samples"] == 19, "display_archive")
+            for topic in ("temperature", "humidity"):
+                surface = report[topic]["surface"]
+                check(surface["events"][-1][0] == "revoked" and surface["expiry_receipts"] > 0,
+                      "display_shutdown")
+        check(json.loads(run("delivery", new_image / ("bin/rove-delivery"+EXT)))["mode"] == "v1", "delivery")
         manage("rollback", OLD, NEW)
         active(OLD, NEW)
-        replay("old_after_rollback", a4, first, baseline)
-        replay("new_after_rollback", a4, second, reference)
-        check(not (a4 / NOTIFY).exists(), "unexpected_old_binary")
+        replay("old_after_rollback", old_image, first, baseline)
+        replay("new_after_rollback", old_image, second, reference)
+        check(run("old_notify", old_image / NOTIFY, "--version").strip() == OLD.encode(), "rollback_notify")
         manage("uninstall", "")
         check(not (root / "versions").exists() and not (root / ".rove").exists(), "uninstall")
         check(first.read_bytes() == marker.read_bytes() == original and
@@ -233,15 +252,15 @@ def exercise(args):
                           new_rvr_sha256=digest(fresh), rdn_sha256=digest(stream),
                           recorded=[180, 20], event_bytes=len(stream), display_bytes=len(measured),
                           fallback_bytes=len(notice.display(notice.ORDINARY)), cross_replay=True,
-                          old_example_new_headers=True, sdk_notify=True, exclusive_save=True,
+                          old_example_new_headers=True, sdk_notify=True, sdk_expiry=True, installed_screens=True, exclusive_save=True,
                           rollback=True, uninstall=True, data_retained=True, elapsed_ms=timings),
                      separators=(",", ":")))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("old", type=Path, help="reviewed extracted alpha.4 directory")
-    parser.add_argument("new", type=Path, help="reviewed extracted alpha.5 directory")
+    parser.add_argument("old", type=Path, help="reviewed extracted alpha.5 directory")
+    parser.add_argument("new", type=Path, help="reviewed extracted alpha.6 directory")
     parser.add_argument("--work", type=Path, default=ROOT / "build", help="existing scratch parent")
     try:
         exercise(parser.parse_args())

@@ -61,10 +61,21 @@ def main():
         run([windres,"-I.","-i","brand/preview.rc","-O","coff","-o",res])
         preview_links = [res,"-lpsapi"]
     run([cxx,*flags,"src/preview.cpp",*preview_links,"-o",preview])
-    worker = out / ("rove-worker"+EXT)
-    run([cxx,*flags,"-pthread","examples/worker.cpp",*(["-lpsapi"] if WIN else []),"-o",worker])
-    delivery = out / ("rove-delivery"+EXT)
-    run([cxx,*flags,"examples/delivery.cpp",*(["-lpsapi"] if WIN else []),"-o",delivery])
+    def build_client(stem, options):
+        target = out / ("rove-"+stem+EXT)
+        links = []
+        if WIN:
+            resource = out / (stem+"-resource.o")
+            run([windres,"-I.","-i","brand/"+stem+".rc","-O","coff","-o",resource])
+            links = [resource,"-lpsapi"]
+        run([cxx,*flags,*options,"examples/"+stem+".cpp",*links,"-o",target])
+        info = subprocess.check_output([target,"--version"],timeout=10).splitlines()
+        if info != [version.encode(),b"TechABJ <zeruik@qq.com>"]:
+            raise RuntimeError(stem+" version or attribution mismatch")
+        return target
+
+    worker = build_client("worker",["-pthread"])
+    delivery = build_client("delivery",[])
     notify = out / ("rove-notify"+EXT)
     notify_links = []
     if WIN:
@@ -105,7 +116,9 @@ def main():
         run([ppc,"check"],timeout=30)
         run([worker,"50"],timeout=30)
         run([worker,"50","--event"],timeout=30)
-        for stem,source in (("wake_edges","tests/wake_edges.cpp"),("wake_sdk","examples/wake_sdk.cpp"),
+        run([worker,"50","--event","--screen"],timeout=30)
+        for stem,source in (("expiry_edges","tests/expiry_edges.cpp"),("expiry_sdk","examples/expiry_sdk.cpp"),
+                            ("wake_edges","tests/wake_edges.cpp"),("wake_sdk","examples/wake_sdk.cpp"),
                             ("worker_edges","tests/worker_edges.cpp"),("worker_sdk","examples/worker_sdk.cpp")):
             target = out / (stem+EXT)
             run([cxx,*flags,"-pthread",source,"-o",target])

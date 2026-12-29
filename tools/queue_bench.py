@@ -15,7 +15,7 @@ from statistics import median
 import subprocess
 import sys
 
-VERSION = "0.1.0-alpha.5"
+VERSION = "0.1.0-alpha.6"
 CASES = list(itertools.product(("shared","inline"), (1,4), ("next","batch16")))
 # Eight rotations balance position and every directed within-block predecessor.
 BASE_ORDER = (0,1,7,2,6,3,5,4)

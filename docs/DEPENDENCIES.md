@@ -1,10 +1,10 @@
 # Dependency review · 依赖与许可
 
-**Rove Runtime 0.1.0-alpha.5** · [CycloneDX inventory](../SBOM.cdx.json) · [MIT license](../LICENSE) · [Notices](../NOTICE). Original review 2026-12-27. Alpha.5 adds rove-notify, built with the existing C++ toolchain and operating system file APIs. No package manager resolution, external crate, browser CDN, vendored middleware or runtime download. The inventory covers the direct dependencies of the two tested builds, with platform alternatives and optional tooling identified in descriptions. It is not an inventory of every OS component or a vulnerability certification.
+**Rove Runtime 0.1.0-alpha.6** · [CycloneDX inventory](../SBOM.cdx.json) · [MIT license](../LICENSE) · [Notices](../NOTICE). Original review 2026-12-27. Alpha.5 adds rove-notify, built with the existing C++ toolchain and operating system file APIs. No package manager resolution, external crate, browser CDN, vendored middleware or runtime download. The inventory covers the direct dependencies of the two tested builds, with platform alternatives and optional tooling identified in descriptions. It is not an inventory of every OS component or a vulnerability certification.
 
 |Scope / 范围|Observed version and linkage|Terms and evidence / 许可与证据|
 |---|---|---|
-|Original SDK, CLI, docs, UI, diagrams and synthetic data|0.1.0-alpha.5, individual credit TechABJ|MIT. Third-party notices are excluded from the original copyright claim|
+|Original SDK, CLI, docs, UI, diagrams and synthetic data|0.1.0-alpha.6, individual credit TechABJ|MIT. Third-party notices are excluded from the original copyright claim|
 |Windows compiler libraries|MSYS2 MinGW-w64 x86_64 GCC 16.2.0-3, statically linked in portable build|[libstdc++](https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html), [GPL v3](../licenses/GPL-3.0.txt) with [GCC Runtime Library Exception 3.1](../licenses/GCC-exception-3.1.txt). Standard GCC compilation, independent program, no GCC plugin|
 |Windows CRT and thread support|MinGW-w64 CRT, winpthreads 14.0.0.r302.gd7f3c5201-1|Unmodified [MinGW runtime notices](../licenses/MinGW-runtime.txt) including multiple terms, [winpthreads notices](../licenses/winpthreads.txt) including MIT and BSD terms. Keep both with binaries|
 |Windows OS|Windows 11 x64 build 26300|Portable PE import table checked with objdump. KERNEL32.dll and msvcrt.dll are supplied by the OS. No OS DLL is distributed|
@@ -26,3 +26,5 @@ The license files in this tree are byte-preserving copies of the installed compi
 The Linux manager calls the SHA256 function in the system libcrypto.so.3. Ubuntu libssl3t64 3.0.13-0ubuntu3.15 declares Apache-2.0. The desktop helper can invoke the installed GIO 2.80.0-6ubuntu3.8 command or xdg-open. Neither command nor OpenSSL is bundled. Windows uses BCrypt, COMCTL32, GDI32, KERNEL32, msvcrt, OLE32, SHELL32 and USER32 system DLLs across the setup tools. See the [component inventory](../SBOM.cdx.json). The optional [Jazzy and Humble test environment](ROS2.md) supplies ROS software separately. No generated ROS type or ROS binary is distributed.
 
 The optional [Noetic lab](NOETIC.md) uses an isolated CI image with separate terms and no redistribution. The package contains Rove adapter sources. The pinned ROS images remain external to the native application and the shipped component inventory. No Noetic runtime, ROS library or image is bundled. 旧版 ROS 仅在隔离的兼容性实验中使用，通知和回放不依赖 ROS。
+
+Alpha.6 adds two native C++ clients. PE imports for both were KERNEL32 and msvcrt. Linux ELF NEEDED for both showed libstdc++.so.6, libgcc_s.so.1 and libc.so.6. Existing compiler runtime and winpthreads notices apply. No new external service or library.

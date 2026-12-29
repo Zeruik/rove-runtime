@@ -1,25 +1,25 @@
 # Install, verify and remove · 安装、校验与卸载
 
-Rove Runtime 0.1.0-alpha.5 runs from a folder. No service, registry edit, PATH change, login, package manager, device access or open port. Use a local disk and a trusted toolchain. Keep the folder structure when moving the viewer.
+Rove Runtime 0.1.0-alpha.6 runs from a folder. No service, registry edit, PATH change, login, package manager, device access or open port. Use a local disk and a trusted toolchain. Keep the folder structure when moving the viewer.
 
 ## Portable archive / 便携包
 
 1. Check the exact version listed on the release page. Alpha.4 and earlier do not include rove-notify. Download the Windows x86_64 ZIP or Linux x86_64 tar.gz and the companion SHA-256 list from [the release page](https://github.com/Zeruik/rove-runtime/releases). Validate the archive hash against that list. A checksum detects changes but cannot establish publisher identity by itself.
 2. Extract into a **new empty folder**. A Windows machine needs the standard system runtime. The Linux target is Ubuntu 24.04 x86_64 with glibc 2.39. Build from source on a different distribution if its loader or C++ ABI is incompatible.
-3. From the extracted root, run `bin/rove-runtime version` (on Windows `.\bin\rove-runtime.exe version`). Expect `0.1.0-alpha.5`. The included `SHA256SUMS` covers shipped files except itself. Verify with `python -I -B tools/verify.py` using Python 3.10+.
+3. From the extracted root, run `bin/rove-runtime version` (on Windows `.\bin\rove-runtime.exe version`). Expect `0.1.0-alpha.6`. The included `SHA256SUMS` covers shipped files except itself. Verify with `python -I -B tools/verify.py` using Python 3.10+.
 4. Open `site/index.html` from disk and select English if desired. Files are validated before display. The page uses no external assets. The slider represents sample index. For inspection the player limits display intervals to 16–2,000 ms. Use timestamps for analysis. Dense curves use local extrema for display while stepping retains every validated sample.
 
 便携包只需解压。请先核对发布清单里的摘要，选择全新目录，保持子目录结构。Windows 使用系统运行库，Linux 便携包目标为 Ubuntu 24.04 x86_64。若出现加载器或 ABI 错误，请在目标系统用源码编译。网页按样本序号定位，动画间隔为便于观察而限幅，分析以仿真时间戳为准。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\rove-runtime-0.1.0-alpha.5-windows-x86_64.zip
+Get-FileHash -Algorithm SHA256 .\rove-runtime-0.1.0-alpha.6-windows-x86_64.zip
 # After extraction
 py -3 -I -B tools/verify.py
 .\bin\rove-notify.exe --version
 ```
 
 ```sh
-sha256sum rove-runtime-0.1.0-alpha.5-linux-x86_64.tar.gz
+sha256sum rove-runtime-0.1.0-alpha.6-linux-x86_64.tar.gz
 # After extraction
 python3 -I -B tools/verify.py
 ./bin/rove-notify --version
@@ -53,8 +53,8 @@ An alternate CMake build requires CMake 3.16+ and a C++17 compiler. The followin
 cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=Release
 cmake --build build/cmake --parallel 1
 ctest --test-dir build/cmake --output-on-failure
-cmake --install build/cmake --prefix install/0.1.0-alpha.5
-./install/0.1.0-alpha.5/bin/rove-runtime version
+cmake --install build/cmake --prefix install/0.1.0-alpha.6
+./install/0.1.0-alpha.6/bin/rove-runtime version
 ```
 
 Windows 用 MinGW-w64 GCC 和 windres，Linux 用 GCC。推荐脚本无需安装 CMake，也可以使用上面的 CMake 方式构建与安装到私有目录。其他工具链尚未验证。构建和运行均无需管理员权限。
@@ -73,3 +73,5 @@ Windows 用 MinGW-w64 GCC 和 windres，Linux 用 GCC。推荐脚本无需安装
 Build with --with-setup or configure CMake with -DROVE_BUILD_SETUP=ON. Use a complete verified portable archive for managed installation. Never run the manager from inside the tree being removed. Keep projects and recordings outside that tree. Use [Windows setup](../setup/WINDOWS.md), [command-line management](../setup/MANAGER.md) or [optional Linux launchers](../setup/LINUX.md). See [platform limits](PLATFORMS.md). The Linux manager requires system libcrypto.so.3. Only explicitly selected desktop integrations are applied.
 
 通过完整便携包中的 RoveSetup.exe 或 bin/rove-manage 安装。程序、工程和数据分开放置。保留外部便携包以便卸载。升级前先验摘要，失败时按管理器文档重试或回退。登录启动默认关闭，不注册文件关联。
+
+Alpha.6 is an unsigned local candidate. Use its external manager for upgrades and rollback from alpha.5. [Display trace](DISPLAY-LEASE.md) includes both new clients. 完整包使用新版外部管理器，保留旧版安装和用户数据。

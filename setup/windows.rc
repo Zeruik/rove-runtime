@@ -18,8 +18,8 @@ END
 #endif
 
 1 VERSIONINFO
- FILEVERSION 0,1,0,5
- PRODUCTVERSION 0,1,0,5
+ FILEVERSION 0,1,0,6
+ PRODUCTVERSION 0,1,0,6
  FILEFLAGSMASK 0x3fL
  FILEFLAGS VS_FF_PRERELEASE
  FILEOS VOS_NT_WINDOWS32
@@ -31,12 +31,12 @@ BEGIN
   BEGIN
    VALUE "CompanyName", "TechABJ\0"
    VALUE "FileDescription", "Rove Runtime - local setup and maintenance\0"
-   VALUE "FileVersion", "0.1.0-alpha.5\0"
+   VALUE "FileVersion", "0.1.0-alpha.6\0"
    VALUE "InternalName", "RoveSetup\0"
    VALUE "LegalCopyright", "Copyright (c) 2026 TechABJ\0"
    VALUE "OriginalFilename", "RoveSetup.exe\0"
    VALUE "ProductName", "Rove Runtime\0"
-   VALUE "ProductVersion", "0.1.0-alpha.5\0"
+   VALUE "ProductVersion", "0.1.0-alpha.6\0"
    VALUE "Comments", "TechABJ <zeruik@qq.com>\0"
   END
  END

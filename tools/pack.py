@@ -45,6 +45,13 @@ def package(mode, exe, folder):
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z]+\.[0-9]+)?",version):
         raise ValueError("version")
     names = read_manifest()
+    for stem in ("worker","delivery","wake"):
+        required = {"include/rove/"+stem+".hpp","examples/"+stem+"_sdk.cpp"}
+        if not required.issubset(names):
+            raise ValueError("missing SDK files for "+stem)
+    if not {"include/rove/display_lease.hpp","examples/expiry_sdk.cpp","examples/worker.cpp","examples/delivery.cpp","src/local_wait.hpp",
+            "src/platform.hpp","src/paths.hpp","brand/worker.rc","brand/delivery.rc"}.issubset(names):
+        raise ValueError("incomplete client sources or resources")
     content = {name:(ROOT/name).read_bytes() for name in names}
     windows = mode == "windows"
     executable = "bin/rove-runtime"+(".exe" if windows else "")
@@ -62,7 +69,8 @@ def package(mode, exe, folder):
         manager = "rove-manage"+(".exe" if windows else "")
         preview = "rove-preview"+(".exe" if windows else "")
         notify = "rove-notify"+(".exe" if windows else "")
-        helper = {"bin/"+tool:exe.with_name(tool) for tool in (manager,preview,notify)}
+        clients = ["rove-"+stem+(".exe" if windows else "") for stem in ("worker","delivery")]
+        helper = {"bin/"+tool:exe.with_name(tool) for tool in (manager,preview,notify,*clients)}
         if windows:
             helper["RoveSetup.exe"] = exe.with_name("RoveSetup.exe")
         executables.update(helper)
@@ -75,6 +83,13 @@ def package(mode, exe, folder):
         if subprocess.check_output([helper["bin/"+notify].resolve(),"--version"],
                                    timeout=10).splitlines()[:1] != [version.encode()]:
             raise ValueError("notify build version")
+        for tool in clients:
+            key = "bin/"+tool
+            info = subprocess.check_output([helper[key].resolve(),"--version"],timeout=10).splitlines()
+            if info != [version.encode(),b"TechABJ <zeruik@qq.com>"]:
+                raise ValueError("client version or attribution mismatch in "+key)
+            if windows and tool.encode("utf-16-le") not in content[key]:
+                raise ValueError("missing original filename resource in "+key)
         for name in executables:
             data = content[name]
             if windows and version.encode("utf-16-le") not in data:

@@ -48,3 +48,7 @@ Require an exact tested commit, both complete alpha.3 upgrade paths, SDK compila
 - Keep the 2°C step miss, the earlier PPC failures and the Windows timing variation in the evidence. Record results against the exact tested commit outside this immutable checklist. Keep older releases unchanged.
 
 逐项核验账号、候选提交、标签、隔离 CI、隐私与许可、双平台实包升级回退、原始记录保护及匿名下载摘要。保留历次负结果。未完成验收前不声明正式发布。
+
+## Alpha.6 development candidate · held
+
+Require exact source and binary hashes, SBOM, both lifecycle runs, CI and independent review. [D4](DISPLAY-LEASE.md) strict clear gate failed. No tag or release. Keep alpha.5 assets frozen.

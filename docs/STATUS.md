@@ -118,3 +118,5 @@ D1 · [Source-only SDK and CLI](DELIVERY.md). Win and WSL local unsigned SDK sub
 D2 · [Worker SDK and CLI](WORKER.md). Windows and WSL, 16 rows. Fast 76/76, slow 50/76. Higher Windows tail latency and WSL CPU observed. Half/full requests recovered 7/8 samples respectively. Standalone examples and contention tests passed. Source only, no new release.
 
 D3 · [WorkerSignal and CLI](WAKE.md). Windows and WSL P/E/E/P. WSL CPU gate met. Windows E2 slow 49/76, one extra stale refusal, Windows total p99 worse. No change to defaults. Full release gates pending.
+
+D4 · [Unsigned alpha.6 development candidate](DISPLAY-LEASE.md). Both systems retained all observations. All 215 strict clears late. Not eligible for release. Verify lifecycle against the frozen alpha.5 archive using the new external manager.

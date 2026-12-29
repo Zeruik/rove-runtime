@@ -31,7 +31,7 @@ namespace fs = std::filesystem;
 using Str = std::wstring;
 using Path = fs::path;
 using Bytes = std::vector<unsigned char>;
-inline constexpr wchar_t version[] = L"0.1.0-alpha.5";
+inline constexpr wchar_t version[] = L"0.1.0-alpha.6";
 inline constexpr wchar_t contact[] = L"TechABJ <zeruik@qq.com>";
 enum class Action { install, update, rollback, verify, uninstall, remove_links, status };
 enum class Place : unsigned { desktop, programs, startup };

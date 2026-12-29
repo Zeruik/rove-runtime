@@ -27,6 +27,10 @@ def main():
     stem = "rove-runtime-"+version+("-windows-x86_64" if win else "-linux-x86_64")
     if archive.name != stem+(".zip" if win else ".tar.gz"):
         raise ValueError("archive name or platform")
+    suffix = ".exe" if win else ""
+    binary,manager,preview,notify,worker,delivery = (
+        "bin/rove-"+tool+suffix for tool in ("runtime","manage","preview","notify","worker","delivery"))
+    programs = {binary,manager,preview,notify,worker,delivery}
     if win:
         with zipfile.ZipFile(archive) as z:
             entries = [(f.filename,z.read(f)) for f in z.infolist()]
@@ -36,14 +40,10 @@ def main():
             for m in tar:
                 if not m.isfile():
                     raise ValueError("non-file member")
-                if m.name.endswith(("/bin/rove-runtime","/bin/rove-manage","/bin/rove-preview","/bin/rove-notify")) and m.mode != 0o755:
-                    raise ValueError("unexpected executable mode")
+                if m.mode != (0o755 if m.name.removeprefix(stem+"/") in programs else 0o644):
+                    raise ValueError("unexpected archive mode")
                 entries.append((m.name,tar.extractfile(m).read()))
-    binary = "bin/rove-runtime"+(".exe" if win else "")
-    manager = "bin/rove-manage"+(".exe" if win else "")
-    preview = "bin/rove-preview"+(".exe" if win else "")
-    notify = "bin/rove-notify"+(".exe" if win else "")
-    extra = {binary,manager,preview,notify,"SHA256SUMS"} | ({"RoveSetup.exe"} if win else set())
+    extra = programs | {"SHA256SUMS"} | ({"RoveSetup.exe"} if win else set())
     contents = {}
     for full,data in entries:
         parts = PurePosixPath(full).parts
@@ -57,6 +57,13 @@ def main():
               for s in (ROOT/"SHA256SUMS").read_text().splitlines()}
     if set(contents) != set(source)|extra:
         raise ValueError("unexpected package files")
+    for stem_name in ("delivery","worker","wake"):
+        if not {"include/rove/"+stem_name+".hpp","examples/"+stem_name+"_sdk.cpp"} <= source.keys():
+            raise ValueError("missing SDK or standalone example: "+stem_name)
+    expected = "".join(hashlib.sha256(contents[k]).hexdigest()+"  "+k+"\n"
+                       for k in sorted(contents) if k!="SHA256SUMS")
+    if contents["SHA256SUMS"] != expected.encode("ascii"):
+        raise ValueError("internal hashes")
     for name,digest in source.items():
         if hashlib.sha256(contents[name]).hexdigest() != digest:
             raise ValueError("source and package differ: "+name)
@@ -78,9 +85,14 @@ def main():
                 item.parent.mkdir(parents=True,exist_ok=True)
                 item.write_bytes(data)
             exe = app/binary
-            for entry in (exe,app/manager,app/preview,app/notify):
+            for name in programs:
+                entry = app/name
                 if not win and not os.access(entry,os.X_OK):
                     entry.chmod(0o755)
+            for client in (worker,delivery):
+                lines = subprocess.check_output([app/client,"--version"],cwd=app,timeout=15).splitlines()
+                if lines != [version.encode(),b"TechABJ <zeruik@qq.com>"]:
+                    raise ValueError("wrong installed client: "+client)
             if subprocess.check_output([app/preview,"version"],timeout=15).decode().strip()!=version:
                 raise ValueError("wrong simulation client")
             if subprocess.check_output([app/notify,"--version"],cwd=app,timeout=15).splitlines()[:1] != [version.encode()]:
