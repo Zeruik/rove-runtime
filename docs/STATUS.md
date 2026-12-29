@@ -214,3 +214,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RSC1](ROOM-RESUME.md) · Scoped native CI 52459764420 on 3197f8a. Gap 3, expiry 4, generation two took 5 and 6. Source history intact. Receipts added 211 logical bytes.
 
 [RRC1](ROOM-CUTS.md) · Scoped CI 52460844830 at 3097095. Windows and Ubuntu each passed 12 arms and 6 bad file checks. Initial Windows serial replacement deadline miss retained.
+
+[ROC1](ROOM-OWNER.md) · Windows 10 completed, WSL 8 then a 24 s recovery timeout, two fresh sessions completed. Eight negative copies per platform. Root cause unknown. [Parity gaps](PARITY-GATES.md). Local only.

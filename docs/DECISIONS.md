@@ -207,3 +207,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [RSC1](ROOM-RESUME.md) · Revoke after callback exit unless rejoin explicitly authorized. Never redeliver interrupted work or use history as live evidence.
 
 [RRC1](ROOM-CUTS.md) · Preserve prior recording, withhold incomplete current archive. A verified final row can coexist with an unknown original write acknowledgement.
+
+[ROC1](ROOM-OWNER.md) · Source spool survives separately. Rebuild history only, preserve uncertain commits and never repeat unknown callbacks. [Parity](PARITY-GATES.md) requires per-metric evidence.

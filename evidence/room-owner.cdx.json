@@ -1,0 +1,67 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "rove-room-owner-lab",
+      "version": "ROC1",
+      "author": "TechABJ",
+      "description": "Local synthetic supervisor recovery overlay and test harness. Base SDK Preview 2 has its own manifest. Python and compiler not bundled."
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "examples/room_owner.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d589e7757084f2de3952faf721104018216ee1b2cea411820c710ff432da654"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_paced.cpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c32eb61eadd33bd6f476e34ec1da7c922ae05dee524f95c167cad0fa2d501345"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_owner.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b5e37a39bd0e58ee067cdb33acc2aad4dfaacde876ecaf3de299b49c6817892"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ]
+}
