@@ -106,3 +106,5 @@ PPC-3 closed at research. Independent scoring caught a cooldown defect. Full cor
 [N3 · Display gate](DISPLAY-ACCEPTANCE.md) · Withhold 4969d6d. Its 19/11/7/0 results stand. Revised Windows and WSL builds replay 19/19 in ordinary, hold, velocity and explicitly authorized fallback. Refusal remains 0/19. No net savings or continuous deadline result. Independent storage fault tests passed on both. Require same-head CI, old/new package migration and public archive checks before distribution.
 
 Alpha.5 was released at 14e57a3. Both CI runs, 52234542328 and 52234546735, passed. All four hosted assets matched. [N4](CONTINUOUS.md) retains the aborted Windows attempt and the instrumented trials. Windows ordinary reached 17/19, WSL ordinary 19/19. Both stalled readers missed #8. No release from N4.
+
+[N5](TIMER.md) · Windows normal 181/228 to 228/228 with a local waitable timer, WSL 228/228 for both. Slow consumer missed every #8. No default timer change, no release or new ROS claim. Prior ROS CI applies to the earlier tag only.

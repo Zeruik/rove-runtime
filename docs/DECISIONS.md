@@ -101,3 +101,5 @@ Alpha.5 keeps the frozen RDN1 protocol and 936-byte ceiling. Publish staged synt
 N3 · Separate per-reader observation delivery from optional hints. Close and clear on budget exhaustion, with ordinary copies only under separate local authorization. Keep the original failed [fixed gate](DISPLAY-ACCEPTANCE.md). No RDN1 format change, no new ROS path. One probe per connected stretch and limited optional bytes only bound cost. This policy has no demonstrated bandwidth advantage.
 
 N4 · Preserve both the [early wakeup](CONTINUOUS-ABORT.md) and [corrected results](CONTINUOUS.md). Recheck the steady clock after sleeps. Keep the mailbox experimental. No cross-platform or two-reader savings claim. The correction changed instrumentation only. No timer resolution change, priority boost, prediction default or notification ABI change.
+
+N5 · Keep producer wait selection experimental and owned by the producer. An unavailable timer falls back to standard waiting without granting data access. Keep the raw source, per-reader dispatch and return times. [RFC 005](RFC-005.md) separates future receipts from measurements and optional speculation. No wire format change.

@@ -3,6 +3,7 @@
 #include <rove/latest.hpp>
 #include <rove/room.hpp>
 #include "../src/platform.hpp"
+#include "../src/local_wait.hpp"
 #include <chrono>
 #include <thread>
 #include <iostream>
@@ -18,6 +19,10 @@ using display::Latest;
 void check(bool ok) { if (!ok) throw std::logic_error("continuous invariant"); }
 
 void edges() {
+    platform::LocalWait unavailable(true,true);
+    auto target=Clock::now()+std::chrono::milliseconds(1);
+    unavailable.until(target);
+    check(Clock::now()>=target && std::string(unavailable.backend())=="fallback");
     Latest a(350,2000), b(350,2000);
     auto frame=wire::encode(wire::Kind::temperature,{1,100,21,.04});
     check(a.pulse(1,&frame) && b.pulse(1,&frame));
@@ -40,6 +45,8 @@ void edges() {
 
 struct Result { U time{},ref{}; double value{}; };
 struct Reader {
+    std::array<U,20> returned{};
+    U resumed{};
     Latest inbox{age,end};
     Session session;
     Stream controls;
@@ -106,11 +113,13 @@ struct Reader {
             const auto& r=decisions[i];
             std::cout<<(i==1?"":",")<<"["<<r.time<<","<<r.ref<<","<<r.value<<"]";
         }
+        std::cout<<R"(],"resume":)"<<resumed<<R"(,"returned":[)";
+        for (U i=1;i<=19;++i) std::cout<<(i==1?"":",")<<returned[i];
         std::cout<<"]}";
     }
 };
 
-void trial(const std::string& mode) {
+void trial(const std::string& mode,bool native=false) {
     check(mode=="ordinary" || mode=="delta" || mode=="hold" ||
           mode=="velocity" || mode=="floor" || mode=="fallback");
     auto cpu=platform::cpu_seconds();
@@ -122,19 +131,25 @@ void trial(const std::string& mode) {
     bus.transition(w,State::active);
     bus.transition(r,State::active);
     std::array<wire::Frame,20> records{};
+    platform::LocalWait producer(native);
     const auto start=Clock::now();
     auto now=[&](){return U(std::chrono::duration_cast<Ns>(Clock::now()-start).count());};
     // A timer can wake early. Recheck with the same clock used for scoring.
     auto wait=[&](U t) {
-        while (now()<t) std::this_thread::sleep_until(start+Ns(t));
+        producer.until(start+Ns(t));
     };
-    std::array<U,20> generated{},dispatched{};
+    std::array<U,20> generated{},dispatched{},slow_dispatch{};
+    U closing=0;
     auto consume=[&](Reader& reader,bool stall) {
         U seen=0,done=0;
         std::optional<Temperature> x;
         while (reader.inbox.next(seen,done,x,now)) {
+            reader.returned[seen]=now();
             reader.decisions[seen]={done,x?x->sequence:0,x?x->celsius:0};
-            if (stall && seen==6) wait(1160*ms);
+            if (stall && seen==6) {
+                while (now()<1160*ms) std::this_thread::sleep_until(start+Ns(1160*ms));
+                reader.resumed=now();
+            }
         }
     };
     std::thread a(consume,std::ref(fast),false),b(consume,std::ref(slow),true);
@@ -160,10 +175,11 @@ void trial(const std::string& mode) {
         wait(t+8*ms);
         dispatched[i-1]=now();
         fast.dispatch(mode,actual,f,i!=5);
+        slow_dispatch[i-1]=now();
         slow.dispatch(mode,actual,f,i!=5 && (i<13 || i>16));
         if (i==11) probe(1160*ms,slow.first);
         if (i==15) probe(1560*ms,slow.second);
-        if (i==19) {wait(end);fast.finish(mode);slow.finish(mode);}
+        if (i==19) {wait(end);closing=now();fast.finish(mode);slow.finish(mode);}
     }
     a.join();
     b.join();
@@ -178,6 +194,11 @@ void trial(const std::string& mode) {
     std::cout<<R"(,"source":[)";
     for (U j=0;j<20;++j)
         std::cout<<(j?",":"")<<"["<<generated[j]<<","<<dispatched[j]<<"]";
+    std::cout<<R"(],"backend":")"<<producer.backend()<<R"(","closing":)"<<closing
+             <<R"(,"schedule":[)";
+    for (U j=0;j<20;++j)
+        std::cout<<(j?",":"")<<"["<<(j+1)*step<<","<<(j==19?0:(j+1)*step+8*ms)
+                 <<","<<slow_dispatch[j]<<"]";
     std::cout<<R"(],"archive":")";
     auto hex=[](const auto& frame) {
         for (auto v:frame) std::cout<<std::hex<<std::setfill('0')<<std::setw(2)<<unsigned(v);
@@ -190,5 +211,6 @@ void trial(const std::string& mode) {
 int main(int argc,char** argv) {
     if (argc!=2) return 2;
     if (std::string(argv[1])=="check") edges();
+    else if (std::string(argv[1])=="producer-native") trial("ordinary",true);
     else trial(argv[1]);
 }
