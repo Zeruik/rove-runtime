@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[Restart and inspect history](docs/ROOM-RESTART.md) · Read-only pages and optional closed-session receipts.
+
 [Ordinary subscription lifecycle](docs/ROOM-LIFECYCLE.md) · C++17 and Python source overlay for Preview 2.
 
 [Read-only hint audit](docs/ROOM-HINT.md) · Source lab only. Ordinary observations stay selected.

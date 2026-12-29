@@ -208,3 +208,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [RHA1](ROOM-HINT.md) · Windows and WSL contract tests passed. Seven explicit budgets abstain. Independent verifier refused 18 mutations. No release.
 
 [RSL1](ROOM-LIFECYCLE.md) · Unchanged Preview 2 ZIP overlay on Windows and WSL. 8 ordinary, 1 expired, 9 history. Two exercise tickets unknown. Ten trace mutations refused per platform.
+
+[RSR1](ROOM-RESTART.md) · Scoped CI 52459067562 at c4ef0eb passed Windows and Ubuntu. Nine historical rows, five verified prior confirmations with evidence. 6908 vs 11835 logical B.

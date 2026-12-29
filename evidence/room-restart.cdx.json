@@ -1,0 +1,135 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "rove-room-restart-lab",
+      "version": "RSR1-c4ef0eb",
+      "author": "TechABJ",
+      "description": "Six-file source overlay and one source-tree acceptance harness. Preview 2 base retains its own SBOM. External Python and compiler are not bundled."
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "examples/room_lifecycle.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9e4573c8052c2ce13144e57495c5e4b0418c753655bdaf4f62b114cc711cdbf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_restart.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f1273acccd5bdab09bca26689143d05829652931cc277c683ae2d5c892b042a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "examples/room_receipt.cpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e10863cad5abfc8788895a5819cba14acd2c8fa4530dcba4b3a0e55a35202e1f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "include/rove/room_lifecycle.hpp",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0bc772d27825df422467e5f957f49e602ce5471574289a1881d78b1c03244f3a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_lifecycle.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d232125aa45887620b0712967711c39dfb7d55554663f432b023268e9aca4a0b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_trace.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4970dedfc6b757a6c6a243d17c693bcb4712cd7be2188a08115b889a9003cfa9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "tests/room_restart.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2238ac647588a00b25522ea70caa3004836bac67de5b163ed6317050c2c14f4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ]
+}

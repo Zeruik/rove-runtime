@@ -3,6 +3,8 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+[跨进程续读](docs/ROOM-RESTART.md) · 只读历史分页与可选会话回执核验。
+
 [普通订阅生命周期](docs/ROOM-LIFECYCLE.md) · Preview 2 可选 C++17 与 Python 源码扩展。
 
 [观测提示只读审计](docs/ROOM-HINT.md) · 仅供源码实验，默认普通观测。
