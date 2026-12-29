@@ -140,3 +140,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [RN1 completion](NODE-V1.md) · Windows + WSL sealed sessions, 90/96 timely. Fixed same-batch revocation leak. H4 two independent journals cost 591608 vs 1182284 B for eight unique rows. No release or new ROS CI.
 
 [RWI1](WINDOW.md) · RWI1 Win/WSL verified. Full-archive checking with bounded IPC cost 204536 B for eight rows. Window-only grants cannot detect distant damage. No runtime release.
+
+[RCS1](RCS1.md) · Concurrent readers crossed 64 and 128 on Windows and WSL. Pinned H4 migration preserved unknown 5. H4 resumed at 66. No release or new ROS CI.

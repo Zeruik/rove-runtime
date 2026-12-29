@@ -135,3 +135,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [RN1 completion](NODE-V1.md) · RN1 local completion requires a producer seal, clean exit and closed archive. Recheck permission between events. Unknown outcomes need explicit handling. D6 still isolated.
 
 [RWI1](WINDOW.md) · RWI1 defaults to full verification, requires independently pinned catalog for partial reads, and binds per-chunk journals to the consumer. H4 stays unchanged.
+
+[RCS1](RCS1.md) · Keep a global consumer-bound RCP1 log and report key changes on pinned legacy import. No implicit merge of per-block logs. D6 remains held.
