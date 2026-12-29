@@ -286,3 +286,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Supervisor restart](ROOM-SUPERVISOR-REVIEW.md) · Keep the ordered supervisor exit checkpoint. A surviving worker committing after owner loss and independent intent custody remain unverified.
 
 [Late commit](ROOM-LATE-REVIEW.md) · Close the two ordered late-commit schedules here. Inspection during partial writes and joint rollback remain outside these observations.
+
+[Audit review](ROOM-AUDIT-REVIEW.md) · Close finite receipt recovery experiments at this checkpoint. Before runtime adoption specify immutable selection and filesystem capabilities.

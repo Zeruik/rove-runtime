@@ -306,3 +306,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Supervisor restart](ROOM-SUPERVISOR-REVIEW.md) · Three old supervisor exits on Windows and WSL. Recovered committed/confirmed, unknown/unknown and committed/unknown. Same-volume evidence only, no native CI rerun.
 
 [Late commit](ROOM-LATE-REVIEW.md) · Windows and WSL agreed on both late commits. Old caller unknown throughout. 1030 additional logical bytes per case. No native CI rerun.
+
+[Audit review](ROOM-AUDIT-REVIEW.md) · Windows and WSL agree on partial body, partial staged commit, change during review, explicit fresh selection and truncated copy. Prior five rejections, both late orders and twelve old rows checked. No new native run.

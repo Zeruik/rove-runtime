@@ -57,16 +57,27 @@ def resolve(raw, seal, intent, anchor):
         return None
 
 
-def inspect(folder, new_owner, channel):
-    raw, seal, intent, anchor = [bounded(folder/name) if (folder/name).is_file() else b""
-                                 for name in ("source/room.rn1", "source/sealed", "intent", "source-pin")]
+def evidence(folder):
+    paths = ("source/room.rn1", "source/sealed", "intent", "source-pin",
+             "results/body", "results/commit", "results/ack")
+    return tuple(bounded(folder/n) if (folder/n).is_file() else b"" for n in paths)
+
+
+def audit_view(folder, new_owner, between=lambda: None):
+    # Two bounded observations, never a retry loop. Caller must select again on change.
+    try:
+        first = evidence(folder)
+        between()
+        second = evidence(folder)
+    except (OSError, ValueError):
+        return None, *UNKNOWN
+    if first != second:
+        return None, "reselect", "unknown"
+    raw, seal, intent, anchor, *files = first
     key = resolve(raw, seal, intent, anchor)
     if key is None:
-        channel.send_bytes(encode([None, *UNKNOWN]))
-        return
+        return None, *UNKNOWN
     rows = load(raw)
-    files = [bounded(folder/"results"/n) if (folder/"results"/n).is_file() else b""
-             for n in ("body", "commit", "ack")]
     for args in ((raw,seal,b"",anchor), (raw,seal,intent,b""), (raw,seal[:-1],intent,anchor),
                  (raw[:-1],seal,intent,anchor), (raw,seal,intent[:-1],anchor)):
         require(resolve(*args) is None, "missing or changed origin")
@@ -74,7 +85,11 @@ def inspect(folder, new_owner, channel):
     new_reader = uuid4().hex
     for a, b in ((new_owner, reader), (owner, new_reader), (new_owner, new_reader)):
         require(classify((sid, (stamp,a,b), name,epoch,op), rows, *files) == UNKNOWN, "session reuse")
-    channel.send_bytes(encode([op, *classify(key, rows, *files)]))
+    return op, *classify(key, rows, *files)
+
+
+def inspect(folder, new_owner, channel):
+    channel.send_bytes(encode(audit_view(folder, new_owner)))
 
 
 def reopen(folder, channel):

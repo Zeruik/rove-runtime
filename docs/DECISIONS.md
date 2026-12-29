@@ -285,3 +285,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Supervisor restart](ROOM-SUPERVISOR-REVIEW.md) · Persist the intended old identity before dispatch. Replacement sessions may inspect only. Never infer old intent from results or convert an absent reply to confirmation.
 
 [Late commit](ROOM-LATE-REVIEW.md) · Late commit updates the historical audit only. The replacement cannot inherit the original caller receipt or dispatch the request.
+
+[Audit review](ROOM-AUDIT-REVIEW.md) · Compare two bounded views, require explicit reselection on change and keep caller evidence separate. Exclusive hard-link publication applies only to this example. Joint rollback remains undetectable.
