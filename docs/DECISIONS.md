@@ -171,3 +171,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [Evidence v1](EVIDENCE-ACCEPTANCE.md) · Keep ordinary operation write-free by default. Export into a fresh directory only. Reject invalid selected journals. Archive-only reading is explicit. No checkpoint authorizes automatic retries.
 
 [RLP1](LIVE-PROGRESS.md) · Provisional views never claim verified history. Keep individual last ack separate from count and unknown outcomes. Reject torn marks and retained-prefix regression. Ordinary remains the default.
+
+[RLA1](ASYNC-EVIDENCE.md) · Charge in-flight frames to the slot quota. Stop admitting on first refusal. Never retry uncertain writes. A join timeout leaves an owned writer and cannot prove completion.
