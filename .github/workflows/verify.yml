@@ -2,6 +2,10 @@ name: Native and ROS simulation
 on:
   workflow_dispatch:
     inputs:
+      room_cli_only:
+        description: "Only offline room/1 Preview 2 acceptance at the pinned source commit"
+        type: boolean
+        default: false
       cuts_only:
         description: "Only disposable local source, recorder and subscriber cuts"
         type: boolean
@@ -39,17 +43,28 @@ jobs:
           git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$GITHUB_SHA"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Pinned room CLI and original Preview 2
+        if: inputs.room_cli_only
+        shell: bash
+        run: |
+          set -euo pipefail
+          subject=7b6a8dab00571a9bbe56b6436775bd4867b7bbc1
+          git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$subject"
+          git worktree add --quiet --detach subject "$subject"
+          cd subject
+          test "$(git rev-parse HEAD)" = "$subject"
+          python -I -B -S ../tests/room_hosted.py
       - name: Fixed local room restart and receipt lifecycle
-        if: inputs.restart_only
+        if: inputs.room_cli_only != true && inputs.restart_only
         run: python -I -B -S tests/room_restart.py
       - name: Fixed subscriber interruption and rejoin
-        if: inputs.resume_only
+        if: inputs.room_cli_only != true && inputs.resume_only
         run: python -I -B -S tests/room_resume.py
       - name: Local recorder interruption and independent scan
-        if: inputs.cuts_only
+        if: inputs.room_cli_only != true && inputs.cuts_only
         run: python -I -B -S tests/room_cuts.py
       - name: Verify the release manifest and build with MSVC
-        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -95,17 +110,28 @@ jobs:
           git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$GITHUB_SHA"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Pinned room CLI and original Preview 2
+        if: inputs.room_cli_only
+        shell: bash
+        run: |
+          set -euo pipefail
+          subject=7b6a8dab00571a9bbe56b6436775bd4867b7bbc1
+          git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$subject"
+          git worktree add --quiet --detach subject "$subject"
+          cd subject
+          test "$(git rev-parse HEAD)" = "$subject"
+          python3 -I -B -S ../tests/room_hosted.py
       - name: Fixed local room restart and receipt lifecycle
-        if: inputs.restart_only
+        if: inputs.room_cli_only != true && inputs.restart_only
         run: python3 -I -B -S tests/room_restart.py
       - name: Fixed subscriber interruption and rejoin
-        if: inputs.resume_only
+        if: inputs.room_cli_only != true && inputs.resume_only
         run: python3 -I -B -S tests/room_resume.py
       - name: Local recorder interruption and independent scan
-        if: inputs.cuts_only
+        if: inputs.room_cli_only != true && inputs.cuts_only
         run: python3 -I -B -S tests/room_cuts.py
       - name: Build and test on a separate Linux VM
-        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         run: |
           set -euo pipefail
           python3 -I -B tools/verify.py
@@ -134,7 +160,7 @@ jobs:
           python3 -I -B -S tests/room_faults.py
           python3 -I -B tools/report.py
       - name: Isolated Jazzy sensor and health test
-        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         env:
           SENSOR_COUNT: ${{ inputs.sensor_count }}
         run: |
@@ -161,7 +187,7 @@ jobs:
               exec timeout 210 python3 -s -B -u /lab/tests/jazzy.py --exe /lab/rove-runtime --lesson /lab/temperature.rvr --count "$SENSOR_COUNT"
             '
       - name: Isolated Jazzy IMU exchange and paired local benchmark
-        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         run: |
           set -euo pipefail
           image='docker.io/library/ros@sha256:5d9ea0b0c69ebbedb74ca51a841bbbfdcbae373bf3f6721480c56004606499aa'
@@ -190,7 +216,7 @@ jobs:
               exec timeout 180 python3 -I -B -u /lab/tests/compare.py /tmp/build/compare
             '
       - name: Isolated Humble Temperature and health smoke (30 per direction)
-        if: inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
+        if: inputs.room_cli_only != true && inputs.restart_only != true && inputs.resume_only != true && inputs.cuts_only != true
         run: |
           set -euo pipefail
           image='docker.io/library/ros@sha256:d36111ed657a123a8fc14cdb8affe2c57c54bca584402ffc2d7b9bd7aa7d09c8'
