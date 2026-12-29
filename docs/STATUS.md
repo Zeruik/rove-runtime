@@ -152,3 +152,5 @@ D6 · [28 frozen supervisor trials and four repair runs](SUPERVISOR.md). Seven s
 [RFM1](RFC-009.md) · Windows and WSL verified 96 archived, 90 timely ordinary and eager, slow 12/60, rejoin 53/60 plus 5 history. Local only. No new ROS run or release. D6 remains held.
 
 [Local SDK](RFC-010.md) · Windows / WSL staged SDK, identical 14-file manifests, old RGD1 and RFM1 regressions matched. See [evidence](../evidence/reader-isolation.jsonl). No release, no ROS run, D6 held.
+
+[RFC 011](RFC-011.md) · 60 Windows/WSL runs. Bounded fast comparisons 24/24, slow 0 live, 59 history plus one unknown per trial. Warm all-worker burst still failed. Local source only.

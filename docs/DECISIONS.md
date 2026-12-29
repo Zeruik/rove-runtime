@@ -147,3 +147,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 [RFM1](RFC-009.md) · Reserve the complete RGD1 recorder for one owner. Report gaps before survivors and reject stale handles. Rejoin within a session only. History cannot change timely counts. Fix concurrent launch/close and cancellation before dispatch.
 
 [Local SDK](RFC-010.md) · Keep ordinary reads on the loop. Isolate bounded blocking work only by request. Time out from offer through completion, quarantine unknown work, never equate token signalling with thread exit. All-worker burst coverage failed.
+
+[RFC 011](RFC-011.md) · Reject prewarming as a fix for burst loss. Keep the direct path for short reads. Opt in to post-seal recovery, excluding uncertain callbacks. Cap all-topic archive size before admission.
