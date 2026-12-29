@@ -176,3 +176,5 @@ Observation SDK v1 preview gate added to Windows and Ubuntu CI. See the release 
 [RDW1](RECEIPT-WITNESS.md) · 20 deterministic classifications on each Windows and WSL, seven RDJ1 regressions each. In-memory supervisor models only file rollback. No independent durable authority, no release.
 
 [Evidence v1](EVIDENCE-ACCEPTANCE.md) · Windows/WSL standalone CLI, pinned SDK and MCP passed locally. 6424/6422 B stored. Post-run only. No publication, external authority or D6 change.
+
+[Live progress](LIVE-PROGRESS.md) · Windows/WSL cold queries before ack, 20 matching sampled states per platform and 14 rejections. Synchronous append delayed the loop. Local only, no release.
