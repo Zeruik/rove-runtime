@@ -181,3 +181,5 @@ H4 Preview 1 · Release the portable source subset separately. Exclude D6, displ
 Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Require native CI peers separately from Windows-to-WSL interop. No runtime tag.
 
 [Room ROS history](ROOM-ROS-HISTORY.md) · RHC1 · Keep ROS visibility and processing unknown. Correlate local facts by exact scoped archive and reader evidence only. Never join on header time alone.
+
+[Room exchange](ROOM-NODES.md) · RNX1 · Only one outstanding observation per closed lab, with local order and topic correlation. ROS callbacks leave original history and receipt state unchanged.

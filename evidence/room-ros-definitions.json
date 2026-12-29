@@ -1,0 +1,79 @@
+[
+  {
+    "ref": "humble",
+    "repository": "ros2/common_interfaces",
+    "path": "std_msgs/msg/Header.msg",
+    "blob": "6966bb98863c237131a2bd2822298df9511ce948",
+    "sha256": "d2cea14630e39ed0fa5b432ba9160a7c38855b9427d3344f99e83e83facb53c2"
+  },
+  {
+    "ref": "humble",
+    "repository": "ros2/common_interfaces",
+    "path": "sensor_msgs/msg/Temperature.msg",
+    "blob": "ca992850b0e6d8c713e7c7ba311d45acae0dd75e",
+    "sha256": "20a8580f84dbc063d87c3e1b902494149428272749844fa1dbf24fa80575be82"
+  },
+  {
+    "ref": "humble",
+    "repository": "ros2/common_interfaces",
+    "path": "sensor_msgs/msg/RelativeHumidity.msg",
+    "blob": "b32398f81e8b9b71c9fde877ed4f9faa8297d767",
+    "sha256": "bd9cff7bdebac733030ec1de6a66f004bf4f31924078a3170984d338352e649a"
+  },
+  {
+    "ref": "humble",
+    "repository": "ros2/rcl_interfaces",
+    "path": "builtin_interfaces/msg/Time.msg",
+    "blob": "c61b0b5d40502bb17fce99e2736897bcbb94bee1",
+    "sha256": "0e6f429967a29ba34b224c5c0236c938084e82ee1279deeaf0666768cba220ae"
+  },
+  {
+    "ref": "jazzy",
+    "repository": "ros2/common_interfaces",
+    "path": "std_msgs/msg/Header.msg",
+    "blob": "6966bb98863c237131a2bd2822298df9511ce948",
+    "sha256": "d2cea14630e39ed0fa5b432ba9160a7c38855b9427d3344f99e83e83facb53c2"
+  },
+  {
+    "ref": "jazzy",
+    "repository": "ros2/common_interfaces",
+    "path": "sensor_msgs/msg/Temperature.msg",
+    "blob": "ca992850b0e6d8c713e7c7ba311d45acae0dd75e",
+    "sha256": "20a8580f84dbc063d87c3e1b902494149428272749844fa1dbf24fa80575be82"
+  },
+  {
+    "ref": "jazzy",
+    "repository": "ros2/common_interfaces",
+    "path": "sensor_msgs/msg/RelativeHumidity.msg",
+    "blob": "b32398f81e8b9b71c9fde877ed4f9faa8297d767",
+    "sha256": "bd9cff7bdebac733030ec1de6a66f004bf4f31924078a3170984d338352e649a"
+  },
+  {
+    "ref": "jazzy",
+    "repository": "ros2/rcl_interfaces",
+    "path": "builtin_interfaces/msg/Time.msg",
+    "blob": "03cc83f8622675b1ce70fcc5b6d260b1dd13d860",
+    "sha256": "dc5a01ddde3aecffee21eb24974fe77cc969f873218a2b1811aa0ac8a456b8bd"
+  },
+  {
+    "ref": "noetic-devel",
+    "repository": "ros/std_msgs",
+    "path": "msg/Header.msg",
+    "blob": "2b3866d2cbcaa7c84d8341e541986da1d5a485a1",
+    "sha256": "5e64e71bb8d9d47019367f6a621934aab7e6ffedc6cfdcc912486aa5576ed693"
+  },
+  {
+    "ref": "noetic-devel",
+    "repository": "ros/common_msgs",
+    "path": "sensor_msgs/msg/Temperature.msg",
+    "blob": "4fc618b252548323f12fa323e6e5994a8ec98e18",
+    "sha256": "7b83ca79195008dcfc5d3f19342167d7ec10309c0b09d0ea61b482f2d0bbb961"
+  },
+  {
+    "ref": "noetic-devel",
+    "repository": "ros/common_msgs",
+    "path": "sensor_msgs/msg/RelativeHumidity.msg",
+    "blob": "202421f95dcc4019bab038fa937c0eebd7bc629b",
+    "sha256": "dc573ec1eeb4e47d1d8a3a824fefdeabd57340d4ea3cd5d03c54b9541817a11c"
+  }
+]

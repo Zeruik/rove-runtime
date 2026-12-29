@@ -1,0 +1,9 @@
+# RNX1 · Isolated room history exchange
+
+## Acceptance fixed before execution / 预先固定条件
+
+Use the [published SDK](ROOM-SDK.md) ZIP digest and the same nine-row synthetic room archive, with receipts in a separate directory. Only the fixed CI environment may open ROS participants. No external interface, device, arbitrary command, subscriber-controlled path, ROS control service or prediction. Run in digest-pinned Linux containers, as UID 65534 with read-only inputs, no capabilities and only loopback. Use one independent echo process. No retries. Deadline failures are recorded as failures. Never compare this test to real-time transport performance.
+
+Require exactly six Temperature and three RelativeHumidity messages in each direction, one outstanding at a time, no unmatched callback, both standard types and Header, exact capture stamps, frame, unknown variance, units and values. Verify Noetic publisher sequence rewriting separately from application sequence. Correlate by a locally retained source key and one outstanding request in this closed fixture only. Destroy subscriptions and require graph disconnect. Never infer remote callback quiescence or handling from disconnect. Compare the verified source archive and all receipt bytes before and after. ROS callbacks do not update the original local delivery state. Preserve unknown ROS visibility, one expired temperature, the unacknowledged second temperature, six slow-reader gaps and humidity revocation.
+
+The [definition list](../evidence/room-ros-definitions.json) records Git blob IDs and SHA-256 for eleven data-only upstream definitions. Humble and Jazzy share the same Header, Temperature and RelativeHumidity blobs. Their Time comments differ, with the same int32 sec and uint32 nanosec fields. Noetic Header has uint32 seq and time stamp. No downloaded source is executed.
