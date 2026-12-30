@@ -63,8 +63,8 @@ A simulated room has two readings, 21 °C and 22 °C. A display and a reviewer b
 
 [Run the C++ lesson / 运行 C++ 第一课](docs/FIRST-RESULT.md) · [Actual output / 实际输出](evidence/first-result.jsonl)
 
-These are simulated times. The lesson ran on Windows with a C++17 compiler. Its Linux build remains unverified. Ordinary delivery stays the default. The timing and access checks give no evidence of faster transport.<br>
-以上均为仿真时间。第一课已在 Windows 上用 C++17 编译器运行，Linux 构建待验。默认仍走普通交付路径。这些时效和授权检查无法证明传输更快。
+These are simulated times. Windows and [native Debian 13 / 原生 Debian 13](evidence/first-result-debian.jsonl) produced the same eight lines. The earlier WSL mount failure remains unresolved. Ordinary delivery stays the default. This checks output only. Transport speed was not measured.<br>
+以上均为仿真时间。Windows 和独立原生 Debian 13 的八行输出一致。此前 WSL 挂载失败仍未解决。默认仍走普通交付路径。本次核验输出，未比较传输速度。
 
 ## 3 · Transport basics for ROS learners / ROS 初学者的传输基础
 

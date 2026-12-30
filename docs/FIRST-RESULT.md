@@ -19,7 +19,7 @@ if ($LASTEXITCODE -ne 0) { throw "Build failed / 编译失败" }
 .\build\first-result\first-result.exe
 ```
 
-**Linux shell · pending / Linux 终端 · 待验**
+**Linux shell · Debian 13 / Linux 终端 · Debian 13**
 
 ```sh
 mkdir -p build && mkdir build/first-result &&
@@ -27,8 +27,13 @@ mkdir -p build && mkdir build/first-result &&
   ./build/first-result/first-result
 ```
 
-Windows g++ 16.2.0 compiled and ran this file. The local Ubuntu 24.04 WSL instance failed to mount its disk before compilation. No independent Linux or ROS run covers this new example. The existing Room CI covers different code. The Linux platform in the capability declaration is fictional.<br>
-Windows 上的 g++ 16.2.0 已编译并运行本示例。本机 Ubuntu 24.04 WSL 在编译前因挂载磁盘失败而停止。新示例没有独立 Linux 或 ROS 验证。已有 Room CI 针对其他代码。能力声明中的 Linux 平台是模拟条件。
+Windows g++ 16.2.0 and an [independent native Debian 13 x86-64 run / 原生 Debian 13 独立验证](../evidence/first-result-debian.jsonl) produced identical eight-line output after LF normalization. The Debian tester used g++ 14.2.0-19 on [the pinned revision / 固定提交](https://github.com/Zeruik/rove-runtime/tree/fc8f71b1edc41d6ff8e9aa67982556f1a4dbb818). Compilation and execution each exited 0 with empty stderr. A second reviewer checked nine pinned files, exit codes, output and artifact hashes. We received the external report and independently reconstructed the stdout digest from the archived Windows lines.<br>
+Windows g++ 16.2.0 与独立原生 Debian 13 x86-64 运行的八行输出按 LF 统一后逐字节一致。Debian 使用固定提交和 g++ 14.2.0-19，编译和运行均退出 0，标准错误均为空。第二位复核者核对了九份锁定文件、退出码、输出和产物摘要。本仓库记录外部验证报告，并从已存 Windows 输出独立重建标准输出摘要。
+
+**Stdout / 标准输出** · 389 bytes / 字节 · LF including final newline / 末行含换行 · SHA256 `39c1aee8de14105865399281e46e80ad6e4f3486dc4973c1e90e3ab6b2f2c1ca`
+
+The earlier Ubuntu 24.04 WSL disk mount failure remains unresolved. Debian ran separately. This checks deterministic synthetic output only. It establishes no hardware, ROS, timing or performance guarantee. The Linux capability in the fixture is synthetic.<br>
+此前 Ubuntu 24.04 WSL 的磁盘挂载失败仍未解决。Debian 独立运行。本次仅核验确定性合成输出，未验证硬件、ROS、时延或性能。夹具中的 Linux 能力声明也是模拟条件。
 
 ## Read the trace / 读懂输出
 
