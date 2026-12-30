@@ -33,8 +33,27 @@ Windows x86-64，g++ 16.2.0，C++17，本机单线程。各时间格依次给出
 - **Memory / 内存** · Both stores occupy 1,032 bytes each on this build. Process peak working sets sampled before sorting ranged from 9,204 to 9,228 KiB, including a 4 MiB timing array in every process. Peak working set cannot isolate the store.<br>
   本构建中两种存储对象均为 1,032 字节。排序前取得的进程峰值工作集为 9,204 至 9,228 KiB，各进程均含 4 MiB 计时数组。进程峰值无法单独归因于存储对象。
 
-The two full-pair wall times favor the prefix implementation. Both full single-reader times favor the ordinary baseline. The sparse results reverse across rounds. This does not justify a default change, a speed ratio or a ROS comparison. Only the separate [first lesson / 原生第一课](FIRST-RESULT.md) had independent Debian validation. The pilot has no Linux result.<br>
-逐窗双读两轮的整循环耗时均以前缀实现较短，逐窗单读则均以普通基线较短。稀疏请求两轮方向相反。证据不足以切换默认策略、宣传加速倍数或对标 ROS。独立 Debian 验证仅适用于原生第一课，本试验没有 Linux 结果。
+The two full-pair wall times favor the prefix implementation. Both full single-reader times favor the ordinary baseline. The sparse results reverse across rounds. This does not justify a default change, a speed ratio or a ROS comparison. The independent Debian reproduction below preserves this Windows result.<br>
+逐窗双读两轮的整循环耗时均以前缀实现较短，逐窗单读则均以普通基线较短。稀疏请求两轮方向相反。证据不足以切换默认策略、宣传加速倍数或对标 ROS。下方独立 Debian 复现保留本次 Windows 结果。
+
+## Independent native Debian reproduction / 独立原生 Debian 复现
+
+The fixed C++ workload at commit `9f83692afc3cffbe72ae0802649eaa99b6dd62b5` was built with native Debian 13 x86-64, GCC 14.2, C++17 and the same optimization and warning flags. An independent local supervisor retained each process's raw output and exit status. All 20 fresh processes (two opposite-order rounds of five paired workloads) passed; the observed semantic counts and dependency comparisons matched the archived Windows rows exactly. The fixed source and header hashes were unchanged. [20 Debian summaries / 20 份 Debian 进程记录](../evidence/demand-trial-debian.jsonl).<br>
+固定提交在原生 Debian 13 x86-64、GCC 14.2、C++17 下以相同优化及警告参数实际编译。独立本地监督程序保存各进程原始输出及退出状态。两轮相反顺序、五项成对负载共 20 个独立进程全部通过，语义计数和依赖比较计数与 Windows 存档一致，固定源码及头文件摘要未变。
+
+| Demand / 需求 | Lazy wall ms / 普通耗时 | Prefix wall ms / 前缀耗时 | Checks per session / 每会话比较 |
+|---|---:|---:|---:|
+| Idle / 无 | 3.108 / 3.175 | 3.199 / 3.368 | 0 → 0 |
+| Sparse / 稀疏单读 | 7.317 / 7.658 | 7.437 / 8.666 | 8 → 5 |
+| Sparse pair / 稀疏双读 | 10.675 / 10.546 | 10.758 / 11.051 | 10 → 6 |
+| Full / 逐窗单读 | 21.999 / 26.447 | 22.564 / 22.733 | 50 → 29 |
+| Full pair / 逐窗双读 | 36.194 / 37.007 | 36.410 / 39.125 | 58 → 33 |
+
+Dependency comparisons decrease 37.5–43.1% for non-idle workloads, but the prefix implementation is slower in 9 of 10 paired Linux wall-time comparisons. The comparison count excludes prefix updates. The two implementations both report 1,032-byte stores and an identical 13,500,416-byte process peak; the process peak includes the timing array and startup high-water mark and cannot establish equal algorithm memory. This is two descriptive rounds, not a statistically established performance advantage; Windows and Linux timing are not pooled. The same workload, no repeated trials or tuning, no hardware, ROS transport, or end-to-end scheduling. Keep both experimental.<br>
+有需求负载中依赖比较减少 37.5–43.1%，但 Linux 的 10 个成对耗时对比里 9 个前缀实现更慢。比较次数不含前缀更新开销。两者存储对象均为 1,032 字节、进程峰值均为 13,500,416 字节；进程峰值包含计时数组和启动高水位，不能据此断定算法内存相等。仅两轮描述性对照，非统计意义的性能领先；不同平台不合并。未重复选优或调参，未接硬件、ROS 传输或端到端调度。两项均保持实验状态。
+
+Independent capture used the fixed C++ workload directly instead of executing the public Python launcher, because raw output must be retained even on timeout or malformed JSON; exact original workload and original execution order were preserved. No timeout, malformed output, or nonzero exit occurred.<br>
+独立验证直接运行固定 C++ 负载，未执行原 Python 启动器，以保证超时或 JSON 异常时的原始输出留存；原负载及执行顺序完全保留。实际无超时、格式错误或非零退出。
 
 ## Reproduction / 复现
 
@@ -48,7 +67,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude -Isrc/experimental
 if ($LASTEXITCODE -eq 0) { py -3 -I -B -S tests/demand_trial.py }
 ```
 
-**Linux commands pending verification / Linux 命令待验**
+**Linux reproduction command / Linux 复现命令**
 ```sh
 mkdir -p build && mkdir build/demand-3482c5a &&
   g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude -Isrc/experimental tests/demand_trial.cpp -o build/demand-3482c5a/trial &&
