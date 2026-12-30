@@ -320,3 +320,7 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Receipt view](ROOM-RECEIPT-VIEW.md) · Windows and WSL showed committed, too-late and unknown delivery together. Repeated query preserved bytes and a substituted cancellation reply was rejected.
 
 [Portable rollback](ROOM-PORTABLE-SWITCH.md) · Windows and WSL retained identical 12-row output across incomplete staging, candidate use and explicit rollback. Original preview.2 and evidence intact.
+
+## Composite v1 — source checkpoint after fef5550
+
+[Guide](COMPOSITE.md) and [failure and measurements](../evidence/composite-v1.jsonl). Windows GNU and Linux under WSL matched the map registry/DAG at 35 checkpoints after fixing tied deadlines. Both existing native checks reported 670. WSL CMake composite CTest passed. Windows CMake, hosted CI, ROS, package migration and comparative timing were not verified here. No runtime or SDK release. Next gate is capability negotiation and equal-service resource measurement. Preserve D6 refusal, paused performance and Action work, and default-off prediction.

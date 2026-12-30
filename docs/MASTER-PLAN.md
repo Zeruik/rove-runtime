@@ -300,3 +300,11 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Receipt view](ROOM-RECEIPT-VIEW.md) · Stop at the independent consumer checkpoint. Positive delivery and package lifecycle remain outside this run.
 
 [Portable rollback](ROOM-PORTABLE-SWITCH.md) · Portable rollback verified for the local consumer. A packaged upgrade and native hosted qualification remain pending.
+
+## 组合与任务图 / Composite and task graph
+
+1. [本轮可选实验](COMPOSITE.md)覆盖 Node 稳定身份、Capability 类型、Flow 观测视图、Task 有界依赖及 Coordination 成员变更与资源记账的一小部分。Anticipation 仅为后续可取消的预准备和事实校正，默认关闭。Pub/Sub 保持可独立使用。研究问题是拓扑、证据和任务同时变化时如何一致失效并保留前台服务。等服务质量下对照常规注册表与 DAG，先验正确性，再测延迟分位、CPU、内存、交付率、安装调试和迁移成本。不得由分类推断性能。
+2. 下一阶段定义可协商的 Capability / Task / Result / ResourceContract。节点可声明多领域、多能力、时效等级、平台及加速器、资源与负载、生命周期、适配器和接口版本。标签只筛选，按声明、授权、输入输出 schema、单位、时钟、来源、版本、期限、优先级、预算、取消与结果有效期匹配，禁止按名称猜测。应用调用逻辑能力，规划稳定 C ABI、C++ 接口、Python SDK 与可插拔传输及计算后端。ROS 1/2 Topic、Service、Action 桥逐版记录通过、失败、待验，Action 类型门槛仍暂停。
+3. 未来协调先离线模拟节能和按需性能策略。弱节点保留前台资源，资源紧张时暂停或取消低优先级准备，回到普通响应。预测不能成为真实观测。实时关键任务留本机。仅对容忍延迟任务，比较本地、组合成员、显式授权远端及拆分执行的传输量、成本、期限、负载、可靠性和预算。断连、迟到或成员改变时取消、拒绝、保留未知或显式回退。仅允许预审能力，独立验收授权、签名和隔离后才讨论部署，禁止任意代码调用。本轮无远端或网络后端。
+
+已有技术与后续强对照方向包括 ROS 2 composition/discovery、MoonBots (arXiv:2511.01437)、Ray/DAG 与边缘调度、Zenoh 数据中心式发布订阅和查询与边云路由、eCAL 跨平台共享内存和大数据诊断、LCM 轻量类型和回放、Orocos RTT 任务优先级与隔离、YARP 传输中立和设备适配。此清单为研究输入，未完成各项目官方接口与许可复核，未引入第三方实现。组合、预测与分配均不主张首创。保持 Rove 独立命名空间、协议与品牌，兼容层单独标识，逐项核对官方接口、LICENSE、NOTICE、作者、修改声明及 [ROS 商标规则](https://osralliance.org/ros-trademark-rules-and-guidelines/)，不复制其他项目代码、文档或标识。
