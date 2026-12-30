@@ -1,0 +1,125 @@
+{
+  "files": [
+    {
+      "bytes": 1082,
+      "path": "LICENSE-code",
+      "sha256": "69a1bed2aab355797572df76b1f0beda559a6ea3dab8b4ff07520a7e45254105"
+    },
+    {
+      "bytes": 465,
+      "path": "LICENSE-data.txt",
+      "sha256": "84ee5d4f5ab01b1b85674b113aa9c1753c4ae3b84baed87bf77adc7dc02f6e08"
+    },
+    {
+      "bytes": 1064,
+      "path": "LICENSE-upstream-MIT",
+      "sha256": "2bceaf08536dc38c3d7c4051036549e8e5d1b30af79b3bfd1020718008a3a5e2"
+    },
+    {
+      "bytes": 1375,
+      "path": "README.md",
+      "sha256": "2983e528fd5972a05bdcdb9a7c1907c7ceeb45d1cf320db818df32be04acd9ce"
+    },
+    {
+      "bytes": 0,
+      "path": "data/observed/candidate/controls/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 21396,
+      "path": "data/observed/candidate/controls/stdout.bin",
+      "sha256": "78e019cb5bd0b2d04883a80a41b3aaa59ea0643b735fbbbfd9008b65aff26fa6"
+    },
+    {
+      "bytes": 0,
+      "path": "data/observed/candidate/main/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 87419,
+      "path": "data/observed/candidate/main/stdout.bin",
+      "sha256": "a38c118ca596b214d9bc6925887ce7034887d56c5e896730a6dc63627a5db175"
+    },
+    {
+      "bytes": 0,
+      "path": "data/observed/reference/controls/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 21394,
+      "path": "data/observed/reference/controls/stdout.bin",
+      "sha256": "7547500fc51e68520e83e2bfc4342a73152c2026f67f2183580d100672145058"
+    },
+    {
+      "bytes": 0,
+      "path": "data/observed/reference/main/stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 87419,
+      "path": "data/observed/reference/main/stdout.bin",
+      "sha256": "12cf012dac7fabc92b4d25273ff5680d392288436b6fac623d8e3e0e82e5f95d"
+    },
+    {
+      "bytes": 96,
+      "path": "data/public-input.bin",
+      "sha256": "91c8d67fe7b3efdc82debf21d9079e7f4ad1a7ef365ed0e63cc918683a6ad6b0"
+    },
+    {
+      "bytes": 16684,
+      "path": "source/candidate/candidate_driver.cpp",
+      "sha256": "3d5a1861d7b27adddb3f26767b71ad425a6c4ada3720c34dc56af6398b2ee4fa"
+    },
+    {
+      "bytes": 13050,
+      "path": "source/candidate/include/rove/observation.hpp",
+      "sha256": "8313a4a223a98900561ef4270339decc641e54a2cbd9d90c7523894f4fe67ae8"
+    },
+    {
+      "bytes": 14055,
+      "path": "source/candidate/include/rove/runtime.hpp",
+      "sha256": "bfb8aec790c0f7c284789f2e249dc8744edbdf6bfc363e6d52a3e7e760a70d97"
+    },
+    {
+      "bytes": 7052,
+      "path": "source/candidate/include/rove/wire.hpp",
+      "sha256": "971c3a8e98dadb4f8bd0a9ab85a4d81d1da37d4a6bd2877d2f2fb6a4ab24d3ad"
+    },
+    {
+      "bytes": 1013,
+      "path": "source/candidate/source-stage-lock.json",
+      "sha256": "d375069fef1bcc8e310999b66b3f954b588cbc1e764a196fb2abf1aa8aa33ed4"
+    },
+    {
+      "bytes": 13782,
+      "path": "source/reference/conventional_driver.cpp",
+      "sha256": "0b773c9a944bafd88ec3744b8294e57ca5b5aac44c0060b1ac71bde64fdf7edb"
+    },
+    {
+      "bytes": 14055,
+      "path": "source/reference/include/rove/runtime.hpp",
+      "sha256": "bfb8aec790c0f7c284789f2e249dc8744edbdf6bfc363e6d52a3e7e760a70d97"
+    },
+    {
+      "bytes": 7052,
+      "path": "source/reference/include/rove/wire.hpp",
+      "sha256": "971c3a8e98dadb4f8bd0a9ab85a4d81d1da37d4a6bd2877d2f2fb6a4ab24d3ad"
+    },
+    {
+      "bytes": 15788,
+      "path": "source/reference/ordinary_m1.hpp",
+      "sha256": "1dfd1b7580595a4edb43bad4fa97c5745ace53bc1714c3ed6fc894505da4a05e"
+    },
+    {
+      "bytes": 1003,
+      "path": "source/reference/source-stage-lock.json",
+      "sha256": "0f995e8a58f6c292917a6bb199f0f001287efbec22b7f0bd3907fb505e543c70"
+    }
+  ],
+  "licenses": {
+    "original_research_code": "MIT",
+    "original_synthetic_data": "CC-BY-4.0"
+  },
+  "schema": "Rove-M1-publication-v1-ready-01/1",
+  "scope": "partial research artifact; exact original allowlist and new documentation"
+}
