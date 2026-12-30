@@ -315,3 +315,7 @@ Use an opt-in bounded local store. Allocate result serials only on successful co
 ## Mean contract v1 / contradictions precede missing evidence
 
 A mismatched expected ID can be rejected even when the requested record is absent. Without a contradiction, absent evidence cannot establish current validity. Recheck the actual Store and Directory in the serialized caller. Explicit history can only yield a historical decision. Keep the arithmetic check separate from provenance and runtime permission. [Failure, limits and comparison](MEAN-CONTRACT.md).
+
+## Resource policy v1 / advice expires independently of work
+
+The caller must discard previous advice on update or lease expiry. Only new, continuous synthetic evidence can reopen headroom after a stop. Preserve foreground capacity first and round spare capacity down to whole lanes. The two-lane external cap caused extra switching relative to one fixed lane. Do not enable automatically or infer actual savings. [Policy and evidence](RESOURCE-POLICY.md).

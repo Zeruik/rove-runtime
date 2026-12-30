@@ -336,3 +336,7 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## Mean contract v1 / opt-in source after 0284cf1
 
 [Scope](MEAN-CONTRACT.md) · [Evidence](../evidence/mean-contract-v1.jsonl). Windows and Linux under WSL each matched explicit decisions on 25 scenarios and 243 arithmetic combinations. Paired median extra cost over observation alone was 22.99 and 7.63 ns per call respectively. The failed identity regression is retained. No hosted CI or ROS qualification claimed. No release. Preserve D6 refusal and earlier performance negatives, prediction off and Action on hold.
+
+## Resource policy v1 / opt-in checkpoint after 7e42574
+
+[Guide](RESOURCE-POLICY.md) · [Evidence](../evidence/resource-policy-v1.jsonl). Windows and WSL each matched the strong policy on 53 events, including 17 unknowns. Fixed and adaptive paths allowed background budgets on the same 12 events. Candidate added two mode changes and 8 B of state. Original invalid delayed-sample fixture retained alongside corrected evidence. No actual energy or device measurement, hosted CI qualification or release. Earlier D6, Action, prediction and performance limits unchanged.
