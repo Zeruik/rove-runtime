@@ -307,3 +307,7 @@ Keep the bounded synthetic graph outside installed headers. Require a caller-uni
 ## Capability v1 / selection is advisory
 
 Use a separate opt-in source header in rove::capability::v1. Filter explicit domain and trait sets, require exact schema, unit, adapter and major versions with a minimum minor, then compare declared time and headroom. No name inference. A node revision covers all its offers. This rejects some unaffected bindings on edit but prevents stale reuse after withdrawal and replacement. Graph input revisions remain independent. Local permission flags carry no authentication. Successful selection conveys no reservation, task completion, observation freshness or delivery. [Contract, fallback and costs](CAPABILITY.md).
+
+## Result v1 / retain history independently of an attempt
+
+Use an opt-in bounded local store. Allocate result serials only on successful computation. Keep reader permission and expiry separate from the shared record. Contract compatibility for discovery alone cannot justify reuse. Keep immutable inputs and recheck validity on demand. Supersede the retained prefix only in the fixed all-input model, and refuse capacity overflow instead of evicting history. The equal-retention lazy reference remains a viable choice. [Costs and limitations](DERIVED-RESULT.md).

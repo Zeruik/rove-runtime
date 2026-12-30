@@ -314,3 +314,16 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [独立 C++17 入口、契约与验收](CAPABILITY.md)基于 83c7ff9，依赖既有 State 和本机合成时钟。已完成 Node 多标签、可撤销版本声明、精确端口匹配、预留资源筛选和组合观测调用方复核。普通路径不查询目录。旧任务图、协议与安装内容不变。回退时关闭 ROVE_CAPABILITY_LAB 或撤回本次独立提交，保留历史负证据。无新增依赖，未启用执行或自动重派。
 
 下一项最有价值的对照是两个可信本地请求先后选中同一份剩余容量时，将选择与真正占用分开。以相同声明、失效顺序、队列与前台预算，对照普通带版本注册表加资源账本，验证过期选择不入队、不超卖、取消只释放一次、旧任务不被重新认领。先核对等服务的接受、拒绝、等待与未知，再测全程延迟、CPU 与内存。该对照待做，不能用本轮匹配次数替代。
+
+## Result v1 / 派生结果与计算尝试
+
+[契约、对照与回退](DERIVED-RESULT.md)基于 8c70620，复用 Scalar<1> 与 Capability 的接口描述。合成温度两输入、两读者、单在途、四条结果的固定场景验证了独立结果版本、输入依赖、读者资格、过期与历史身份。普通版本化缓存与懒 DAG 保留同样的数据和权限。两端结果一致，Windows 新路径略慢，不能由比较次数减少推导性能收益。关闭 ROVE_RESULT_LAB 即回退，旧路径无需迁移。
+
+后续按需分辨率、懒求值和共享计算先定义哪种精度、时间窗和来源满足哪个读者。不同分辨率、近似结果或不同计算后端不能擅自当成等价。下一高价值对照为部分重叠的依赖集合，比较普通精确版本缓存与按依赖失效的实现，核对无关更新不误杀、相关更新不漏判、读者撤销不串扰，再计量保留成本、重算、等待和资源争用。当前整段失效规则不能直接用于该场景。原多请求资源预留仍待验。
+
+## 异构适配路线 / Separate platform and provider gates
+
+1. **平台 ABI、构建与运行**。逐项建立 x86-64、ARM64、RISC-V 与 Windows、Linux 的适用组合矩阵。K230 RTOS 单列明确的系统发行版、版本、工具链、运行库和目标板型，未指定或未实际验证一律待验。逐目标核对数据布局、字节序、对齐、时钟、内存上限、安装启动和回退。交叉编译或模拟通过不能替代目标平台实际运行。本轮仅上述 Windows 和 WSL 软件结果。
+2. **Compute Provider**。独立公共契约隔离 CPU、GPU、NPU、KPU 厂商 SDK，声明可执行能力、模型产物格式与目标型号、精度、张量类型/布局/形状、算子限制、驱动与 SDK 版本、内存及当前可用性。应用调用逻辑能力，由适配桥核对目标与预算，缺后端或不兼容时明确 unavailable。仅在调用者允许且等价性、精度和预算满足时受控回退，保留实际提供方和产物版本。先做本地模拟提供方与编译契约测试，后续逐项审计许可、部署和输出一致性，实际设备和驱动验证需独立授权。本轮未实施该桥或接入设备。
+
+资料线索待逐一复核。已有 ONNX Runtime Execution Providers 等机制，不能声称首创。[RK3588](https://www.rock-chips.com/a/en/products/RK35_Series/2022/0926/1660.html) 的 6 TOPS INT8 和多精度需结合 [RKNN C/C++ runtime](https://github.com/airockchip/rknn-toolkit2) 的目标版本核验。[K230](https://www.kendryte.com/product/k230) 的 INT8/INT16 与 [nncase KPU 运行接口](https://www.kendryte.com/k230_linux/en/main/api_reference/kpu_runtime_api.html) 分开核对，Linux 文档不能证明 RTOS 适配。[树莓派 AI HAT+](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html) 的 13/26 TOPS 对应不同型号。标称 TOPS 不相加，不视作 Rove 实测。保持独立品牌与命名空间，逐项核对 LICENSE、NOTICE、作者和修改声明。未引入这些组件。

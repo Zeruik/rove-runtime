@@ -328,3 +328,7 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## Capability v1 — optional local declarations
 
 [Guide](CAPABILITY.md) · [Raw results](../evidence/capability-v1.jsonl). Windows GCC 16.2 and WSL Linux GCC 13.3 agreed with the separate registry on 10 matches and 20 refusals each. Windows also compiled and ran the guide snippet independently. Noisy paired label checks added a median 68.48 ns on Windows and 1.37 ns on WSL in the all-pass flat fixture. No end-to-end gains established. No new ROS, hosted or package qualification claimed. Next risk is concurrent demand for the same unreserved capacity. D6 and runtime alpha.6 remain held, Action and prior performance work paused, prediction off. No release.
+
+## Derived Result v1 / source checkpoint after 8c70620
+
+[Guide](DERIVED-RESULT.md) · [Raw evidence](../evidence/derived-result-v1.jsonl). Windows and WSL returned the same 29 events and four historical reads. Each policy computed four times and reused three times. The prefix reduced comparisons but added invalidation writes, with a slower Windows cycle. Test compilation initially failed on implicit optional conversion, fixed in the test. No new ROS or hosted qualification. Next research gate is selective invalidation under partially shared dependencies. Preserve D6 and runtime alpha.6 refusal, performance and Action pauses, prediction off and all released assets.
