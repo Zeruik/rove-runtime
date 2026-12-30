@@ -332,3 +332,7 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## Derived Result v1 / source checkpoint after 8c70620
 
 [Guide](DERIVED-RESULT.md) · [Raw evidence](../evidence/derived-result-v1.jsonl). Windows and WSL returned the same 29 events and four historical reads. Each policy computed four times and reused three times. The prefix reduced comparisons but added invalidation writes, with a slower Windows cycle. Test compilation initially failed on implicit optional conversion, fixed in the test. No new ROS or hosted qualification. Next research gate is selective invalidation under partially shared dependencies. Preserve D6 and runtime alpha.6 refusal, performance and Action pauses, prediction off and all released assets.
+
+## Mean contract v1 / opt-in source after 0284cf1
+
+[Scope](MEAN-CONTRACT.md) · [Evidence](../evidence/mean-contract-v1.jsonl). Windows and Linux under WSL each matched explicit decisions on 25 scenarios and 243 arithmetic combinations. Paired median extra cost over observation alone was 22.99 and 7.63 ns per call respectively. The failed identity regression is retained. No hosted CI or ROS qualification claimed. No release. Preserve D6 refusal and earlier performance negatives, prediction off and Action on hold.

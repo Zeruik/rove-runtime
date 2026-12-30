@@ -311,3 +311,7 @@ Use a separate opt-in source header in rove::capability::v1. Filter explicit dom
 ## Result v1 / retain history independently of an attempt
 
 Use an opt-in bounded local store. Allocate result serials only on successful computation. Keep reader permission and expiry separate from the shared record. Contract compatibility for discovery alone cannot justify reuse. Keep immutable inputs and recheck validity on demand. Supersede the retained prefix only in the fixed all-input model, and refuse capacity overflow instead of evicting history. The equal-retention lazy reference remains a viable choice. [Costs and limitations](DERIVED-RESULT.md).
+
+## Mean contract v1 / contradictions precede missing evidence
+
+A mismatched expected ID can be rejected even when the requested record is absent. Without a contradiction, absent evidence cannot establish current validity. Recheck the actual Store and Directory in the serialized caller. Explicit history can only yield a historical decision. Keep the arithmetic check separate from provenance and runtime permission. [Failure, limits and comparison](MEAN-CONTRACT.md).
