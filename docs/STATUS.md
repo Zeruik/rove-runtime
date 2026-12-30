@@ -318,3 +318,5 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 [Receipt checkpoint](ROOM-RECEIPT-CHECKPOINT.md) · Windows Python 3.12.10 isolated three-file import passed. Both Room kits share identical reader bytes. Twelve rows read, nine cancellation files refused as RN1, five false outcomes rejected and four cancellation states confirmed against expectations. No new WSL or CI run.
 
 [Receipt view](ROOM-RECEIPT-VIEW.md) · Windows and WSL showed committed, too-late and unknown delivery together. Repeated query preserved bytes and a substituted cancellation reply was rejected.
+
+[Portable rollback](ROOM-PORTABLE-SWITCH.md) · Windows and WSL retained identical 12-row output across incomplete staging, candidate use and explicit rollback. Original preview.2 and evidence intact.

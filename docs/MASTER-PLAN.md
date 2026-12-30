@@ -298,3 +298,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Receipt checkpoint](ROOM-RECEIPT-CHECKPOINT.md) · Freeze b253a0d and the three import hashes. Resume at stable snapshot selection and clean package qualification when resources permit.
 
 [Receipt view](ROOM-RECEIPT-VIEW.md) · Stop at the independent consumer checkpoint. Positive delivery and package lifecycle remain outside this run.
+
+[Portable rollback](ROOM-PORTABLE-SWITCH.md) · Portable rollback verified for the local consumer. A packaged upgrade and native hosted qualification remain pending.

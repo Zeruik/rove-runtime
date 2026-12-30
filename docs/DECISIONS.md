@@ -297,3 +297,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Receipt checkpoint](ROOM-RECEIPT-CHECKPOINT.md) · Keep cancellation evidence separate from RN1. Roll back to the unchanged old reader without importing or deleting sidecars. No release.
 
 [Receipt view](ROOM-RECEIPT-VIEW.md) · Keep cancellation confirmation separate from evidence of history delivery. No query dispatch.
+
+[Portable rollback](ROOM-PORTABLE-SWITCH.md) · Select portable paths explicitly and leave original binaries and data separate. Incomplete staging refusal belongs to the test harness.
