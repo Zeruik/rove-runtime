@@ -348,3 +348,7 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## Room starter · native verification after 5d3e9b2
 
 [246cc48](https://github.com/Zeruik/rove-runtime/commit/246cc48768ac3a941d233a10ba308d35535dda54) · [Results](ROOM-TRIAL-MATRIX.md) · [Records](../evidence/room-trial-native.jsonl). Published ZIPs on local Windows and byte-matched kits on hosted Windows Server 2025 and Ubuntu 24.04 passed. Both wrong pins stopped. Restores kept both originals. A separate native ROS run matched the three previous RNX1 summaries. The evidence and index follow-up is documentation only. No new release, no online handshake, no fresh OS tool installation. Action pending, prediction off, D6 and runtime alpha.6 held.
+
+## First result · after b85b2b3
+
+[First result](FIRST-RESULT.md) · [Windows trace and WSL limitation](../evidence/first-result.jsonl). Two readers each took three ordinary samples. One mean, separate access windows, prior result superseded on same-value update. Local WSL mount failed before compile. Independent Linux acceptance pending. No new CI or release.

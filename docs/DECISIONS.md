@@ -327,3 +327,7 @@ The caller must discard previous advice on update or lease expiry. Only new, con
 ## Room starter · native verification after 5d3e9b2
 
 [Room starter matrix](ROOM-TRIAL-MATRIX.md) · Check release digest before extraction. Keep SDK profile selection offline. Separate a clean kit on a provisioned native runner from OS provisioning. Keep the nine-row isolated standard-message echo separate from the twelve-row Room session. New releases need independent pins and two-way checks. No change to public kits, source API or runtime defaults.
+
+## First result · after b85b2b3
+
+[Native lesson](FIRST-RESULT.md) · Keep the optional result exercise in examples, outside the Room kits and ordinary builds. Never translate a version change into a current result without new evidence. Raw subscription success and permission to reuse a result answer different questions.

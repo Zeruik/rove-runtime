@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="466" viewBox="0 0 416 466" role="img" aria-labelledby="title desc">
+  <title id="title">One result, two readers / 一个结果，两位读者</title>
+  <desc id="desc">Ordinary delivery keeps the inputs separate. The source lab tests reader expiry and a new input version. Provider routing is planned. 普通路径交付原始输入，源码实验验证读者到期与输入换版，计算提供方调度仅为规划。</desc>
+  <rect width="416" height="466" rx="16" fill="#10151B"/>
+  <g font-family="Segoe UI, Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#F4F8FA">
+    <circle cx="25" cy="27" r="6" fill="#88DA77"/>
+    <text x="42" y="34" font-weight="bold" fill="#88DA77">Preview / 已发布预览</text>
+    <text x="20" y="65">Deliver observations / 交付原始观测</text>
+    <text x="20" y="92" fill="#C2CED8">21 °C + 22 °C → Readers / 读者 A, B</text>
+    <rect x="11" y="114" width="394" height="271" rx="10" fill="#17252F" stroke="#38B8C1" stroke-width="1.5"/>
+    <text x="25" y="144" font-weight="bold" fill="#69DCE1">Source lab / 源码实验</text>
+    <text x="25" y="173">Request mean / 请求均值 · 64 KiB</text>
+    <path d="M26 190H390M26 250H390M26 311H390" stroke="#38505B"/>
+    <g fill="#69DCE1" font-weight="bold">
+      <text x="25" y="225">2 ms</text>
+      <text x="25" y="285">6 ms</text>
+      <text x="25" y="346">7 ms</text>
+    </g>
+    <text x="94" y="214">A + B share 21.5 °C</text>
+    <text x="94" y="238">两位读者共享同一结果</text>
+    <text x="94" y="274">A expires · B still eligible</text>
+    <text x="94" y="298">A 到期，B 仍可使用</text>
+    <text x="94" y="336">New input · B sees history</text>
+    <text x="94" y="360">输入换版，B 只能查旧档</text>
+    <path d="M20 405H46" stroke="#B9C7D0" stroke-dasharray="6 4" stroke-width="2"/>
+    <text x="56" y="411" font-weight="bold" fill="#C2CED8">Planned / 仅规划</text>
+    <text x="20" y="442">Provider routing / 计算提供方调度</text>
+  </g>
+</svg>

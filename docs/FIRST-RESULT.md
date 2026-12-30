@@ -1,0 +1,68 @@
+# Which result can I use? / 哪个结果现在能用？
+
+[Source / 源码](../examples/first_result.cpp) · [Observed output / 运行记录](../evidence/first-result.jsonl) · [Back to Rove / 返回首页](../README.md)
+
+**Source experiment / 源码实验** · The program uses ordinary C++ delivery, the capability directory, the derived result store and the mean contract together. It runs entirely in memory with fixed synthetic inputs. It accepts no data paths, connects to no service and starts no tasks outside the example.<br>
+程序将普通 C++ 交付、能力目录、派生结果存储和均值契约连在一起。它只用固定合成输入，在内存中运行。不接收文件路径，不连接服务，不启动外部任务。
+
+## Run from the repository root / 在仓库根目录运行
+
+Use a trusted C++17 g++ and a fresh build directory. The source lives on the development branch. The Room SDK ZIPs and released runtime omit this lesson. No installation or ROS environment is required if you already have the compiler.<br>
+使用可信的 C++17 g++ 和新建构建目录。示例在仓库开发源码中，已发布运行时和 Room SDK 压缩包均不包含它。已有编译器时无需安装其他软件或配置 ROS。
+
+**Windows PowerShell / Windows 命令行**
+
+```powershell
+New-Item -ItemType Directory -Path build/first-result -ErrorAction Stop
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude -Isrc/experimental examples/first_result.cpp -o build/first-result/first-result.exe
+if ($LASTEXITCODE -ne 0) { throw "Build failed / 编译失败" }
+.\build\first-result\first-result.exe
+```
+
+**Linux shell · pending / Linux 终端 · 待验**
+
+```sh
+mkdir -p build && mkdir build/first-result &&
+  g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude -Isrc/experimental examples/first_result.cpp -o build/first-result/first-result &&
+  ./build/first-result/first-result
+```
+
+Windows g++ 16.2.0 compiled and ran this file. The local Ubuntu 24.04 WSL instance failed to mount its disk before compilation. No independent Linux or ROS run covers this new example. The existing Room CI covers different code. The Linux platform in the capability declaration is fictional.<br>
+Windows 上的 g++ 16.2.0 已编译并运行本示例。本机 Ubuntu 24.04 WSL 在编译前因挂载磁盘失败而停止。新示例没有独立 Linux 或 ROS 验证。已有 Room CI 针对其他代码。能力声明中的 Linux 平台是模拟条件。
+
+## Read the trace / 读懂输出
+
+The ordinary path delivers each accepted input to both active readers, draining each queue immediately. Each reader takes three samples. The optional store ingests the same input versions once. The simulation advances only on explicit calls. The 2 ms duration and 64 KiB requirement are declared inputs, not measured performance.<br>
+普通路径每次发布成功后，两个活跃读者立即从各自队列取出消息，各收到三条。可选存储按同一组输入版本各接收一次。仿真时钟由示例显式推进。2 毫秒耗时和 64 KiB 需求是声明值，未测量实际性能。
+
+| Time / 时刻 | What to check / 核对内容 |
+|---|---|
+| 0 ms | Observations are 21 °C and 22 °C. A 63 KiB request fails before computation. The next request explicitly allows 64 KiB.<br>两条观测为 21 °C 和 22 °C。63 KiB 预算在计算前被拒绝。下一次独立请求明确允许 64 KiB。 |
+| 2 ms | A and B share result 1 at 21.5 °C after one calculation. Removing the capability binding yields unknown. Changing the output by 0.001 °C yields reject.<br>A 和 B 共享一次计算的结果 1，均值为 21.5 °C。拿掉能力绑定得到未知。将输出改动 0.001 °C 则被拒绝。 |
+| 6 ms | A’s permission ends exactly here. B can still use result 1. The inputs expire later at 20 ms.<br>A 的权限恰在此刻到期。B 仍可使用结果 1。输入本身到 20 毫秒才过期。 |
+| 7 ms | The right source reports 22 °C again at sequence 2. Result 1 is superseded. B may inspect it only as history. No new calculation starts.<br>右侧来源以序号 2 再次报告 22 °C。结果 1 已被替代，B 只能把它当作历史查看。没有启动新计算。 |
+
+Exit code 0 means all checks passed. A failed check reports its step and exits with code 1. Inspect the input versions and permits before issuing any new request. A missing receipt stays unknown.<br>
+退出码 0 表示检查通过。失败时程序报告步骤并以 1 退出。再次请求前先核对输入版本和读者权限。缺失的回执仍为未知。
+
+## Follow the code / 跟读源码
+
+1. [Observation / 观测](../include/rove/runtime.hpp) · `publish` and `take` move typed samples. Queue acceptance records no completed computation.<br>
+   通过这两个接口传递有类型的样本。进入队列不能证明计算完成。
+2. [Demand and matching / 需求与匹配](../src/experimental/rove/capability.hpp) · `Directory::select` checks the requested contract, active offer, deadline, permission and spare capacity. The caller checks the binding again before finishing. No resources are reserved by selection.<br>
+   目录核对契约、活跃能力、期限、权限和剩余容量。调用方在完成前再次核对绑定。匹配本身不会预留资源。
+3. [Attempt and result / 执行尝试与结果](../src/experimental/rove/derived_result.hpp) · `Store::request` can return an existing result or a pending attempt. Only `finish` commits a new result. Each reader has its own permit.<br>
+   请求可返回已有结果或待完成的尝试。只有完成尝试才提交新结果。每位读者使用独立许可。
+4. [Use and review / 使用与复核](../src/experimental/rove/mean_contract.hpp) · `inspect` checks arithmetic, identity and eligibility. A history query needs specific permission. Neither inspection nor reading reissues work.<br>
+   核验计算、身份与使用资格。查阅历史需要单独授权。核验和读取均不会重新派发任务。
+
+The program compares two questions about the same inputs, delivery and permission to use a derived value. A conventional versioned cache can also enforce these rules. See the [lazy cache comparison / 惰性缓存对照](DERIVED-RESULT.md). There is no timing or traffic claim here.<br>
+示例在同一输入上分别回答“消息有没有送到”和“派生值能否使用”。常规版本化缓存也可实施相同规则。这里没有得出速度或流量优势。
+
+## Integration boundary / 整合边界
+
+The [notification stream / 通知流](RFC-004.md), [composite graph / 组合图](COMPOSITE.md) and [resource policy / 资源策略](RESOURCE-POLICY.md) have separate clocks, identities or budgets. This program does not dispatch through them. It uses no prediction, remote provider or device.<br>
+通知流、组合图与资源策略各自管理时钟、身份或预算。示例未通过它们调度，也未启用预测、远端计算提供方或设备。
+
+A future integration must bind the source session, membership epoch, reader grant, capability revision and exact result dependencies to a shared time domain. Check them before commitment and again on use. If the mapping is unknown, withhold current use. Keep history and ordinary observations independently readable under their own grants.<br>
+后续整合须将来源会话、成员代次、读者授权、能力修订和结果依赖绑定到同一时间域。在提交前和使用时各核对一次。时间映射未知时不作当前使用。历史与普通观测按各自权限独立可读。

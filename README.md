@@ -3,17 +3,67 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
-# Robotics middleware for local simulation<br>面向本地仿真的机器人中间件
+# Rove Runtime · Robotics middleware<br>面向机器人仿真的中间件
 
-Rove connects the parts of a robotics simulation through messages. You can change how you display, record or replay data without rewriting the program that produces it.<br>
-Rove 用消息连接机器人仿真的各个部分。想换一种方式显示、记录或回放数据，可以保留原来的数据源。
+**Which observations and computed results can a reader still use?**<br>
+**此时此刻，读者还能用哪些观测和计算结果？**
 
-Start with ordinary subscriptions on one computer. No robot, ROS installation or background service is required for the first lesson.<br>
-第一课只用一台电脑和普通订阅，无需机器人、ROS 环境或后台服务。
+Rove delivers and records observations in local robotics simulations. Its experimental C++ interfaces let you check a result against the reader’s needs, the available capabilities and the versions of its inputs.<br>
+Rove 为本地机器人仿真提供观测交付和记录。实验性 C++ 接口进一步结合读者需求、可用能力和输入版本，判断一份结果是否仍然适用。
 
-[English tutorial / 英文教程](docs/START.md) · [Chinese tutorial / 中文教程](docs/START.zh-CN.md) · [Version matrix / 版本矩阵](docs/ROOM-TRIAL-MATRIX.md)
+[Native lesson / 原生第一课](docs/FIRST-RESULT.md) · [Starter kit / 入门包](docs/START.md) · [Chinese guide / 中文指南](docs/START.zh-CN.md) · [Versions / 版本矩阵](docs/ROOM-TRIAL-MATRIX.md)
 
-## 1 · How a message travels / 一条消息怎样传递
+## 1 · One result, two readers / 一个结果，两位读者
+
+A simulated room has two readings, 21 °C and 22 °C. A display and a reviewer both want the mean. The display has a short access window. The reviewer can also inspect history.<br>
+仿真房间里有两条读数，21 °C 和 22 °C。显示端和复核端都想知道均值。显示端只获得短期授权，复核端还可以查看历史。
+
+![Ordinary observations, experimental result checks and planned routing / 普通观测、实验性结果核验与规划中的调度](brand/first-result.svg)
+
+**Ordinary subscription / 普通订阅 · 每次更新都交付** · In this example, both readers receive every update, three samples each, including a second 22 °C reading. Each application can decide what to do with them.<br>
+本例中，两个普通订阅者都收到了全部三条样本，包括再次出现的 22 °C。应用可自行决定怎样使用这些数据。
+
+**On request / 按需求核验** · The [source experiment / 源码实验](examples/first_result.cpp) keeps the same inputs. It calculates 21.5 °C once. At 6 ms, the display’s permission expires while the reviewer can still use that mean. At 7 ms, the next 22 °C reading has a new sequence number. The old mean now describes the previous pair. The reviewer can inspect it only as history.<br>
+源码实验保留相同输入，只计算一次均值 21.5 °C。第 6 毫秒，显示端授权到期，复核端仍能使用该均值。第 7 毫秒，新的 22 °C 读数带来了新序号。旧均值描述的是上一组输入，复核端只能按历史查看。
+
+[Run the C++ lesson / 运行 C++ 第一课](docs/FIRST-RESULT.md) · [Actual output / 实际输出](evidence/first-result.jsonl)
+
+These are simulated times. The lesson ran on Windows with a C++17 compiler. Its Linux build remains unverified. Ordinary delivery stays the default. The timing and access checks give no evidence of faster transport.<br>
+以上均为仿真时间。第一课已在 Windows 上用 C++17 编译器运行，Linux 构建待验。默认仍走普通交付路径。这些时效和授权检查无法证明传输更快。
+
+### From observation to decision / 从观测到使用
+
+The steps below explain the design. The lesson adds capability, result and contract checks to ordinary delivery. The notification, composition and energy examples run separately.<br>
+下面按使用顺序解释设计。新课在普通交付的基础上串联能力、结果和契约核验。通知、动态组合和能源策略各有独立示例。
+
+1. **Observation · preview / 观测 · 已发布预览** · Keep the original value, source, sequence and capture time. A new sequence means a new observation even if the value repeats. History records the past. A computed value stays separate from the source observation.<br>
+   保留原值、来源、序号和采集时间。即使数值相同，新序号也代表新观测。历史只记录过去。计算结果与原始观测分开保存。
+2. **Demand · preview and lab / 需求 · 预览与实验** · A display can specify the field, freshness window and byte budget through [RDN1 notifications / RDN1 通知](docs/RFC-004.md). Separately, the lesson declares which result each reader needs, when access ends and whether history is allowed.<br>
+   显示端可通过 RDN1 指定字段、时效和字节预算。第一课另行声明每位读者要什么结果、何时到期，以及能否查看历史。
+3. **Capability and resources · lab / 能力与资源 · 实验** · The [directory / 能力目录](docs/CAPABILITY.md) checks the interface version, units, permission, deadline and capacity left after a foreground reserve. A 63 KiB budget fails. A separate 64 KiB request qualifies. These are declared limits.<br>
+   能力目录核对接口版本、单位、授权、期限，以及预留前台资源后剩余的容量。63 KiB 的预算不足，另一次明确允许 64 KiB 的请求才符合条件。这是模拟声明的限额。
+4. **Task and result · lab / 任务与结果 · 实验** · A task is a request to compute something. An attempt may end without a result. A [committed result / 已提交结果](docs/DERIVED-RESULT.md) records its input versions and expiry. Readers can reuse the calculation while retaining separate permissions. The [contract check / 契约核验](docs/MEAN-CONTRACT.md) rejects a wrong mean and returns unknown if the capability binding is missing.<br>
+   任务说明要算什么。一次执行尝试可能没有结果。已提交结果记录输入版本和有效期。读者可复用计算，各自的权限仍单独核对。契约核验会拒绝错误均值，缺少能力绑定时返回未知。
+5. **Optional hint and correction · preview / 可选提示与校正 · 已发布预览** · With prediction explicitly enabled, a [display hint / 显示提示](docs/NOTIFY.md) can be corrected or invalidated by a later observation. If the budget is too small, the display can refuse the request or use ordinary delivery with explicit permission. Prediction is off by default. A hint never replaces an observation.<br>
+   显式开启预测后，后续观测可以校正显示提示或使其失效。预算不足时，显示端可拒绝请求，或在明确授权后回落到普通交付。预测默认关闭，提示不会替代观测。
+
+## 2 · When sources or resources change / 来源或资源改变时
+
+**[Dynamic composition / 动态组合](docs/COMPOSITE.md) · Lab / 实验** · A combined view belongs to a particular set of sources. Replacing a member changes the group version. A late task result from the previous group cannot describe the new one. Sources can still be read independently.<br>
+组合视图对应一组特定来源。更换成员会改变组合版本。旧组合的任务即使稍后完成，也不能代表新组合。各来源仍可独立读取。
+
+**[Resource and energy policy / 资源与能源策略](docs/RESOURCE-POLICY.md) · Lab / 实验** · A separate model suggests a background budget from synthetic power, temperature and capacity. It switched modes 23 times against 21 for the fixed policy, with no measured task benefit. It does not change power settings.<br>
+独立模型根据模拟供电、温度和容量建议后台预算。它切换了 23 次模式，固定策略为 21 次，未测得任务收益。模型不会更改电源设置。
+
+**Compute provider · planned / 计算提供方 · 仅规划** · The goal is to request a logical capability without selecting a machine. Shared time and identity checks across these experiments, hardware backends and remote scheduling still need integration and validation.<br>
+目标是让应用只请求逻辑能力，无需选定机器。各实验之间的时间与身份核验、硬件后端和远端调度仍待整合验证。
+
+[Engineering roadmap / 工程路线](docs/MASTER-PLAN.md) · [Design decisions / 设计决策](docs/DECISIONS.md)
+
+## 3 · Transport basics for ROS learners / ROS 初学者的传输基础
+
+Ordinary publish and subscribe is the common starting point. It remains usable on its own, without result matching or prediction. The terms below describe Rove’s native interfaces.<br>
+发布和订阅是通用的消息传输基础。无需启用结果匹配或预测，也能独立使用。下面用 Rove 原生接口说明这些概念。
 
 Imagine a simulator that processes data in batches. A recorder needs to know which batch just finished. The two parts agree on a topic and a message type.<br>
 假设仿真程序分批处理数据，记录程序想知道刚完成的是哪一批。双方先约定主题和消息类型。
@@ -34,8 +84,7 @@ Imagine a simulator that processes data in batches. A recorder needs to know whi
 Why does message 2 carry batch 1? In the [batch example / 批次示例](examples/local_graph.cpp), batches start at 0 and message sequences start at 1. The source records batch 1 at 100 ms. The reader sees it at 101 ms on the same simulated clock.<br>
 为什么第 2 条消息写着批次 1？示例中的批次从 0 开始，消息序号从 1 开始。在同一个仿真时钟上，数据源在第 100 毫秒记录批次 1，读者在第 101 毫秒才看到它。
 
-**What does success mean? / 成功意味着什么？**<br>
-In the [native C++ API / 原生 C++ 接口](include/rove/runtime.hpp), `accepted` means the runtime queued the message for active readers. It says nothing about whether a reader finished processing it. If a receipt is missing, treat the outcome as unknown and avoid automatic retries.<br>
+**What does success mean? / 成功意味着什么？** · In the [native C++ API / 原生 C++ 接口](include/rove/runtime.hpp), `accepted` means the runtime queued the message for active readers. It says nothing about whether a reader finished processing it. If a receipt is missing, treat the outcome as unknown and avoid automatic retries.<br>
 在原生 C++ 接口中，`accepted` 表示运行时已将消息放入活跃读者的队列。读者是否处理完毕，需要另看回执。回执缺失时保留未知，不自动重试。
 
 <details>
@@ -51,48 +100,10 @@ With `Overflow::latest`, a full queue drops its oldest item to admit the new one
 
 </details>
 
-## 2 · How the parts fit together / 架构与分工
+### Hands-on with the released kit / 用已发布的入门包动手订阅
 
-### Available in previews / 预览版可用
-
-**Nodes and data flow / 节点与数据流** · The native runtime connects named nodes through typed topics. Nodes can be configured, active, paused or closed. A node can publish on one topic and subscribe to another.<br>
-原生运行时通过有类型的主题连接具名节点。节点可以处于已配置、活跃、暂停或关闭状态。同一节点可以发布一个主题，同时订阅另一个主题。
-
-**Delivery and observation / 交付与观测** · A recorder keeps observations for replay. A display can receive separate notifications. In runtime alpha.5, an optional display hint can be corrected when the next observation arrives. Predictions stay off by default and never enter the measurement archive.<br>
-记录节点保存观测供回放，显示端可以单独接收通知。运行时 alpha.5 可在新观测到达后校正显示提示。预测默认关闭，预测值不会写入测量档案。
-
-**Queries and tasks / 查询与任务** · Room SDK Preview 2 adds read-only statistics and cancellable jobs. A query asks for one answer. A job can report progress while it runs.<br>
-Room SDK 预览 2 提供只读统计和可取消的任务。一次查询请求一个答案，长任务则能在运行中报告进度。
-
-[Native SDK / 原生开发包](docs/SDK.md) · [Notifications / 通知](docs/NOTIFY.md) · [Room tools / 房间示例工具](docs/ROOM-KIT-2.md)
-
-### Opt-in source experiments / 需单独启用的源码实验
-
-These are separate local experiments. Ordinary subscriptions do not load them.<br>
-以下各项为独立的本地实验，普通订阅不会加载它们。
-
-- **[Capability / 能力](docs/CAPABILITY.md)** · Match a requested function to a declared version, data type and resource requirement. Selection alone runs no work.<br>
-  根据声明的版本、数据类型和资源要求匹配所需功能。选中能力并不会执行任务。
-- **[Composition and tasks / 动态组合与任务](docs/COMPOSITE.md)** · Group sources under one identity. A change in membership can invalidate work based on the old group.<br>
-  将多个来源组合为一个逻辑节点。成员改变后，基于旧组合的任务结果可能失效。
-- **[Result reuse / 结果复用](docs/DERIVED-RESULT.md)** · Readers can share a computed value when inputs and contracts match. Each reader still needs permission and a valid time window.<br>
-  输入和契约一致时，读者可共享计算结果。每个读者仍须分别满足权限和有效期要求。
-- **[Output checks / 输出核验](docs/MEAN-CONTRACT.md)** · Check a computed mean against its inputs. Missing evidence can leave the answer unknown.<br>
-  用输入核对计算出的均值。证据不足时，结论可以是未知。
-- **[Resources and energy / 资源与能源策略](docs/RESOURCE-POLICY.md)** · Simulated power, temperature and capacity inform a background budget while reserving foreground resources. This advice measures no real energy savings.<br>
-  根据模拟供电、温度和容量给出后台预算建议，优先保留前台资源。实验未测量实际节能效果。
-
-### Planned / 仅规划
-
-**Compute provider / 计算提供方** · A provider would implement a declared capability on a compatible processor. The goal is to let applications request a function without choosing a machine. Hardware backends and remote scheduling still need separate validation.<br>
-计算提供方将负责在兼容的处理器上实现已声明的能力。目标是让应用只请求功能，无需指定机器。硬件后端和远程调度仍需独立验证。
-
-[Engineering roadmap / 工程路线](docs/MASTER-PLAN.md) · [Design decisions / 设计决策](docs/DECISIONS.md)
-
-## 3 · Your first subscription / 第一次动手订阅
-
-Use **Room SDK 1.0.0-preview.2** for this lesson. A C++ program publishes simulated temperature and humidity. A Python program subscribes to both types. This kit uses a local pipe and needs no ROS graph.<br>
-本课使用 **Room SDK 1.0.0-preview.2**。C++ 程序发布模拟温湿度，Python 程序订阅这两类消息。两端通过本地管道通信，无需 ROS 节点图。
+This separate exercise uses **Room SDK 1.0.0-preview.2** without the experimental result layer. A C++ program publishes simulated temperature and humidity. A Python program subscribes to both types. This kit uses a local pipe and needs no ROS graph.<br>
+这项独立练习使用 **Room SDK 1.0.0-preview.2**，不含实验性结果层。C++ 程序发布模拟温湿度，Python 程序订阅这两类消息。两端通过本地管道通信，无需 ROS 节点图。
 
 1. **[Download the source ZIP / 下载源码包](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2)** · Choose `rove-room-sdk-1.0.0-preview.2.zip`. Check the [SHA256 digest / 校验值](docs/START.md#sha256) before extracting into an empty folder.<br>
    选择上述文件名的 ZIP，核对 [SHA256 digest / 校验值](docs/START.zh-CN.md#sha256) 后解压到空目录。
@@ -127,13 +138,13 @@ The ordinary run writes no history. For the next exercise, use `--history` and s
 
 | Package / 软件包 | What to use it for / 适用范围 |
 |---|---|
-| [Room SDK / 房间开发包](docs/ROOM-TRIAL-MATRIX.md) | Preview 1 and 2 read each other’s tested histories. Keep separate folders.<br>预览 1 和 2 可互读已测历史，两版分目录保留。 |
+| [Room SDK / 房间开发包](docs/ROOM-TRIAL-MATRIX.md) | Preview 2 offers read-only statistics and cancellable jobs. Both previews read each other’s tested histories.<br>预览 2 提供只读统计和可取消任务。两版可互读已测历史。 |
 | [Observation SDK / 观测开发包](docs/ROOM-SDK.md) | Separate Preview 2 with optional receipts and a read-only MCP client for progress queries.<br>独立的预览 2，可选回执和查询进度的只读 MCP 客户端。 |
 | [Runtime / 运行时 0.1.0-alpha.5](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) | Published Windows and Linux preview with local recording and replay.<br>已发布的 Windows 和 Linux 预览版，支持本地记录与回放。 |
 | [Development / 开发版 0.1.0-alpha.6](docs/SUPERVISOR.md) | Release held. The D6 display test met 0 of 68 strict expiry deadlines.<br>暂缓发布。D6 显示测试中，68 次清空均错过严格期限。 |
 
-**Before upgrading / 升级前** · These previews are unsigned. Check the selected asset against its published digest. Close writers and back up data and pins outside the install folder. Test on a copy. To roll back, reopen the previous folder. To uninstall a portable kit, remove only that kit after backup.<br>
-这些预览包未签名。请核对所选资产的发布摘要，关闭写入端，在安装目录外备份数据和摘要。用副本验证升级。回退时重新打开旧目录。卸载便携包前先备份，再仅移除该包。
+**Before upgrading / 升级前** · These previews are unsigned. Check the selected asset against its published digest. Use separate folders. Close writers and back up data and pins outside the install folder. Test on a copy. To roll back, reopen the previous folder. To uninstall a portable kit, remove only that kit after backup.<br>
+这些预览包未签名。请核对所选资产的发布摘要。两版分目录安装，关闭写入端，在安装目录外备份数据和摘要。用副本验证升级。回退时重新打开旧目录。卸载便携包前先备份，再仅移除该包。
 
 [Runtime installation / 运行时安装](https://github.com/Zeruik/rove-runtime/blob/v0.1.0-alpha.5/docs/INSTALL.md) · [Storage recovery / 存储恢复](setup/MANAGER.md) · [All releases / 历史版本](https://github.com/Zeruik/rove-runtime/releases)
 
