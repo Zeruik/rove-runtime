@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="344" viewBox="0 0 416 344" role="img" aria-labelledby="title desc">
+  <title id="title">One message through Rove / 一条消息的传递过程</title>
+  <desc id="desc">A source publishes batch 1 on /lab/batch. A recorder takes it from a queue of depth one. 发布节点把批次 1 发往 /lab/batch，记录节点从容量为 1 的队列取出消息。</desc>
+  <rect width="416" height="344" rx="16" fill="#10151B"/>
+  <g fill="none" stroke-width="2">
+    <path stroke="#88DA77" d="M39 58V154m-6-7 6 7 6-7"/>
+    <path stroke="#38B8C1" d="M39 190V286m-6-7 6 7 6-7"/>
+    <circle cx="39" cy="42" r="10" stroke="#88DA77"/>
+    <rect x="29" y="162" width="20" height="20" rx="3" stroke="#D5E1EA"/>
+    <circle cx="39" cy="302" r="10" stroke="#38B8C1"/>
+    <rect x="64" y="121" width="334" height="102" rx="9" fill="#1A242D" stroke="#33414D"/>
+  </g>
+  <g font-family="Segoe UI, Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#F1F5F8">
+    <text x="68" y="34" font-weight="bold">Publisher / 发布节点</text>
+    <text x="68" y="61" fill="#BECBD5">/lab/source</text>
+    <text x="68" y="99" fill="#88DA77">publish() · 发布</text>
+    <text x="80" y="151" font-weight="bold">Topic / 主题　/lab/batch</text>
+    <text x="80" y="181">Batch / 批次 1　Seq / 序号 2</text>
+    <text x="80" y="208" fill="#BECBD5">Simulated time / 仿真时间 100 ms</text>
+    <text x="68" y="257" fill="#60D7DE">take() · Read queue / 读取队列</text>
+    <text x="68" y="298" font-weight="bold">Subscriber / 订阅节点</text>
+    <text x="68" y="325" fill="#BECBD5">/lab/recorder</text>
+  </g>
+</svg>

@@ -5,196 +5,187 @@
 
 # Robotics middleware for local simulation<br>面向本地仿真的机器人中间件
 
-Publish synthetic room data in C++ and read it in Python. No ROS installation or hardware required.<br>
-用 C++ 发布合成温湿度，用 Python 订阅。无需安装 ROS 或连接硬件。
+Rove connects the parts of a robotics simulation through messages. You can change how you display, record or replay data without rewriting the program that produces it.<br>
+Rove 用消息连接机器人仿真的各个部分。想换一种方式显示、记录或回放数据，可以保留原来的数据源。
 
-**[Start here](docs/START.md)** · [Windows](docs/START.md#windows) · [Linux](docs/START.md#linux)<br>
-**[从零开始](docs/START.zh-CN.md)** · [Windows](docs/START.zh-CN.md#windows) · [Linux](docs/START.zh-CN.md#linux)
+Start with ordinary subscriptions on one computer. No robot, ROS installation or background service is required for the first lesson.<br>
+第一课只用一台电脑和普通订阅，无需机器人、ROS 环境或后台服务。
 
-[Download / 下载 Room SDK Preview 2](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2) · [SHA256](docs/START.md#sha256)
+[English tutorial / 英文教程](docs/START.md) · [Chinese tutorial / 中文教程](docs/START.zh-CN.md) · [Version matrix / 版本矩阵](docs/ROOM-TRIAL-MATRIX.md)
 
-## Key features / 核心特性
+## 1 · How a message travels / 一条消息怎样传递
 
-- **Subscribe / 订阅** · Six pairs of temperature and humidity readings. 六轮温湿度，共 12 条记录。
-- **Inspect / 查档** · Read saved data without starting a new session. 只读旧档，不启动新会话。
-- **Roll back / 回退** · Keep both kits and original files separate. 两版独立安装，保留原档。
+Imagine a simulator that processes data in batches. A recorder needs to know which batch just finished. The two parts agree on a topic and a message type.<br>
+假设仿真程序分批处理数据，记录程序想知道刚完成的是哪一批。双方先约定主题和消息类型。
 
-The Room SDK is a separate source kit. Prediction and experimental features are off by default. Only selected ROS interfaces have been tested.<br>
-Room SDK 是独立源码包。预测和实验功能默认关闭，仅验证了部分 ROS 接口。
+- **Node / 节点** · A named unit of work. One node produces batch numbers and another records them. Both can run in one process.<br>
+  节点是有名字、负责一项功能的单元。一个节点生成批次编号，另一个节点记录它们。两者可以在同一进程里运行。
+- **Topic / 主题** · A named channel. Here the publisher and subscriber both use `/lab/batch`.<br>
+  主题是有名字的数据通道。这里发布者和订阅者都使用 `/lab/batch`。
+- **Message / 消息** · One typed item. This example carries a sequence number, a simulation timestamp and a batch number.<br>
+  消息是一条有类型的数据。本例包含序号、仿真时间戳和批次编号。
+- **Publish / 发布** · The source declares its topic with `advertise()` and sends each message with `publish()`.<br>
+  数据源用 `advertise()` 声明主题，再用 `publish()` 逐条发送消息。
+- **Subscribe / 订阅** · The recorder calls `subscribe()` before publication to create a bounded queue. It calls `take()` to read the next item.<br>
+  记录节点在发布前用 `subscribe()` 建立容量有限的队列，再用 `take()` 取出下一条消息。
 
-[Versions and tests / 版本与实测](docs/ROOM-TRIAL-MATRIX.md) · [ROS compatibility / 兼容范围](docs/COMPATIBILITY.md)
+![The source publishes batch 1 and the recorder reads it / 数据源发布批次 1，记录节点从队列读取](brand/first-message.svg)
 
-[Runtime alpha.5 / 运行时预览](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) · alpha.6 on hold / 暂缓发布<br>
-[English guide](docs/START.md) · [完整中文版](README.zh-CN.md)
+Why does message 2 carry batch 1? In the [batch example / 批次示例](examples/local_graph.cpp), batches start at 0 and message sequences start at 1. The source records batch 1 at 100 ms. The reader sees it at 101 ms on the same simulated clock.<br>
+为什么第 2 条消息写着批次 1？示例中的批次从 0 开始，消息序号从 1 开始。在同一个仿真时钟上，数据源在第 100 毫秒记录批次 1，读者在第 101 毫秒才看到它。
+
+**What does success mean? / 成功意味着什么？**<br>
+In the [native C++ API / 原生 C++ 接口](include/rove/runtime.hpp), `accepted` means the runtime queued the message for active readers. It says nothing about whether a reader finished processing it. If a receipt is missing, treat the outcome as unknown and avoid automatic retries.<br>
+在原生 C++ 接口中，`accepted` 表示运行时已将消息放入活跃读者的队列。读者是否处理完毕，需要另看回执。回执缺失时保留未知，不自动重试。
 
 <details>
-<summary>More SDKs and research / 其他 SDK 与研究记录</summary>
+<summary>When a reader falls behind / 读者跟不上时</summary>
 
-[Room SDK 1.0.0-preview.2](docs/ROOM-KIT-2.md) · Standalone local source kit, two synthetic rooms, read-only statistics, cancellable jobs and CSV preview.
+Choose a queue depth and an overflow policy for each subscription. A full `Overflow::reject` queue on an active reader blocks this publication for all readers. No queue receives a partial update.<br>
+每个订阅可选择队列容量和溢出策略。若某个活跃读者的 `Overflow::reject` 队列已满，这次发布会整体被拒绝，所有读者的队列均不更新。
 
-[Local temperature and humidity SDK / CLI](docs/ROOM-CLI.md) · Source candidate with optional history and explicit restart.
+With `Overflow::latest`, a full queue drops its oldest item to admit the new one. Check drop counts and sequence gaps. Reading history later cannot make a missed deadline count as timely delivery.<br>
+使用 `Overflow::latest` 时，满队列会丢弃最早一条来接纳新消息。请检查丢弃计数和序号缺口。之后补读历史，仍不能把错过期限的消息算作及时交付。
 
-[Recorder interruption lab](docs/ROOM-CUTS.md) · Verify prior history and distinguish recording gaps from callback loss.
-
-[Subscriber interruption and rejoin](docs/ROOM-RESUME.md) · Fixed local C++ and Python example with a surviving recorder.
-
-[Restart and inspect history](docs/ROOM-RESTART.md) · Read-only pages and optional closed-session receipts.
-
-[Ordinary subscription lifecycle](docs/ROOM-LIFECYCLE.md) · C++17 and Python source overlay for Preview 2.
-
-[Read-only hint audit](docs/ROOM-HINT.md) · Source lab only. Ordinary observations stay selected.
-
-[Observation SDK v1 Preview 2](docs/ROOM-SDK.md) · [Package checks](docs/ROOM-SDK-ACCEPTANCE.md) · C++17 publisher, Python subscriber and optional read-only Node MCP client. Ordinary subscriptions write no receipts.
-
-[Observation SDK v1 source preview](docs/OBSERVATION-SDK.md) · [Package verification](docs/OBSERVATION-ACCEPTANCE.md) · Ordinary local subscriptions by default. History is separate from live delivery.
-
-[Delivery v1 SDK and CLI](docs/DELIVERY.md) · [Threaded slow reader](docs/WORKER.md) · [Batch wakeups](docs/WAKE.md) · [Independent visibility study · source only](docs/VISIBILITY-GUARD.md) · [Supervisor failure and recovery · source only](docs/SUPERVISOR.md) · [Python archive and notification reader](docs/HANDOFF.md) · [C++ to Python local pull](docs/RFC-006.md) · [Persistent receipts](docs/RFC-007.md) · [H4](docs/LOCAL-SDK.md) · [H5 local SDK preview](docs/LOCAL-CANDIDATE.md) · [Full scan and limits](docs/HISTORY-SCAN.md)
-
-[简体中文](README.zh-CN.md) · [SDK](docs/SDK.md) · [Hands-on SDK lesson](docs/LESSON.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/Zeruik/rove-runtime/releases)
+[Queue tests / 队列实测](docs/QUEUES.md) · [Subscription lifecycle / 订阅生命周期](docs/ROOM-LIFECYCLE.md) · [Recovery / 恢复](docs/RESUME.md)
 
 </details>
 
-## Runtime alpha.5
+## 2 · How the parts fit together / 架构与分工
 
-**[H4 Preview 1 local recording SDK](docs/LOCAL-SDK.md)** · Independent, unsigned C++17 and Python sources. Use the dedicated `rove-local-sdk-h4-preview.1.zip` attachment. GitHub's automatic source archives contain the full development repository.
+### Available in previews / 预览版可用
 
-Runtime **0.1.0-alpha.6** remains held. The [D6 display study](docs/SUPERVISOR.md) failed strict expiry. H4 excludes that supervisor and its display retirement path. The published runtime remains alpha.5.
+**Nodes and data flow / 节点与数据流** · The native runtime connects named nodes through typed topics. Nodes can be configured, active, paused or closed. A node can publish on one topic and subscribe to another.<br>
+原生运行时通过有类型的主题连接具名节点。节点可以处于已配置、活跃、暂停或关闭状态。同一节点可以发布一个主题，同时订阅另一个主题。
 
-Watch what happens when a simulated room warms up and a display misses a reading. The recorder keeps all 20 measurements. The display loses sample 5, reconnects at 6 and gives up its subscription at 19. Everything runs locally without a device, ROS installation, network listener or background service.
+**Delivery and observation / 交付与观测** · A recorder keeps observations for replay. A display can receive separate notifications. In runtime alpha.5, an optional display hint can be corrected when the next observation arrives. Predictions stay off by default and never enter the measurement archive.<br>
+记录节点保存观测供回放，显示端可以单独接收通知。运行时 alpha.5 可在新观测到达后校正显示提示。预测默认关闭，预测值不会写入测量档案。
 
-**New in alpha.5** · [Run the room trace](docs/NOTIFY.md) with `bin/rove-notify`. [RDN1](docs/RFC-004.md) carries subscription intent, notifications and optional hints on a separate, bounded pipe. The [C++17 display SDK](include/rove/display.hpp) checks field grants, cancellation and expiry. Keep archives and unacknowledged observations on ordinary subscriptions. [Slow display recovery](docs/RESUME.md) remains opt-in.
+**Queries and tasks / 查询与任务** · Room SDK Preview 2 adds read-only statistics and cancellable jobs. A query asks for one answer. A job can report progress while it runs.<br>
+Room SDK 预览 2 提供只读统计和可取消的任务。一次查询请求一个答案，长任务则能在运行中报告进度。
 
-**Prediction stays off.** The explicit `--velocity` demonstration predicts 21°C just before a jump to 23°C. It reports the 2°C residual and stops issuing hints. [Earlier velocity tests](docs/PPC-RESULTS.md) worsened 24 of 54 comparisons. No [PPC-3](docs/PPC3-RESULTS.md) alternative met every gate. [PPC-4](docs/PPC4-RESULTS.md) exceeded the local byte budget in 12 of 36 cases per platform. No prediction enters the measurement archive, ROS topics or external actions.
+[Native SDK / 原生开发包](docs/SDK.md) · [Notifications / 通知](docs/NOTIFY.md) · [Room tools / 房间示例工具](docs/ROOM-KIT-2.md)
 
-**Storage and recovery** · The notification demo stages a new recording, syncs its contents and refuses to replace an existing room.rvr. An established installation with a missing journal stops. Check storage access, then run status and verify. If the problem persists, preserve the folder and install elsewhere. [Recovery guide](setup/MANAGER.md).
+### Opt-in source experiments / 需单独启用的源码实验
 
-The viewer and installer screenshots below were captured on alpha.2. Performance tables retain their original measurement versions. Windows and Linux packages are unsigned. Verify the downloaded archive against SHA256SUMS.txt before extraction.
+These are separate local experiments. Ordinary subscriptions do not load them.<br>
+以下各项为独立的本地实验，普通订阅不会加载它们。
 
-![The offline viewer at sample 112 of an actual 180-sample simulated greenhouse recording](docs/images/replay-en.png)
+- **[Capability / 能力](docs/CAPABILITY.md)** · Match a requested function to a declared version, data type and resource requirement. Selection alone runs no work.<br>
+  根据声明的版本、数据类型和资源要求匹配所需功能。选中能力并不会执行任务。
+- **[Composition and tasks / 动态组合与任务](docs/COMPOSITE.md)** · Group sources under one identity. A change in membership can invalidate work based on the old group.<br>
+  将多个来源组合为一个逻辑节点。成员改变后，基于旧组合的任务结果可能失效。
+- **[Result reuse / 结果复用](docs/DERIVED-RESULT.md)** · Readers can share a computed value when inputs and contracts match. Each reader still needs permission and a valid time window.<br>
+  输入和契约一致时，读者可共享计算结果。每个读者仍须分别满足权限和有效期要求。
+- **[Output checks / 输出核验](docs/MEAN-CONTRACT.md)** · Check a computed mean against its inputs. Missing evidence can leave the answer unknown.<br>
+  用输入核对计算出的均值。证据不足时，结论可以是未知。
+- **[Resources and energy / 资源与能源策略](docs/RESOURCE-POLICY.md)** · Simulated power, temperature and capacity inform a background budget while reserving foreground resources. This advice measures no real energy savings.<br>
+  根据模拟供电、温度和容量给出后台预算建议，优先保留前台资源。实验未测量实际节能效果。
 
-The screenshot shows **24.28 °C at 112 seconds** in a deterministic teaching model. Open [site/index.html](site/index.html) locally from the extracted project, then choose **English**. Drag the timeline, step one frame or open an RVR1 recording. The viewer checks the entire input before replacing the current trace. No server or upload is needed.
+### Planned / 仅规划
 
-## First run
+**Compute provider / 计算提供方** · A provider would implement a declared capability on a compatible processor. The goal is to let applications request a function without choosing a machine. Hardware backends and remote scheduling still need separate validation.<br>
+计算提供方将负责在兼容的处理器上实现已声明的能力。目标是让应用只请求功能，无需指定机器。硬件后端和远程调度仍需独立验证。
 
-Use the verified alpha.5 portable archive from its release page. Check the version before running these commands. Alpha.4 and earlier omit rove-notify. From source, [build first](#build-from-source). Run from the extracted root. The example creates a sibling data folder. Pick an unused folder name. Leave the package and installed version directories unchanged.
+[Engineering roadmap / 工程路线](docs/MASTER-PLAN.md) · [Design decisions / 设计决策](docs/DECISIONS.md)
 
-**Windows PowerShell**
+## 3 · Your first subscription / 第一次动手订阅
 
-```powershell
-.\bin\rove-runtime.exe about
-.\bin\rove-notify.exe
-$bin = (Resolve-Path .\bin).Path
-$data = New-Item -ItemType Directory ..\rove-room-data -ErrorAction Stop
-Push-Location -LiteralPath $data.FullName
-& "$bin\rove-notify.exe" --velocity --save
-& "$bin\rove-runtime.exe" replay --input room.rvr
-Pop-Location
-.\bin\rove-runtime.exe graph --count 6 --depth 2 --every 3 --pace-ms 150
-```
+Use **Room SDK 1.0.0-preview.2** for this lesson. A C++ program publishes simulated temperature and humidity. A Python program subscribes to both types. This kit uses a local pipe and needs no ROS graph.<br>
+本课使用 **Room SDK 1.0.0-preview.2**。C++ 程序发布模拟温湿度，Python 程序订阅这两类消息。两端通过本地管道通信，无需 ROS 节点图。
 
-**Linux**
+1. **[Download the source ZIP / 下载源码包](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2)** · Choose `rove-room-sdk-1.0.0-preview.2.zip`. Check the [SHA256 digest / 校验值](docs/START.md#sha256) before extracting into an empty folder.<br>
+   选择上述文件名的 ZIP，核对 [SHA256 digest / 校验值](docs/START.zh-CN.md#sha256) 后解压到空目录。
+2. **Set up your tools / 准备工具** · On [Windows guide / Windows 英文步骤](docs/START.md#windows) or [Linux guide / Linux 英文步骤](docs/START.md#linux), prepare Python 3.10+ with SQLite and a C++17 g++. Open a terminal in the folder containing `VERSION`.<br>
+   按 [Windows guide / Windows 中文步骤](docs/START.zh-CN.md#windows) 或 [Linux guide / Linux 中文步骤](docs/START.zh-CN.md#linux) 准备带 SQLite 的 Python 3.10 或更新版本和支持 C++17 的 g++，在含 `VERSION` 的目录打开终端。
+3. **Build and run / 编译运行** · Choose your platform below. Stop if compilation fails.<br>
+   只执行对应平台的命令，编译失败时先停止。
 
-```sh
-./bin/rove-runtime about
-./bin/rove-notify
-bin="$PWD/bin"
-mkdir ../rove-room-data && (
-  cd ../rove-room-data &&
-  "$bin/rove-notify" --velocity --save &&
-  "$bin/rove-runtime" replay --input room.rvr
-)
-./bin/rove-runtime graph --count 6 --depth 2 --every 3 --pace-ms 150
-```
-
-To inspect one event, run `bin/rove-notify --velocity --at 8`. Try 5 for a gap, 19 for cancellation or 20 for the last measurement. Use a new working directory for each save. Open room.rvr in the viewer for measurements only. To inspect a minimal notification budget, run `bin/rove-notify --budget 144`. Only intent and close fit.
-
-The graph should end with `produced=6  delivered=3  dropped=3  rejected=0  high_water=2`. Add `--policy reject` to preserve the older queued samples and refuse three new writes. Add `--json` for newline-delimited events. In the viewer, **Open .rvr** loads your own recording.
-
-### Compare display delivery in the updated source
-
-Check `rove-notify --help` for **both** `--display` and `--fallback`. They are absent from [4969d6d](https://github.com/Zeruik/rove-runtime/tree/4969d6d). Use the [source build](#build-from-source) if needed. These examples use the executable from its own folder. On Windows replace `./rove-notify` with `.\rove-notify.exe`.
-
-```sh
-./rove-notify --at 5
-./rove-notify --velocity --at 8
-./rove-notify --budget 144 --at 1
-./rove-notify --budget 144 --fallback --at 1
-```
-
-At 5 the display should still show measurement 3. At 8 the updated policy reserves room for the +2°C correction and sends the actual 23°C reading. With only 144 notification bytes, the stream closes at 1. The display clears unless you explicitly authorize ordinary delivery with `--fallback`. No fallback can restore a missing sample or override cancellation.
-
-Use one binary output at a time. `--record` writes all 20 measurements as RVR1. `--events` writes RDN1 notices and control events. `--display` writes selected original RVF1 frames. The [budget calculation](docs/NOTIFY.md) includes all three. Hold and ordinary delivery both total 1,840 bytes. Velocity totals 2,128 bytes. There is **no net saving** in this finite example. [Acceptance record](docs/DISPLAY-ACCEPTANCE.md).
-
-## Synthetic display experiment
-
-Run `bin/rove-preview --model trend --scene step --count 180 --trace`. The default hold mode uses the last delivered observation. Trend and seasonal estimates are opt-in. Observation, estimate and correction are separate fields. The oracle is for retrospective scoring only. No estimate enters RVR or a ROS topic. [Measured costs and failures](docs/PREVIEW.md) · [Visibility counterexample](docs/RFC-001.md) · [Queue measurements](docs/QUEUES.md)
-
-## Per-user installation and rollback
-
-On Windows, extract and open **RoveSetup.exe**. Choose a new or empty local folder, including a non-system drive. Desktop, Start menu and sign-in launch are opt-in. Linux provides `bin/rove-manage` with optional user-level desktop integration. Both archives can also run directly. These builds are unsigned. [Verify the download and review installation and rollback](docs/INSTALL.md).
-
-![Actual native Windows setup window with an empty destination field](docs/images/setup-en.png)
-
-## Build from source
-
-Use a trusted GCC-compatible C++17 compiler and Python 3.10+ for the helper. On Windows use x64 MinGW-w64 with windres. Python is optional for the native CLI. No dependency manager, elevation or system-wide install is required.
+**Windows PowerShell / Windows 命令行**
 
 ```powershell
-py -3 -I -B tools/build.py --test
-.\build\windows\rove-notify.exe
-py -3 -I -B tools/link.py --exe build/windows/rove-runtime.exe --count 32 --lose-ack 5 --restart-at 12
+g++ -std=c++17 -O2 -Iinclude examples/room_profile.cpp -o profile.exe
+py -3 -I -B -S examples/room_cli.py run --period 10 --age 9 --change 20 8
 ```
+
+**Linux shell / Linux 终端**
 
 ```sh
-python3 -I -B tools/build.py --test
-./build/linux-native/rove-notify
-python3 -I -B tools/link.py --exe build/linux-native/rove-runtime --count 32 --lose-ack 5 --restart-at 12
+g++ -std=c++17 -O2 -Iinclude examples/room_profile.cpp -o profile
+python3 -I -B -S examples/room_cli.py run --period 10 --age 9 --change 20 8
 ```
 
-The last command creates a private worker, discards one acknowledgement and stops that worker before sample 12. The replacement resumes from the confirmed checkpoint. Look for `confirmed=32` and `restarts=1` in JSON. See [installation, source builds, removal and rollback](docs/INSTALL.md).
+**Read the output / 读懂输出** · Look for `complete` and 12 samples in six pairs. After the second pair, the period changes from 10 to 20 ms and the maximum sample age from 9 to 8 ms. Check each sample’s `event` for late data, even when the run completes.<br>
+找到 `complete` 和六组共 12 条样本。第二组之后，周期从 10 毫秒变为 20 毫秒，样本有效期从 9 毫秒变为 8 毫秒。即使运行完成，也要逐条看 `event` 判断有无迟到。
 
-## What runs
+The ordinary run writes no history. For the next exercise, use `--history` and save the session ID and pin separately. Use `inspect` to read a closed session. With `restore`, only the settings carry into a new run.<br>
+普通运行不写历史。下一步可用 `--history` 留档，另存会话编号和摘要。用 `inspect` 只读已关闭的会话。用 `restore` 启动新会话时，只沿用旧设置。
 
-![Native architecture and supported boundaries](brand/architecture.svg)
+[Hashes and recovery / 校验与恢复](docs/START.md#sha256) · [Chinese instructions / 中文操作步骤](docs/START.zh-CN.md#sha256) · [C++ example / C++ 示例](examples/room.cpp)
 
-- A single-owner graph with namespaced nodes, discovery, lifecycle, round-robin reads, typed immutable temperature messages and bounded per-reader queues.
-- A read-only health service, validated tick parameters and a cancellable simulation job. Two local scenes, a simple room and a virtual greenhouse.
-- Private two-process communication using a Python supervisor, a native worker, checksummed 48-byte frames, acknowledgement checks and bounded retries. A crash can still duplicate an unconfirmed sample.
-- A terminal graph, recorded input, deterministic data replay and a bilingual browser viewer. [Try the C++ example](examples/room.cpp) or inspect the [wire contract](docs/PROTOCOL.md).
+## 4 · Versions and rollback / 版本与回退
 
-![Input, fan-out, queue and replay data flow](brand/flow.svg)
-
-## What the measurements show
-
-Five trials per path on a shared i7-12700H laptop. Values below are medians of trial summaries. Local timing spans publish through take. Pipe timing is a complete Python ↔ native round trip. Rates include checks. The Windows timer is coarse at these scales.
-
-|Platform|Path|p50 / p95 / p99 µs|Messages/s|
-|---|---|---:|---:|
-|Windows 11|Local|0.100 / 0.100 / 0.200|8,843,547|
-|Windows 11|Pipe graph|18.700 / 46.100 / 72.700|41,337|
-|Ubuntu on WSL 2|Local|0.038 / 0.040 / 0.040|15,100,527|
-|Ubuntu on WSL 2|Pipe graph|32.184 / 47.373 / 70.146|28,218|
-
-WSL 2 pipe graph p99 ranged from 68.412 to 79.315 µs across trials. Read the [full report with CPU, memory, controls and reliability](docs/RESULTS.md) and [40 trial summaries](evidence/trials.jsonl) before drawing conclusions. A [separate same-message Jazzy comparison](docs/PAIRED.md) is restricted to one-process dispatch in an isolated Linux VM.
-
-## Compatibility and limits
-
-|Target|Current evidence|
+| Package / 软件包 | What to use it for / 适用范围 |
 |---|---|
-|SDK v0 · RVF 1.0 · RVR1|Native builds, cross-platform recordings and black-box tests|
-|RDN1 v1.0|Local display traces only. [Pipe and storage checks](docs/NOTIFY.md). No ROS mapping|
-|ROS 1 Noetic|[Isolated experiments](docs/NOETIC.md) with 20 synthetic temperatures each way, Trigger and Empty. Separate Master restart and worker failure tests. Stop on uncertain acknowledgement|
-|ROS 2 Humble|[Isolated smoke test](docs/ROS2.md) of 30 temperatures each way and Trigger|
-|ROS 2 Jazzy|[Separate lab tests](docs/COMPATIBILITY.md) of Temperature, Trigger and Imu. Synthetic restart, timestamp and sequence checks|
-|ROS wire, native plugins, source or ABI compatibility|Unverified and unsupported. No untrusted plugins are loaded|
-|Hardware, hard real time, macOS, mobile, multi-host networking|Outside this alpha|
+| [Room SDK / 房间开发包](docs/ROOM-TRIAL-MATRIX.md) | Preview 1 and 2 read each other’s tested histories. Keep separate folders.<br>预览 1 和 2 可互读已测历史，两版分目录保留。 |
+| [Observation SDK / 观测开发包](docs/ROOM-SDK.md) | Separate Preview 2 with optional receipts and a read-only MCP client for progress queries.<br>独立的预览 2，可选回执和查询进度的只读 MCP 客户端。 |
+| [Runtime / 运行时 0.1.0-alpha.5](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) | Published Windows and Linux preview with local recording and replay.<br>已发布的 Windows 和 Linux 预览版，支持本地记录与回放。 |
+| [Development / 开发版 0.1.0-alpha.6](docs/SUPERVISOR.md) | Release held. The D6 display test met 0 of 68 strict expiry deadlines.<br>暂缓发布。D6 显示测试中，68 次清空均错过严格期限。 |
 
-The ROS results are versioned source experiments in separate environments. Packages include adapter source only. No ROS runtime is bundled. Noetic is end-of-life and must stay in its isolated lab.
+**Before upgrading / 升级前** · These previews are unsigned. Check the selected asset against its published digest. Close writers and back up data and pins outside the install folder. Test on a copy. To roll back, reopen the previous folder. To uninstall a portable kit, remove only that kit after backup.<br>
+这些预览包未签名。请核对所选资产的发布摘要，关闭写入端，在安装目录外备份数据和摘要。用副本验证升级。回退时重新打开旧目录。卸载便携包前先备份，再仅移除该包。
 
-[Compatibility matrix and live test plan](docs/COMPATIBILITY.md) · [Security](docs/SECURITY.md) · [Project decisions](docs/DECISIONS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Runtime installation / 运行时安装](https://github.com/Zeruik/rove-runtime/blob/v0.1.0-alpha.5/docs/INSTALL.md) · [Storage recovery / 存储恢复](setup/MANAGER.md) · [All releases / 历史版本](https://github.com/Zeruik/rove-runtime/releases)
 
-## Ownership
+## 5 · Using ROS alongside Rove / 与 ROS 配合使用
 
-An independent personal project by **TechABJ** · [zeruik@qq.com](mailto:zeruik@qq.com). [MIT](LICENSE) for original work. [Notices](NOTICE) · [Dependency review](docs/DEPENDENCIES.md) · [SBOM](SBOM.cdx.json).
+Keep your ROS workspace separate. The native examples above use synthetic data without ROS or hardware control. The tests below use adapters in isolated environments. No ROS runtime comes with the starter kit.<br>
+请保留独立的 ROS 工作区。上面的原生示例只用合成数据，无需 ROS，也不控制硬件。以下测试在隔离环境使用适配器，入门包不附带 ROS 运行时。
 
-Rove Runtime is unaffiliated with ÉTS Capra's Rove robot and Path Robotics' Rove system. Use the qualified project name and the `rove-runtime` executable. [Name screening and artwork](docs/BRAND.md).
+| Interface / 接口 | Verified scope and gaps / 实测与缺口 |
+|---|---|
+| [ROS 1 Noetic lab / 旧版隔离实验](docs/NOETIC.md) | Temperature, RelativeHumidity, Trigger and Empty in separate tests. Publishers rewrite sequence numbers. Noetic is end-of-life.<br>分别测过温度、相对湿度、触发及空服务。发布者会重写序号。该版已停止维护。 |
+| [ROS 2 Humble and Jazzy tests / 两版实测](docs/ROOM-TRIAL-MATRIX.md) | Historical temperature and humidity echo. Separate tests cover Trigger, selected parameters, lifecycle and QoS. Jazzy also has an IMU test.<br>温湿度历史回环。另测过触发服务、部分参数、生命周期及服务质量策略。Jazzy 另有惯性测量单元测试。 |
+| [Action and plugins / 动作与插件](docs/ROOM-ROS-ACTION.md) | No suitable installed Action type in the lab. Native plugin ABI, automatic discovery across machines and transparent replacement remain unverified.<br>实验环境缺少合适的动作类型。原生插件二进制兼容、跨机自动发现和透明替换均未验证。 |
+
+Each of the three [historical loopbacks / 历史回环](docs/ROOM-NODES.md) returned six temperatures and three humidity readings, one message at a time. All nine original subscriber visibility times remain unknown. This is a separate fixture from the 12-sample lesson.<br>
+三个版本均以单条在途方式回传 6 条温度、3 条湿度。原订阅者何时看到这 9 条数据仍然未知。这组历史记录与入门课的 12 条样本分开验证。
+
+[Full compatibility matrix / 完整兼容矩阵](docs/COMPATIBILITY.md) · [Parity criteria / 持平标准](docs/PARITY-GATES.md)
+
+## 6 · Results and limits / 实测结果与局限
+
+- **[Starter checks / 入门验证](evidence/room-trial-native.jsonl)** · Native Windows and Ubuntu runners compiled both Room kits with preinstalled tools. Both rejected wrong pins and preserved the original archives.<br>
+  原生 Windows 和 Ubuntu 运行器使用预装工具编译了两版 Room 开发包。两端均拒绝错误摘要并保留原档。
+- **[Prediction costs / 预测成本](docs/DISPLAY-ACCEPTANCE.md)** · In one fixed trace, ordinary delivery and holding the last value each used 1,840 application bytes. Velocity hints used 2,128 bytes and missed a step by 2 °C.<br>
+  在同一条固定轨迹中，普通交付和保持上一值各用 1,840 字节应用数据。恒速提示用了 2,128 字节，阶跃时误差为 2 °C。
+- **[Performance / 性能](docs/RESULTS.md)** · In-process delivery and pipe round trips measure different amounts of work. The [Jazzy comparison / Jazzy 对照](docs/PAIRED.md) covers a narrow dispatch case. These results establish no overall speed advantage or hard real-time guarantee.<br>
+  进程内交付与管道完整往返的计时范围不同。Jazzy 对照仅覆盖有限分发场景，无法证明整体更快或具备硬实时保证。
+
+<details>
+<summary>Replay, source and earlier experiments / 回放、源码与历史实验</summary>
+
+![Offline replay of a synthetic greenhouse trace in alpha.2 / alpha.2 离线回放合成温室记录](docs/images/replay-en.png)
+
+The alpha.2 screenshot shows sample 112 at 24.28 °C. Open `site/index.html` locally to review a recording. Keep history separate from live observations.<br>
+这张 alpha.2 截图中，第 112 条样本为 24.28 °C。本地打开 `site/index.html` 可查看记录。请将历史与当前观测分开。
+
+[Build from source / 源码构建](docs/INSTALL.md) · [Wire format / 消息格式](docs/PROTOCOL.md) · [Raw trials / 原始试验](evidence/trials.jsonl)
+
+[Recording SDK / 录制开发包](docs/LOCAL-SDK.md) · [Archive windows / 分段读档](docs/HISTORY-SCAN.md) · [Restart tests / 重启验证](docs/ROOM-RESTART.md)
+
+[Hint failures / 提示失败记录](docs/PPC-RESULTS.md) · [Budget limits / 预算限制](docs/PPC4-RESULTS.md) · [Earlier guide and commands / 旧版指南与命令](https://github.com/Zeruik/rove-runtime/blob/67455c62332c5f7140f91cb61dd4eb636a96497c/README.md)
+
+</details>
+
+## 7 · License and contact / 许可与联系
+
+An independent project by **TechABJ**. Original code uses the [MIT license / MIT 许可证](LICENSE). Third-party notices retain their original attribution.<br>
+**TechABJ** 的个人独立项目。原创代码采用 MIT 许可，第三方声明保留原署名。
+
+Rove Runtime has no affiliation with ÉTS Capra’s Rove robot or Path Robotics’ Rove system.<br>
+Rove Runtime 与 ÉTS Capra 的 Rove 机器人及 Path Robotics 的 Rove 系统均无隶属关系。
+
+[Contact / 联系 TechABJ](mailto:zeruik@qq.com) · [Notices / 声明](NOTICE) · [Dependencies / 依赖审查](docs/DEPENDENCIES.md) · [SBOM / 软件物料清单](SBOM.cdx.json)
+
+[Security / 安全](docs/SECURITY.md) · [Contribute / 参与贡献](CONTRIBUTING.md) · [Changelog / 更新日志](CHANGELOG.md) · [Brand / 品牌](docs/BRAND.md) · [Chinese reference / 中文详解](README.zh-CN.md)
