@@ -303,3 +303,7 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 ## Composite v1 / source-only opt-in
 
 Keep the bounded synthetic graph outside installed headers. Require a caller-unique session and reject stale topology, source generation, input revision or task version. Invalidate the whole pair conservatively. This may discard useful work. Keep a separate registry/DAG reference. A failing equal-deadline case required direct task expiry before downstream invalidation on a still-valid view. Explicit fallback keeps the ordinary path separate. [Scope and rollback](COMPOSITE.md).
+
+## Capability v1 / selection is advisory
+
+Use a separate opt-in source header in rove::capability::v1. Filter explicit domain and trait sets, require exact schema, unit, adapter and major versions with a minimum minor, then compare declared time and headroom. No name inference. A node revision covers all its offers. This rejects some unaffected bindings on edit but prevents stale reuse after withdrawal and replacement. Graph input revisions remain independent. Local permission flags carry no authentication. Successful selection conveys no reservation, task completion, observation freshness or delivery. [Contract, fallback and costs](CAPABILITY.md).

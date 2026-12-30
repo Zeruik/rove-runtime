@@ -324,3 +324,7 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## Composite v1 — source checkpoint after fef5550
 
 [Guide](COMPOSITE.md) and [failure and measurements](../evidence/composite-v1.jsonl). Windows GNU and Linux under WSL matched the map registry/DAG at 35 checkpoints after fixing tied deadlines. Both existing native checks reported 670. WSL CMake composite CTest passed. Windows CMake, hosted CI, ROS, package migration and comparative timing were not verified here. No runtime or SDK release. Next gate is capability negotiation and equal-service resource measurement. Preserve D6 refusal, paused performance and Action work, and default-off prediction.
+
+## Capability v1 — optional local declarations
+
+[Guide](CAPABILITY.md) · [Raw results](../evidence/capability-v1.jsonl). Windows GCC 16.2 and WSL Linux GCC 13.3 agreed with the separate registry on 10 matches and 20 refusals each. Windows also compiled and ran the guide snippet independently. Noisy paired label checks added a median 68.48 ns on Windows and 1.37 ns on WSL in the all-pass flat fixture. No end-to-end gains established. No new ROS, hosted or package qualification claimed. Next risk is concurrent demand for the same unreserved capacity. D6 and runtime alpha.6 remain held, Action and prior performance work paused, prediction off. No release.
