@@ -296,3 +296,5 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [Cancellation v1](ROOM-RECEIPTS-V1.md) · Cancellation evidence now has an internal format. Keep stable snapshot selection, independent installation, migration and exact source qualification pending.
 
 [Receipt checkpoint](ROOM-RECEIPT-CHECKPOINT.md) · Freeze b253a0d and the three import hashes. Resume at stable snapshot selection and clean package qualification when resources permit.
+
+[Receipt view](ROOM-RECEIPT-VIEW.md) · Stop at the independent consumer checkpoint. Positive delivery and package lifecycle remain outside this run.

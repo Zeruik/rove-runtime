@@ -1,0 +1,2 @@
+{"platform":"win32","python":"3.12.10","view":{"result":"committed","cancellation":"too-late","delivery":"unknown","retry":false,"operation":4,"cancel_id":104,"reason":"confirmed"},"rereadUnchanged":true,"substituted":"invalid-receipt"}
+{"platform":"linux","python":"3.12.3","view":{"result":"committed","cancellation":"too-late","delivery":"unknown","retry":false,"operation":4,"cancel_id":104,"reason":"confirmed"},"rereadUnchanged":true,"substituted":"invalid-receipt"}

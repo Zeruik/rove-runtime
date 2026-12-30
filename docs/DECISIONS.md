@@ -295,3 +295,5 @@ Preview 2 · Package the unchanged ordinary SDK with opt-in room evidence. Requi
 [Cancellation v1](ROOM-RECEIPTS-V1.md) · Bind one distinct cancellation ID to the selected read. Only a separate matching cancellation acknowledgement confirms the caller outcome. A late cancellation does not confirm row delivery.
 
 [Receipt checkpoint](ROOM-RECEIPT-CHECKPOINT.md) · Keep cancellation evidence separate from RN1. Roll back to the unchanged old reader without importing or deleting sidecars. No release.
+
+[Receipt view](ROOM-RECEIPT-VIEW.md) · Keep cancellation confirmation separate from evidence of history delivery. No query dispatch.
