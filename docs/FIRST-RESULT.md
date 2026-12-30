@@ -71,3 +71,5 @@ The [notification stream / 通知流](RFC-004.md), [composite graph / 组合图]
 
 A future integration must bind the source session, membership epoch, reader grant, capability revision and exact result dependencies to a shared time domain. Check them before commitment and again on use. If the mapping is unknown, withhold current use. Keep history and ordinary observations independently readable under their own grants.<br>
 后续整合须将来源会话、成员代次、读者授权、能力修订和结果依赖绑定到同一时间域。在提交前和使用时各核对一次。时间映射未知时不作当前使用。历史与普通观测按各自权限独立可读。
+
+[Separate Windows demand trial / 独立的 Windows 按需计算试验](DEMAND-RESULTS.md)

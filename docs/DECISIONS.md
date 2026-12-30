@@ -331,3 +331,7 @@ The caller must discard previous advice on update or lease expiry. Only new, con
 ## First result · after b85b2b3
 
 [Native lesson](FIRST-RESULT.md) · Keep the optional result exercise in examples, outside the Room kits and ordinary builds. Never translate a version change into a current result without new evidence. Raw subscription success and permission to reuse a result answer different questions.
+
+## Demand trial · after 671942b
+
+Preserve the native concepts first in 671942b. Treat the Debian check as external evidence for the first lesson only. Freeze the [demand plan](DEMAND-TRIAL.md) before measurement and allow the conventional cache the same sharing, permissions and history. Keep the default unchanged.

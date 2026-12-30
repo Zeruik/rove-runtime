@@ -352,3 +352,7 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## First result · after b85b2b3
 
 [First result](FIRST-RESULT.md) · [Windows trace and WSL limitation](../evidence/first-result.jsonl). Two readers each took three ordinary samples. One mean, separate access windows, prior result superseded on same-value update. Local WSL mount failed before compile. Independent Linux acceptance pending. No new CI or release.
+
+## Demand trial · after 671942b
+
+[Native lesson](FIRST-RESULT.md) · External Debian 13 report on fc8f71b matches the Windows trace after LF normalization. The prior WSL mount failure remains open. [Paired demand trial](DEMAND-RESULTS.md) · Windows only, 20 fresh processes. Equal calculations and reuse. Full single-reader prefix was slower in both rounds. CPU quantization precludes a general claim. No runtime, ROS or release changes.

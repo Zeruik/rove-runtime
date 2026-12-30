@@ -172,6 +172,8 @@ Each of the three [historical loopbacks / 历史回环](docs/ROOM-NODES.md) retu
 
 ## 6 · Results and limits / 实测结果与局限
 
+- **[Demand and reuse / 按需计算与复用](docs/DEMAND-RESULTS.md)** · In the Windows pilot both caches shared equally. The prefix store took longer with one reader and less time with two when every window was requested.<br>
+  Windows 试验中，两种缓存的复用次数相同。每窗都有请求时，前缀存储在单读者下耗时更长，在双读者下耗时更短。
 - **[Starter checks / 入门验证](evidence/room-trial-native.jsonl)** · Native Windows and Ubuntu runners compiled both Room kits with preinstalled tools. Both rejected wrong pins and preserved the original archives.<br>
   原生 Windows 和 Ubuntu 运行器使用预装工具编译了两版 Room 开发包。两端均拒绝错误摘要并保留原档。
 - **[Prediction costs / 预测成本](docs/DISPLAY-ACCEPTANCE.md)** · In one fixed trace, ordinary delivery and holding the last value each used 1,840 application bytes. Velocity hints used 2,128 bytes and missed a step by 2 °C.<br>
