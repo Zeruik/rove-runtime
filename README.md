@@ -3,6 +3,17 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+# A local robotics middleware for simulation
+
+[简体中文](README.zh-CN.md) · **[Start here · Windows / Linux](docs/START.md)** · [Download Room SDK Preview 2](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2)
+
+Learning ROS? Publish synthetic temperature and humidity in C++, subscribe to six pairs in Python, inspect 12 readings and reopen an older archive. Bring Python 3.10+ and C++17 g++. No ROS installation, robot or background service needed.
+
+**Choose a version** · [Runtime alpha.5](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) is the published runtime preview. Room SDK is a separate source kit. Development alpha.6 remains held. See [tested ROS interfaces](docs/COMPATIBILITY.md). Composite, capability, derived result, contract and resource experiments default to off.
+
+<details>
+<summary>More SDKs, development experiments and historical evidence</summary>
+
 [Room SDK 1.0.0-preview.2](docs/ROOM-KIT-2.md) · Standalone local source kit, two synthetic rooms, read-only statistics, cancellable jobs and CSV preview.
 
 [Local temperature and humidity SDK / CLI](docs/ROOM-CLI.md) · Source candidate with optional history and explicit restart.
@@ -25,7 +36,9 @@
 
 [简体中文](README.zh-CN.md) · [SDK](docs/SDK.md) · [Hands-on SDK lesson](docs/LESSON.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measured results](docs/RESULTS.md) · [Releases](https://github.com/Zeruik/rove-runtime/releases)
 
-# A local robotics middleware for simulation
+</details>
+
+## Runtime alpha.5
 
 **[H4 Preview 1 local recording SDK](docs/LOCAL-SDK.md)** · Independent, unsigned C++17 and Python sources. Use the dedicated `rove-local-sdk-h4-preview.1.zip` attachment. GitHub's automatic source archives contain the full development repository.
 
@@ -47,7 +60,7 @@ The screenshot shows **24.28 °C at 112 seconds** in a deterministic teaching mo
 
 ## First run
 
-Use a verified portable archive from the release page once available. Check the version before running these commands. Alpha.4 and earlier omit rove-notify. From source, [build first](#build-from-source). Run from the extracted root. The example creates a sibling data folder. Pick an unused folder name. Leave the package and installed version directories unchanged.
+Use the verified alpha.5 portable archive from its release page. Check the version before running these commands. Alpha.4 and earlier omit rove-notify. From source, [build first](#build-from-source). Run from the extracted root. The example creates a sibling data folder. Pick an unused folder name. Leave the package and installed version directories unchanged.
 
 **Windows PowerShell**
 

@@ -340,3 +340,7 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 ## 早期外部开发者试用 / Future onboarding gate
 
 后续单独核实公开可试版本、预览资产与默认关闭的源码实验。基于 COMPATIBILITY.md 为 Noetic、Humble、Jazzy 逐版本列 Topic、Service、Action、参数、生命周期、消息类型、单位和 QoS，标明已证、未测、失败及复验入口。Windows/Linux 分别从干净目录验收安装、更新、卸载、保留数据和回退。提供一个无硬件合成温湿度入门例，保留原 ROS 路径并行对读，明确撤回方法与缺口。当前未执行外部试用或联系任何人，不承诺全面替代。
+
+## Room SDK onboarding after c79bf80
+
+[早期试用](START.zh-CN.md) · 已验证 Room preview.1 与 preview.2 独立源码包的双向配置和历史读取。按完整 API、参数协议、线格式、日志、类型和单位组合选择，未知拒绝，转换只写副本。普通路径不加历史。后续新版本必须先扩展受审组合和双向证据。未对旧包注入在线协商，独立 Linux 主机与外部试用待验。

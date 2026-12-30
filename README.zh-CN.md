@@ -3,6 +3,17 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
+# 用本地仿真理解机器人消息传递
+
+[English](README.md) · **[从零开始 · Windows / Linux](docs/START.zh-CN.md)** · [下载 Room SDK 预览 2](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2)
+
+第一次接触 ROS？用 C++ 发布合成温湿度，用 Python 订阅六轮、查看 12 条记录，再试一次旧档回读。无需 ROS、机器人或后台服务。需要 Python 3.10+ 和 C++17 g++。
+
+**选择版本** · [运行时 alpha.5](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) 是已发布的预览。Room SDK 是独立源码包。主分支 alpha.6 仍暂停发布。[兼容矩阵](docs/COMPATIBILITY.md)列出已验证的 ROS 接口。组合、能力、派生结果、契约和资源策略实验默认关闭。
+
+<details>
+<summary>更多 SDK、开发实验与历史证据</summary>
+
 [Room SDK 1.0.0-preview.2](docs/ROOM-KIT-2.md) · 独立本地源码包，支持双源合成观测、只读统计、可取消任务与表格预览。
 
 [本地温湿度 SDK 与命令行指南](docs/ROOM-CLI.md) · 源码候选，默认不写历史，支持显式配置恢复。
@@ -25,7 +36,9 @@
 
 [English](README.md) · [SDK](docs/SDK.md) · [安装后订阅、录制、回放与诊断](docs/LESSON.md) · [兼容矩阵](docs/COMPATIBILITY.md) · [实测报告](docs/RESULTS.md) · [下载版本](https://github.com/Zeruik/rove-runtime/releases)
 
-# 用本地仿真理解机器人消息传递
+</details>
+
+## 运行时 alpha.5
 
 **[H4 Preview 1 本地录制 SDK](docs/LOCAL-SDK.md)** · 独立、未签名的 C++17 与 Python 源码包。请使用专用附件 `rove-local-sdk-h4-preview.1.zip`。GitHub 自动源码包包含整个研发仓库。
 

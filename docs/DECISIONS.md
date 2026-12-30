@@ -319,3 +319,7 @@ A mismatched expected ID can be rejected even when the requested record is absen
 ## Resource policy v1 / advice expires independently of work
 
 The caller must discard previous advice on update or lease expiry. Only new, continuous synthetic evidence can reopen headroom after a stop. Preserve foreground capacity first and round spare capacity down to whole lanes. The two-lane external cap caused extra switching relative to one fixed lane. Do not enable automatically or infer actual savings. [Policy and evidence](RESOURCE-POLICY.md).
+
+## Room SDK onboarding after c79bf80
+
+[Room trial](START.md) · Pin two released source kits and intersect entire reviewed profiles offline. Never infer SDK compatibility from shared runtime header versions. Preserve session directories and independent pins. Restore creates a new session. No ABI guarantee.
