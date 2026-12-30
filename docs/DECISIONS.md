@@ -323,3 +323,7 @@ The caller must discard previous advice on update or lease expiry. Only new, con
 ## Room SDK onboarding after c79bf80
 
 [Room trial](START.md) · Pin two released source kits and intersect entire reviewed profiles offline. Never infer SDK compatibility from shared runtime header versions. Preserve session directories and independent pins. Restore creates a new session. No ABI guarantee.
+
+## Room starter · native verification after 5d3e9b2
+
+[Room starter matrix](ROOM-TRIAL-MATRIX.md) · Check release digest before extraction. Keep SDK profile selection offline. Separate a clean kit on a provisioned native runner from OS provisioning. Keep the nine-row isolated standard-message echo separate from the twelve-row Room session. New releases need independent pins and two-way checks. No change to public kits, source API or runtime defaults.

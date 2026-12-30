@@ -3,16 +3,32 @@
   <img src="brand/rove-light.svg" width="430" alt="Rove Runtime · TechABJ">
 </picture>
 
-# A local robotics middleware for simulation
+# Robotics middleware for local simulation<br>面向本地仿真的机器人中间件
 
-[简体中文](README.zh-CN.md) · **[Start here · Windows / Linux](docs/START.md)** · [Download Room SDK Preview 2](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2)
+Publish synthetic room data in C++ and read it in Python. No ROS installation or hardware required.<br>
+用 C++ 发布合成温湿度，用 Python 订阅。无需安装 ROS 或连接硬件。
 
-Learning ROS? Publish synthetic temperature and humidity in C++, subscribe to six pairs in Python, inspect 12 readings and reopen an older archive. Bring Python 3.10+ and C++17 g++. No ROS installation, robot or background service needed.
+**[Start here](docs/START.md)** · [Windows](docs/START.md#windows) · [Linux](docs/START.md#linux)<br>
+**[从零开始](docs/START.zh-CN.md)** · [Windows](docs/START.zh-CN.md#windows) · [Linux](docs/START.zh-CN.md#linux)
 
-**Choose a version** · [Runtime alpha.5](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) is the published runtime preview. Room SDK is a separate source kit. Development alpha.6 remains held. See [tested ROS interfaces](docs/COMPATIBILITY.md). Composite, capability, derived result, contract and resource experiments default to off.
+[Download / 下载 Room SDK Preview 2](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2) · [SHA256](docs/START.md#sha256)
+
+## Key features / 核心特性
+
+- **Subscribe / 订阅** · Six pairs of temperature and humidity readings. 六轮温湿度，共 12 条记录。
+- **Inspect / 查档** · Read saved data without starting a new session. 只读旧档，不启动新会话。
+- **Roll back / 回退** · Keep both kits and original files separate. 两版独立安装，保留原档。
+
+The Room SDK is a separate source kit. Prediction and experimental features are off by default. Only selected ROS interfaces have been tested.<br>
+Room SDK 是独立源码包。预测和实验功能默认关闭，仅验证了部分 ROS 接口。
+
+[Versions and tests / 版本与实测](docs/ROOM-TRIAL-MATRIX.md) · [ROS compatibility / 兼容范围](docs/COMPATIBILITY.md)
+
+[Runtime alpha.5 / 运行时预览](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) · alpha.6 on hold / 暂缓发布<br>
+[English guide](docs/START.md) · [完整中文版](README.zh-CN.md)
 
 <details>
-<summary>More SDKs, development experiments and historical evidence</summary>
+<summary>More SDKs and research / 其他 SDK 与研究记录</summary>
 
 [Room SDK 1.0.0-preview.2](docs/ROOM-KIT-2.md) · Standalone local source kit, two synthetic rooms, read-only statistics, cancellable jobs and CSV preview.
 

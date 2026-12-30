@@ -1,4 +1,4 @@
-[简体中文](START.zh-CN.md)
+[简体中文](START.zh-CN.md) · [Versions and test scope](ROOM-TRIAL-MATRIX.md)
 
 # Your first room subscription
 TechABJ · zeruik@qq.com · MIT
@@ -10,6 +10,8 @@ Start with an offline room example. C++ generates synthetic temperature and humi
 ### Prepare the tools
 
 Skip to the version checks if you have Python 3.10 or newer with sqlite3 and a C++17 g++. Install tools only on a machine you manage with permission. System package changes may require administrator approval. No pip packages are needed. Hosted checks use preinstalled tools. A clean OS installer walkthrough remains untested.
+
+### Windows
 
 **Windows 11 x64**
 
@@ -30,6 +32,8 @@ py -3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_version)
 g++ --version
 ```
 
+### Linux
+
 **Ubuntu 24.04 LTS x86-64** · Right-click in the empty folder and open a terminal. Use the first two lines only if needed with Ubuntu’s official package sources. Then check versions.
 
 ```sh
@@ -39,7 +43,9 @@ python3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_versio
 g++ --version
 ```
 
-### Select and verify the release asset
+### SHA256
+
+**Select and verify the release asset**
 
 Once both version checks succeed, save **preview.2** below into the empty folder with its original filename. Only the rollback exercise needs preview.1. Choose the linked ZIP and skip the generated GitHub source archives. Both kits are unsigned. SHA256 checks the release bytes only.
 
@@ -161,7 +167,7 @@ Keep [preview.1](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1
 
 Version API, parameter exchange, wire, journal and schemas independently. An incompatible field, unit, clock meaning or required behavior needs a new affected identifier and explicit opt-in conversion into a copy. Admit additive changes only after old and new readers pass both ways. Rebuild from matched headers. No binary ABI promise. Runtime alpha.5 API 0 and RVR1 recordings are outside this Room profile. Never relabel formats.
 
-**Measured matrix** · [Raw results](../evidence/room-trial.jsonl). Windows Python 3.12.10 and WSL Linux 3.12.3 each compiled both published ZIPs. Each direction 1→2 and 2→1 plus rollback 1→1 read 12 historical rows, restored 20/8 ms and produced 12 new rows. Both originals stayed byte-identical within each run. Each platform rejected eight incompatible offers and a damaged RN9 copy. Clean temporary removal passed. Native Linux hosts, package managers, runtime upgrade, ROS and other SDK families were not retested here.
+**Initial local trial (5d3e9b2)** · [Raw results](../evidence/room-trial.jsonl). Windows Python 3.12.10 and WSL Linux 3.12.3 each compiled both published ZIPs. Each direction 1→2 and 2→1 plus rollback 1→1 read 12 historical rows, restored 20/8 ms and produced 12 new rows. Both originals stayed byte-identical within each run. Each platform rejected eight incompatible offers and a damaged RN9 copy. Clean temporary removal passed. Native Linux hosts, package managers, runtime upgrade, ROS and other SDK families were not retested here.
 
 To reproduce the matrix from this repository, put both original ZIPs at its root. The checker uses a fresh temporary directory under build, no downloads. Use the release digests before running.
 

@@ -5,7 +5,7 @@
 
 # 用本地仿真理解机器人消息传递
 
-[English](README.md) · **[从零开始 · Windows / Linux](docs/START.zh-CN.md)** · [下载 Room SDK 预览 2](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2)
+[English](README.md) · **[从零开始 · Windows / Linux](docs/START.zh-CN.md)** · [下载 Room SDK 预览 2](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2) · [版本与验证范围](docs/ROOM-TRIAL-MATRIX.md)
 
 第一次接触 ROS？用 C++ 发布合成温湿度，用 Python 订阅六轮、查看 12 条记录，再试一次旧档回读。无需 ROS、机器人或后台服务。需要 Python 3.10+ 和 C++17 g++。
 

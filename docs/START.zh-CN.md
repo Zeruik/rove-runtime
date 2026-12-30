@@ -1,4 +1,4 @@
-[English](START.md)
+[English](START.md) · [版本与验证范围](ROOM-TRIAL-MATRIX.md)
 
 # 第一次订阅室内温湿度
 TechABJ · zeruik@qq.com · MIT
@@ -10,6 +10,8 @@ TechABJ · zeruik@qq.com · MIT
 ### 准备工具链
 
 已有 Python 3.10 或更新版本、标准库 sqlite3 和支持 C++17 的 g++，可跳到版本检查。下面的工具安装仅供有权限的自有电脑使用，系统包管理可能需要管理员批准。无需 pip。托管验证使用预装工具，尚未验证全新系统安装器界面。
+
+### Windows
 
 **Windows 11 x64**
 
@@ -30,6 +32,8 @@ py -3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_version)
 g++ --version
 ```
 
+### Linux
+
 **Ubuntu 24.04 LTS x86-64** · 在该空文件夹右键打开终端。只在需要时用 Ubuntu 官方软件源安装前两行的工具，再检查版本。
 
 ```sh
@@ -39,7 +43,9 @@ python3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_versio
 g++ --version
 ```
 
-### 选择发布资产并校验
+### SHA256
+
+**选择发布资产并校验**
 
 两条版本检查都成功后，将下表的 **preview.2** 保存到这个空文件夹，不改文件名。只有回退练习才需要 preview.1。选择指定 ZIP，跳过 GitHub 自动生成的 Source code。两包均未签名。SHA256 仅用来核对发布文件的字节。
 
@@ -161,7 +167,7 @@ r=$(python3 -I -B -S examples/room_cli.py run --history --change 20 8) &&
 
 API、参数交换、传输帧、日志和数据结构独立编号。字段、单位、时钟含义或必需行为不兼容时升级对应标识，获明确选择后只转换副本。增量变更必须经新旧读端双向验证才纳入。使用配套头文件重编译，不承诺二进制 ABI。运行时 alpha.5 API 0 和 RVR1 录制不在本组合内。禁止直接改格式标识。
 
-**实测矩阵** · [原始记录](../evidence/room-trial.jsonl)。Windows Python 3.12.10 和 WSL Linux 3.12.3 均从两份公开 ZIP 编译。1→2、2→1 和回滚 1→1 每条路径读取 12 条历史，恢复 20/8 毫秒设置并产生 12 条新记录。每次试验的两份原档逐字节保持一致。各平台拒绝八种不兼容声明和一份损坏的 RN9 副本。临时安装目录成功清理。本次未复验独立 Linux 主机、系统包管理器、运行时升级、ROS 或其他 SDK 系列。
+**首轮本地记录（5d3e9b2）** · [原始记录](../evidence/room-trial.jsonl)。Windows Python 3.12.10 和 WSL Linux 3.12.3 均从两份公开 ZIP 编译。1→2、2→1 和回滚 1→1 每条路径读取 12 条历史，恢复 20/8 毫秒设置并产生 12 条新记录。每次试验的两份原档逐字节保持一致。各平台拒绝八种不兼容声明和一份损坏的 RN9 副本。临时安装目录成功清理。本次未复验独立 Linux 主机、系统包管理器、运行时升级、ROS 或其他 SDK 系列。
 
 从本仓库复验时，将两份原始 ZIP 放在仓库根目录并核对发布摘要。检查器在 build 下用独立临时目录运行，无下载。
 

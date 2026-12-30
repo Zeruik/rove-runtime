@@ -344,3 +344,7 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## Room SDK onboarding after c79bf80
 
 [Room trial](START.md) · [Evidence](../evidence/room-trial.jsonl). Windows and WSL extracted and compiled both published ZIPs, read 12 rows in each direction and after rollback, restored settings in fresh sessions, refused eight incompatible profiles and a damaged copy and cleaned temporary kits. No new ROS or hosted run. D6 and alpha.6 held. No new release.
+
+## Room starter · native verification after 5d3e9b2
+
+[246cc48](https://github.com/Zeruik/rove-runtime/commit/246cc48768ac3a941d233a10ba308d35535dda54) · [Results](ROOM-TRIAL-MATRIX.md) · [Records](../evidence/room-trial-native.jsonl). Published ZIPs on local Windows and byte-matched kits on hosted Windows Server 2025 and Ubuntu 24.04 passed. Both wrong pins stopped. Restores kept both originals. A separate native ROS run matched the three previous RNX1 summaries. The evidence and index follow-up is documentation only. No new release, no online handshake, no fresh OS tool installation. Action pending, prediction off, D6 and runtime alpha.6 held.
