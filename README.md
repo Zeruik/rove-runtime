@@ -13,7 +13,42 @@ Rove 为本地机器人仿真提供观测交付和记录。实验性 C++ 接口�
 
 [Native lesson / 原生第一课](docs/FIRST-RESULT.md) · [Starter kit / 入门包](docs/START.md) · [Chinese guide / 中文指南](docs/START.zh-CN.md) · [Versions / 版本矩阵](docs/ROOM-TRIAL-MATRIX.md)
 
-## 1 · One result, two readers / 一个结果，两位读者
+## 1 · Rove's native concepts / Rove 原生概念
+
+Rove separates the data that was observed from the conditions under which a reader may use it. The five responsibilities below form the conceptual architecture; released preview interfaces, separately validated experiments and planned integration are explicitly distinguished. Ordinary message transport remains the reliable baseline.<br>
+Rove 将已经观测到的数据与读者使用数据的条件分开。下面五项职责构成框架的概念架构，明确区分已发布预览、独立验证的实验与未来整合规划。普通消息传输仍是可靠的基础路径。
+
+**Observation → Demand → Capability & resources → Task & result → Correction or fallback**<br>
+**观测 → 需求 → 能力与资源判断 → 任务与结果 → 校正或回落**
+
+The native teaching example below adds capability, result and contract checks to ordinary delivery; notification, composition and energy experiments remain separate.<br>
+下方原生教学示例在普通交付的基础上串联能力、结果与契约核验；通知、组合和能源实验尚各自独立。
+
+1. **Observation · preview / 观测 · 已发布预览** · Keep the original value, source, sequence and capture time. A new sequence means a new observation even if the value repeats. History records the past. A computed value stays separate from the source observation.<br>
+   保留原值、来源、序号和采集时间。即使数值相同，新序号也代表新观测。历史只记录过去。计算结果与原始观测分开保存。
+2. **Demand · preview and lab / 需求 · 预览与实验** · A display can specify the field, freshness window and byte budget through [RDN1 notifications / RDN1 通知](docs/RFC-004.md). Separately, the lesson declares which result each reader needs, when access ends and whether history is allowed.<br>
+   显示端可通过 RDN1 指定字段、时效和字节预算。第一课另行声明每位读者要什么结果、何时到期，以及能否查看历史。
+3. **Capability and resources · lab / 能力与资源 · 实验** · The [directory / 能力目录](docs/CAPABILITY.md) checks the interface version, units, permission, deadline and capacity left after a foreground reserve. A 63 KiB budget fails. A separate 64 KiB request qualifies. These are declared limits.<br>
+   能力目录核对接口版本、单位、授权、期限，以及预留前台资源后剩余的容量。63 KiB 的预算不足，另一次明确允许 64 KiB 的请求才符合条件。这是模拟声明的限额。
+4. **Task and result · lab / 任务与结果 · 实验** · A task is a request to compute something. An attempt may end without a result. A [committed result / 已提交结果](docs/DERIVED-RESULT.md) records its input versions and expiry. Readers can reuse the calculation while retaining separate permissions. The [contract check / 契约核验](docs/MEAN-CONTRACT.md) rejects a wrong mean and returns unknown if the capability binding is missing.<br>
+   任务说明要算什么。一次执行尝试可能没有结果。已提交结果记录输入版本和有效期。读者可复用计算，各自的权限仍单独核对。契约核验会拒绝错误均值，缺少能力绑定时返回未知。
+5. **Optional hint and correction · preview / 可选提示与校正 · 已发布预览** · With prediction explicitly enabled, a [display hint / 显示提示](docs/NOTIFY.md) can be corrected or invalidated by a later observation. If the budget is too small, the display can refuse the request or use ordinary delivery with explicit permission. Prediction is off by default. A hint never replaces an observation.<br>
+   显式开启预测后，后续观测可以校正显示提示或使其失效。预算不足时，显示端可拒绝请求，或在明确授权后回落到普通交付。预测默认关闭，提示不会替代观测。
+
+### Dynamic composition and resource policy / 动态组合与资源决策
+
+**[Dynamic composition / 动态组合](docs/COMPOSITE.md) · Lab / 实验** · A combined view belongs to a particular set of sources. Replacing a member changes the group version. A late task result from the previous group cannot describe the new one. Sources can still be read independently.<br>
+组合视图对应一组特定来源。更换成员会改变组合版本。旧组合的任务即使稍后完成，也不能代表新组合。各来源仍可独立读取。
+
+**[Resource and energy policy / 资源与能源策略](docs/RESOURCE-POLICY.md) · Lab / 实验** · A separate model suggests a background budget from synthetic power, temperature and capacity. It switched modes 23 times against 21 for the fixed policy, with no measured task benefit. It does not change power settings.<br>
+独立模型根据模拟供电、温度和容量建议后台预算。它切换了 23 次模式，固定策略为 21 次，未测得任务收益。模型不会更改电源设置。
+
+**Compute provider · planned / 计算提供方 · 仅规划** · The goal is to request a logical capability without selecting a machine. Shared time and identity checks across these experiments, hardware backends and remote scheduling still need integration and validation.<br>
+目标是让应用只请求逻辑能力，无需选定机器。各实验之间的时间与身份核验、硬件后端和远端调度仍待整合验证。
+
+[Engineering roadmap / 工程路线](docs/MASTER-PLAN.md) · [Design decisions / 设计决策](docs/DECISIONS.md)
+
+## 2 · Native first lesson: one result, two readers / 原生第一课：一个结果，两位读者
 
 A simulated room has two readings, 21 °C and 22 °C. A display and a reviewer both want the mean. The display has a short access window. The reviewer can also inspect history.<br>
 仿真房间里有两条读数，21 °C 和 22 °C。显示端和复核端都想知道均值。显示端只获得短期授权，复核端还可以查看历史。
@@ -30,35 +65,6 @@ A simulated room has two readings, 21 °C and 22 °C. A display and a reviewer b
 
 These are simulated times. The lesson ran on Windows with a C++17 compiler. Its Linux build remains unverified. Ordinary delivery stays the default. The timing and access checks give no evidence of faster transport.<br>
 以上均为仿真时间。第一课已在 Windows 上用 C++17 编译器运行，Linux 构建待验。默认仍走普通交付路径。这些时效和授权检查无法证明传输更快。
-
-### From observation to decision / 从观测到使用
-
-The steps below explain the design. The lesson adds capability, result and contract checks to ordinary delivery. The notification, composition and energy examples run separately.<br>
-下面按使用顺序解释设计。新课在普通交付的基础上串联能力、结果和契约核验。通知、动态组合和能源策略各有独立示例。
-
-1. **Observation · preview / 观测 · 已发布预览** · Keep the original value, source, sequence and capture time. A new sequence means a new observation even if the value repeats. History records the past. A computed value stays separate from the source observation.<br>
-   保留原值、来源、序号和采集时间。即使数值相同，新序号也代表新观测。历史只记录过去。计算结果与原始观测分开保存。
-2. **Demand · preview and lab / 需求 · 预览与实验** · A display can specify the field, freshness window and byte budget through [RDN1 notifications / RDN1 通知](docs/RFC-004.md). Separately, the lesson declares which result each reader needs, when access ends and whether history is allowed.<br>
-   显示端可通过 RDN1 指定字段、时效和字节预算。第一课另行声明每位读者要什么结果、何时到期，以及能否查看历史。
-3. **Capability and resources · lab / 能力与资源 · 实验** · The [directory / 能力目录](docs/CAPABILITY.md) checks the interface version, units, permission, deadline and capacity left after a foreground reserve. A 63 KiB budget fails. A separate 64 KiB request qualifies. These are declared limits.<br>
-   能力目录核对接口版本、单位、授权、期限，以及预留前台资源后剩余的容量。63 KiB 的预算不足，另一次明确允许 64 KiB 的请求才符合条件。这是模拟声明的限额。
-4. **Task and result · lab / 任务与结果 · 实验** · A task is a request to compute something. An attempt may end without a result. A [committed result / 已提交结果](docs/DERIVED-RESULT.md) records its input versions and expiry. Readers can reuse the calculation while retaining separate permissions. The [contract check / 契约核验](docs/MEAN-CONTRACT.md) rejects a wrong mean and returns unknown if the capability binding is missing.<br>
-   任务说明要算什么。一次执行尝试可能没有结果。已提交结果记录输入版本和有效期。读者可复用计算，各自的权限仍单独核对。契约核验会拒绝错误均值，缺少能力绑定时返回未知。
-5. **Optional hint and correction · preview / 可选提示与校正 · 已发布预览** · With prediction explicitly enabled, a [display hint / 显示提示](docs/NOTIFY.md) can be corrected or invalidated by a later observation. If the budget is too small, the display can refuse the request or use ordinary delivery with explicit permission. Prediction is off by default. A hint never replaces an observation.<br>
-   显式开启预测后，后续观测可以校正显示提示或使其失效。预算不足时，显示端可拒绝请求，或在明确授权后回落到普通交付。预测默认关闭，提示不会替代观测。
-
-## 2 · When sources or resources change / 来源或资源改变时
-
-**[Dynamic composition / 动态组合](docs/COMPOSITE.md) · Lab / 实验** · A combined view belongs to a particular set of sources. Replacing a member changes the group version. A late task result from the previous group cannot describe the new one. Sources can still be read independently.<br>
-组合视图对应一组特定来源。更换成员会改变组合版本。旧组合的任务即使稍后完成，也不能代表新组合。各来源仍可独立读取。
-
-**[Resource and energy policy / 资源与能源策略](docs/RESOURCE-POLICY.md) · Lab / 实验** · A separate model suggests a background budget from synthetic power, temperature and capacity. It switched modes 23 times against 21 for the fixed policy, with no measured task benefit. It does not change power settings.<br>
-独立模型根据模拟供电、温度和容量建议后台预算。它切换了 23 次模式，固定策略为 21 次，未测得任务收益。模型不会更改电源设置。
-
-**Compute provider · planned / 计算提供方 · 仅规划** · The goal is to request a logical capability without selecting a machine. Shared time and identity checks across these experiments, hardware backends and remote scheduling still need integration and validation.<br>
-目标是让应用只请求逻辑能力，无需选定机器。各实验之间的时间与身份核验、硬件后端和远端调度仍待整合验证。
-
-[Engineering roadmap / 工程路线](docs/MASTER-PLAN.md) · [Design decisions / 设计决策](docs/DECISIONS.md)
 
 ## 3 · Transport basics for ROS learners / ROS 初学者的传输基础
 
