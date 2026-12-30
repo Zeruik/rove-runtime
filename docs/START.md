@@ -3,29 +3,79 @@
 # Your first room subscription
 TechABJ · zeruik@qq.com · MIT
 
-## 1. Install a portable kit
+## 1. Start in an empty folder
 
-Download the **[Room SDK preview.2 ZIP](https://github.com/Zeruik/rove-runtime/releases/download/room-sdk-v1.0.0-preview.2/rove-room-sdk-1.0.0-preview.2.zip)**. Ignore GitHub's generated source archives. This unsigned kit uses a local C++ child and Python reader. No ROS, robot, GPU, service or administrator access needed. Keep existing ROS workspaces separate.
+Start with an offline room example. C++ generates synthetic temperature and humidity. Python subscribes. Running the kit needs no administrator access, ROS, WSL, GPU, robot or background service. Create an empty writable local folder outside your ROS workspace. Ordinary mode records no history. Prediction stays off.
 
-Use Python 3.10+ with sqlite3 and a C++17 g++. On Windows use python.org Python with the py launcher and MinGW-w64 g++ on PATH. On Ubuntu the distribution packages are python3 and g++. Check the following in the download folder.
+### Prepare the tools
+
+Skip to the version checks if you have Python 3.10 or newer with sqlite3 and a C++17 g++. Install tools only on a machine you manage with permission. System package changes may require administrator approval. No pip packages are needed. Hosted checks use preinstalled tools. A clean OS installer walkthrough remains untested.
+
+**Windows 11 x64**
+
+1. Get Python Install Manager from [python.org](https://www.python.org/downloads/windows/). Check that the publisher is Python Software Foundation. In a new PowerShell, run `py install 3.14` per the [Windows guide](https://docs.python.org/3/using/windows.html). Skip installation if your existing py launcher selects a suitable Python.
+2. Choose the x86_64 installer from [MSYS2](https://www.msys2.org/). Verify its published SHA256 before installation and note the install folder. Open **MSYS2 UCRT64**. Run the following lines separately. If the update asks you to exit, reopen UCRT64 and repeat the first line until up to date.
+
+```sh
+pacman -Suy
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc
+```
+
+Open your empty folder in File Explorer, type `powershell` in the address bar and press Enter. The first two lines below add the compiler for this window only. Skip them if g++ is already available or adjust `$msys` for a custom location.
+
+```powershell
+$msys = Join-Path $env:SystemDrive "msys64"
+$env:Path = (Join-Path $msys "ucrt64\bin") + ";" + $env:Path
+py -3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_version); assert sys.version_info >= (3,10)"
+g++ --version
+```
+
+**Ubuntu 24.04 LTS x86-64** · Right-click in the empty folder and open a terminal. Use the first two lines only if needed with Ubuntu’s official package sources. Then check versions.
+
+```sh
+sudo apt update
+sudo apt install python3 g++
+python3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_version); assert sys.version_info >= (3,10)"
+g++ --version
+```
+
+### Select and verify the release asset
+
+Once both version checks succeed, save **preview.2** below into the empty folder with its original filename. Only the rollback exercise needs preview.1. Choose the linked ZIP and skip the generated GitHub source archives. Both kits are unsigned. SHA256 checks the release bytes only.
+
+| Room source kit | Bytes | SHA256 |
+|---|---:|---|
+| [1.0.0-preview.1](https://github.com/Zeruik/rove-runtime/releases/download/room-sdk-v1.0.0-preview.1/rove-room-sdk-1.0.0-preview.1.zip) | 87139 | `b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a` |
+| [1.0.0-preview.2](https://github.com/Zeruik/rove-runtime/releases/download/room-sdk-v1.0.0-preview.2/rove-room-sdk-1.0.0-preview.2.zip) | 141354 | `7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237` |
+
+The commands enter a new `Room2` folder after verification. Stop on error. To try the older kit, return to the parent folder and change only the first line from 2 to 1.
 
 **Windows PowerShell**
 ```powershell
-py -3 --version
-g++ --version
-Get-FileHash .\rove-room-sdk-1.0.0-preview.2.zip -Algorithm SHA256
+$n = 2
+& {
+$pin = @{1="b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a"; 2="7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237"}
+$zip = "rove-room-sdk-1.0.0-preview.$n.zip"
+$dest = "Room$n"
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash -ne $pin[$n]) { throw "SHA256 mismatch" }
+if (Test-Path -LiteralPath $dest) { throw "Folder already exists" }
+Expand-Archive -LiteralPath $zip -DestinationPath $dest -ErrorAction Stop
+Set-Location -LiteralPath $dest
+Get-Content VERSION
+}
 ```
 
-**Linux**
-```sh
-python3 --version
-g++ --version
-sha256sum rove-room-sdk-1.0.0-preview.2.zip
+**Ubuntu Bash**
+```bash
+n=2
+pin=(unused b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a 7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237)
+zip="rove-room-sdk-1.0.0-preview.$n.zip"
+printf '%s  %s\n' "${pin[$n]}" "$zip" | sha256sum -c - &&
+  mkdir "Room$n" && python3 -I -m zipfile -e "$zip" "Room$n" &&
+  cd "Room$n" && cat VERSION
 ```
 
-Stop unless the digest matches the following value. Extract into a new writable folder. Open the folder containing VERSION and examples in a terminal.
-
-`7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237`
+Check for `1.0.0-preview.2` on the last line (`1.0.0-preview.1` for the older kit). Continue inside the directory containing `VERSION` and `examples`.
 
 ## 2. Build and subscribe
 
@@ -81,13 +131,27 @@ Noetic service, parameter, lifecycle and QoS parity are unverified here. Humble 
 
 ## 4. Keep history and roll back
 
-Windows users replace python3 with py -3. Save session and history.pin separately from the first response. Replace SESSION and PIN below. Only inspect reads without starting a new session.
+By default the run leaves no archive. Create one synthetic session with `--history` for the read-only exercise. Save session and history.pin outside the kit. The pin describes this session and differs from the ZIP digest above.
 
-```sh
-python3 -I -B -S examples/room_cli.py run --history --change 20 8
-python3 -I -B -S examples/room_cli.py inspect SESSION --pin PIN
-python3 -I -B -S examples/room_cli.py restore SESSION --pin PIN
+**Windows PowerShell**
+```powershell
+$r = py -3 -I -B -S examples/room_cli.py run --history --change 20 8 | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $r.status -ne "complete") { throw "Session incomplete" }
+$r.session
+$r.history.pin
+py -3 -I -B -S examples/room_cli.py inspect $r.session --pin $r.history.pin
 ```
+
+**Ubuntu Bash**
+```bash
+r=$(python3 -I -B -S examples/room_cli.py run --history --change 20 8) &&
+  sid=$(python3 -I -S -c 'import json,sys; print(json.load(sys.stdin)["session"])' <<< "$r") &&
+  pin=$(python3 -I -S -c 'import json,sys; print(json.load(sys.stdin)["history"]["pin"])' <<< "$r") &&
+  printf '%s\n' "$sid" "$pin" &&
+  python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin"
+```
+
+`inspect` reads a closed session. Expect `current: false`, `samples: 12` and `values: [20, 8]`. History cannot establish current availability or processing. Only to start another session, run `python3 -I -B -S examples/room_cli.py restore SESSION --pin PIN` (Windows uses `py -3`). Substitute both saved values.
 
 Keep [preview.1](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.1) and preview.2 in separate folders. Compile each locally. Close the writer. Copy the entire build/profile-history/SESSION folder into the other kit under the same relative path, refusing any collision. Check the pin with inspect first. Restore transfers settings into a fresh run only. To roll back, reopen the old terminal folder and inspect the untouched original. Never merge histories or overwrite a pin.
 
@@ -107,6 +171,9 @@ python3 -I -B -S tools/room_trial.py rove-room-sdk-1.0.0-preview.1.zip rove-room
 
 ## 5. Troubleshoot and uninstall
 
+- Missing `py` or `g++` means recheck step 1 in a new terminal. For an `sqlite3` import error, check the selected Python standard library. Avoid individual DLL downloads.
+- On `SHA256 mismatch` or `FAILED`, skip extraction. Check the release URL, filename and version. If the target exists, choose a fresh parent and leave the original intact.
+- `pin_mismatch` means the session and saved digest disagree. Expect exit 2 and `retry: false`. Do not bypass verification, overwrite data or retry automatically.
 - compile_profile — check the current folder, executable name and successful build. If g++ or Python is missing, use the official toolchain for your OS first.
 - archive_mismatch, wrong pin or stopped — preserve the original. Check the version, session and separately saved pin. A cancelled prefix cannot restore. Unknown replies stay unknown.
 - Close the program and back up all data and pins outside the kit. Remove only the dedicated extracted folder and your compiled profile. No global uninstall, startup item or ROS changes are needed.

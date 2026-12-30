@@ -6,6 +6,7 @@ import io
 import json
 import os
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -63,6 +64,7 @@ def install(root, version, archive):
 
 def verify(paths):
     old, new = PINS
+    compiler = subprocess.check_output(["g++", "-dumpfullversion"], timeout=10).decode().strip()
     bad = [ROOM[:i]+("unknown",)+ROOM[i+1:] for i in range(len(ROOM))]
     for writer, reader, profile in [(old,new,p) for p in bad]+[("future",old,ROOM),(new,"future",ROOM)]:
         try:
@@ -84,7 +86,12 @@ def verify(paths):
             sid = row["session"]
             folder = root/"build/profile-history"/sid
             sources[v] = (folder, sid, row["history"]["pin"], fingerprint(folder))
-            report.append(dict(sdk=v, plain=len(ordinary["samples"]), samples=len(row["samples"]),
+            denied = cli(root, "inspect", sid, "--pin", "0"*64, code=2)
+            need(denied["status"] == "stopped" and denied["retry"] is False and
+                 denied["reason"] == "pin_mismatch" and denied["unconfirmed"] == "unknown",
+                 "incorrect pin did not stop")
+            need(fingerprint(folder) == sources[v][3], "failed inspect wrote history")
+            report.append(dict(sdk=v, sha256=PINS[v], wrong_pin=denied["reason"], plain=len(ordinary["samples"]), samples=len(row["samples"]),
                                archive_bytes=(folder/"room.rn1").stat().st_size))
         for writer, reader in [(old,new),(new,old),(old,old)]:
             negotiate(writer, reader, [bad[0], ROOM])
@@ -112,7 +119,7 @@ def verify(paths):
         need(all(fingerprint(f)==saved for f,_,_,saved in sources.values()), "original changed")
     need(not Path(tmp).exists(), "cleanup")
     print(json.dumps(dict(platform=sys.platform, python=sys.version.split()[0], profile=ROOM,
-                          refused_profiles=8, damaged_copy=err["reason"], runs=report, cleaned=True)))
+                          gxx=compiler, sqlite=sqlite3.sqlite_version, refused_profiles=8, damaged_copy=err["reason"], runs=report, cleaned=True)))
 
 
 if __name__ == "__main__":

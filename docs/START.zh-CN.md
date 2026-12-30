@@ -3,29 +3,79 @@
 # 第一次订阅室内温湿度
 TechABJ · zeruik@qq.com · MIT
 
-## 1. 解压便携源码包
+## 1. 从空目录开始
 
-下载 **[Room SDK 预览 2 独立 ZIP](https://github.com/Zeruik/rove-runtime/releases/download/room-sdk-v1.0.0-preview.2/rove-room-sdk-1.0.0-preview.2.zip)**。不要选 GitHub 自动生成的源码归档。这个未签名包使用本地 C++ 子进程与 Python 读端。无需 ROS、机器人、显卡、后台服务或管理员权限。请与原有 ROS 工作区分开。
+先跑一个离线房间示例。C++ 产生合成温湿度，Python 订阅读取。运行时无需管理员权限、ROS、WSL、GPU、机器人或后台服务。保留原 ROS 工作区，在本机另建一个可写的空文件夹。普通模式不写历史，预测关闭。
 
-需要含 sqlite3 的 Python 3.10+ 与支持 C++17 的 g++。Windows 使用带 py 启动器的 python.org Python，并让终端能找到 MinGW-w64 g++。Ubuntu 对应发行包为 python3 和 g++。在下载目录检查：
+### 准备工具链
+
+已有 Python 3.10 或更新版本、标准库 sqlite3 和支持 C++17 的 g++，可跳到版本检查。下面的工具安装仅供有权限的自有电脑使用，系统包管理可能需要管理员批准。无需 pip。托管验证使用预装工具，尚未验证全新系统安装器界面。
+
+**Windows 11 x64**
+
+1. 从 [Python 官网](https://www.python.org/downloads/windows/) 获取 Python Install Manager，确认发布者为 Python Software Foundation。新开 PowerShell，按[官方说明](https://docs.python.org/3/using/windows.html)运行 `py install 3.14`。旧版 py 启动器若已能运行合适的 Python，跳过安装。
+2. 只从 [MSYS2 官网](https://www.msys2.org/) 选择 x86_64 安装包，对照官网 SHA256 后安装，记下根目录。打开 **MSYS2 UCRT64** 终端，逐行执行下列命令。若更新提示关闭，请重新打开 UCRT64，再执行第一行直至更新完成。
+
+```sh
+pacman -Suy
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc
+```
+
+回到 Windows 文件资源管理器，打开刚建的空文件夹，在地址栏输入 `powershell` 并回车。下方前两行只为当前窗口加入编译器路径。已能使用 g++ 可跳过这两行，自定义安装位置则修改 `$msys`。
+
+```powershell
+$msys = Join-Path $env:SystemDrive "msys64"
+$env:Path = (Join-Path $msys "ucrt64\bin") + ";" + $env:Path
+py -3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_version); assert sys.version_info >= (3,10)"
+g++ --version
+```
+
+**Ubuntu 24.04 LTS x86-64** · 在该空文件夹右键打开终端。只在需要时用 Ubuntu 官方软件源安装前两行的工具，再检查版本。
+
+```sh
+sudo apt update
+sudo apt install python3 g++
+python3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_version); assert sys.version_info >= (3,10)"
+g++ --version
+```
+
+### 选择发布资产并校验
+
+两条版本检查都成功后，将下表的 **preview.2** 保存到这个空文件夹，不改文件名。只有回退练习才需要 preview.1。选择指定 ZIP，跳过 GitHub 自动生成的 Source code。两包均未签名。SHA256 仅用来核对发布文件的字节。
+
+| Room 源码包 | 字节 | SHA256 |
+|---|---:|---|
+| [1.0.0-preview.1](https://github.com/Zeruik/rove-runtime/releases/download/room-sdk-v1.0.0-preview.1/rove-room-sdk-1.0.0-preview.1.zip) | 87139 | `b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a` |
+| [1.0.0-preview.2](https://github.com/Zeruik/rove-runtime/releases/download/room-sdk-v1.0.0-preview.2/rove-room-sdk-1.0.0-preview.2.zip) | 141354 | `7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237` |
+
+以下命令核对成功后进入新建的 `Room2`。遇错误请停止。练习旧版时回到解压前的目录，只把第一行的 2 改为 1。
 
 **Windows PowerShell**
 ```powershell
-py -3 --version
-g++ --version
-Get-FileHash .\rove-room-sdk-1.0.0-preview.2.zip -Algorithm SHA256
+$n = 2
+& {
+$pin = @{1="b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a"; 2="7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237"}
+$zip = "rove-room-sdk-1.0.0-preview.$n.zip"
+$dest = "Room$n"
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash -ne $pin[$n]) { throw "SHA256 mismatch" }
+if (Test-Path -LiteralPath $dest) { throw "Folder already exists" }
+Expand-Archive -LiteralPath $zip -DestinationPath $dest -ErrorAction Stop
+Set-Location -LiteralPath $dest
+Get-Content VERSION
+}
 ```
 
-**Linux**
-```sh
-python3 --version
-g++ --version
-sha256sum rove-room-sdk-1.0.0-preview.2.zip
+**Ubuntu Bash**
+```bash
+n=2
+pin=(unused b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a 7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237)
+zip="rove-room-sdk-1.0.0-preview.$n.zip"
+printf '%s  %s\n' "${pin[$n]}" "$zip" | sha256sum -c - &&
+  mkdir "Room$n" && python3 -I -m zipfile -e "$zip" "Room$n" &&
+  cd "Room$n" && cat VERSION
 ```
 
-摘要必须与下方一致，否则停止。解压到全新可写目录，在含 VERSION 和 examples 的目录中打开终端。
-
-`7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237`
+确认最后一行是 `1.0.0-preview.2`（旧版为 `1.0.0-preview.1`）。后续命令都在含有 `VERSION` 和 `examples` 的目录里执行。
 
 ## 2. 编译与订阅
 
@@ -81,13 +131,27 @@ event, = reader.feed((row[name] + "\n").encode("ascii"))
 
 ## 4. 保留历史与回退
 
-Windows 将 python3 换为 py -3。单独保管首次返回的 session 和 history.pin，替换下方 SESSION 和 PIN。仅 inspect 只读旧档且不启动新会话。
+每次运行默认不留档。要练习只读查询，先用 `--history` 单独生成一份合成档案。把输出中的 session 和 history.pin 另存于包外。这里 pin 对应本次会话，与上方 ZIP 的校验值不同。
 
-```sh
-python3 -I -B -S examples/room_cli.py run --history --change 20 8
-python3 -I -B -S examples/room_cli.py inspect SESSION --pin PIN
-python3 -I -B -S examples/room_cli.py restore SESSION --pin PIN
+**Windows PowerShell**
+```powershell
+$r = py -3 -I -B -S examples/room_cli.py run --history --change 20 8 | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $r.status -ne "complete") { throw "Session incomplete" }
+$r.session
+$r.history.pin
+py -3 -I -B -S examples/room_cli.py inspect $r.session --pin $r.history.pin
 ```
+
+**Ubuntu Bash**
+```bash
+r=$(python3 -I -B -S examples/room_cli.py run --history --change 20 8) &&
+  sid=$(python3 -I -S -c 'import json,sys; print(json.load(sys.stdin)["session"])' <<< "$r") &&
+  pin=$(python3 -I -S -c 'import json,sys; print(json.load(sys.stdin)["history"]["pin"])' <<< "$r") &&
+  printf '%s\n' "$sid" "$pin" &&
+  python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin"
+```
+
+`inspect` 只读取已关闭会话。应看到 `current: false`、`samples: 12` 和 `values: [20, 8]`。历史不能证明当前可读或已处理。只有想新开会话时才执行 `python3 -I -B -S examples/room_cli.py restore SESSION --pin PIN`（Windows 用 `py -3`），将 SESSION 和 PIN 换为上面另存的值。
 
 [预览 1](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.1) 和预览 2 分目录解压，各自编译。写端关闭后把 build/profile-history/SESSION 整个目录复制到另一个版本的同一相对位置，遇同名即停。先用 inspect 核对摘要。restore 只把设置带入新运行。回滚时切回旧目录，重新核对原档。不要合并历史或覆盖摘要。
 
@@ -107,6 +171,9 @@ python3 -I -B -S tools/room_trial.py rove-room-sdk-1.0.0-preview.1.zip rove-room
 
 ## 5. 故障排查与卸载
 
+- 找不到 `py` 或 `g++` 时，先重新打开终端并复查第 1 节。出现 `sqlite3` 导入错误时，检查所选 Python 的标准库。不要下载零散 DLL。
+- `SHA256 mismatch` 或 `FAILED` 时不要解压。重核版本、文件名和发布地址。目录已存在时换一个新的空父目录，保留原目录。
+- `pin_mismatch` 表示会话与另存摘要不匹配。预期退出码 2、`retry: false`。不要绕过核验、覆盖或自动重试。
 - compile_profile 表示应检查当前目录、程序名和编译结果。缺 g++ 或 Python 时先安装对应平台的官方工具链。
 - archive_mismatch、摘要错误或 stopped 时保留原档，检查版本、会话与另存的摘要。取消前缀不能恢复。未知回执保持未知。
 - 关闭程序，将数据和摘要备份到包目录外。仅移除专用解压目录与自行编译的 profile。无需全局卸载、清理自启项或更改 ROS。

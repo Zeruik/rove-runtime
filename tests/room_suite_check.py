@@ -27,6 +27,9 @@ def verify(work,package):
         source=folder.with_suffix(".zip")
         source.write_bytes(blob)
         unpack(source,digest,folder)
+    # Exercise the public tutorial in its own clean extraction, including the rollback.
+    print("RoomTrial", run(*PY,"tools/room_trial.py",prior.with_suffix(".zip"),package).decode().strip(),
+          flush=True)
     with ZipFile(package) as z:
         for name in z.namelist():
             audit.check_text(name,z.read(name).decode("utf8"))
