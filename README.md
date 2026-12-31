@@ -174,6 +174,8 @@ Each of the three [historical loopbacks / 历史回环](docs/ROOM-NODES.md) retu
 
 - **[Demand and reuse / 按需计算与复用](docs/DEMAND-RESULTS.md)** · Both caches shared equally. The prefix store took longer in 6 of 10 paired Windows runs and 9 of 10 on Debian. Neither saved a calculation.<br>
   两种缓存的复用次数相同。各十组成对对照中，前缀实现在 Windows 上有六组更慢，在 Debian 上有九组更慢。双方计算次数相同。
+- **[History initialization / 历史初始化](docs/DEMAND-INIT.md)** · In a separate Debian trial, skipping the initial clear helped idle sessions. With two readers on every window, request p99 rose in all eight rounds for both stores. Only 3 of 10 comparisons passed. The default stays unchanged.<br>
+  另一次 Debian 试验中，省去预清在空闲时有改善。逐窗双读时，两种存储的请求 p99 均连续八轮升高。十格仅三格通过，保留原实现。
 - **[Starter checks / 入门验证](evidence/room-trial-native.jsonl)** · Native Windows and Ubuntu runners compiled both Room kits with preinstalled tools. A separate [Debian walkthrough / Debian 实操](docs/ROOM-TRIAL-MATRIX.md#debian) used the public ZIPs and verified both upgrade directions without changing either original.<br>
   原生 Windows 和 Ubuntu 运行器使用预装工具编译了两版 Room 开发包。独立 Debian 实测直接使用公开 ZIP，双向切换后两份原档均未改变。
 - **[Prediction costs / 预测成本](docs/DISPLAY-ACCEPTANCE.md)** · In one fixed trace, ordinary delivery and holding the last value each used 1,840 application bytes. Velocity hints used 2,128 bytes and missed a step by 2 °C.<br>

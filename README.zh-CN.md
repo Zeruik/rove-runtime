@@ -11,6 +11,8 @@
 
 [原生第一课](docs/FIRST-RESULT.md)从需求、能力和结果有效期讲起。[Debian 实操](docs/ROOM-TRIAL-MATRIX.md#debian)用两代发布包演示切换与回退。请留意两条第 4 组样本，恰好达到有效期就标为迟到。[缓存对照](docs/DEMAND-RESULTS.md)保留了前缀实现的耗时反例。
 
+[历史槽位初始化与本机复验](docs/DEMAND-INIT.md) · Debian 上两种缓存的逐窗双读请求 p99 均连续八轮变差。候选只在独立构建副本中测试，不改默认路径。
+
 **选择版本** · [运行时 alpha.5](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) 是已发布的预览。Room SDK 是独立源码包。主分支 alpha.6 仍暂停发布。[兼容矩阵](docs/COMPATIBILITY.md)列出已验证的 ROS 接口。组合、能力、派生结果、契约和资源策略实验默认关闭。
 
 <details>

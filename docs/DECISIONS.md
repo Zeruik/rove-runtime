@@ -339,3 +339,7 @@ Preserve the native concepts first in 671942b. Treat the Debian check as externa
 ## After 18385e2 · First-run and evidence checks
 
 Keep checks of [published trial data](../tests/demand_archive.py) separate from executing workloads. Compare service counts before interpreting times and keep zero CPU readings and all adverse pairs. Record native Debian separately from Ubuntu CI and WSL. The [Bash acceptance](../tests/room_bash_trial.py) must reject changes to its reviewed tutorial commands or release ZIPs before execution. A history copy cannot replace a prior session. Restoring settings requires a matching pin and complete history. This frozen local profile does not negotiate online.
+
+## After 4ec77c2 · Do not promote write-first history
+
+The [experiment](DEMAND-INIT.md) gives the ordinary lazy cache and prefix store exactly the same candidate. Reserve the four records in both layouts. Keep the candidate in isolated, hash-checked build copies only. Faster idle loops do not compensate for worse request tails or remove the need to protect unwritten storage. Retain all observed pairs and original release gates. No native runtime or SDK change.
