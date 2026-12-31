@@ -7,7 +7,9 @@
 
 [English](README.md) · **[从零开始 · Windows / Linux](docs/START.zh-CN.md)** · [下载 Room SDK 预览 2](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.2) · [版本与验证范围](docs/ROOM-TRIAL-MATRIX.md)
 
-第一次接触 ROS？用 C++ 发布合成温湿度，用 Python 订阅六轮、查看 12 条记录，再试一次旧档回读。无需 ROS、机器人或后台服务。需要 Python 3.10+ 和 C++17 g++。
+第一次接触 Rove？从仓库源码[用一条命令试读软件批次](docs/FIRST-BATCH.md)。把读者允许的年龄从 8 毫秒改成 9 毫秒，看看同一条消息为什么从过期变为可用，而原始记录毫无变化。无需安装 ROS 或连接设备。
+
+如果已经下载了 Room SDK，可用 C++ 发布合成温湿度，用 Python 订阅六轮、查看 12 条记录，再试一次旧档回读。两条路径均需 Python 3.10+ 和 C++17 g++。
 
 [原生第一课](docs/FIRST-RESULT.md)从需求、能力和结果有效期讲起。[Debian 实操](docs/ROOM-TRIAL-MATRIX.md#debian)用两代发布包演示切换与回退。请留意两条第 4 组样本，恰好达到有效期就标为迟到。[缓存对照](docs/DEMAND-RESULTS.md)保留了前缀实现的耗时反例。
 

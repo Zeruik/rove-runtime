@@ -377,3 +377,8 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 
 The same 90 offline decisions went from 20 false refusals to zero mismatches. The four declaration directions cover two SDK versions with the same profile. On Debian 13, both pinned ZIPs compiled and three explicit restore paths preserved every original and created distinct sessions. A supplemental check caught and removed an extra iterator read. A local inventory check initially imported the same-named test module and stopped before comparing kit bytes. Using the verified tool modules confirmed both in-memory ZIPs match the published bytes. No new hosted CI, Windows, WSL or ROS run, no release.<br>
 同一 90 项离线判读从误拒 20 项降到零差异。四个声明方向对应两个共用同一声明的 SDK 版本。Debian 13 上两个固定摘要的包均编译成功，三条显式恢复路径原档不变，新建独立会话。补充检查修复了多读一个候选的问题。另一次清单核对初次误导入同名测试模块，在字节比较前停止。确认工具路径后，两份内存构建结果与发布包逐字节一致。本轮未新跑托管 CI、Windows、WSL 或 ROS，未发版。
+
+## After 03a172b · Local batch lesson / 本地批次入门
+
+[Debian evidence / Debian 实证](../evidence/first-batch-debian.json) · GNU/Linux Debian 13 x86-64. With identical observations, age <8 ms qualified 2/3 at arrival and age <9 ms qualified 3/3. Both readers withheld current use after closure. Two clock mismatches reproduced with both SDKs. The source lesson refuses them without spending an ID. Three historical rows survived each of six opens with no byte changes. No downstream receipt, retry, new Windows, ROS, hosted CI, performance result or release.<br>
+相同观测在 8 毫秒严格上限下到达时可用 2/3，在 9 毫秒上限下为 3/3，来源关闭后都停止作为当前值。两版均复现两种时序不一致。源码示例在消耗序号前拦截。六次打开各读出三条历史，字节不变。没有下游回执或重试。本轮未新测 Windows、ROS、托管 CI 或性能，未发版。

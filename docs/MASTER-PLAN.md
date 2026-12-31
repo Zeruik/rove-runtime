@@ -381,3 +381,8 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 
 仓库工具已能读回自己的 JSON 声明，SDK 版本、帧、日志、单位和会话摘要仍各自校验。新组合要先固定读写矩阵与拒绝规则，再用原包双向验证。后续仅在正常独立环境补测 Windows 命令和 2→2 显式重开。保留纳秒诊断停点，普通模式及原发行不变。<br>
 The checker can reread its JSON declaration. Keep the SDK, frame, journal, unit and session pin checks separate. Freeze the reader/writer matrix and refusals before adding a new profile. Then check both directions with the actual kits. A Windows command check and explicit 2→2 restore remain open. Keep the timing investigation paused, ordinary defaults and releases unchanged.
+
+## After 03a172b · First offline batch / 首次离线批次判读
+
+[Guide / 入门](FIRST-BATCH.md) · [Checks / 核验](BATCH-CHECKS.md). The two published Room kits can exchange the same RN1 batch history using their existing components. Use the repository lesson to distinguish the declared observation, the reader’s age limit, recorder completion and unknown processing. Keep the clock check opt-in. Before promoting it to an SDK, test shared visibility across kinds and compatibility with every pinned kit. A Windows lesson run is still needed.<br>
+通过既有组件，两代 Room 发布包可互读 RN1 批次历史。用源码示例区分观测声明、读者年龄上限、录制完成和处理未知。时序检查保持可选，未来纳入 SDK 前先验证多类别共用可见时钟及所有固定包的兼容性。本课仍待 Windows 实测。

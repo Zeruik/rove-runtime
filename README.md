@@ -11,6 +11,10 @@
 Rove delivers and records observations in local robotics simulations. Its experimental C++ interfaces let you check a result against the reader’s needs, the available capabilities and the versions of its inputs.<br>
 Rove 为本地机器人仿真提供观测交付和记录。实验性 C++ 接口进一步结合读者需求、可用能力和输入版本，判断一份结果是否仍然适用。
 
+**Coming from ROS? / 从 ROS 开始了解 Rove？** [Try a software batch in one command / 一条命令试读软件批次](docs/FIRST-BATCH.md)<br>
+The same batch arrives 8 ms after capture. Change one reader requirement and see why it can be too old for one reader and usable for another. The recording stays identical. This lesson runs from the repository source.<br>
+同一条批次消息在采集后 8 毫秒到达。只改读者的一项需求，看看为什么一位读者认为已过期，另一位仍可使用。原始记录完全相同。请从仓库源码运行本课。
+
 [Native lesson / 原生第一课](docs/FIRST-RESULT.md) · [Starter kit / 入门包](docs/START.md) · [Chinese guide / 中文指南](docs/START.zh-CN.md) · [Versions / 版本矩阵](docs/ROOM-TRIAL-MATRIX.md)
 
 ## 1 · Rove's native concepts / Rove 原生概念

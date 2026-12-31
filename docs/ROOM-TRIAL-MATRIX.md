@@ -65,6 +65,13 @@ These are simulated timestamps. This run did not test OS installation, interacti
 Both Room preview versions can supply or read the same six-field declaration in the repository checker. All four directions match when the full array is intact. This check is separate from copying an archive. Three directions exercised archive reopening and settings restore in this run (1→2, 2→1 and 1→1). The check made no change to either published kit.<br>
 仓库检查器可按两个 Room 预览版本的共同契约，双向核对完整六项声明。四个方向均能匹配相同的数组。声明核验与复制归档分别验收，本轮另在 1→2、2→1、1→1 三个方向实际重开历史并恢复设置。两个发布包均未修改。
 
+### Shared RN1 components / 共用的 RN1 组件
+
+[Batch lesson / 批次入门](FIRST-BATCH.md) · [Debian run / Debian 记录](../evidence/first-batch-debian.json)
+
+Both Room previews include the C++ `Route<3>` and Python RN1 reader. An independent reader from each kit reopened the same 172-byte batch history in both upgrade and rollback orders. The lesson supplies its own clock check and uses the graph client from the source tree. Neither kit's Room profile or RPJ1 settings history gained a batch field. The earlier open 2→2 **settings restore** is separate.<br>
+两个 Room 预览包都有 C++ 批次路径和 Python RN1 读端。用两版独立读端分别按升级和回退顺序读回同一份 172 字节的批次历史。时序检查由示例提供，节点图客户端来自源码。Room 专用配置及 RPJ1 设置历史均未新增批次字段。先前待验证的 2→2 **设置恢复**仍单独保留。
+
 ## 2 · Historical ROS echo / ROS 历史回环
 
 [Independent job / 独立任务](https://github.com/Zeruik/rove-runtime/actions/runs/52714749443/job/163145454692) · [Procedure / 验证方法](ROOM-NODES.md) · [Pinned images / 固定镜像](../.github/workflows/room.yml)

@@ -1,0 +1,238 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "gxx": "14.2.0",
+  "stdout": [
+    "offer=/lab/batch schema=batch/1 unit=batch count=3",
+    "need=age<8ms clock=sim_ns",
+    "source=lab seq=1 batch=41 capture_ms=0 visible_ms=1 event=measurement use=current",
+    "at_ms=8 seq=1 use=expired",
+    "source=lab seq=2 batch=42 capture_ms=10 visible_ms=18 event=late use=expired",
+    "source=lab seq=3 batch=43 capture_ms=20 visible_ms=22 event=measurement use=current",
+    "closed_ms=23 use=unknown",
+    "recording=complete history_only=[41, 42, 43] processing=unknown retry=false",
+    "archive_sha256=09c832464e2534692037bc7771a46ce6de84ca2775bb7f7b9e5438b199052305"
+  ],
+  "stdout_sha256": "325e27a18821d34613be795e5723cc37ebd6e998d1788806d7281b29046b7c8b",
+  "age9_stdout": [
+    "offer=/lab/batch schema=batch/1 unit=batch count=3",
+    "need=age<9ms clock=sim_ns",
+    "source=lab seq=1 batch=41 capture_ms=0 visible_ms=1 event=measurement use=current",
+    "at_ms=8 seq=1 use=current",
+    "source=lab seq=2 batch=42 capture_ms=10 visible_ms=18 event=measurement use=current",
+    "source=lab seq=3 batch=43 capture_ms=20 visible_ms=22 event=measurement use=current",
+    "closed_ms=23 use=unknown",
+    "recording=complete history_only=[41, 42, 43] processing=unknown retry=false",
+    "archive_sha256=09c832464e2534692037bc7771a46ce6de84ca2775bb7f7b9e5438b199052305"
+  ],
+  "age9_sha256": "364cb022700be9e9aab2a8a25393f5c4d3f1f581a7ef956c9f013e6e785715dc",
+  "inputs": {
+    "examples/batch_route.hpp": "d049f2eaa63fe85138344319f4243397db134be2503f0d31611c885cba63b72d",
+    "examples/first_batch.cpp": "5b37fad711c90a6a65a3d77355b800a0588fb7999cbbec6a6d236fe758b5884a",
+    "examples/first_batch.py": "766aefa6cadc21348546919b16168406256bac16951f1145ca18d8abd3c28f2f",
+    "tests/batch_clock.cpp": "70635f0ec3150b8fba3c0839491e3f853a3d7613fa2a344ae917f1849e67e109",
+    "tests/first_batch.py": "3fb84091f9774e5dcb6e7112ef97b524d9781f642171ca8f79195729e28575c9",
+    "tools/rove_graph.py": "26238f59fc889363f7707416ad1ef52cd60f011fd69a063fb3a956764f6c46ec",
+    "tools/rove_node.py": "691d7d2ac854f5ec8db63c629ef8ffd587a7cee1da8e91b4d8540179bab74ee2",
+    "include/rove/local_graph.hpp": "f97ca78853e50fc062842263ed78c2698bdf931c88edb6b2f31291f38bf9ebe3"
+  },
+  "refused": {
+    "missing_receipt": "incomplete recording",
+    "truncated": "incomplete archive",
+    "different_valid_file": "wrong recording",
+    "count": "incomplete recording"
+  },
+  "kits": [
+    {
+      "sdk": "1.0.0-preview.1",
+      "zip_sha256": "b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a",
+      "sbom_files": 16,
+      "schema_refusal": "subscription_mismatch",
+      "raw": [
+        "RGD1 /lab/source configured sim_ns 1",
+        "TOPIC /lab/batch 3 batch/1 batch 3",
+        "STATE 1 active 0",
+        "RN1 lab 3 1 0 1000000 41",
+        "RN1 lab 3 2 10000000 18000000 42",
+        "RN1 lab 3 3 20000000 22000000 43",
+        "STATE 2 closed 23000000",
+        "END 3713096174"
+      ],
+      "events": [
+        {
+          "schema": "RN1",
+          "source": "lab",
+          "event": "measurement",
+          "at": 1000000,
+          "kind": 3,
+          "seq": 1,
+          "capture": 0,
+          "visible": 1000000,
+          "value": 41,
+          "unit": "batch"
+        },
+        {
+          "schema": "RN1",
+          "source": "lab",
+          "event": "late",
+          "at": 18000000,
+          "kind": 3,
+          "seq": 2,
+          "capture": 10000000,
+          "visible": 18000000,
+          "value": 42,
+          "unit": "batch"
+        },
+        {
+          "schema": "RN1",
+          "source": "lab",
+          "event": "measurement",
+          "at": 22000000,
+          "kind": 3,
+          "seq": 3,
+          "capture": 20000000,
+          "visible": 22000000,
+          "value": 43,
+          "unit": "batch"
+        }
+      ],
+      "age9_events": [
+        "measurement",
+        "measurement",
+        "measurement"
+      ],
+      "same_archive_both_ages": true,
+      "diagnostic": [
+        "RN1 lab 3 1 100 105 41",
+        "RN1 lab 3 2 100 106 42",
+        "RN1 lab 3 1 100 105 41",
+        "RN1 lab 3 2 101 104 42",
+        "RN1 lab 3 1 100 105 41",
+        "capture_order",
+        "visibility_order",
+        "publish",
+        "RN1 lab 3 2 101 105 43"
+      ],
+      "original_refusals": [
+        {
+          "rejected": "gap, duplicate or old capture"
+        },
+        {
+          "rejected": "closed or clock regression, start a new session"
+        }
+      ]
+    },
+    {
+      "sdk": "1.0.0-preview.2",
+      "zip_sha256": "7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237",
+      "sbom_files": 24,
+      "schema_refusal": "subscription_mismatch",
+      "raw": [
+        "RGD1 /lab/source configured sim_ns 1",
+        "TOPIC /lab/batch 3 batch/1 batch 3",
+        "STATE 1 active 0",
+        "RN1 lab 3 1 0 1000000 41",
+        "RN1 lab 3 2 10000000 18000000 42",
+        "RN1 lab 3 3 20000000 22000000 43",
+        "STATE 2 closed 23000000",
+        "END 3713096174"
+      ],
+      "events": [
+        {
+          "schema": "RN1",
+          "source": "lab",
+          "event": "measurement",
+          "at": 1000000,
+          "kind": 3,
+          "seq": 1,
+          "capture": 0,
+          "visible": 1000000,
+          "value": 41,
+          "unit": "batch"
+        },
+        {
+          "schema": "RN1",
+          "source": "lab",
+          "event": "late",
+          "at": 18000000,
+          "kind": 3,
+          "seq": 2,
+          "capture": 10000000,
+          "visible": 18000000,
+          "value": 42,
+          "unit": "batch"
+        },
+        {
+          "schema": "RN1",
+          "source": "lab",
+          "event": "measurement",
+          "at": 22000000,
+          "kind": 3,
+          "seq": 3,
+          "capture": 20000000,
+          "visible": 22000000,
+          "value": 43,
+          "unit": "batch"
+        }
+      ],
+      "age9_events": [
+        "measurement",
+        "measurement",
+        "measurement"
+      ],
+      "same_archive_both_ages": true,
+      "diagnostic": [
+        "RN1 lab 3 1 100 105 41",
+        "RN1 lab 3 2 100 106 42",
+        "RN1 lab 3 1 100 105 41",
+        "RN1 lab 3 2 101 104 42",
+        "RN1 lab 3 1 100 105 41",
+        "capture_order",
+        "visibility_order",
+        "publish",
+        "RN1 lab 3 2 101 105 43"
+      ],
+      "original_refusals": [
+        {
+          "rejected": "gap, duplicate or old capture"
+        },
+        {
+          "rejected": "closed or clock regression, start a new session"
+        }
+      ]
+    }
+  ],
+  "handoffs": [
+    {
+      "writer": "1.0.0-preview.1",
+      "readers": [
+        "1.0.0-preview.1",
+        "1.0.0-preview.2",
+        "1.0.0-preview.1"
+      ],
+      "history_rows_each": 3,
+      "bytes": 172,
+      "truncated": {
+        "rejected": "incomplete archive"
+      },
+      "sha256": "09c832464e2534692037bc7771a46ce6de84ca2775bb7f7b9e5438b199052305",
+      "unchanged": true
+    },
+    {
+      "writer": "1.0.0-preview.2",
+      "readers": [
+        "1.0.0-preview.2",
+        "1.0.0-preview.1",
+        "1.0.0-preview.2"
+      ],
+      "history_rows_each": 3,
+      "bytes": 172,
+      "truncated": {
+        "rejected": "incomplete archive"
+      },
+      "sha256": "09c832464e2534692037bc7771a46ce6de84ca2775bb7f7b9e5438b199052305",
+      "unchanged": true
+    }
+  ]
+}

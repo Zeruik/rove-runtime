@@ -352,3 +352,8 @@ The [full-pair diagnostic](DEMAND-TAIL.md) reproduced the old executables. The f
 
 Accept an exact JSON array or Python tuple as one complete candidate in the [offline checker](ROOM-OFFER.md). Keep the canonical tuple and reader preference. Never mix alternatives, infer an SDK from its units, or treat a match as proof of content or processing. Stop on an unknown version. Keep receipts unknown until separately evidenced. Leave the two ZIPs and their readers unchanged.<br>
 离线检查器接受完整且精确的 JSON 数组或 Python 元组，返回原规范元组，保留读端偏好。不得跨行拼接、按单位推断 SDK，或由声明匹配推断内容和处理成功。未知版本停止，缺少独立凭据时回执保持未知。两个发布包及其读端均保持原样。
+
+## After 03a172b · Narrow the example writer, preserve both kits / 限定示例写端，保留两代原包
+
+In the [batch example](FIRST-BATCH.md) enforce RN1 capture and visibility order before spending a sequence. The shared public C++ route can produce a pair the Python reader refuses. Do not relax the reader, modify the generic runtime's timestamp policy, alter the frozen kit sources or claim a new wire version. A descriptor declares an available observation. Only the source experiment has a compute directory, which has no batch unit.<br>
+[批次示例](FIRST-BATCH.md)在消耗序号前核对采集和可见时序。共用的 C++ 路径能生成 Python 拒绝的消息对。保留原读端、通用运行时时序策略、已冻结的开发包和原传输版本。这里的声明只说明可提供哪种观测。实验计算目录仅在源码中，尚无批次单位。

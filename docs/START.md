@@ -3,6 +3,8 @@
 # Your first room subscription
 TechABJ · zeruik@qq.com · MIT
 
+**Using the repository source?** [Try one batch in a single command](FIRST-BATCH.md) to compare two reader age limits on identical data. If you downloaded a Room SDK ZIP, continue here instead. The two folders have different entry points.
+
 ## 1. Start in an empty folder
 
 Start with an offline room example. C++ generates synthetic temperature and humidity. Python subscribes. Running the kit needs no administrator access, ROS, WSL, GPU, robot or background service. Create an empty writable local folder outside your ROS workspace. Ordinary mode records no history. Prediction stays off.
