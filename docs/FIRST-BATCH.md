@@ -93,3 +93,8 @@ This checks the two unsigned source kits in separate temporary folders, compiles
 找不到入口文件时先确认打开的是源码仓库根目录。遇到 `FileNotFoundError` 请检查 `g++ --version`。若结构版本不符、尾标缺失或归档错误，保留原文件并核对来源和回执，不修改标签、不自动重试。
 
 [Measured output / 实测输出](../evidence/first-batch-debian.json) · [Clock failures and checks / 时序反例与验收](BATCH-CHECKS.md) · [Room settings migration / Room 设置迁移](ROOM-TRIAL-MATRIX.md)
+
+## 5 · Combining fields / 合并多类观测
+
+The single-route check above cannot see other fields. When one writer interleaves batch markers with another kind, follow the [optional RN1 source example](RN1-ORDER.md). It checks the whole stream's visibility clock and leaves the two SDK releases unchanged.<br>
+上面的单路径检查无法看见其他类别。如果同一写端交错产生批次和另一类数据，请参阅[可选 RN1 写端示例](RN1-ORDER.md)。它核对整条流的可见时钟，两代发布包均不变。

@@ -357,3 +357,8 @@ Accept an exact JSON array or Python tuple as one complete candidate in the [off
 
 In the [batch example](FIRST-BATCH.md) enforce RN1 capture and visibility order before spending a sequence. The shared public C++ route can produce a pair the Python reader refuses. Do not relax the reader, modify the generic runtime's timestamp policy, alter the frozen kit sources or claim a new wire version. A descriptor declares an available observation. Only the source experiment has a compute directory, which has no batch unit.<br>
 [批次示例](FIRST-BATCH.md)在消耗序号前核对采集和可见时序。共用的 C++ 路径能生成 Python 拒绝的消息对。保留原读端、通用运行时时序策略、已冻结的开发包和原传输版本。这里的声明只说明可提供哪种观测。实验计算目录仅在源码中，尚无批次单位。
+
+## After 8681a3d · Version the optional writer / 给可选写端单独标版本
+
+Keep RN1, both released kits and the general timestamp policy unchanged. [rn1-order/1](RN1-ORDER.md) checks each kind's capture separately and visibility across the whole stream before calling the route. Missing time stays unknown. A well-ordered late row belongs in the record. The reader decides freshness. A serialization failure after the route may have spent an ID closes the session without retry. The extra formatting check only runs on this explicit path.<br>
+保留 RN1、两代原包及通用时序策略。可选写端先按类别检查采集顺序，再在整条流内检查可见时间。时间缺失保留未知，合法的迟到行仍入档，是否可用由读者判断。如果序号可能已被消耗而编码出错，就结束会话且不重试。额外编码检查仅在显式选用时运行。

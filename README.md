@@ -94,6 +94,9 @@ Imagine a simulator that processes data in batches. A recorder needs to know whi
 Why does message 2 carry batch 1? In the [batch example / 批次示例](examples/local_graph.cpp), batches start at 0 and message sequences start at 1. The source records batch 1 at 100 ms. The reader sees it at 101 ms on the same simulated clock.<br>
 为什么第 2 条消息写着批次 1？示例中的批次从 0 开始，消息序号从 1 开始。在同一个仿真时钟上，数据源在第 100 毫秒记录批次 1，读者在第 101 毫秒才看到它。
 
+Sharing one stream across message types? The [optional RN1 source check](docs/RN1-ORDER.md) shows why a reader can reject an otherwise valid batch after an intervening message.<br>
+同一条流包含多类消息时，为什么中间插入一条消息就可能让读端拒绝下一批？试试[可选 RN1 写端检查](docs/RN1-ORDER.md)。
+
 **What does success mean? / 成功意味着什么？** · In the [native C++ API / 原生 C++ 接口](include/rove/runtime.hpp), `accepted` means the runtime queued the message for active readers. It says nothing about whether a reader finished processing it. If a receipt is missing, treat the outcome as unknown and avoid automatic retries.<br>
 在原生 C++ 接口中，`accepted` 表示运行时已将消息放入活跃读者的队列。读者是否处理完毕，需要另看回执。回执缺失时保留未知，不自动重试。
 

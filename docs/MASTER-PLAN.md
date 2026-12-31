@@ -386,3 +386,8 @@ The checker can reread its JSON declaration. Keep the SDK, frame, journal, unit 
 
 [Guide / 入门](FIRST-BATCH.md) · [Checks / 核验](BATCH-CHECKS.md). The two published Room kits can exchange the same RN1 batch history using their existing components. Use the repository lesson to distinguish the declared observation, the reader’s age limit, recorder completion and unknown processing. Keep the clock check opt-in. Before promoting it to an SDK, test shared visibility across kinds and compatibility with every pinned kit. A Windows lesson run is still needed.<br>
 通过既有组件，两代 Room 发布包可互读 RN1 批次历史。用源码示例区分观测声明、读者年龄上限、录制完成和处理未知。时序检查保持可选，未来纳入 SDK 前先验证多类别共用可见时钟及所有固定包的兼容性。本课仍待 Windows 实测。
+
+## After 8681a3d · Shared RN1 source clock / RN1 写端共用时钟
+
+[Source contract / 源端契约](RN1-ORDER.md) · The opt-in writer now checks all three kinds against one simulated visibility clock. Both pinned Room kits read the normal load and the reconstructed prior history. Before any packaging decision, verify the same source on native Windows and cover explicit reader clock advances or RGD1 state changes separately. Do not extend this result to independent writers.<br>
+可选写端已能用同一个仿真可见时钟约束三类消息。两代固定原包均通过普通负载和重建旧档核验。考虑打包前先补 Windows 原生验证，并单独处理读端主动推进时钟或 RGD1 状态转换。不把当前结论扩大到多个独立写端。

@@ -1,0 +1,245 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "gxx": "14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Iinclude"
+  ],
+  "cases_sha256": "bc8c702b27ade69f6bf4b18800614d5e71f952a05bd843b4646e3cd2d07df436",
+  "kits": [
+    {
+      "version": "1.0.0-preview.1",
+      "sha256": "b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a",
+      "sbom_files": 16,
+      "old_read_sha256": "09c832464e2534692037bc7771a46ce6de84ca2775bb7f7b9e5438b199052305",
+      "old_history_rows": 3,
+      "cases": {
+        "old": {
+          "offers": [
+            "emitted\tRN1 lab 3 1 0 1000000 41",
+            "emitted\tRN1 lab 3 2 10000000 18000000 42",
+            "emitted\tRN1 lab 3 3 20000000 22000000 43"
+          ],
+          "after_close": "closed",
+          "batch_events": [
+            "measurement",
+            "late",
+            "measurement"
+          ],
+          "history_rows": 3,
+          "history_bytes": 172,
+          "history_sha256": "09c832464e2534692037bc7771a46ce6de84ca2775bb7f7b9e5438b199052305"
+        },
+        "same_kind": {
+          "offers": [
+            "emitted\tRN1 lab 3 1 100 105 41",
+            "capture_order",
+            "capture_order",
+            "visibility_order",
+            "emitted\tRN1 lab 3 2 101 105 45"
+          ],
+          "after_close": "closed",
+          "batch_events": [
+            "measurement",
+            "measurement"
+          ],
+          "history_rows": 2,
+          "history_bytes": 127,
+          "history_sha256": "3322a3af30792ddb0395f9c20b0ec5a7f159a2231774b2ecbf7a3c8d7166b8ba"
+        },
+        "interleaved": {
+          "offers": [
+            "emitted\tRN1 lab 3 1 100 105 41",
+            "emitted\tRN1 lab 1 1 100 108 20000",
+            "visibility_order",
+            "emitted\tRN1 lab 2 1 90 108 45000",
+            "emitted\tRN1 lab 3 2 102 108 43",
+            "capture_order",
+            "visibility_order",
+            "emitted\tRN1 lab 1 2 101 108 20002"
+          ],
+          "after_close": "closed",
+          "batch_events": [
+            "measurement",
+            "measurement"
+          ],
+          "history_rows": 5,
+          "history_bytes": 204,
+          "history_sha256": "5c6b8a92fda8df39b6177749fb37eb1f1ec1e2dc128a8f0446437fb8f2e5a7d2"
+        },
+        "unknown_and_range": {
+          "offers": [
+            "unknown_time",
+            "unknown_time",
+            "unknown_time",
+            "invalid_time",
+            "invalid_time",
+            "invalid_time",
+            "invalid_time",
+            "invalid_time",
+            "invalid_value",
+            "emitted\tRN1 lab 3 1 0 0 0",
+            "capture_order",
+            "emitted\tRN1 lab 3 2 1 8000000 2",
+            "emitted\tRN1 lab 3 3 2 8000002 3",
+            "emitted\tRN1 lab 3 4 3 8000004 4",
+            "emitted\tRN1 lab 3 5 9223372036854775807 9223372036854775807 2147483647"
+          ],
+          "after_close": "closed",
+          "batch_events": [
+            "measurement",
+            "measurement",
+            "late",
+            "late",
+            "measurement"
+          ],
+          "history_rows": 5,
+          "history_bytes": 234,
+          "history_sha256": "1cccca2bbd2139c9cfaa8b196c881accad495550e9141e16d82672484fa75e8f"
+        }
+      },
+      "normal": {
+        "bytes": 3640,
+        "raw_sha256": "655cf51caf96b925918458c039bd257a95855134f4b0ead0998e32bab1b13e29",
+        "measurement": 90,
+        "late": 6,
+        "history_rows": 96,
+        "history_bytes": 3721,
+        "history_sha256": "7755db32d1def6652a30135567dabb3f41fe15e0736b974d67468d93641f570a"
+      },
+      "grouped": {
+        "legacy": "RN1 lab 3 1 100 8,000,100 41",
+        "reader": {
+          "rejected": "invalid literal for int() with base 10: b'8,000,100'"
+        },
+        "guarded": [
+          "encoding_error\t",
+          "closed\t"
+        ]
+      }
+    },
+    {
+      "version": "1.0.0-preview.2",
+      "sha256": "7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237",
+      "sbom_files": 24,
+      "old_read_sha256": "09c832464e2534692037bc7771a46ce6de84ca2775bb7f7b9e5438b199052305",
+      "old_history_rows": 3,
+      "cases": {
+        "old": {
+          "offers": [
+            "emitted\tRN1 lab 3 1 0 1000000 41",
+            "emitted\tRN1 lab 3 2 10000000 18000000 42",
+            "emitted\tRN1 lab 3 3 20000000 22000000 43"
+          ],
+          "after_close": "closed",
+          "batch_events": [
+            "measurement",
+            "late",
+            "measurement"
+          ],
+          "history_rows": 3,
+          "history_bytes": 172,
+          "history_sha256": "09c832464e2534692037bc7771a46ce6de84ca2775bb7f7b9e5438b199052305"
+        },
+        "same_kind": {
+          "offers": [
+            "emitted\tRN1 lab 3 1 100 105 41",
+            "capture_order",
+            "capture_order",
+            "visibility_order",
+            "emitted\tRN1 lab 3 2 101 105 45"
+          ],
+          "after_close": "closed",
+          "batch_events": [
+            "measurement",
+            "measurement"
+          ],
+          "history_rows": 2,
+          "history_bytes": 127,
+          "history_sha256": "3322a3af30792ddb0395f9c20b0ec5a7f159a2231774b2ecbf7a3c8d7166b8ba"
+        },
+        "interleaved": {
+          "offers": [
+            "emitted\tRN1 lab 3 1 100 105 41",
+            "emitted\tRN1 lab 1 1 100 108 20000",
+            "visibility_order",
+            "emitted\tRN1 lab 2 1 90 108 45000",
+            "emitted\tRN1 lab 3 2 102 108 43",
+            "capture_order",
+            "visibility_order",
+            "emitted\tRN1 lab 1 2 101 108 20002"
+          ],
+          "after_close": "closed",
+          "batch_events": [
+            "measurement",
+            "measurement"
+          ],
+          "history_rows": 5,
+          "history_bytes": 204,
+          "history_sha256": "5c6b8a92fda8df39b6177749fb37eb1f1ec1e2dc128a8f0446437fb8f2e5a7d2"
+        },
+        "unknown_and_range": {
+          "offers": [
+            "unknown_time",
+            "unknown_time",
+            "unknown_time",
+            "invalid_time",
+            "invalid_time",
+            "invalid_time",
+            "invalid_time",
+            "invalid_time",
+            "invalid_value",
+            "emitted\tRN1 lab 3 1 0 0 0",
+            "capture_order",
+            "emitted\tRN1 lab 3 2 1 8000000 2",
+            "emitted\tRN1 lab 3 3 2 8000002 3",
+            "emitted\tRN1 lab 3 4 3 8000004 4",
+            "emitted\tRN1 lab 3 5 9223372036854775807 9223372036854775807 2147483647"
+          ],
+          "after_close": "closed",
+          "batch_events": [
+            "measurement",
+            "measurement",
+            "late",
+            "late",
+            "measurement"
+          ],
+          "history_rows": 5,
+          "history_bytes": 234,
+          "history_sha256": "1cccca2bbd2139c9cfaa8b196c881accad495550e9141e16d82672484fa75e8f"
+        }
+      },
+      "normal": {
+        "bytes": 3640,
+        "raw_sha256": "655cf51caf96b925918458c039bd257a95855134f4b0ead0998e32bab1b13e29",
+        "measurement": 90,
+        "late": 6,
+        "history_rows": 96,
+        "history_bytes": 3721,
+        "history_sha256": "7755db32d1def6652a30135567dabb3f41fe15e0736b974d67468d93641f570a"
+      },
+      "grouped": {
+        "legacy": "RN1 lab 3 1 100 8,000,100 41",
+        "reader": {
+          "rejected": "invalid literal for int() with base 10: b'8,000,100'"
+        },
+        "guarded": [
+          "encoding_error\t",
+          "closed\t"
+        ]
+      }
+    }
+  ],
+  "source": {
+    "src/experimental/rove/rn1_order.hpp": "f3e20456e684953763044052c95709387496ff8c208134681efcf47c38e5a1d9",
+    "tests/rn1_order_driver.cpp": "5a998c4b7aad2814d5c858ac8d0da07a0b40e8024991070364765e14ec89b79b",
+    "tests/rn1_order.py": "bac732359626ad192d4e1e047ea9cd0bd3556143a9047e1c970554197eae7a49"
+  }
+}

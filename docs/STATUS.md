@@ -382,3 +382,8 @@ The same 90 offline decisions went from 20 false refusals to zero mismatches. Th
 
 [Debian evidence / Debian 实证](../evidence/first-batch-debian.json) · GNU/Linux Debian 13 x86-64. With identical observations, age <8 ms qualified 2/3 at arrival and age <9 ms qualified 3/3. Both readers withheld current use after closure. Two clock mismatches reproduced with both SDKs. The source lesson refuses them without spending an ID. Three historical rows survived each of six opens with no byte changes. No downstream receipt, retry, new Windows, ROS, hosted CI, performance result or release.<br>
 相同观测在 8 毫秒严格上限下到达时可用 2/3，在 9 毫秒上限下为 3/3，来源关闭后都停止作为当前值。两版均复现两种时序不一致。源码示例在消耗序号前拦截。六次打开各读出三条历史，字节不变。没有下游回执或重试。本轮未新测 Windows、ROS、托管 CI 或性能，未发版。
+
+## After 8681a3d · RN1 writer compatibility / RN1 写端兼容
+
+[Original / 原反例](../evidence/rn1-order-before.json) · [Guarded / 加检查后](../evidence/rn1-order-debian.json) · [CLI / 命令行](../evidence/rn1-order-example.json). On Debian 13 both Room previews refused 105 → 108 → 106 ns even with a matching digest. The optional writer rejects the reversal before allocating a sequence. A later batch still receives sequence 2. The first candidate also exposed a grouped-timestamp failure. The corrected writer withholds the malformed row and ends the session. Both kits retained 90 eligible and 6 late rows in 3,640 raw bytes, read the reconstructed 172-byte prior archive and rebuilt byte-identically. No new platform, ROS, performance or release claim.<br>
+Debian 13 上两版均拒绝上述倒退时序，即使摘要匹配也一样。可选写端在消耗序号前拒绝倒退，新批次仍取序号 2。初版另暴露数字分组导致的时标异常，修正后阻止输出并结束会话。两版普通数据各 3,640 字节，90 条可用、6 条迟到，均能读回重建的 172 字节旧档，重建原包字节不变。未扩展平台、ROS、性能或发行结论。

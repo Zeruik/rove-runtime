@@ -1,0 +1,163 @@
+{
+  "format_first_failure": {
+    "first_header_sha256": "9beecb4aff1243472572cbdfcac1cffb93540c9e6aab971c909fa5ea8616a877",
+    "test": "one synthetic C++ digit grouping facet, then restore the classic locale",
+    "first_writer": [
+      "emitted\tRN1 lab 3 1 100 8,000,100 41",
+      "emitted\tRN1 lab 3 2 8000200 8000300 42"
+    ],
+    "readers": {
+      "rove-room-sdk-1.0.0-preview.1.zip": {
+        "rejected": "invalid literal for int() with base 10: b'8,000,100'"
+      },
+      "rove-room-sdk-1.0.0-preview.2.zip": {
+        "rejected": "invalid literal for int() with base 10: b'8,000,100'"
+      }
+    }
+  },
+  "checked_example": {
+    "compiler": "g++ 14.2.0",
+    "file": "examples/rn1_order.cpp",
+    "sha256": "78b8cb0a3abf385915fb3b7bfbb096b7f5f18afb489fcd2025b96470f297466c",
+    "tool_sha256": "691d7d2ac854f5ec8db63c629ef8ffd587a7cee1da8e91b4d8540179bab74ee2",
+    "commands_exit": {
+      "compile": 0,
+      "source": 0,
+      "record": 0,
+      "history": 0
+    },
+    "diagnostics": [
+      "rn1-order/1 visibility_order",
+      "rn1-order/1 unknown_time"
+    ],
+    "rows": [
+      "RN1 lab 3 1 100 105 41",
+      "RN1 lab 1 1 100 108 20000",
+      "RN1 lab 3 2 103 108 44",
+      "RN1 lab 3 3 104 8000104 45"
+    ],
+    "events": [
+      {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "measurement",
+        "at": 105,
+        "kind": 3,
+        "seq": 1,
+        "capture": 100,
+        "visible": 105,
+        "value": 41,
+        "unit": "batch"
+      },
+      {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "measurement",
+        "at": 108,
+        "kind": 1,
+        "seq": 1,
+        "capture": 100,
+        "visible": 108,
+        "value": 20000,
+        "unit": "mC"
+      },
+      {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "notify",
+        "at": 108,
+        "reason": "delta",
+        "kind": 1,
+        "seq": 1,
+        "capture": 100,
+        "visible": 108,
+        "value": 20000,
+        "unit": "mC"
+      },
+      {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "measurement",
+        "at": 108,
+        "kind": 3,
+        "seq": 2,
+        "capture": 103,
+        "visible": 108,
+        "value": 44,
+        "unit": "batch"
+      },
+      {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "late",
+        "at": 8000104,
+        "kind": 3,
+        "seq": 3,
+        "capture": 104,
+        "visible": 8000104,
+        "value": 45,
+        "unit": "batch"
+      }
+    ],
+    "review": [
+      {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "history",
+        "kind": 3,
+        "seq": 1,
+        "capture": 100,
+        "visible": 105,
+        "value": 41,
+        "unit": "batch"
+      },
+      {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "history",
+        "kind": 1,
+        "seq": 1,
+        "capture": 100,
+        "visible": 108,
+        "value": 20000,
+        "unit": "mC"
+      },
+      {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "history",
+        "kind": 3,
+        "seq": 2,
+        "capture": 103,
+        "visible": 108,
+        "value": 44,
+        "unit": "batch"
+      },
+      {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "history",
+        "kind": 3,
+        "seq": 3,
+        "capture": 104,
+        "visible": 8000104,
+        "value": 45,
+        "unit": "batch"
+      }
+    ],
+    "archive_bytes": 180,
+    "archive_sha256": "97a8192136c75e72dd37e1bfbe778c1ad803f52d587f1a8533274c6839617065",
+    "byte_identical_kits": [
+      {
+        "file": "rove-room-sdk-1.0.0-preview.1.zip",
+        "bytes": 87139,
+        "sha256": "b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a"
+      },
+      {
+        "file": "rove-room-sdk-1.0.0-preview.2.zip",
+        "bytes": 141354,
+        "sha256": "7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237"
+      }
+    ]
+  }
+}
