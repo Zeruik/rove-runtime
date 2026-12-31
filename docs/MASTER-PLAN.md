@@ -374,3 +374,10 @@ Preview 2 · 固定 C++17、Python 和 Node 只读示例，保留旧版并按独
 [固定方案](DEMAND-TAIL-PLAN.md)与[双语复验](DEMAND-TAIL.md) · 同一二进制自对照的 P99 最大绝对差为普通 5、前缀 4 纳秒，均超过旧配对中位差 4.5、3 纳秒。保留全部结果，包括链接对齐失败和异常慢值。停止本次优化，不改默认。
 
 下一项技术门槛是在稳定的独立环境预先固定同服务自对照并验证分辨能力。不能用少服务、改时效资格、丢极值、从分位数直接减去时钟耗时或扩大测试次数来挑选结论。只有波动足够小、有独立的机理证据，才评估新的局部候选。
+
+## After d2c7441 · Offline Room profiles / Room 离线声明
+
+[固定判据 / Fixed criteria](ROOM-OFFER-PLAN.md) · [双语示例 / Bilingual example](ROOM-OFFER.md) · [实测 / Record](../evidence/room-offer-debian.json)
+
+仓库工具已能读回自己的 JSON 声明，SDK 版本、帧、日志、单位和会话摘要仍各自校验。新组合要先固定读写矩阵与拒绝规则，再用原包双向验证。后续仅在正常独立环境补测 Windows 命令和 2→2 显式重开。保留纳秒诊断停点，普通模式及原发行不变。<br>
+The checker can reread its JSON declaration. Keep the SDK, frame, journal, unit and session pin checks separate. Freeze the reader/writer matrix and refusals before adding a new profile. Then check both directions with the actual kits. A Windows command check and explicit 2→2 restore remain open. Keep the timing investigation paused, ordinary defaults and releases unchanged.

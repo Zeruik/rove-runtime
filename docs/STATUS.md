@@ -370,3 +370,10 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## After 4ac28c0 · Native Debian clock and placement controls
 
 [Preflight](../evidence/demand-tail-preflight.json) · [Fixed plan](DEMAND-TAIL-PLAN.md) · [All results](DEMAND-TAIL.md). The initial 32 and 48 byte link shifts yielded 0 and 64. Stopped before timing and preserved that failure. After checking all clock call positions, 16 same-program controls and 48 diagnostic processes retained equal service. The old 4.5 and 3 ns median changes were smaller than the observed 5 and 4 ns self-differences. Neither policy resolved the original scale. No attribution, no candidate, no release. Only local synthetic Debian, no current Windows, WSL, ROS or hosted CI result.
+
+## After d2c7441 · Repository-only Room preflight / Room 仓库离线预检
+
+[Before / 原失败](../evidence/room-offer-before.json) · [After / 修复后](../evidence/room-offer-debian.json) · [Reproduce / 复验](ROOM-OFFER.md)
+
+The same 90 offline decisions went from 20 false refusals to zero mismatches. The four declaration directions cover two SDK versions with the same profile. On Debian 13, both pinned ZIPs compiled and three explicit restore paths preserved every original and created distinct sessions. A supplemental check caught and removed an extra iterator read. A local inventory check initially imported the same-named test module and stopped before comparing kit bytes. Using the verified tool modules confirmed both in-memory ZIPs match the published bytes. No new hosted CI, Windows, WSL or ROS run, no release.<br>
+同一 90 项离线判读从误拒 20 项降到零差异。四个声明方向对应两个共用同一声明的 SDK 版本。Debian 13 上两个固定摘要的包均编译成功，三条显式恢复路径原档不变，新建独立会话。补充检查修复了多读一个候选的问题。另一次清单核对初次误导入同名测试模块，在字节比较前停止。确认工具路径后，两份内存构建结果与发布包逐字节一致。本轮未新跑托管 CI、Windows、WSL 或 ROS，未发版。

@@ -195,6 +195,8 @@ For 2 → 1, open another terminal in **Room2**, create its own history with the
 
 `room/1 · RPE1 · RN1 · RPJ1 · temperature/1 mC · humidity/1 m%RH`
 
+**Optional check before copying.** From the repository root, [check the JSON profile](ROOM-OFFER.md) against the exact writer and reader versions. This reads a declaration only. Verify the ZIP and the individual session pin separately. If the check stops, keep the original and do not retry automatically.
+
 Version API, parameter exchange, wire, journal and schemas independently. An incompatible field, unit, clock meaning or required behavior needs a new affected identifier and explicit opt-in conversion into a copy. Admit additive changes only after old and new readers pass both ways. Rebuild from matched headers. No binary ABI promise. Runtime alpha.5 API 0 and RVR1 recordings are outside this Room profile. Never relabel formats.
 
 **Initial local trial (5d3e9b2)** · [Raw results](../evidence/room-trial.jsonl). Windows Python 3.12.10 and WSL Linux 3.12.3 each compiled both published ZIPs. Each direction 1→2 and 2→1 plus rollback 1→1 read 12 historical rows, restored 20/8 ms and produced 12 new rows. Both originals stayed byte-identical within each run. Each platform rejected eight incompatible offers and a damaged RN9 copy. Clean temporary removal passed. That initial trial did not cover native Linux hosts, package managers, runtime upgrades, ROS or other SDK families.

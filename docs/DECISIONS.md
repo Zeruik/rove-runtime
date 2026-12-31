@@ -347,3 +347,8 @@ The [experiment](DEMAND-INIT.md) gives the ordinary lazy cache and prefix store 
 ## After 4ac28c0 · Leave the tail regression unattributed
 
 The [full-pair diagnostic](DEMAND-TAIL.md) reproduced the old executables. The first placement failed static checks before any timing. After correcting the link alignment in private copies, no P99 contrast exceeded the predeclared screen with a consistent sign. Keep both the older 8/8 adverse pairs per policy and the new uncertainty. Keep the ordinary path and initial clear. Do not treat constant-clock zeros as latency, subtract loop-level instrumentation costs from a percentile or promote a layout chosen from these samples.
+
+## After d2c7441 · Compare whole Room declarations / 逐行核对 Room 声明
+
+Accept an exact JSON array or Python tuple as one complete candidate in the [offline checker](ROOM-OFFER.md). Keep the canonical tuple and reader preference. Never mix alternatives, infer an SDK from its units, or treat a match as proof of content or processing. Stop on an unknown version. Keep receipts unknown until separately evidenced. Leave the two ZIPs and their readers unchanged.<br>
+离线检查器接受完整且精确的 JSON 数组或 Python 元组，返回原规范元组，保留读端偏好。不得跨行拼接、按单位推断 SDK，或由声明匹配推断内容和处理成功。未知版本停止，缺少独立凭据时回执保持未知。两个发布包及其读端均保持原样。

@@ -21,11 +21,60 @@ ROOM = ("room/1", "RPE1", "RN1", "RPJ1", "temperature/1 mC", "humidity/1 m%RH")
 PROFILES = {v: (ROOM,) for v in PINS}
 
 
+def _profile_row(row):
+    return (type(row) in (list, tuple) and len(row) == len(ROOM) and
+            all(type(field) is str for field in row))
+
+
 def negotiate(writer, reader, offered):
-    for profile in PROFILES.get(reader, ()):
-        if profile in PROFILES.get(writer, ()) and profile in offered:
-            return profile
+    """Select an intact row in reader preference order, including decoded JSON arrays."""
+    allowed = PROFILES.get(writer, ())
+    preferred = tuple(p for p in PROFILES.get(reader, ()) if p in allowed)
+    if preferred:
+        matches = set()
+        for row in offered:
+            if not _profile_row(row):
+                continue
+            candidate = tuple(row)
+            if candidate == preferred[0]:
+                return preferred[0]
+            if candidate in preferred:
+                matches.add(candidate)
+        for profile in preferred[1:]:
+            if profile in matches:
+                return profile
     raise ValueError("no reviewed common Room profile")
+
+
+def check_profile(args, stream):
+    """Preflight one declaration only. Never open an archive or dispatch work."""
+    report = dict(scope="offline_profile", current=False, transfer=False,
+                  unconfirmed="unknown", retry=False)
+
+    def stop(reason):
+        print(json.dumps(dict(report, status="stopped", reason=reason)))
+        return 2
+
+    if len(args) != 2:
+        return stop("invalid_arguments")
+    writer, reader = args
+    if writer not in PROFILES or reader not in PROFILES:
+        return stop("unknown_sdk")
+    raw = stream.read(1025)
+    if len(raw) > 1024:
+        return stop("profile_too_large")
+    try:
+        row = json.loads(raw.decode("utf-8"))
+    except (ValueError, RecursionError):
+        return stop("invalid_profile")
+    if not _profile_row(row):
+        return stop("invalid_profile")
+    try:
+        profile = negotiate(writer, reader, [row])
+    except ValueError:
+        return stop("no_common_profile")
+    print(json.dumps(dict(report, status="match", profile=profile)))
+    return 0
 
 
 def need(ok, message):
@@ -115,7 +164,9 @@ def verify(paths):
         need(raw.startswith(b"RN1-HISTORY"), "wire")
         copy.write_bytes(b"RN9"+raw[3:])
         err = cli(roots[new],"inspect",sid,"--pin",pin,code=2)
-        need(err["status"]=="stopped" and err["retry"] is False, "archive rejection")
+        need(err["status"] == "stopped" and err["retry"] is False and
+             err["reason"] == "archive_mismatch" and err["unconfirmed"] == "unknown",
+             "archive rejection")
         need(all(fingerprint(f)==saved for f,_,_,saved in sources.values()), "original changed")
     need(not Path(tmp).exists(), "cleanup")
     print(json.dumps(dict(platform=sys.platform, python=sys.version.split()[0], profile=ROOM,
@@ -123,6 +174,8 @@ def verify(paths):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--check-profile"]:
+        sys.exit(check_profile(sys.argv[2:], sys.stdin.buffer))
     if len(sys.argv)!=3:
         sys.exit("Supply the two published Room ZIPs, preview.1 then preview.2")
     verify([Path(s) for s in sys.argv[1:]])
