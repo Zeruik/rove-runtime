@@ -1,0 +1,695 @@
+{
+  "sources": {
+    "docs/RECORD-WINDOW-PLAN.md": "1ab1dd5547b50bac8bb180445d958557218cfe3d49bf802273f6344356129d68",
+    "tests/record_window_cases.py": "a2de08273e9d0f963948e7ea8d30e2eeb35917ba25859605c9654925065e3c17",
+    "tests/reader_window_reference.py": "74211a6c916396f355d6c57e03f35129642037a48e0fac21578e5757acae41ec",
+    "tools/reader_window.py": "1fb0e76a6cd5a127b7bc46fedd711e2a51ebfa086e4023fad5bdeeadbcfcd7df",
+    "tools/rn1_epoch.py": "0114e3ca1523037be2491446fd2edfd1140331dcdef1e5d6ff00312eff1e0b8a",
+    "tools/rove_node.py": "691d7d2ac854f5ec8db63c629ef8ffd587a7cee1da8e91b4d8540179bab74ee2",
+    "examples/reader-window.json": "105234fee9ba8fe6984c3799c028b37b19950b3ffdb790f683bcdafa16d3c0ca"
+  },
+  "cases": {
+    "lesson": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          1
+        ],
+        "at_ns": 14000000,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:14:105234fee9ba8fe6984c3799c028b37b19950b3ffdb790f683bcdafa16d3c0ca",
+        "binding_pin": "fd6291084e1f7018593bda9e19f4c0f74abcf54b57e611ced6f5eb41f952095c"
+      },
+      "window_sha256": "105234fee9ba8fe6984c3799c028b37b19950b3ffdb790f683bcdafa16d3c0ca",
+      "window_B": 808,
+      "expected": "history",
+      "ordinary": "history",
+      "projection_only": null,
+      "archive_sha256": "914324574c81caa6b44373ac6abc2a5c28d3219b852ad0e9a6b73fd1db1cbebf",
+      "seal_sha256": "23116d862a2796e0f47dcc21e2210e87543d2ecf1a9ade80f61ac17752e3fe0b"
+    },
+    "before": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          2
+        ],
+        "at_ns": 14999999,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:0d927658216fcb90e1e3eec3554b8fd28056c93ba7b4fd882f2d0f96b1c5e0c2",
+        "binding_pin": "068d2be9e624cb346191bf80c5086fc5649bf04f2d23fe93a624dd4daf87e456"
+      },
+      "window_sha256": "0d927658216fcb90e1e3eec3554b8fd28056c93ba7b4fd882f2d0f96b1c5e0c2",
+      "window_B": 808,
+      "expected": "history",
+      "ordinary": "history",
+      "projection_only": "history",
+      "archive_sha256": "aeb2614af41e11c80c6bfbebfb6f02f1f5a0521982ab6b1cdb53086ca815243b",
+      "seal_sha256": "f5beff5ab3b0a34382c996a45f32828d4a4a8d91c0024ae38648a2f24d29ac92"
+    },
+    "equal": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          3
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+        "binding_pin": "81532ebf03aa1b33b6857ee800fefd083393df42eb746b395041c20d03bfb7bf"
+      },
+      "window_sha256": "69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+      "window_B": 808,
+      "expected": "history",
+      "ordinary": "history",
+      "projection_only": "history",
+      "archive_sha256": "ed4968636179409c479e5840a5d163859ecdc754f9504b958f00b65ae1963407",
+      "seal_sha256": "84cfab2a0060b5f71ecd524e3e8f62f7aac6814ccb9f1ad3ff35a5d2887d36bb"
+    },
+    "after": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          4
+        ],
+        "at_ns": 15000001,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:17e27f2a43be441cd59814ee0cc096ec879fcd817628f0ddfb7d77e84ecba5e3",
+        "binding_pin": "6152c31bb59b6902d9ff20f7e2e4034267c51c1712da612e51cb2b6c313ce18c"
+      },
+      "window_sha256": "17e27f2a43be441cd59814ee0cc096ec879fcd817628f0ddfb7d77e84ecba5e3",
+      "window_B": 808,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": "history",
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "other_record": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          5
+        ],
+        "at_ns": 15000001,
+        "record_id": "page-b",
+        "binding": "RQB1:page-b:sim-ms:16:17e27f2a43be441cd59814ee0cc096ec879fcd817628f0ddfb7d77e84ecba5e3",
+        "binding_pin": "7500a257f5f0cb74a34e8594f348ebca28416b96cdb6fb022fb3b66eda732ea7"
+      },
+      "window_sha256": "17e27f2a43be441cd59814ee0cc096ec879fcd817628f0ddfb7d77e84ecba5e3",
+      "window_B": 808,
+      "expected": "history",
+      "ordinary": "history",
+      "projection_only": "history",
+      "archive_sha256": "94cd2dcf752518d8a4715f12ed09ad12e66d9f859d3d4c641f2d19f7be160ffb",
+      "seal_sha256": "173fe2cf35a806ca5d654d864f979788f5f2808dad9bc7039119f7626e0801d4"
+    },
+    "empty_before": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          6
+        ],
+        "at_ns": 14999999,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:f04b97c6b2bec6b61bdb6bdc1fc65e133f4bc951548992426efa870087e194f6",
+        "binding_pin": "2370623f119e4ea004734e9313495176e11c7c7564e83d152cba3c8d0e5ee294"
+      },
+      "window_sha256": "f04b97c6b2bec6b61bdb6bdc1fc65e133f4bc951548992426efa870087e194f6",
+      "window_B": 212,
+      "expected": "empty",
+      "ordinary": "empty",
+      "projection_only": "empty",
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "empty_equal": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          7
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:4fdba9013516dd8a8f5285d86f3296fdf9cf1a94f3517c5a60533cd75a5db1e8",
+        "binding_pin": "48d23bc0f88bfbc51759d0b219829279e7c1fd3ae9ceefb3685d33d026d4d1d4"
+      },
+      "window_sha256": "4fdba9013516dd8a8f5285d86f3296fdf9cf1a94f3517c5a60533cd75a5db1e8",
+      "window_B": 212,
+      "expected": "empty",
+      "ordinary": "empty",
+      "projection_only": "empty",
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "empty_after": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          8
+        ],
+        "at_ns": 15000001,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:ab7db16903f65fc5eeb9041d9bf62a422b4f08b0a01d6402fc8a9368d0c1b9e3",
+        "binding_pin": "367299ba4d2c0d258e0f57c8d07441b070bce38b8f3c19f67eadf7ba4aead2fd"
+      },
+      "window_sha256": "ab7db16903f65fc5eeb9041d9bf62a422b4f08b0a01d6402fc8a9368d0c1b9e3",
+      "window_B": 212,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": "empty",
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "empty_other_record": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          9
+        ],
+        "at_ns": 15000001,
+        "record_id": "page-b",
+        "binding": "RQB1:page-b:sim-ms:16:ab7db16903f65fc5eeb9041d9bf62a422b4f08b0a01d6402fc8a9368d0c1b9e3",
+        "binding_pin": "aac00e0c18c058c883c33050f36e7bf0291e29bfb0cc9d1a9a223eeaf1a544e6"
+      },
+      "window_sha256": "ab7db16903f65fc5eeb9041d9bf62a422b4f08b0a01d6402fc8a9368d0c1b9e3",
+      "window_B": 212,
+      "expected": "empty",
+      "ordinary": "empty",
+      "projection_only": "empty",
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "empty_zero": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          10
+        ],
+        "at_ns": 0,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:0:a6743aec13a3ab856bfc3bec759b4b28e503947f196029c4b6d2f6d6562828f8",
+        "binding_pin": "1b0024bbbb522aa7f94d4ddbbff8de846eb05add64c4e470f4d7ac733dda17fb"
+      },
+      "window_sha256": "a6743aec13a3ab856bfc3bec759b4b28e503947f196029c4b6d2f6d6562828f8",
+      "window_B": 205,
+      "expected": "empty",
+      "ordinary": "empty",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "missing_binding": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          11
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": null,
+        "binding_pin": "81532ebf03aa1b33b6857ee800fefd083393df42eb746b395041c20d03bfb7bf"
+      },
+      "window_sha256": "69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+      "window_B": 808,
+      "expected": "unknown",
+      "ordinary": "unknown",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "missing_binding_pin": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          12
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:4fdba9013516dd8a8f5285d86f3296fdf9cf1a94f3517c5a60533cd75a5db1e8",
+        "binding_pin": null
+      },
+      "window_sha256": "4fdba9013516dd8a8f5285d86f3296fdf9cf1a94f3517c5a60533cd75a5db1e8",
+      "window_B": 212,
+      "expected": "unknown",
+      "ordinary": "unknown",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "missing_record": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          13
+        ],
+        "at_ns": 15000000,
+        "record_id": null,
+        "binding": "RQB1:page-a:sim-ms:15:69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+        "binding_pin": "81532ebf03aa1b33b6857ee800fefd083393df42eb746b395041c20d03bfb7bf"
+      },
+      "window_sha256": "69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+      "window_B": 808,
+      "expected": "unknown",
+      "ordinary": "unknown",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "missing_cut": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          14
+        ],
+        "at_ns": null,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+        "binding_pin": "81532ebf03aa1b33b6857ee800fefd083393df42eb746b395041c20d03bfb7bf"
+      },
+      "window_sha256": "69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+      "window_B": 808,
+      "expected": "unknown",
+      "ordinary": "unknown",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "different_record": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          15
+        ],
+        "at_ns": 15000001,
+        "record_id": "page-a",
+        "binding": "RQB1:page-b:sim-ms:16:17e27f2a43be441cd59814ee0cc096ec879fcd817628f0ddfb7d77e84ecba5e3",
+        "binding_pin": "7500a257f5f0cb74a34e8594f348ebca28416b96cdb6fb022fb3b66eda732ea7"
+      },
+      "window_sha256": "17e27f2a43be441cd59814ee0cc096ec879fcd817628f0ddfb7d77e84ecba5e3",
+      "window_B": 808,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "changed_query": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          16
+        ],
+        "at_ns": 15000001,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:16:17e27f2a43be441cd59814ee0cc096ec879fcd817628f0ddfb7d77e84ecba5e3",
+        "binding_pin": "6152c31bb59b6902d9ff20f7e2e4034267c51c1712da612e51cb2b6c313ce18c"
+      },
+      "window_sha256": "17e27f2a43be441cd59814ee0cc096ec879fcd817628f0ddfb7d77e84ecba5e3",
+      "window_B": 808,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "changed_value": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          17
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+        "binding_pin": "81532ebf03aa1b33b6857ee800fefd083393df42eb746b395041c20d03bfb7bf"
+      },
+      "window_sha256": "decf233f06abe01ff2913d6f2111affbd032f7c1bcde867f8a6b281c2afbefa5",
+      "window_B": 808,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "wrong_epoch": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          7
+        ],
+        "origin": [
+          24,
+          5,
+          18
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:15:69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+        "binding_pin": "81532ebf03aa1b33b6857ee800fefd083393df42eb746b395041c20d03bfb7bf"
+      },
+      "window_sha256": "69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+      "window_B": 808,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "wrong_unit": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          19
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ns:15:69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+        "binding_pin": "d9d83fc66906208d783cb281990fdb0846168593ad4902741827d14445eec16a"
+      },
+      "window_sha256": "69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+      "window_B": 808,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "wrong_version": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          20
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": "RQB2:page-a:sim-ms:15:69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+        "binding_pin": "fcea8a1db9e9fbfd88231b53b901ef831a7b090240122012f4639ee631b47110"
+      },
+      "window_sha256": "69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+      "window_B": 808,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "noncanonical_ms": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          21
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:015:69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+        "binding_pin": "98b8ebba8c7a4f854145836946ec3ad4f11f2921daead71c06b05499d5a9437a"
+      },
+      "window_sha256": "69323a3df9f205c0da4a2d746e05e661d9303d90645757a0b8b4805551e2dc44",
+      "window_B": 808,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    },
+    "query_too_large": {
+      "request": {
+        "scope": [
+          "paper",
+          "box",
+          "review",
+          "light"
+        ],
+        "clock": [
+          "paper-us",
+          "us",
+          6
+        ],
+        "origin": [
+          24,
+          5,
+          22
+        ],
+        "at_ns": 15000000,
+        "record_id": "page-a",
+        "binding": "RQB1:page-a:sim-ms:9007199255:4fdba9013516dd8a8f5285d86f3296fdf9cf1a94f3517c5a60533cd75a5db1e8",
+        "binding_pin": "b2de9a58e863a9fc5b9144517d9dc22a1ae20e80742fcae612a6e5d9abac37c7"
+      },
+      "window_sha256": "4fdba9013516dd8a8f5285d86f3296fdf9cf1a94f3517c5a60533cd75a5db1e8",
+      "window_B": 212,
+      "expected": "rejected",
+      "ordinary": "rejected",
+      "projection_only": null,
+      "archive_sha256": null,
+      "seal_sha256": null
+    }
+  }
+}
