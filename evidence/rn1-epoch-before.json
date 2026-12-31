@@ -1,0 +1,99 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "gxx": "14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Iinclude",
+    "-Isrc/experimental"
+  ],
+  "cases_sha256": "1d233d2d9753a13a58fcf4f92667c053b94181eaa6548b6b7968d618e0d2305e",
+  "source_rows": [
+    "RN1 lab 3 1 0 1000000 41",
+    "RN1 lab 3 2 1000000 7000000 99",
+    "RN1 lab 3 1 0 1000000 41",
+    "RN1 lab 3 2 2000000 10000000 42",
+    "RN1 lab 3 3 11000000 12000000 43",
+    "RN1 lab 3 4 12000000 12000000 44",
+    "RN1 lab 3 1 0 1000000 41",
+    "RN1 lab 3 2 2000000 10000000 42",
+    "RN1 lab 3 3 11000000 12000000 43",
+    "RN1 lab 3 4 12000000 12000000 44"
+  ],
+  "advance_ns": 9000000,
+  "refusal": "closed or clock regression, start a new session",
+  "closed": true,
+  "fresh_reader_old_row": [
+    {
+      "schema": "RN1",
+      "source": "lab",
+      "event": "measurement",
+      "at": 1000000,
+      "kind": 3,
+      "seq": 1,
+      "capture": 0,
+      "visible": 1000000,
+      "value": 41,
+      "unit": "batch"
+    }
+  ],
+  "actual_new_row": "gap, duplicate or old capture",
+  "equal_content": true,
+  "bytes_each": 204,
+  "body_digest": "a5fc1a094091aba5508d8e6f22be2fb850239f6de5dd2cc97215f73c4d91ee8b",
+  "archive_sha256": "00cabf4723424970f7648a42d2853de5e11e657a162f45adc8c2a1ac688ed401",
+  "second_read_with_first_body_digest": [
+    "history",
+    "history",
+    "history",
+    "history"
+  ],
+  "manual_B": {
+    "old": [
+      "rejected",
+      "wrong_origin"
+    ],
+    "other_clock": [
+      "rejected",
+      "wrong_origin"
+    ],
+    "other_source": [
+      "rejected",
+      "wrong_origin"
+    ],
+    "missing": [
+      "unknown",
+      "origin_missing"
+    ],
+    "new": [
+      "measurement",
+      "row"
+    ],
+    "duplicate": [
+      "rejected",
+      "sequence"
+    ],
+    "gap": [
+      "rejected",
+      "sequence"
+    ],
+    "late": [
+      "late",
+      "row"
+    ],
+    "third": [
+      "measurement",
+      "row"
+    ],
+    "tie": [
+      "measurement",
+      "row"
+    ]
+  }
+}
