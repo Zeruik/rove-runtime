@@ -89,3 +89,8 @@ python3 -I -B -S tests/rn1_order.py candidate "ZIP_FOLDER"
 
 The tests do not exhaust the sequence space or force arbitrary allocation failures. No new Windows, WSL, ROS, hosted CI, hardware or real-time validation. This is a source contract, with no new negotiated wire format or SDK release.<br>
 未耗尽序号空间，也未注入任意分配故障。本轮未新测 Windows、WSL、ROS、托管 CI、硬件或实时性。此版本号只标识源码契约，没有新的在线协商、传输格式或 SDK 发行。
+
+## When a reader advances independently / 读端主动推进时钟
+
+Use the separate [RNE1 source example](RN1-EPOCH.md) to report the reader's progress, start a new epoch and ask which batch was visible before closure. The ordered writer described here still operates on its own rows alone.<br>
+读端可通过独立的 [RNE1 源码示例](RN1-EPOCH.md)反馈进度、显式进入新一代并回查关闭前可见的批次。本页原写端仍仅检查自身写出的行。

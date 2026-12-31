@@ -391,3 +391,8 @@ The checker can reread its JSON declaration. Keep the SDK, frame, journal, unit 
 
 [Source contract / 源端契约](RN1-ORDER.md) · The opt-in writer now checks all three kinds against one simulated visibility clock. Both pinned Room kits read the normal load and the reconstructed prior history. Before any packaging decision, verify the same source on native Windows and cover explicit reader clock advances or RGD1 state changes separately. Do not extend this result to independent writers.<br>
 可选写端已能用同一个仿真可见时钟约束三类消息。两代固定原包均通过普通负载和重建旧档核验。考虑打包前先补 Windows 原生验证，并单独处理读端主动推进时钟或 RGD1 状态转换。不把当前结论扩大到多个独立写端。
+
+## After ae08114 · Clock restarts and reuse / 换钟与回读
+
+[Try RNE1 / 试用 RNE1](RN1-EPOCH.md) · A single source can use explicit reader progress and start a new clock in the next epoch. Check the last visible batch against its age in that epoch. Before promotion, verify native Windows and decide how RGD1 pause or reconnect would report the last confirmed reader tick. Multiple independent writers, clock translation and joint rollback detection remain open.<br>
+单一来源可接收读端明确反馈，并在下一代重新起钟。回读按该代当时最后可见的批次判定年龄。推广前需核原生 Windows，并明确 RGD1 暂停或重连时如何报告读端最后确认的时刻。多写端、跨钟换算及共同回退检测仍待研究。

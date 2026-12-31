@@ -1,0 +1,725 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "gxx": "14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Iinclude",
+    "-Isrc/experimental"
+  ],
+  "cases_sha256": "1d233d2d9753a13a58fcf4f92667c053b94181eaa6548b6b7968d618e0d2305e",
+  "sources": {
+    "include/rove/runtime.hpp": "bfb8aec790c0f7c284789f2e249dc8744edbdf6bfc363e6d52a3e7e760a70d97",
+    "include/rove/wire.hpp": "971c3a8e98dadb4f8bd0a9ab85a4d81d1da37d4a6bd2877d2f2fb6a4ab24d3ad",
+    "include/rove/local_graph.hpp": "f97ca78853e50fc062842263ed78c2698bdf931c88edb6b2f31291f38bf9ebe3",
+    "src/experimental/rove/rn1_order.hpp": "f3e20456e684953763044052c95709387496ff8c208134681efcf47c38e5a1d9",
+    "src/experimental/rove/rn1_epoch.hpp": "d65f7b06c2bc752ecb8b611dc8b6421cc6df47df79ad4fe60960d52bc441b969",
+    "tools/rove_node.py": "691d7d2ac854f5ec8db63c629ef8ffd587a7cee1da8e91b4d8540179bab74ee2",
+    "tools/rn1_epoch.py": "0114e3ca1523037be2491446fd2edfd1140331dcdef1e5d6ff00312eff1e0b8a",
+    "examples/rn1_epoch.cpp": "c8ab0f8fc1c4199df261af5c23cb9d8862de10be1b44b4cf4d9d7b9ec8365dd0",
+    "examples/rn1_epoch.py": "4f8da49669df2b847413e95c22e1b83273522404008c71555d96ef0182c765b2",
+    "tests/rn1_epoch.cpp": "fddabceae2e4b9f641373964b5a16e49b4763349bf9e1719efa5c13024fe9394",
+    "tests/rn1_epoch.py": "bc4e19eed4e540e0160ef419de3f8537de92df9bdf27f48d98701032fd916a56",
+    "tests/rn1_epoch_plain.py": "308054fc47d5b592b7aa58ac76c46b9516fa64033d688cc73537ce9ed875cac2"
+  },
+  "comparison": {
+    "native": [
+      "unknown origin_missing",
+      "rejected wrong_origin",
+      "emitted row RNE1 7 11 1 RN1 lab 3 1 0 1000000 41",
+      "rejected wrong_origin",
+      "unknown time_missing",
+      "unknown time_missing",
+      "advanced floor",
+      "rejected visibility_order",
+      "advanced floor",
+      "rejected visibility_order",
+      "emitted row RNE1 7 11 1 RN1 lab 3 2 2000000 10000000 42",
+      "emitted row RNE1 7 11 1 RN1 lab 3 3 11000000 12000000 43",
+      "emitted row RNE1 7 11 1 RN1 lab 3 4 12000000 12000000 44",
+      "rejected closed",
+      "unknown origin_missing",
+      "rejected wrong_origin",
+      "emitted row RNE1 7 12 2 RN1 lab 3 1 0 1000000 41",
+      "rejected wrong_origin",
+      "unknown time_missing",
+      "unknown time_missing",
+      "advanced floor",
+      "rejected visibility_order",
+      "advanced floor",
+      "rejected visibility_order",
+      "emitted row RNE1 7 12 2 RN1 lab 3 2 2000000 10000000 42",
+      "emitted row RNE1 7 12 2 RN1 lab 3 3 11000000 12000000 43",
+      "emitted row RNE1 7 12 2 RN1 lab 3 4 12000000 12000000 44",
+      "rejected closed"
+    ],
+    "sessions": [
+      {
+        "key": [
+          7,
+          11,
+          1
+        ],
+        "seal": "RNE1 7 11 1 H 4 12000000 00cabf4723424970f7648a42d2853de5e11e657a162f45adc8c2a1ac688ed401",
+        "pin": "68f4659b3205ccd3829be1384adbe96815bea02a10a33d60993409e8fce6c021",
+        "bytes": 204,
+        "sha256": "00cabf4723424970f7648a42d2853de5e11e657a162f45adc8c2a1ac688ed401"
+      },
+      {
+        "key": [
+          7,
+          12,
+          2
+        ],
+        "seal": "RNE1 7 12 2 H 4 12000000 00cabf4723424970f7648a42d2853de5e11e657a162f45adc8c2a1ac688ed401",
+        "pin": "39b28f61406990ed410920953e4aa0f2fb90e64b53d64e6ea55a6f409d53a67b",
+        "bytes": 204,
+        "sha256": "00cabf4723424970f7648a42d2853de5e11e657a162f45adc8c2a1ac688ed401"
+      }
+    ],
+    "decisions": [
+      [
+        "A1",
+        "measurement",
+        "row",
+        "measurement",
+        "row"
+      ],
+      [
+        "A2",
+        "late",
+        "row",
+        "late",
+        "row"
+      ],
+      [
+        "A3",
+        "measurement",
+        "row",
+        "measurement",
+        "row"
+      ],
+      [
+        "A4",
+        "measurement",
+        "row",
+        "measurement",
+        "row"
+      ],
+      [
+        "old",
+        "rejected",
+        "wrong_origin",
+        "rejected",
+        "wrong_origin"
+      ],
+      [
+        "other_clock",
+        "rejected",
+        "wrong_origin",
+        "rejected",
+        "wrong_origin"
+      ],
+      [
+        "other_source",
+        "rejected",
+        "wrong_origin",
+        "rejected",
+        "wrong_origin"
+      ],
+      [
+        "missing",
+        "unknown",
+        "origin_missing",
+        "unknown",
+        "origin_missing"
+      ],
+      [
+        "new",
+        "measurement",
+        "row",
+        "measurement",
+        "row"
+      ],
+      [
+        "duplicate",
+        "rejected",
+        "sequence",
+        "rejected",
+        "sequence"
+      ],
+      [
+        "gap",
+        "rejected",
+        "sequence",
+        "rejected",
+        "sequence"
+      ],
+      [
+        "late",
+        "late",
+        "row",
+        "late",
+        "row"
+      ],
+      [
+        "third",
+        "measurement",
+        "row",
+        "measurement",
+        "row"
+      ],
+      [
+        "tie",
+        "measurement",
+        "row",
+        "measurement",
+        "row"
+      ]
+    ],
+    "queries": [
+      [
+        "1@0",
+        "unknown",
+        "not_visible",
+        null,
+        "unknown",
+        "not_visible",
+        null
+      ],
+      [
+        "1@999999",
+        "unknown",
+        "not_visible",
+        null,
+        "unknown",
+        "not_visible",
+        null
+      ],
+      [
+        "1@1000000",
+        "history",
+        "eligible_then",
+        1,
+        "history",
+        "eligible_then",
+        1
+      ],
+      [
+        "1@7999999",
+        "history",
+        "eligible_then",
+        1,
+        "history",
+        "eligible_then",
+        1
+      ],
+      [
+        "1@8000000",
+        "history",
+        "expired_then",
+        1,
+        "history",
+        "expired_then",
+        1
+      ],
+      [
+        "1@9999999",
+        "history",
+        "expired_then",
+        1,
+        "history",
+        "expired_then",
+        1
+      ],
+      [
+        "1@10000000",
+        "history",
+        "expired_then",
+        2,
+        "history",
+        "expired_then",
+        2
+      ],
+      [
+        "1@11999999",
+        "history",
+        "expired_then",
+        2,
+        "history",
+        "expired_then",
+        2
+      ],
+      [
+        "1@12000000",
+        "history",
+        "eligible_then",
+        4,
+        "history",
+        "eligible_then",
+        4
+      ],
+      [
+        "1@12000001",
+        "unknown",
+        "outside_recording",
+        null,
+        "unknown",
+        "outside_recording",
+        null
+      ],
+      [
+        "2@0",
+        "unknown",
+        "not_visible",
+        null,
+        "unknown",
+        "not_visible",
+        null
+      ],
+      [
+        "2@999999",
+        "unknown",
+        "not_visible",
+        null,
+        "unknown",
+        "not_visible",
+        null
+      ],
+      [
+        "2@1000000",
+        "history",
+        "eligible_then",
+        1,
+        "history",
+        "eligible_then",
+        1
+      ],
+      [
+        "2@7999999",
+        "history",
+        "eligible_then",
+        1,
+        "history",
+        "eligible_then",
+        1
+      ],
+      [
+        "2@8000000",
+        "history",
+        "expired_then",
+        1,
+        "history",
+        "expired_then",
+        1
+      ],
+      [
+        "2@9999999",
+        "history",
+        "expired_then",
+        1,
+        "history",
+        "expired_then",
+        1
+      ],
+      [
+        "2@10000000",
+        "history",
+        "expired_then",
+        2,
+        "history",
+        "expired_then",
+        2
+      ],
+      [
+        "2@11999999",
+        "history",
+        "expired_then",
+        2,
+        "history",
+        "expired_then",
+        2
+      ],
+      [
+        "2@12000000",
+        "history",
+        "eligible_then",
+        4,
+        "history",
+        "eligible_then",
+        4
+      ],
+      [
+        "2@12000001",
+        "unknown",
+        "outside_recording",
+        null,
+        "unknown",
+        "outside_recording",
+        null
+      ],
+      [
+        "untagged",
+        "unknown",
+        "evidence_missing",
+        null,
+        "unknown",
+        "evidence_missing",
+        null
+      ],
+      [
+        "missing_pin",
+        "unknown",
+        "evidence_missing",
+        null,
+        "unknown",
+        "evidence_missing",
+        null
+      ],
+      [
+        "missing_seal",
+        "unknown",
+        "evidence_missing",
+        null,
+        "unknown",
+        "evidence_missing",
+        null
+      ],
+      [
+        "missing_time",
+        "unknown",
+        "time_missing",
+        null,
+        "unknown",
+        "time_missing",
+        null
+      ],
+      [
+        "old_seal",
+        "rejected",
+        "evidence_mismatch",
+        null,
+        "rejected",
+        "evidence_mismatch",
+        null
+      ],
+      [
+        "old_pin",
+        "rejected",
+        "evidence_mismatch",
+        null,
+        "rejected",
+        "evidence_mismatch",
+        null
+      ],
+      [
+        "old_selection",
+        "rejected",
+        "evidence_mismatch",
+        null,
+        "rejected",
+        "evidence_mismatch",
+        null
+      ],
+      [
+        "wrong_clock",
+        "rejected",
+        "evidence_mismatch",
+        null,
+        "rejected",
+        "evidence_mismatch",
+        null
+      ],
+      [
+        "wrong_source",
+        "rejected",
+        "evidence_mismatch",
+        null,
+        "rejected",
+        "evidence_mismatch",
+        null
+      ],
+      [
+        "truncated",
+        "rejected",
+        "archive",
+        null,
+        "rejected",
+        "archive",
+        null
+      ],
+      [
+        "trailing",
+        "rejected",
+        "archive",
+        null,
+        "rejected",
+        "archive",
+        null
+      ],
+      [
+        "wrong_order",
+        "rejected",
+        "archive",
+        null,
+        "rejected",
+        "archive",
+        null
+      ]
+    ],
+    "copy_A_with_B_credentials": {
+      "state": "history",
+      "reason": "eligible_then",
+      "origin": [
+        7,
+        12,
+        2
+      ],
+      "row": {
+        "schema": "RN1",
+        "source": "lab",
+        "event": "history",
+        "kind": 3,
+        "seq": 4,
+        "capture": 12000000,
+        "visible": 12000000,
+        "value": 44,
+        "unit": "batch"
+      }
+    }
+  },
+  "faults": {
+    "no_key": [
+      "unknown",
+      "origin_missing"
+    ],
+    "bool": [
+      "rejected",
+      "selection"
+    ],
+    "zero": [
+      "rejected",
+      "selection"
+    ],
+    "oversized": [
+      "rejected",
+      "selection"
+    ],
+    "empty": [
+      "rejected",
+      "selection"
+    ],
+    "unknown_version": [
+      "rejected",
+      "frame"
+    ],
+    "bare_broken": [
+      "rejected",
+      "frame"
+    ],
+    "future": [
+      "rejected",
+      "wrong_origin"
+    ],
+    "no_tick": [
+      "unknown",
+      "time_missing"
+    ],
+    "future_query": [
+      "unknown",
+      "advance_required"
+    ],
+    "past_query": [
+      "rejected",
+      "past_query"
+    ],
+    "missing_time": [
+      "unknown",
+      "time_missing"
+    ],
+    "missing_cached": [
+      "unknown",
+      "time_missing"
+    ],
+    "uncertain_stream": [
+      "unknown",
+      "time_missing"
+    ],
+    "missing_file": [
+      "unknown",
+      "archive_missing"
+    ],
+    "empty_file": [
+      "rejected",
+      "archive"
+    ],
+    "same_capture": [
+      "rejected",
+      "capture_order"
+    ],
+    "missing_feedback": [
+      "rejected",
+      "visibility_order"
+    ],
+    "latched": [
+      "rejected",
+      "closed"
+    ],
+    "first_after_fault": [
+      "measurement",
+      "row"
+    ],
+    "wrong_close": [
+      "rejected",
+      "wrong_origin"
+    ],
+    "short": [
+      "unknown",
+      "incomplete"
+    ],
+    "over_count": [
+      "rejected",
+      "limit"
+    ],
+    "reader_rewind": [
+      "rejected",
+      "visibility_order"
+    ],
+    "missing_close_time": [
+      "unknown",
+      "time_missing"
+    ],
+    "seal_version": [
+      "rejected",
+      "evidence_mismatch"
+    ],
+    "seal_count": [
+      "rejected",
+      "evidence_mismatch"
+    ],
+    "early_close": [
+      "rejected",
+      "evidence_mismatch"
+    ],
+    "seal_tail": [
+      "rejected",
+      "evidence_mismatch"
+    ]
+  },
+  "legacy": {
+    "sha256": "97a8192136c75e72dd37e1bfbe778c1ad803f52d587f1a8533274c6839617065",
+    "bytes": 180,
+    "legacy_rows": 4,
+    "scoped": [
+      "unknown",
+      "evidence_missing"
+    ]
+  },
+  "cli": {
+    "record": {
+      "state": "recorded",
+      "sessions": [
+        {
+          "selector": "7:11:1:68f4659b3205ccd3829be1384adbe96815bea02a10a33d60993409e8fce6c021",
+          "old_first": null,
+          "events": [
+            "measurement",
+            "late",
+            "measurement",
+            "measurement"
+          ],
+          "at_10ms": "expired_then",
+          "frame_B": 171,
+          "progress_B": 15,
+          "archive_B": 204,
+          "seal_B": 90,
+          "selector_B": 71
+        },
+        {
+          "selector": "7:12:2:39b28f61406990ed410920953e4aa0f2fb90e64b53d64e6ea55a6f409d53a67b",
+          "old_first": "wrong_origin",
+          "events": [
+            "measurement",
+            "late",
+            "measurement",
+            "measurement"
+          ],
+          "at_10ms": "expired_then",
+          "frame_B": 171,
+          "progress_B": 15,
+          "archive_B": 204,
+          "seal_B": 90,
+          "selector_B": 71
+        }
+      ],
+      "id_B": 2,
+      "diagnostics": [
+        "1 rejected visibility_order",
+        "2 rejected visibility_order"
+      ],
+      "diagnostic_B": 56,
+      "current": false,
+      "processing": "unknown",
+      "retry": false
+    },
+    "reopened": {
+      "1@8ms": [
+        "history",
+        "expired_then",
+        1
+      ],
+      "1@10ms": [
+        "history",
+        "expired_then",
+        2
+      ],
+      "1@12ms": [
+        "history",
+        "eligible_then",
+        4
+      ],
+      "1@13ms": [
+        "unknown",
+        "outside_recording",
+        null
+      ],
+      "2@8ms": [
+        "history",
+        "expired_then",
+        1
+      ],
+      "2@10ms": [
+        "history",
+        "expired_then",
+        2
+      ],
+      "2@12ms": [
+        "history",
+        "eligible_then",
+        4
+      ],
+      "2@13ms": [
+        "unknown",
+        "outside_recording",
+        null
+      ]
+    },
+    "original_files_unchanged": true,
+    "missing": [
+      "archive_missing",
+      "evidence_missing"
+    ],
+    "refused": [
+      "already_exists",
+      "evidence_mismatch",
+      "selection",
+      "copied_evidence"
+    ]
+  }
+}

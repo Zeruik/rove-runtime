@@ -97,6 +97,9 @@ Why does message 2 carry batch 1? In the [batch example / 批次示例](examples
 Sharing one stream across message types? The [optional RN1 source check](docs/RN1-ORDER.md) shows why a reader can reject an otherwise valid batch after an intervening message.<br>
 同一条流包含多类消息时，为什么中间插入一条消息就可能让读端拒绝下一批？试试[可选 RN1 写端检查](docs/RN1-ORDER.md)。
 
+After a clock restart, two batches can look identical. [Read the selected history](docs/RN1-EPOCH.md) to see which batch was visible then and whether it had expired.<br>
+仿真时钟重启后，两批数据可能完全一样。用[按代回读示例](docs/RN1-EPOCH.md)查看当时能看到哪一批、是否已经过期。
+
 **What does success mean? / 成功意味着什么？** · In the [native C++ API / 原生 C++ 接口](include/rove/runtime.hpp), `accepted` means the runtime queued the message for active readers. It says nothing about whether a reader finished processing it. If a receipt is missing, treat the outcome as unknown and avoid automatic retries.<br>
 在原生 C++ 接口中，`accepted` 表示运行时已将消息放入活跃读者的队列。读者是否处理完毕，需要另看回执。回执缺失时保留未知，不自动重试。
 

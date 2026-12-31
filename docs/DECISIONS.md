@@ -362,3 +362,8 @@ In the [batch example](FIRST-BATCH.md) enforce RN1 capture and visibility order 
 
 Keep RN1, both released kits and the general timestamp policy unchanged. [rn1-order/1](RN1-ORDER.md) checks each kind's capture separately and visibility across the whole stream before calling the route. Missing time stays unknown. A well-ordered late row belongs in the record. The reader decides freshness. A serialization failure after the route may have spent an ID closes the session without retry. The extra formatting check only runs on this explicit path.<br>
 保留 RN1、两代原包及通用时序策略。可选写端先按类别检查采集顺序，再在整条流内检查可见时间。时间缺失保留未知，合法的迟到行仍入档，是否可用由读者判断。如果序号可能已被消耗而编码出错，就结束会话且不重试。额外编码检查仅在显式选用时运行。
+
+## After ae08114 · Keep history scoped / 限定历史身份
+
+[Decision and example / 选择与示例](RN1-EPOCH.md) · Keep RN1 bytes unchanged. Only opt-in peers exchange RNE1 scope and matching reader progress. Require an independently retained selector to attribute history to an epoch. A digest alone cannot separate byte-identical simulations. Report missing evidence as unknown and conflicting evidence as rejected. Never promote historical eligibility to current use, a processing receipt or a retry.<br>
+RN1 字节保持原样，仅显式选用的两端交换 RNE1 身份和对应读端进度。按代查询须有另存的选择串，内容摘要无法区分相同字节的两次仿真。缺证据保留未知，证据相冲突则拒绝。历史当时可用不代表当前可用或已经处理，也不触发重试。
