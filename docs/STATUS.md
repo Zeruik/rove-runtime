@@ -402,3 +402,8 @@ Debian 13 上两版均拒绝上述倒退时序，即使摘要匹配也一样。�
 
 [Before / 反例](../evidence/reader-cut-before.json) · [Debian results / 实证](../evidence/reader-cut-debian.json) · [Guide / 指南](READER-WINDOW.md). Both readers previously admitted six impossible cuts across populated and empty windows. Only those six CLI outcomes changed among 25 fixed probes. The prior 48 checks retained their recorded outcomes. Both pinned Room SDK Python readers accepted native RN1 history through 2⁶³−1 ns and refused 2⁶³. These are offline source checks on Debian 13 x86-64. No new SDK, Windows, ROS or performance result.<br>
 两种读法此前对有行与空窗共误收六例。在 25 个固定用例中仅这六个命令行结果改变。原 48 项检查结果与留档一致。两代锁定的 Room SDK Python 读端均接受 2⁶³−1 纳秒的原生 RN1 历史，拒绝 2⁶³。仅限 Debian 13 x86-64 离线源码复验，没有新 SDK、Windows、ROS 或性能结论。
+
+## After 9bef40c · Read one selected record / 指定记录回读
+
+[Frozen inputs / 固定输入](../evidence/record-window-before.json) · [Results / 结果](../evidence/record-window-debian.json) · [Prior checks / 原回归](../evidence/record-window-regression.json). The ordinary caller and the optional record reader agreed on 22 offline cases. The same window at 15,000,001 ns failed a 15 ms bound and passed a 16 ms bound. The initial byte comparison of the prior 48 checks failed on two historical source hashes. All outcomes matched and the two hashes matched the 9bef40c source. The prior 25 cut checks reproduced byte for byte. No new release, ROS or Windows verification.<br>
+普通调用方与可选读端在 22 个离线用例中结论一致。同一份 15,000,001 纳秒窗口超过 15 毫秒上限，符合 16 毫秒上限。原 48 项检查首次整文件比对因历史报告中的两个源码摘要不同而失败。所有判定一致，实跑摘要与 9bef40c 源码一致。另 25 项边界检查逐字节复现。未发新版，未新增 ROS 或 Windows 验证。

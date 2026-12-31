@@ -1,0 +1,41 @@
+{
+  "start": "9bef40cde6b4d389cfd3f99adb314621680c180e",
+  "prior": {
+    "window": {
+      "exit_code": 0,
+      "count": 48,
+      "checked_in_evidence": "evidence/reader-window-debian.json",
+      "archived_sha256": "b0fe38963a0be90e385fb17da60579f4ab6ba4909dd7e943c7837361ebf42045",
+      "stdout_sha256": "6579437fdd53cce5bf51b937915de07650b6f5ceefd73dc141cff4704e8a1063",
+      "stdout_B": 10222,
+      "identical_to_checked_in_evidence": false,
+      "source_hash_differences": [
+        "tools/reader_window.py",
+        "tests/reader_window_reference.py"
+      ],
+      "outcomes_identical": true
+    },
+    "cut": {
+      "exit_code": 0,
+      "count": 25,
+      "checked_in_evidence": "evidence/reader-cut-debian.json",
+      "archived_sha256": "320b14712fd6ed1aca94b860366c090f89c9410eb3863fc2e30c0afb9b87ddda",
+      "stdout_sha256": "320b14712fd6ed1aca94b860366c090f89c9410eb3863fc2e30c0afb9b87ddda",
+      "stdout_B": 21020,
+      "identical_to_checked_in_evidence": true,
+      "source_hash_differences": [],
+      "outcomes_identical": true
+    }
+  },
+  "lesson": {
+    "input_B": 808,
+    "original_pin_B": 64,
+    "binding_B": 86,
+    "record_id_B": 6,
+    "binding_pin_B": 64,
+    "original_report_B": 1227,
+    "bound_report_B": 1357,
+    "original_report_sha256": "364cd736431988c60ab19c338f2c98d8b8e93ca2f38609b66b0afe21207bce03",
+    "bound_report_sha256": "55f39b0ab70a8164483253b5a16e4834b4eef395929d1635b0e892283e51e71e"
+  }
+}

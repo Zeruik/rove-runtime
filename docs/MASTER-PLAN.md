@@ -406,3 +406,8 @@ The checker can reread its JSON declaration. Keep the SDK, frame, journal, unit 
 
 [Contract / 契约](READER-CUT-PLAN.md) · The opt-in reader now checks the last possible cut from a whole-ms source. Keep other clock profiles separate. Before a wider exchange, decide how a caller can supply an independently retained source selection time for earlier, record-specific bounds. Never fill it from a rounded cutoff. Native Windows and upstream provenance remain unverified here.<br>
 可选读端已检查整毫秒来源能覆盖的最后截止点。其他时钟格式保持独立。扩大交换范围前需明确如何独立保留并提供原查询时刻，以检查单份记录可能更早的上限。不能从取整后的截止点反推。此处仍未验证原生 Windows 或上游来源真实性。
+
+## After 9bef40c · Record-specific checks / 按记录核验
+
+[Try the separate reader / 试用独立读端](RECORD-WINDOW.md) · The caller can now supply a preverified source query without changing the window or native RN1. Before wider use, verify how an independent producer retains and hands off the selection and its digest across two sessions. Do not reconstruct missing evidence on receipt. Keep the ordinary subscription path and prediction defaults unchanged.<br>
+调用方现可另给已核验的原查询，无需修改窗口或原生 RN1。扩大范围前需独立验证来源端跨两次会话保管和交接选择及摘要的过程。接收端不得补造缺失依据。普通订阅及预测默认设置不变。

@@ -58,8 +58,8 @@ The `kinet.reader-window/1` profile uses relative simulation time within a selec
 | Window cut H / 窗口截止点 H | `9007199254000000` ns | Last possible cut for this profile. / 该格式可达的最晚截止点。 |
 | Plain RN1 or RNE1 / 原生 RN1 或 RNE1 | `9223372036854775807` ns | Separate native clock range. / 独立的原生时钟范围。 |
 
-The producer must verify `end_ms × 1000000 ≤ at_ns ≤ selection.at × 1000000 ≤ H`. The projection omits `selection.at`. Rove can check the end and the global ceiling, but only the trusted producer can establish that its particular query covered this cut. Preserve its evidence separately.<br>
-上游须核实上述完整关系。窗口没有原查询的 `selection.at`。Rove 可以检查区间末端与全局上限，具体查询是否覆盖该截止点仍需可信上游核实，核验依据应另存。
+The producer must verify `end_ms × 1000000 ≤ at_ns ≤ selection.at × 1000000 ≤ H`. The projection omits `selection.at`. This entry checks the interval end and global ceiling. With separate evidence of the actual source query, use the [record-specific reader](RECORD-WINDOW.md) to enforce its earlier limit as well.<br>
+上游须核实上述完整关系。窗口没有原查询的 `selection.at`，此入口检查区间末端与全局上限。若另存了原查询依据，可用[按记录核验的读端](RECORD-WINDOW.md)进一步检查该记录可能更早的上限。
 
 - **H−1 and H / H−1 与 H** · Both cuts are legal when supported. In the example below the first reference ages from 7,999,999 to 8,000,000 ns. It expires exactly at H. Both original rows remain in history.<br>
   在依据充分时，这两个截止点都合法。下例首条引用的年龄从 7,999,999 变为 8,000,000 纳秒，恰在 H 过期。历史始终保留两条原行。

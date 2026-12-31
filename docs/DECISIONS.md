@@ -377,3 +377,8 @@ Keep the external historical projection intact. An [RN1 reference](READER-WINDOW
 
 For [whole-millisecond source histories](READER-WINDOW.md), reject any cut beyond 9,007,199,254,000,000 relative ns before accepting rows or an empty result. Retain sub-ms precision below that ceiling. The original query time is absent from the projection and remains a producer check. RN1 and RNE1 keep their wider native range. Neither an empty window nor an inner batch digest identifies its original history.<br>
 整毫秒来源的窗口超过 9,007,199,254,000,000 相对纳秒时，无论有行还是空窗都拒绝。上限内保留亚毫秒精度。原查询时刻不在窗口中，仍需上游核验。RN1、RNE1 保持原有较宽范围。空窗和内层批次摘要均不足以识别原历史。
+
+## After 9bef40c · A record can end earlier / 单份记录可更早截止
+
+Use [RQB1](RECORD-WINDOW.md) only with a trusted source selection and independently held record ID and token digest. Check the whole-ms query against the exact ns cut before indexing or accepting emptiness. Keep the existing projection-only entry separate. A joint replacement of token and digest remains undetectable. A valid empty result still supplies no cause or proof of downstream processing.<br>
+仅在有可信来源选择、独立保管的记录编号和选择串摘要时使用 RQB1。生成索引或接受空窗之前，对照原整毫秒查询与精确纳秒截止点。原有窗口入口保持独立。选择串与摘要共同被换仍无法识别。合法空窗不能说明原因或证明下游处理。

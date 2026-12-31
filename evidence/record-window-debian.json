@@ -1,0 +1,589 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "compiler": "14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Iinclude",
+    "-Isrc/experimental"
+  ],
+  "frozen_sha256": "3eb1d6ac5907133cb8955255dfc4f8744b9151bc09635fccadc54f21f6a939cb",
+  "sources": {
+    "tools/record_window.py": "5f026beebabeb13fbc290f064aed375e73765b1cc00dc8b1b3dc9121abe29ecc",
+    "tests/record_window.py": "6f3cd9009cbcf458abaaf1452ca744e9c082c9d6cb094be5f44fe54c6ea9aad7",
+    "tests/reader_window.py": "fef0de7462cdcbe56bc85abf0fcee15e374b85c82750649a1e0324bb29673e02",
+    "tests/reader_window_native.cpp": "303eaf0139133c2b71416554abee4e4553838545fddfb4d6ad76960fec7e6d74",
+    "src/experimental/rove/rn1_epoch.hpp": "d65f7b06c2bc752ecb8b611dc8b6421cc6df47df79ad4fe60960d52bc441b969",
+    "src/experimental/rove/rn1_order.hpp": "f3e20456e684953763044052c95709387496ff8c208134681efcf47c38e5a1d9",
+    "tools/room_trial.py": "17cae4702a33204c3b913b35e6e5782ffbf3116f1c3dc63e1ef0bd68a03bea8e",
+    "tests/room_bash_trial.py": "06d85ca38ade3091a72baa5d880c39d2882c04212b8737f0a1bc89e1cbf57639",
+    "tests/rn1_order.py": "bac732359626ad192d4e1e047ea9cd0bd3556143a9047e1c970554197eae7a49",
+    "tests/first_batch.py": "3fb84091f9774e5dcb6e7112ef97b524d9781f642171ca8f79195729e28575c9"
+  },
+  "checks": {
+    "lesson": {
+      "ordinary": "history",
+      "state": "history",
+      "reason": "exact_cut",
+      "cli": {
+        "exit": 0,
+        "bytes": 1357,
+        "sha256": "55f39b0ab70a8164483253b5a16e4834b4eef395929d1635b0e892283e51e71e"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64,
+      "ages": [
+        "expired_then",
+        "eligible_then"
+      ],
+      "archive_B": 143,
+      "seal_B": 90,
+      "archive_sha256": "914324574c81caa6b44373ac6abc2a5c28d3219b852ad0e9a6b73fd1db1cbebf",
+      "seal_sha256": "23116d862a2796e0f47dcc21e2210e87543d2ecf1a9ade80f61ac17752e3fe0b",
+      "native_frame_B": 86
+    },
+    "before": {
+      "ordinary": "history",
+      "state": "history",
+      "reason": "exact_cut",
+      "cli": {
+        "exit": 0,
+        "bytes": 1357,
+        "sha256": "2996f41660b263b809037352e6412a100fee942ce7e1d6688fc2f3b17c33b09f"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64,
+      "ages": [
+        "expired_then",
+        "eligible_then"
+      ],
+      "archive_B": 143,
+      "seal_B": 90,
+      "archive_sha256": "aeb2614af41e11c80c6bfbebfb6f02f1f5a0521982ab6b1cdb53086ca815243b",
+      "seal_sha256": "f5beff5ab3b0a34382c996a45f32828d4a4a8d91c0024ae38648a2f24d29ac92",
+      "native_frame_B": 86
+    },
+    "equal": {
+      "ordinary": "history",
+      "state": "history",
+      "reason": "exact_cut",
+      "cli": {
+        "exit": 0,
+        "bytes": 1357,
+        "sha256": "a745dad49fcc74a77c3232071aca92f213c41e70c941053dc0fea7d2138c2781"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64,
+      "ages": [
+        "expired_then",
+        "eligible_then"
+      ],
+      "archive_B": 143,
+      "seal_B": 90,
+      "archive_sha256": "ed4968636179409c479e5840a5d163859ecdc754f9504b958f00b65ae1963407",
+      "seal_sha256": "84cfab2a0060b5f71ecd524e3e8f62f7aac6814ccb9f1ad3ff35a5d2887d36bb",
+      "native_frame_B": 86
+    },
+    "after": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "record_cutoff",
+      "cli": {
+        "exit": 2,
+        "bytes": 142,
+        "sha256": "2f39e69b6533ecccfb14935c12d7121f02dd78ab8f3859773a0918057b00c029"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "other_record": {
+      "ordinary": "history",
+      "state": "history",
+      "reason": "exact_cut",
+      "cli": {
+        "exit": 0,
+        "bytes": 1357,
+        "sha256": "50eeac95c21f9dcab73f79fd4759bfcfd6dd42757e8337458e4f7a8e5bb3a3be"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64,
+      "ages": [
+        "expired_then",
+        "eligible_then"
+      ],
+      "archive_B": 143,
+      "seal_B": 90,
+      "archive_sha256": "94cd2dcf752518d8a4715f12ed09ad12e66d9f859d3d4c641f2d19f7be160ffb",
+      "seal_sha256": "173fe2cf35a806ca5d654d864f979788f5f2808dad9bc7039119f7626e0801d4",
+      "native_frame_B": 86
+    },
+    "empty_before": {
+      "ordinary": "empty",
+      "state": "empty",
+      "reason": "no_supported_rows",
+      "cli": {
+        "exit": 0,
+        "bytes": 544,
+        "sha256": "c072133d15f94e131504a7e8cae98c82f4532ebf937c3342743849ea476550e6"
+      },
+      "projection_B": 212,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "empty_equal": {
+      "ordinary": "empty",
+      "state": "empty",
+      "reason": "no_supported_rows",
+      "cli": {
+        "exit": 0,
+        "bytes": 544,
+        "sha256": "e1bc6469492fda2019de7b6af162daa129cefc7d7de39157c9b123a58d464aab"
+      },
+      "projection_B": 212,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "empty_after": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "record_cutoff",
+      "cli": {
+        "exit": 2,
+        "bytes": 142,
+        "sha256": "2f39e69b6533ecccfb14935c12d7121f02dd78ab8f3859773a0918057b00c029"
+      },
+      "projection_B": 212,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "empty_other_record": {
+      "ordinary": "empty",
+      "state": "empty",
+      "reason": "no_supported_rows",
+      "cli": {
+        "exit": 0,
+        "bytes": 544,
+        "sha256": "0830ba8cdb5b04a8eba5e9dbe34bcb6e7730b0383147c2b14e8ffac58692de87"
+      },
+      "projection_B": 212,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "empty_zero": {
+      "ordinary": "empty",
+      "state": "empty",
+      "reason": "no_supported_rows",
+      "cli": {
+        "exit": 0,
+        "bytes": 536,
+        "sha256": "cf5f28cbaad3356048e16efbae77e6c6a5c6a37a6a3d1b1a35e42796f4b472af"
+      },
+      "projection_B": 205,
+      "binding_B": 85,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "missing_binding": {
+      "ordinary": "unknown",
+      "state": "unknown",
+      "reason": "missing_record_evidence",
+      "cli": {
+        "exit": 3,
+        "bytes": 151,
+        "sha256": "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+      },
+      "projection_B": 808,
+      "binding_B": 0,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "missing_binding_pin": {
+      "ordinary": "unknown",
+      "state": "unknown",
+      "reason": "missing_record_evidence",
+      "cli": {
+        "exit": 3,
+        "bytes": 151,
+        "sha256": "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+      },
+      "projection_B": 212,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 0
+    },
+    "missing_record": {
+      "ordinary": "unknown",
+      "state": "unknown",
+      "reason": "missing_record_evidence",
+      "cli": {
+        "exit": 3,
+        "bytes": 151,
+        "sha256": "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 0,
+      "held_pin_B": 64
+    },
+    "missing_cut": {
+      "ordinary": "unknown",
+      "state": "unknown",
+      "reason": "missing_selection",
+      "cli": {
+        "exit": 3,
+        "bytes": 145,
+        "sha256": "572cbf4e25a1cb783cb6fef9350aafbab6fd9c419cfcae338e939f01e28ecb1e"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "different_record": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "record_mismatch",
+      "cli": {
+        "exit": 2,
+        "bytes": 144,
+        "sha256": "1a7538716a6605b970ccde296d423e0eb622c13fa92a7c0731372f7722bb0f63"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "changed_query": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "binding_digest",
+      "cli": {
+        "exit": 2,
+        "bytes": 143,
+        "sha256": "e8bf85ed6b8a291a2561a20907e5c8a067b6e2116c76c354b12ef9592d0ae026"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "changed_value": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "window_digest",
+      "cli": {
+        "exit": 2,
+        "bytes": 142,
+        "sha256": "cbcff4e885215ba93a555177ae2ef039f4f788a966ec67f7ad84b81739317f14"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "wrong_epoch": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "row_clock",
+      "cli": {
+        "exit": 2,
+        "bytes": 138,
+        "sha256": "20d81f9a57bb8458d183dc1b703e114bfa2a3d8cb67101cdbafffc7f48e67938"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "wrong_unit": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "binding_format",
+      "cli": {
+        "exit": 2,
+        "bytes": 143,
+        "sha256": "7c1801b9f83e041c7541c92acabad04ad54677db0aa79a744851fc1593d0a274"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "wrong_version": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "binding_format",
+      "cli": {
+        "exit": 2,
+        "bytes": 143,
+        "sha256": "7c1801b9f83e041c7541c92acabad04ad54677db0aa79a744851fc1593d0a274"
+      },
+      "projection_B": 808,
+      "binding_B": 86,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "noncanonical_ms": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "binding_format",
+      "cli": {
+        "exit": 2,
+        "bytes": 143,
+        "sha256": "7c1801b9f83e041c7541c92acabad04ad54677db0aa79a744851fc1593d0a274"
+      },
+      "projection_B": 808,
+      "binding_B": 87,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    },
+    "query_too_large": {
+      "ordinary": "rejected",
+      "state": "rejected",
+      "reason": "selection_range",
+      "cli": {
+        "exit": 2,
+        "bytes": 144,
+        "sha256": "c86705892071dc0ea53bec04c1045e41b5cbfee07e3b2646f36272ef5e2c562f"
+      },
+      "projection_B": 212,
+      "binding_B": 94,
+      "held_id_B": 6,
+      "held_pin_B": 64
+    }
+  },
+  "limits": {
+    "empty_report_sha256": {
+      "late": "e1bc6469492fda2019de7b6af162daa129cefc7d7de39157c9b123a58d464aab",
+      "withdrawn": "e1bc6469492fda2019de7b6af162daa129cefc7d7de39157c9b123a58d464aab",
+      "no_receipt": "e1bc6469492fda2019de7b6af162daa129cefc7d7de39157c9b123a58d464aab"
+    },
+    "simultaneous_token_and_pin_change": "history"
+  },
+  "kits": {
+    "1.0.0-preview.1": {
+      "zip_sha256": "b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a",
+      "components": 16,
+      "reads": {
+        "lesson": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 14000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 14000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "before": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 14999999,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 14999999,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "equal": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 15000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 15000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "other_record": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 15000001,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 15000001,
+            "value": 4,
+            "unit": "batch"
+          }
+        ]
+      }
+    },
+    "1.0.0-preview.2": {
+      "zip_sha256": "7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237",
+      "components": 24,
+      "reads": {
+        "lesson": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 14000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 14000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "before": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 14999999,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 14999999,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "equal": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 15000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 15000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "other_record": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 15000001,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 15000001,
+            "value": 4,
+            "unit": "batch"
+          }
+        ]
+      }
+    }
+  }
+}
