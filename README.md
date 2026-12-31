@@ -132,8 +132,8 @@ g++ -std=c++17 -O2 -Iinclude examples/room_profile.cpp -o profile
 python3 -I -B -S examples/room_cli.py run --period 10 --age 9 --change 20 8
 ```
 
-**Read the output / 读懂输出** · Look for `complete` and 12 samples in six pairs. After the second pair, the period changes from 10 to 20 ms and the maximum sample age from 9 to 8 ms. Check each sample’s `event` for late data, even when the run completes.<br>
-找到 `complete` 和六组共 12 条样本。第二组之后，周期从 10 毫秒变为 20 毫秒，样本有效期从 9 毫秒变为 8 毫秒。即使运行完成，也要逐条看 `event` 判断有无迟到。
+**Read the output / 读懂输出** · Look for `complete` and 12 samples in six pairs. After the second pair, the period changes from 10 to 20 ms and the maximum sample age from 9 to 8 ms. Both samples at sequence 4 arrive exactly at the 8 ms limit. Their `event` is `late`. The other ten are `measurement`.<br>
+找到 `complete` 和六组共 12 条样本。第二组之后，周期从 10 毫秒变为 20 毫秒，样本有效期从 9 毫秒变为 8 毫秒。序号 4 的两条数据刚好达到 8 毫秒上限，`event` 均为 `late`，其余十条为 `measurement`。
 
 The ordinary run writes no history. For the next exercise, use `--history` and save the session ID and pin separately. Use `inspect` to read a closed session. With `restore`, only the settings carry into a new run.<br>
 普通运行不写历史。下一步可用 `--history` 留档，另存会话编号和摘要。用 `inspect` 只读已关闭的会话。用 `restore` 启动新会话时，只沿用旧设置。
@@ -172,10 +172,10 @@ Each of the three [historical loopbacks / 历史回环](docs/ROOM-NODES.md) retu
 
 ## 6 · Results and limits / 实测结果与局限
 
-- **[Demand and reuse / 按需计算与复用](docs/DEMAND-RESULTS.md)** · In the Windows pilot both caches shared equally. The prefix store took longer with one reader and less time with two when every window was requested.<br>
-  Windows 试验中，两种缓存的复用次数相同。每窗都有请求时，前缀存储在单读者下耗时更长，在双读者下耗时更短。
-- **[Starter checks / 入门验证](evidence/room-trial-native.jsonl)** · Native Windows and Ubuntu runners compiled both Room kits with preinstalled tools. Both rejected wrong pins and preserved the original archives.<br>
-  原生 Windows 和 Ubuntu 运行器使用预装工具编译了两版 Room 开发包。两端均拒绝错误摘要并保留原档。
+- **[Demand and reuse / 按需计算与复用](docs/DEMAND-RESULTS.md)** · Both caches shared equally. The prefix store took longer in 6 of 10 paired Windows runs and 9 of 10 on Debian. Neither saved a calculation.<br>
+  两种缓存的复用次数相同。各十组成对对照中，前缀实现在 Windows 上有六组更慢，在 Debian 上有九组更慢。双方计算次数相同。
+- **[Starter checks / 入门验证](evidence/room-trial-native.jsonl)** · Native Windows and Ubuntu runners compiled both Room kits with preinstalled tools. A separate [Debian walkthrough / Debian 实操](docs/ROOM-TRIAL-MATRIX.md#debian) used the public ZIPs and verified both upgrade directions without changing either original.<br>
+  原生 Windows 和 Ubuntu 运行器使用预装工具编译了两版 Room 开发包。独立 Debian 实测直接使用公开 ZIP，双向切换后两份原档均未改变。
 - **[Prediction costs / 预测成本](docs/DISPLAY-ACCEPTANCE.md)** · In one fixed trace, ordinary delivery and holding the last value each used 1,840 application bytes. Velocity hints used 2,128 bytes and missed a step by 2 °C.<br>
   在同一条固定轨迹中，普通交付和保持上一值各用 1,840 字节应用数据。恒速提示用了 2,128 字节，阶跃时误差为 2 °C。
 - **[Performance / 性能](docs/RESULTS.md)** · In-process delivery and pipe round trips measure different amounts of work. The [Jazzy comparison / Jazzy 对照](docs/PAIRED.md) covers a narrow dispatch case. These results establish no overall speed advantage or hard real-time guarantee.<br>

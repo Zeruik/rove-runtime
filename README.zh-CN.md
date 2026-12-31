@@ -9,6 +9,8 @@
 
 第一次接触 ROS？用 C++ 发布合成温湿度，用 Python 订阅六轮、查看 12 条记录，再试一次旧档回读。无需 ROS、机器人或后台服务。需要 Python 3.10+ 和 C++17 g++。
 
+[原生第一课](docs/FIRST-RESULT.md)从需求、能力和结果有效期讲起。[Debian 实操](docs/ROOM-TRIAL-MATRIX.md#debian)用两代发布包演示切换与回退。请留意两条第 4 组样本，恰好达到有效期就标为迟到。[缓存对照](docs/DEMAND-RESULTS.md)保留了前缀实现的耗时反例。
+
 **选择版本** · [运行时 alpha.5](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) 是已发布的预览。Room SDK 是独立源码包。主分支 alpha.6 仍暂停发布。[兼容矩阵](docs/COMPATIBILITY.md)列出已验证的 ROS 接口。组合、能力、派生结果、契约和资源策略实验默认关闭。
 
 <details>

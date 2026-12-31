@@ -1,6 +1,6 @@
-# Demand and reuse · Windows pilot / 按需计算与复用 · Windows 试验
+# Demand and reuse · Windows and Debian / 按需计算与复用 · 双平台对照
 
-[Fixed plan / 预先固定方案](https://github.com/Zeruik/rove-runtime/blob/3482c5a7c77308c6ad05422710fc4c67140bfbad/docs/DEMAND-TRIAL.md) · [C++ workload / 负载](../tests/demand_trial.cpp) · [Runner and checks / 执行与检查](../tests/demand_trial.py) · [20 process summaries / 20 份进程记录](../evidence/demand-trial-win.jsonl)
+[Fixed plan / 预先固定方案](https://github.com/Zeruik/rove-runtime/blob/3482c5a7c77308c6ad05422710fc4c67140bfbad/docs/DEMAND-TRIAL.md) · [C++ workload / 负载](../tests/demand_trial.cpp) · [Runner and checks / 执行与检查](../tests/demand_trial.py) · [Windows · 20 runs / 20 份记录](../evidence/demand-trial-win.jsonl) · [Debian · 20 runs / 20 份记录](../evidence/demand-trial-debian.jsonl)
 
 **Keep both implementations experimental.** Under the same requests, the ordinary lazy cache and Rove’s prefix store did exactly the same work at the application level. Neither saved a calculation over the other. Fewer dependency comparisons did not consistently reduce elapsed time.<br>
 **两项实现均保留为实验。** 同一组请求下，普通惰性缓存和 Rove 前缀存储向应用提供了相同服务。双方计算次数相同。减少依赖比较并未稳定缩短耗时。
@@ -13,7 +13,7 @@ Each cell had 65,536 sessions. Each session supplied five inputs, including four
 For each full-pair process, 524,288 requests returned current results. The separate boundary checks observed 524,288 expired reads, 262,144 authorized history reads at expiry and 196,608 refusals of superseded versions. All 20 processes passed the fixed value, identity, permission, supersession and count checks. Expiry checks were additional probes, never credited as timely requests.<br>
 逐窗双读时，每进程 524,288 次请求返回当前结果。另行检查得到 524,288 次到期拒绝、262,144 次到期时授权历史读取和 196,608 次旧版本拒绝。20 个进程均通过预定的数值、身份、权限、替代和计数检查。到期检查额外统计，不计入及时交付。
 
-## Timing and memory / 时间与内存
+## Windows timing and memory / Windows 时间与内存
 
 Windows x86-64, g++ 16.2.0, C++17, one local thread. The two numbers in each timing cell are rounds 1 and 2. The dependency column counts comparisons per session, lazy then prefix. It excludes the prefix write on each input. The loop includes these writes, grant checks, measurement overhead and correctness checks.<br>
 Windows x86-64，g++ 16.2.0，C++17，本机单线程。各时间格依次给出第一轮和第二轮。比较次数按每会话统计，先普通后前缀，不含每次更新时的前缀写入。整循环计时包含这些写入、权限检查、计时与正确性核对。
@@ -54,6 +54,29 @@ Dependency comparisons decrease 37.5–43.1% for non-idle workloads, but the pre
 
 Independent capture used the fixed C++ workload directly instead of executing the public Python launcher, because raw output must be retained even on timeout or malformed JSON; exact original workload and original execution order were preserved. No timeout, malformed output, or nonzero exit occurred.<br>
 独立验证直接运行固定 C++ 负载，未执行原 Python 启动器，以保证超时或 JSON 异常时的原始输出留存；原负载及执行顺序完全保留。实际无超时、格式错误或非零退出。
+
+## Compare the saved runs / 核对存档
+
+Run `python3 -I -B -S tests/demand_archive.py` from the repository root. On Windows replace `python3` with `py -3`. This [offline check / 离线检查](../tests/demand_archive.py) checks both published files against their fixed digests, workload ID, process order, input-derived checksums, service counts and metric ranges. It does not compile anything or start a benchmark.<br>
+从仓库根目录执行上面的命令。Windows 将 `python3` 换成 `py -3`。脚本核对两份公开文件的固定摘要、负载编号、进程顺序、根据输入推算的校验和、服务计数和指标范围，无需编译或重新跑分。
+
+Each cell counts pairs where **prefix was higher / equal / lower** than lazy. Higher elapsed time, CPU time, peak memory or latency is worse. Each platform has ten matched pairs, eight with requests. Idle has no latency sample. This table preserves ties, including the coarse Windows counters.<br>
+每格为前缀实现相对普通惰性缓存的**较高 / 相同 / 较低**组数。这些指标均越低越好。每个平台有十组同条件对照，其中八组有请求，空闲没有请求时延。保留全部相同读数，包括 Windows 计时粒度造成的并列。
+
+| Metric / 指标 | Windows | Debian 13 |
+|---|---:|---:|
+| Loop wall time / 循环耗时 | 6 / 0 / 4 | 9 / 0 / 1 |
+| Process CPU time / 进程 CPU 时间 | 1 / 6 / 3 | 9 / 0 / 1 |
+| Process peak / 进程内存峰值 | 6 / 1 / 3 | 0 / 10 / 0 |
+| Request p50 / 请求中位时延 | 0 / 8 / 0 | 0 / 5 / 3 |
+| Request p95 / 请求时延 | 0 / 8 / 0 | 0 / 4 / 4 |
+| Request p99 / 请求尾延迟 | 0 / 5 / 3 | 4 / 2 / 2 |
+
+Debian full-pair CPU time was 36.198 / 37.005 ms for lazy and 36.365 / 39.129 ms for prefix. A request can finish quickly while maintaining the store costs more over the loop. Both policies perform the same computations and reuse the same results. The pilot cannot attribute the time difference to any one operation. No default change.<br>
+Debian 逐窗双读时，普通路径两轮 CPU 时间为 36.198 / 37.005 毫秒，前缀路径为 36.365 / 39.129 毫秒。单次请求可以很快，整个循环的维护成本仍可能更高。两者计算和复用次数相同，本试验无法把耗时差异归因到某个单独操作。默认策略保持不变。
+
+The independent archive review compared all 20 Debian summaries to the original process outputs and checked zero exit codes, empty error streams, file digests and the unchanged source inputs. The public check works from the two summaries alone. It cannot reconstruct per-request samples or verify a local capture it does not have.<br>
+独立复核逐行对照了 Debian 的 20 份进程原始输出，并核对退出码均为 0、标准错误为空、文件摘要及固定源码未变。公开检查器只依赖两份汇总档，无法重建逐次请求数据，也无法核验未随仓库提供的原始采集目录。
 
 ## Reproduction / 复现
 

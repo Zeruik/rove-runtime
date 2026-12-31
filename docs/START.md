@@ -34,14 +34,14 @@ g++ --version
 
 ### Linux
 
-**Ubuntu 24.04 LTS x86-64** · Right-click in the empty folder and open a terminal. Use the first two lines only if needed with Ubuntu’s official package sources. Then check versions.
+**Ubuntu 24.04 LTS / Debian 13 x86-64** · Open a Bash terminal in the empty folder. Start with these read-only checks.
 
 ```sh
-sudo apt update
-sudo apt install python3 g++
 python3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_version); assert sys.version_info >= (3,10)"
 g++ --version
 ```
+
+If the commands work, skip installation. If a tool is missing, use your distribution’s official repositories on a machine you manage. With permission, run `sudo apt update`, then `sudo apt install python3 g++`. Repeat the checks. The Debian trial used existing tools. It did not test installing OS packages.
 
 ### SHA256
 
@@ -71,19 +71,21 @@ Get-Content VERSION
 }
 ```
 
-**Ubuntu Bash**
+**Linux Bash**
 ```bash
 n=2
-pin=(unused b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a 7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237)
+zip_sha=(unused b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a 7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237)
 zip="rove-room-sdk-1.0.0-preview.$n.zip"
-printf '%s  %s\n' "${pin[$n]}" "$zip" | sha256sum -c - &&
-  mkdir "Room$n" && python3 -I -m zipfile -e "$zip" "Room$n" &&
+printf '%s  %s\n' "${zip_sha[$n]}" "$zip" | sha256sum -c - &&
+  mkdir "Room$n" && python3 -I -B -S -m zipfile -e "$zip" "Room$n" &&
   cd "Room$n" && cat VERSION
 ```
 
 Check for `1.0.0-preview.2` on the last line (`1.0.0-preview.1` for the older kit). Continue inside the directory containing `VERSION` and `examples`.
 
 ## 2. Build and subscribe
+
+Run only your platform’s commands. In PowerShell run one line at a time and stop on the first error. This prevents a failed build from being confused with an older executable.
 
 **Windows PowerShell**
 ```powershell
@@ -94,12 +96,12 @@ py -3 -I -B -S examples/room_cli.py run --period 10 --age 9 --change 20 8
 
 **Linux**
 ```sh
-g++ -std=c++17 -O2 -Iinclude examples/room_profile.cpp -o profile
-python3 -I -B -S examples/room_cli.py query
-python3 -I -B -S examples/room_cli.py run --period 10 --age 9 --change 20 8
+g++ -std=c++17 -O2 -Iinclude examples/room_profile.cpp -o profile &&
+  python3 -I -B -S examples/room_cli.py query &&
+  python3 -I -B -S examples/room_cli.py run --period 10 --age 9 --change 20 8
 ```
 
-Stop on a compiler error. Each command starts a fresh simulation. Expect configured from query, then complete and six ticks with 12 samples. After two ticks the period and maximum age change to 20 and 8 ms. Read event on each sample before using it. A completed run may include late data. Plain mode creates no history.
+Each CLI invocation starts a fresh simulation. Expect `configured` from `query`, then `complete` and 12 samples in six pairs. After two pairs the period becomes 20 ms and the maximum age becomes 8 ms. Look for `seq: 4` on both channels. Visibility lags capture by exactly 8 ms. The deadline is exclusive, so both events are `late`. The other ten are `measurement`. For example, temperature sample 4 has `value=20600` m°C, or 20.6 °C. Its timestamps are 60,000,000 and 68,000,000 simulated nanoseconds. A complete run can include late samples. Ordinary mode writes no history.
 
 ```mermaid
 flowchart LR
@@ -148,10 +150,10 @@ $r.history.pin
 py -3 -I -B -S examples/room_cli.py inspect $r.session --pin $r.history.pin
 ```
 
-**Ubuntu Bash**
+**Linux Bash**
 ```bash
 r=$(python3 -I -B -S examples/room_cli.py run --history --change 20 8) &&
-  sid=$(python3 -I -S -c 'import json,sys; print(json.load(sys.stdin)["session"])' <<< "$r") &&
+  sid=$(python3 -I -S -c 'import json,sys; r=json.load(sys.stdin); sys.exit("Session incomplete") if r["status"] != "complete" else print(r["session"])' <<< "$r") &&
   pin=$(python3 -I -S -c 'import json,sys; print(json.load(sys.stdin)["history"]["pin"])' <<< "$r") &&
   printf '%s\n' "$sid" "$pin" &&
   python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin"
@@ -161,13 +163,41 @@ r=$(python3 -I -B -S examples/room_cli.py run --history --change 20 8) &&
 
 Keep [preview.1](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.1) and preview.2 in separate folders. Compile each locally. Close the writer. Copy the entire build/profile-history/SESSION folder into the other kit under the same relative path, refusing any collision. Check the pin with inspect first. Restore transfers settings into a fresh run only. To roll back, reopen the old terminal folder and inspect the untouched original. Never merge histories or overwrite a pin.
 
+### Try an upgrade and switch back
+
+For this optional exercise, start with sibling folders `Room1` and `Room2`. Complete steps 1–2 in each. Open a Bash terminal in **Room1** and run the history block above there. Check that it completed and keep this terminal open. The commands below use the `sid` and `pin` you just obtained. Use only your own closed synthetic session. Keep a separate backup.
+
+**Linux Bash** · Copy the whole session into a **new** directory and inspect it in preview.2. Stop on any error. A second copy to the same location must fail with `FileExistsError`. Leave the existing directory alone.
+
+```bash
+other=../Room2
+(
+  python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin" &&
+  test -f "$other/profile" && test -f "$other/examples/room_cli.py" &&
+  python3 -I -B -S -c 'import shutil,sys; shutil.copytree(*sys.argv[1:])' \
+    "build/profile-history/$sid" "$other/build/profile-history/$sid" &&
+  cd "$other" && python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin"
+)
+```
+
+Only after the copy passes inspection, start preview.2 with the old settings. The parenthesized command leaves your terminal in Room1. The last line reopens the **original** with preview.1. Expect a different session ID with `settingsFrom` equal to the old ID, then the original 12 historical rows with `current: false`.
+
+```bash
+(cd "$other" && python3 -I -B -S examples/room_cli.py restore "$sid" --pin "$pin") &&
+  python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin"
+```
+
+For 2 → 1, open another terminal in **Room2**, create its own history with the step 4 block and set `other=../Room1` instead. Never reuse the first session’s pin for a different session. In PowerShell use the same folder layout and the manual copy instructions above. The Bash commands do not run in PowerShell.
+
+**Native Debian 13 check** · [Results and limitations](ROOM-TRIAL-MATRIX.md#debian) · [Machine-readable summary](../evidence/room-trial-debian.jsonl). The five Linux blocks above ran against both ZIPs. A cancelled four-sample prefix could be inspected but could not restore settings. Neither an incomplete session nor a wrong pin started an automatic retry.
+
 **Local compatibility contract.** The [offline checker](../tools/room_trial.py) pins SDK ZIPs and selects the first reader-preferred complete profile common to both reviewed SDKs and the writer offer. The only accepted tuple is below. Unknown SDKs or no exact common tuple stop before transfer. This is a repository-side preflight, not a handshake built into the released ZIPs.
 
 `room/1 · RPE1 · RN1 · RPJ1 · temperature/1 mC · humidity/1 m%RH`
 
 Version API, parameter exchange, wire, journal and schemas independently. An incompatible field, unit, clock meaning or required behavior needs a new affected identifier and explicit opt-in conversion into a copy. Admit additive changes only after old and new readers pass both ways. Rebuild from matched headers. No binary ABI promise. Runtime alpha.5 API 0 and RVR1 recordings are outside this Room profile. Never relabel formats.
 
-**Initial local trial (5d3e9b2)** · [Raw results](../evidence/room-trial.jsonl). Windows Python 3.12.10 and WSL Linux 3.12.3 each compiled both published ZIPs. Each direction 1→2 and 2→1 plus rollback 1→1 read 12 historical rows, restored 20/8 ms and produced 12 new rows. Both originals stayed byte-identical within each run. Each platform rejected eight incompatible offers and a damaged RN9 copy. Clean temporary removal passed. Native Linux hosts, package managers, runtime upgrade, ROS and other SDK families were not retested here.
+**Initial local trial (5d3e9b2)** · [Raw results](../evidence/room-trial.jsonl). Windows Python 3.12.10 and WSL Linux 3.12.3 each compiled both published ZIPs. Each direction 1→2 and 2→1 plus rollback 1→1 read 12 historical rows, restored 20/8 ms and produced 12 new rows. Both originals stayed byte-identical within each run. Each platform rejected eight incompatible offers and a damaged RN9 copy. Clean temporary removal passed. That initial trial did not cover native Linux hosts, package managers, runtime upgrades, ROS or other SDK families.
 
 To reproduce the matrix from this repository, put both original ZIPs at its root. The checker uses a fresh temporary directory under build, no downloads. Use the release digests before running.
 
@@ -179,6 +209,7 @@ python3 -I -B -S tools/room_trial.py rove-room-sdk-1.0.0-preview.1.zip rove-room
 
 - Missing `py` or `g++` means recheck step 1 in a new terminal. For an `sqlite3` import error, check the selected Python standard library. Avoid individual DLL downloads.
 - On `SHA256 mismatch` or `FAILED`, skip extraction. Check the release URL, filename and version. If the target exists, choose a fresh parent and leave the original intact.
+- If you see only the source report during the copy step, stop. Check that both kits are siblings and the destination has a compiled `profile`. Expect **two** matching reports before restoring.
 - `pin_mismatch` means the session and saved digest disagree. Expect exit 2 and `retry: false`. Do not bypass verification, overwrite data or retry automatically.
 - compile_profile — check the current folder, executable name and successful build. If g++ or Python is missing, use the official toolchain for your OS first.
 - archive_mismatch, wrong pin or stopped — preserve the original. Check the version, session and separately saved pin. A cancelled prefix cannot restore. Unknown replies stay unknown.

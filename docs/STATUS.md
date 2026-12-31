@@ -356,3 +356,9 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## Demand trial · after 671942b
 
 [Native lesson](FIRST-RESULT.md) · External Debian 13 report on fc8f71b matches the Windows trace after LF normalization. The prior WSL mount failure remains open. [Paired demand trial](DEMAND-RESULTS.md) · Windows only, 20 fresh processes. Equal calculations and reuse. Full single-reader prefix was slower in both rounds. CPU quantization precludes a general claim. No runtime, ROS or release changes.
+
+## After 18385e2 · Native Debian evidence
+
+[Two released Room ZIPs](ROOM-TRIAL-MATRIX.md#debian) · Debian 13 x86-64, installed tools. Both directions preserved 12 historical rows and opened 12 fresh samples with settings only. Sequence 4 on both channels was late. Copy collisions, incomplete settings restore and a mismatched pin stopped. Both temporary kit copies were removed.
+
+[Archive review](DEMAND-RESULTS.md) · All 20 original Debian outputs match their public summaries. The same service counts hold on Windows. Prefix wall time was higher in 9/10 Debian and 6/10 Windows pairs. No benchmark rerun. The incoming manifest omitted the Debian archive and had the previous report digest. Rebuilt the manifest after reviewing the files. WSL mount failure and the strict display gate remain open. No new ROS, Windows or hosted run, change of defaults or release.

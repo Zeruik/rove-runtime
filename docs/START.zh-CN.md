@@ -34,14 +34,14 @@ g++ --version
 
 ### Linux
 
-**Ubuntu 24.04 LTS x86-64** · 在该空文件夹右键打开终端。只在需要时用 Ubuntu 官方软件源安装前两行的工具，再检查版本。
+**Ubuntu 24.04 LTS / Debian 13 x86-64** · 在空文件夹打开 Bash 终端。先用下面两条命令只读检查已有工具。
 
 ```sh
-sudo apt update
-sudo apt install python3 g++
 python3 -I -B -S -c "import sys,sqlite3; print(sys.version,sqlite3.sqlite_version); assert sys.version_info >= (3,10)"
 g++ --version
 ```
+
+如果命令都成功，跳过安装。缺少工具时，只在自己管理的电脑上使用对应发行版的官方源。获得授权后，先执行 `sudo apt update`，再执行 `sudo apt install python3 g++`。完成后重新检查版本。Debian 实测使用已有工具，未测试系统包安装。
 
 ### SHA256
 
@@ -71,19 +71,21 @@ Get-Content VERSION
 }
 ```
 
-**Ubuntu Bash**
+**Linux Bash**
 ```bash
 n=2
-pin=(unused b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a 7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237)
+zip_sha=(unused b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a 7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237)
 zip="rove-room-sdk-1.0.0-preview.$n.zip"
-printf '%s  %s\n' "${pin[$n]}" "$zip" | sha256sum -c - &&
-  mkdir "Room$n" && python3 -I -m zipfile -e "$zip" "Room$n" &&
+printf '%s  %s\n' "${zip_sha[$n]}" "$zip" | sha256sum -c - &&
+  mkdir "Room$n" && python3 -I -B -S -m zipfile -e "$zip" "Room$n" &&
   cd "Room$n" && cat VERSION
 ```
 
 确认最后一行是 `1.0.0-preview.2`（旧版为 `1.0.0-preview.1`）。后续命令都在含有 `VERSION` 和 `examples` 的目录里执行。
 
 ## 2. 编译与订阅
+
+只执行自己平台对应的命令。PowerShell 请逐行运行，遇到第一个错误就停，避免编译失败后误用旧程序。
 
 **Windows PowerShell**
 ```powershell
@@ -94,12 +96,12 @@ py -3 -I -B -S examples/room_cli.py run --period 10 --age 9 --change 20 8
 
 **Linux**
 ```sh
-g++ -std=c++17 -O2 -Iinclude examples/room_profile.cpp -o profile
-python3 -I -B -S examples/room_cli.py query
-python3 -I -B -S examples/room_cli.py run --period 10 --age 9 --change 20 8
+g++ -std=c++17 -O2 -Iinclude examples/room_profile.cpp -o profile &&
+  python3 -I -B -S examples/room_cli.py query &&
+  python3 -I -B -S examples/room_cli.py run --period 10 --age 9 --change 20 8
 ```
 
-编译出错就停止。每条查询或运行命令各自启动新仿真。查询应显示 configured，运行应显示 complete，六轮共 12 条样本。第二轮后周期和最大年龄改为 20 和 8 毫秒。使用前请逐条查看 event，运行完成也可能含迟到数据。普通模式不写历史。
+每条查询或运行命令各自启动新仿真。查询应显示 `configured`，运行应显示 `complete`，六组共 12 条样本。第二组后周期改为 20 毫秒，有效期改为 8 毫秒。分别找到两条通道的 `seq: 4`。从采集到可见刚好过去 8 毫秒，达到期限就失效，所以两条都标为 `late`，另十条标为 `measurement`。例如，第 4 条温度记录的 `value=20600` 毫摄氏度，即 20.6 °C。采集和可见时刻为仿真时间 60,000,000 和 68,000,000 纳秒。整次运行完成并不保证每条都及时。普通模式不写历史。
 
 ```mermaid
 flowchart LR
@@ -148,10 +150,10 @@ $r.history.pin
 py -3 -I -B -S examples/room_cli.py inspect $r.session --pin $r.history.pin
 ```
 
-**Ubuntu Bash**
+**Linux Bash**
 ```bash
 r=$(python3 -I -B -S examples/room_cli.py run --history --change 20 8) &&
-  sid=$(python3 -I -S -c 'import json,sys; print(json.load(sys.stdin)["session"])' <<< "$r") &&
+  sid=$(python3 -I -S -c 'import json,sys; r=json.load(sys.stdin); sys.exit("Session incomplete") if r["status"] != "complete" else print(r["session"])' <<< "$r") &&
   pin=$(python3 -I -S -c 'import json,sys; print(json.load(sys.stdin)["history"]["pin"])' <<< "$r") &&
   printf '%s\n' "$sid" "$pin" &&
   python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin"
@@ -161,13 +163,41 @@ r=$(python3 -I -B -S examples/room_cli.py run --history --change 20 8) &&
 
 [预览 1](https://github.com/Zeruik/rove-runtime/releases/tag/room-sdk-v1.0.0-preview.1) 和预览 2 分目录解压，各自编译。写端关闭后把 build/profile-history/SESSION 整个目录复制到另一个版本的同一相对位置，遇同名即停。先用 inspect 核对摘要。restore 只把设置带入新运行。回滚时切回旧目录，重新核对原档。不要合并历史或覆盖摘要。
 
+### 练习升级与切回旧版
+
+这项练习可选。将 `Room1` 与 `Room2` 放在同一个父目录，分别完成第 1、2 节。在 **Room1** 里打开 Bash 终端，执行本节上方的历史记录命令，确认已完成。保持这个终端开启。下面会用到刚生成的 `sid` 和 `pin`。只用自己生成、已关闭的合成会话，另留备份。
+
+**Linux Bash** · 把整个会话复制到**新目录**，用预览 2 检查。任一步报错都先停下。若重复复制到同一位置，应看到 `FileExistsError`。保留已有目录，不要覆盖。
+
+```bash
+other=../Room2
+(
+  python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin" &&
+  test -f "$other/profile" && test -f "$other/examples/room_cli.py" &&
+  python3 -I -B -S -c 'import shutil,sys; shutil.copytree(*sys.argv[1:])' \
+    "build/profile-history/$sid" "$other/build/profile-history/$sid" &&
+  cd "$other" && python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin"
+)
+```
+
+只有副本通过检查后，才用旧设置启动预览 2。括号里的命令结束后，终端仍在 Room1。最后一行用预览 1 重新检查**原档**。应先看到新的会话编号，且 `settingsFrom` 等于旧编号，再看到原来的 12 条历史记录和 `current: false`。
+
+```bash
+(cd "$other" && python3 -I -B -S examples/room_cli.py restore "$sid" --pin "$pin") &&
+  python3 -I -B -S examples/room_cli.py inspect "$sid" --pin "$pin"
+```
+
+验证 2 → 1 时，在 **Room2** 另开终端，按第 4 节的命令生成它自己的历史，将第一行改为 `other=../Room1`。不同会话的摘要不能混用。PowerShell 用户沿用相同目录结构和上方手工复制步骤。请勿在 PowerShell 中运行 Bash 命令。
+
+**原生 Debian 13 核验** · [结果与边界](ROOM-TRIAL-MATRIX.md#debian) · [机器可读摘要](../evidence/room-trial-debian.jsonl)。上方五段 Linux 操作命令已用两个发布包执行。另测了取消后留下的四条记录，能查看历史，但不能用来恢复设置。会话不完整或摘要有误时均未自动重试。
+
 **本地兼容契约。** [离线检查器](../tools/room_trial.py)固定 SDK 包摘要，依读端偏好选择两代已审 SDK 与写端声明共同具备的完整组合。目前只接受下列组合。未知 SDK 或没有共同组合时传输前停止。检查器位于本仓库，已发布的 ZIP 没有内置这项握手。
 
 `room/1 · RPE1 · RN1 · RPJ1 · temperature/1 mC · humidity/1 m%RH`
 
 API、参数交换、传输帧、日志和数据结构独立编号。字段、单位、时钟含义或必需行为不兼容时升级对应标识，获明确选择后只转换副本。增量变更必须经新旧读端双向验证才纳入。使用配套头文件重编译，不承诺二进制 ABI。运行时 alpha.5 API 0 和 RVR1 录制不在本组合内。禁止直接改格式标识。
 
-**首轮本地记录（5d3e9b2）** · [原始记录](../evidence/room-trial.jsonl)。Windows Python 3.12.10 和 WSL Linux 3.12.3 均从两份公开 ZIP 编译。1→2、2→1 和回滚 1→1 每条路径读取 12 条历史，恢复 20/8 毫秒设置并产生 12 条新记录。每次试验的两份原档逐字节保持一致。各平台拒绝八种不兼容声明和一份损坏的 RN9 副本。临时安装目录成功清理。本次未复验独立 Linux 主机、系统包管理器、运行时升级、ROS 或其他 SDK 系列。
+**首轮本地记录（5d3e9b2）** · [原始记录](../evidence/room-trial.jsonl)。Windows Python 3.12.10 和 WSL Linux 3.12.3 均从两份公开 ZIP 编译。1→2、2→1 和回滚 1→1 每条路径读取 12 条历史，恢复 20/8 毫秒设置并产生 12 条新记录。每次试验的两份原档逐字节保持一致。各平台拒绝八种不兼容声明和一份损坏的 RN9 副本。临时安装目录成功清理。该首轮未复验独立 Linux 主机、系统包管理器、运行时升级、ROS 或其他 SDK 系列。
 
 从本仓库复验时，将两份原始 ZIP 放在仓库根目录并核对发布摘要。检查器在 build 下用独立临时目录运行，无下载。
 
@@ -179,6 +209,7 @@ python3 -I -B -S tools/room_trial.py rove-room-sdk-1.0.0-preview.1.zip rove-room
 
 - 找不到 `py` 或 `g++` 时，先重新打开终端并复查第 1 节。出现 `sqlite3` 导入错误时，检查所选 Python 的标准库。不要下载零散 DLL。
 - `SHA256 mismatch` 或 `FAILED` 时不要解压。重核版本、文件名和发布地址。目录已存在时换一个新的空父目录，保留原目录。
+- 复制时若只看到来源报告，请停下。确认两版目录并列放置，且目标版已编译出 `profile`。收到**两份**相同报告后再恢复。
 - `pin_mismatch` 表示会话与另存摘要不匹配。预期退出码 2、`retry: false`。不要绕过核验、覆盖或自动重试。
 - compile_profile 表示应检查当前目录、程序名和编译结果。缺 g++ 或 Python 时先安装对应平台的官方工具链。
 - archive_mismatch、摘要错误或 stopped 时保留原档，检查版本、会话与另存的摘要。取消前缀不能恢复。未知回执保持未知。

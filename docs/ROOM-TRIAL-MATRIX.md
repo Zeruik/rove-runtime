@@ -14,9 +14,9 @@
 | [Windows Server 2025](https://github.com/Zeruik/rove-runtime/actions/runs/52714742857/job/163145432797) | 3.12.10 · 15.2.0 · 3.49.1 | Fresh builds, release SHA256 / 重建并核对发布摘要 | Pass / 通过 |
 | [Ubuntu 24.04](https://github.com/Zeruik/rove-runtime/actions/runs/52714742857/job/163145432453) | 3.12.3 · 13.3.0 · 3.45.1 | Fresh builds, release SHA256 / 重建并核对发布摘要 | Pass / 通过 |
 
-The [hosted check](../tests/room_suite_check.py) builds both kits from repository files, verifies the **entire ZIP** against the two published hashes, extracts each into an empty folder and runs the [offline tutorial checker](../tools/room_trial.py). Ubuntu runs on a native Linux VM, outside WSL. The local Windows check also exercised PowerShell extraction and preview.2 history inspection. Hosted jobs invoke the corresponding compiler and CLI operations from Python. They start with preinstalled tools. Manual downloads, GUI installers, clean OS package installation, Python 3.14 and copy-pasting the Bash blocks remain unverified.
+The [hosted check](../tests/room_suite_check.py) builds both kits from repository files, verifies the **entire ZIP** against the two published hashes, extracts each into an empty folder and runs the [offline tutorial checker](../tools/room_trial.py). Ubuntu runs on a native Linux VM, outside WSL. The local Windows check also exercised PowerShell extraction and preview.2 history inspection. Hosted jobs invoke the corresponding compiler and CLI operations from Python. They start with preinstalled tools. Those jobs did not test public downloads or the Bash blocks. See the separate Debian trial below. GUI installers, a fresh OS toolchain installation and Python 3.14 remain unverified.
 
-[托管检查](../tests/room_suite_check.py)从仓库重建两代包，用发布摘要比对**整个 ZIP**，各自解压到空目录，再跑[离线教程检查](../tools/room_trial.py)。Ubuntu 使用独立 Linux 虚拟机，无需 WSL。本机另实测了 PowerShell 解压与预览 2 的历史查询。托管任务从 Python 调用等效编译和 CLI 操作，使用预装工具。手工下载、图形安装器、全新系统装依赖、Python 3.14 和逐段粘贴 Bash 命令仍待验证。
+[托管检查](../tests/room_suite_check.py)从仓库重建两代包，用发布摘要比对**整个 ZIP**，各自解压到空目录，再跑[离线教程检查](../tools/room_trial.py)。Ubuntu 使用独立 Linux 虚拟机，无需 WSL。本机另实测了 PowerShell 解压与预览 2 的历史查询。托管任务从 Python 调用等效编译和 CLI 操作，使用预装工具。这些任务未测公开下载或 Bash 命令。另见下方独立 Debian 实测。图形安装器、全新系统装依赖和 Python 3.14 仍待验证。
 
 | Reader path / 读取路径 | Observed on all three / 三处结果 |
 |---|---|
@@ -31,6 +31,32 @@ The [hosted check](../tests/room_suite_check.py) builds both kits from repositor
 The hosted suite also checked the older **Observation SDK Preview 2** reader on 12 rows and recovered its nine-row fixture unchanged. That SDK has a separate version line. The matrix covers a local subset only. No binary ABI, runtime upgrade, online negotiation, or automatic conversion. Keep both closed originals and pins. Stop on any mismatch.
 
 托管套件还用旧 **Observation SDK Preview 2** 读取了 12 条记录，并原样恢复其九条夹具。它与 Room SDK 独立编号。矩阵只覆盖本地子集，不承诺二进制 ABI、运行时升级、在线握手或自动转换。保留两版已关闭的原档及独立摘要，遇不匹配立即停止。
+
+### Debian
+
+[Published ZIP check / 发布包核验](../evidence/room-trial-debian.jsonl) · [Bash trial / 终端复验](../tests/room_bash_trial.py) · [English steps](START.md) · [中文步骤](START.zh-CN.md)
+
+Native Debian 13 x86-64 with Bash 5.2.37, Python 3.12.16, SQLite 3.55.0 and g++ 14.2.0. Both unsigned source ZIPs came directly from their public release URLs. The outer sizes and SHA256, internal manifests, MIT license and 16 / 24 SBOM file entries matched. Both compiled separately in an empty local path containing a space and Chinese characters. Existing tools were used.<br>
+原生 Debian 13 x86-64，使用预装的 Bash 5.2.37、Python 3.12.16、SQLite 3.55.0 和 g++ 14.2.0。两份未签名源码包均从公开发布地址匿名下载。包大小和 SHA256、包内清单、MIT 许可及两版物料清单的 16 / 24 项文件均核对通过。在含空格和中文的空路径下分别编译。
+
+| Step / 步骤 | Result / 结果 |
+|---|---|
+| Ordinary / 普通订阅 | Per version, 10 measurements + 2 late, no history folder / 每版 10 条及时、2 条迟到，未生成历史目录 |
+| Deadline / 时限 | Both fields at sequence 4 became visible at 68 ms after capture at 60 ms. Age equals the 8 ms limit, so both are late / 两类第 4 条均于 60 毫秒采集、68 毫秒可见，等于 8 毫秒上限即迟到 |
+| 1 → 2 → 1 and 2 → 1 → 2 / 双向切换 | 12 historical rows, then 12 fresh samples under a distinct session using 20/8 ms. Reopened originals agree, each RN1 archive is 517 bytes / 每次读 12 条历史，复用 20/8 毫秒设置在新会话产生 12 条。切回核对原档无变化，每份 RN1 档案 517 字节 |
+| Copy collision / 同名副本 | Both copies refused overwrite with `FileExistsError` / 两个方向均拒绝覆盖 |
+| Cancelled prefix / 取消后的前缀 | Preview.2 read 4 records as `closed_prefix`. Restore stopped with `incomplete_session` / 预览 2 可查询四条已关闭记录，拒绝恢复设置 |
+| Pin from another session / 混用会话摘要 | Preview.2 stopped with `pin_mismatch`. Both refused restores exited 2 with `unconfirmed=unknown`, `retry=false` / 预览 2 拒绝错误摘要。两次恢复拒绝均退出 2，回执未知，不自动重试 |
+
+To repeat only this exercise, put the two **unmodified** ZIPs in one folder. From a checkout of the repository, pass that folder in place of `ZIP_FOLDER`. The script compares all 14 code blocks in both guides. Only five reviewed, digest-locked Linux blocks run, with the kit number and destination reversed for the second direction. No package installation or network is needed. Private session logs stay in the ignored build directory. Temporary kit copies are removed on success.<br>
+复验时将两份**未修改**的 ZIP 放入同一目录。从仓库根目录运行下方命令，将 `ZIP_FOLDER` 换成存包目录。脚本比较中英文教程的全部 14 段代码，只执行经审阅且锁定摘要的 5 段 Linux 命令，反向试验仅切换版本号和目标目录。无需安装依赖或联网。会话日志保存在不提交的构建目录，成功后清理临时安装副本。
+
+```sh
+python3 -I -B -S tests/room_bash_trial.py "ZIP_FOLDER"
+```
+
+These are simulated timestamps. This run did not test OS installation, interactive desktop steps, Windows, WSL, ROS, binary compatibility or real-time delivery. The original WSL mount failure is still unresolved. No inference of processing from a successful read.<br>
+时间戳来自仿真。本次未测系统安装、桌面交互、Windows、WSL、ROS、二进制兼容或实时交付。先前 WSL 挂载失败仍未解决。读取成功不能推断处理已完成。
 
 ## 2 · Historical ROS echo / ROS 历史回环
 

@@ -335,3 +335,7 @@ The caller must discard previous advice on update or lease expiry. Only new, con
 ## Demand trial · after 671942b
 
 Preserve the native concepts first in 671942b. Treat the Debian check as external evidence for the first lesson only. Freeze the [demand plan](DEMAND-TRIAL.md) before measurement and allow the conventional cache the same sharing, permissions and history. Keep the default unchanged.
+
+## After 18385e2 · First-run and evidence checks
+
+Keep checks of [published trial data](../tests/demand_archive.py) separate from executing workloads. Compare service counts before interpreting times and keep zero CPU readings and all adverse pairs. Record native Debian separately from Ubuntu CI and WSL. The [Bash acceptance](../tests/room_bash_trial.py) must reject changes to its reviewed tutorial commands or release ZIPs before execution. A history copy cannot replace a prior session. Restoring settings requires a matching pin and complete history. This frozen local profile does not negotiate online.
