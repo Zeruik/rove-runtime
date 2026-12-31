@@ -13,6 +13,8 @@
 
 [历史槽位初始化与本机复验](docs/DEMAND-INIT.md) · Debian 上两种缓存的逐窗双读请求 p99 均连续八轮变差。候选只在独立构建副本中测试，不改默认路径。
 
+[逐窗双读尾延迟诊断](docs/DEMAND-TAIL.md) · 后续小规模对照中，同一程序的波动足以盖过原先几纳秒的变化，原因仍未确定。保留早前全部负结果。
+
 **选择版本** · [运行时 alpha.5](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) 是已发布的预览。Room SDK 是独立源码包。主分支 alpha.6 仍暂停发布。[兼容矩阵](docs/COMPATIBILITY.md)列出已验证的 ROS 接口。组合、能力、派生结果、契约和资源策略实验默认关闭。
 
 <details>

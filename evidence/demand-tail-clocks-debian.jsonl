@@ -1,0 +1,4 @@
+{"round":1,"pairs":524288,"nominal_ns":1,"zero":0,"min_positive_ns":16,"p50_ns":20,"p95_ns":22,"p99_ns":23,"max_ns":130632}
+{"round":2,"pairs":524288,"nominal_ns":1,"zero":0,"min_positive_ns":16,"p50_ns":20,"p95_ns":21,"p99_ns":22,"max_ns":167800}
+{"round":3,"pairs":524288,"nominal_ns":1,"zero":0,"min_positive_ns":16,"p50_ns":19,"p95_ns":21,"p99_ns":22,"max_ns":480815}
+{"round":4,"pairs":524288,"nominal_ns":1,"zero":0,"min_positive_ns":16,"p50_ns":19,"p95_ns":21,"p99_ns":22,"max_ns":81617}

@@ -343,3 +343,7 @@ Keep checks of [published trial data](../tests/demand_archive.py) separate from 
 ## After 4ec77c2 · Do not promote write-first history
 
 The [experiment](DEMAND-INIT.md) gives the ordinary lazy cache and prefix store exactly the same candidate. Reserve the four records in both layouts. Keep the candidate in isolated, hash-checked build copies only. Faster idle loops do not compensate for worse request tails or remove the need to protect unwritten storage. Retain all observed pairs and original release gates. No native runtime or SDK change.
+
+## After 4ac28c0 · Leave the tail regression unattributed
+
+The [full-pair diagnostic](DEMAND-TAIL.md) reproduced the old executables. The first placement failed static checks before any timing. After correcting the link alignment in private copies, no P99 contrast exceeded the predeclared screen with a consistent sign. Keep both the older 8/8 adverse pairs per policy and the new uncertainty. Keep the ordinary path and initial clear. Do not treat constant-clock zeros as latency, subtract loop-level instrumentation costs from a percentile or promote a layout chosen from these samples.

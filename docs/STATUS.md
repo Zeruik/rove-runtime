@@ -366,3 +366,7 @@ Preview 2 · [Local package results](../evidence/room-preview2.jsonl) · Frozen 
 ## After 4ec77c2 · Debian history initialization
 
 [Plan](DEMAND-INIT-PLAN.md) · [Results and offline review](DEMAND-INIT.md) · Native Debian 13 only. Linked direct allocation and mutex counters stayed at zero in four diagnostic loops. The original clear covers four 160-byte records. Both layouts passed the same slot, result, contract and lesson checks. All 160 measured processes exited cleanly, with 7,864,320 requested records per configuration. Only 3/10 cells met the paired criteria. Full-pair p99 rose in 8/8 rounds for each policy. Keep round six's 93.044 ms lazy write-first outlier. No causal attribution. No change to shipped code, normal subscription or prediction. No Windows, WSL, ROS, hosted CI or release in this stage.
+
+## After 4ac28c0 · Native Debian clock and placement controls
+
+[Preflight](../evidence/demand-tail-preflight.json) · [Fixed plan](DEMAND-TAIL-PLAN.md) · [All results](DEMAND-TAIL.md). The initial 32 and 48 byte link shifts yielded 0 and 64. Stopped before timing and preserved that failure. After checking all clock call positions, 16 same-program controls and 48 diagnostic processes retained equal service. The old 4.5 and 3 ns median changes were smaller than the observed 5 and 4 ns self-differences. Neither policy resolved the original scale. No attribution, no candidate, no release. Only local synthetic Debian, no current Windows, WSL, ROS or hosted CI result.
