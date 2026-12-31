@@ -367,3 +367,8 @@ Keep RN1, both released kits and the general timestamp policy unchanged. [rn1-or
 
 [Decision and example / 选择与示例](RN1-EPOCH.md) · Keep RN1 bytes unchanged. Only opt-in peers exchange RNE1 scope and matching reader progress. Require an independently retained selector to attribute history to an epoch. A digest alone cannot separate byte-identical simulations. Report missing evidence as unknown and conflicting evidence as rejected. Never promote historical eligibility to current use, a processing receipt or a retry.<br>
 RN1 字节保持原样，仅显式选用的两端交换 RNE1 身份和对应读端进度。按代查询须有另存的选择串，内容摘要无法区分相同字节的两次仿真。缺证据保留未知，证据相冲突则拒绝。历史当时可用不代表当前可用或已经处理，也不触发重试。
+
+## After 4170a3f · Index the row number / 为原行号建立索引
+
+Keep the external historical projection intact. An [RN1 reference](READER-WINDOW.md) carries only the source row number as a batch ID, visible at the exact selected cut. Changing the source value can leave that index identical. Require the separately held window digest. Preserve legitimate empty results, missing evidence and contradictory inputs as distinct outcomes. No implicit downgrade, replay or prediction.<br>
+保留完整的外部历史投影。RN1 批次号只引用原行号，引用在选定时刻才可见。原值改变后索引仍可能一样，所以需要独立保留窗口摘要。空窗、缺证据、冲突输入分别处理。不自动降级、重放或预测。

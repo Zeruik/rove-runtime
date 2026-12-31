@@ -392,3 +392,8 @@ Debian 13 上两版均拒绝上述倒退时序，即使摘要匹配也一样。�
 
 [Before / 反例](../evidence/rn1-epoch-before.json) · [Debian 13 x86-64 / 实测](../evidence/rn1-epoch-debian.json) · [Extra failures / 追加失败](../evidence/rn1-epoch-gaps.json) · [Guide / 指南](RN1-EPOCH.md). A fresh reader accepted the old first row. RNE1 rejected it before the new first row arrived. With equal evidence, ordinary explicit checks and RNE1 agreed on 14 receive decisions and 32 historical queries. Each four-row archive stayed at 204 bytes plus 161 bytes of selection and closure evidence. The earlier 180-byte file still reads as four history rows. Missing time and missing archive now stay unknown. No new Room SDK, Windows, ROS or timing result.<br>
 原读端重开后接收了旧首行，RNE1 在新首行到达前即拒绝了旧行。证据相同的普通显式检查与 RNE1 在 14 次接收及 32 次历史查询中一致。每份四行档案仍为 204 字节，另有 161 字节选择与封存证据。原 180 字节档仍读出四行历史。缺时间和缺档案均修正为未知。本轮没有新的 Room SDK、Windows、ROS 或性能验证结论。
+
+## After 4170a3f · Exact-cut import / 按指定时刻接收
+
+[Offline check / 离线复验](../evidence/reader-window-debian.json) · On Debian 13 x86-64, ordinary RN1 with explicit caller checks and the optional reader preserved the same two original rows. At 14 ms, the 8 ms reference had expired and the 6 ms reference qualified historically. A one-nanosecond late mapping in a claimed eligible row was refused. Changing a scalar left the local seal unchanged. The 808-byte example yielded a 1,226-byte CLI report and a separate 143-byte history with an 89-byte seal. No new SDK or platform claim.<br>
+原生 Debian 上的普通显式检查与可选读端均保留自建样例的两条原行。14 毫秒时，年龄 8 毫秒的引用过期，6 毫秒的引用在当时合格。声称合格但映射晚 1 纳秒的输入被拒绝。仅改原值时本地封存不变。808 字节输入得到 1,226 字节报告，另有 143 字节内存档案和 89 字节封存。未扩大发行包或平台支持范围。

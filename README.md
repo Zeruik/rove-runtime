@@ -100,6 +100,9 @@ Sharing one stream across message types? The [optional RN1 source check](docs/RN
 After a clock restart, two batches can look identical. [Read the selected history](docs/RN1-EPOCH.md) to see which batch was visible then and whether it had expired.<br>
 仿真时钟重启后，两批数据可能完全一样。用[按代回读示例](docs/RN1-EPOCH.md)查看当时能看到哪一批、是否已经过期。
 
+[Check a reader window](docs/READER-WINDOW.md) to see why a historical observation can qualify for one reader while its local reference has already expired.<br>
+用[限定读者的离线窗口](docs/READER-WINDOW.md)查看为什么一条观测对指定读者当时合格，本地引用却可能已过期。
+
 **What does success mean? / 成功意味着什么？** · In the [native C++ API / 原生 C++ 接口](include/rove/runtime.hpp), `accepted` means the runtime queued the message for active readers. It says nothing about whether a reader finished processing it. If a receipt is missing, treat the outcome as unknown and avoid automatic retries.<br>
 在原生 C++ 接口中，`accepted` 表示运行时已将消息放入活跃读者的队列。读者是否处理完毕，需要另看回执。回执缺失时保留未知，不自动重试。
 

@@ -13,6 +13,8 @@
 
 仿真时钟重启后，两批数据可能完全一样。用[按代回读示例](docs/RN1-EPOCH.md)查看当时能看到哪一批、是否已经过期。
 
+用[限定读者的离线窗口](docs/READER-WINDOW.md)查看为什么一条观测对指定读者当时合格，本地引用却可能已过期。
+
 如果已经下载了 Room SDK，可用 C++ 发布合成温湿度，用 Python 订阅六轮、查看 12 条记录，再试一次旧档回读。两条路径均需 Python 3.10+ 和 C++17 g++。
 
 [原生第一课](docs/FIRST-RESULT.md)从需求、能力和结果有效期讲起。[Debian 实操](docs/ROOM-TRIAL-MATRIX.md#debian)用两代发布包演示切换与回退。请留意两条第 4 组样本，恰好达到有效期就标为迟到。[缓存对照](docs/DEMAND-RESULTS.md)保留了前缀实现的耗时反例。

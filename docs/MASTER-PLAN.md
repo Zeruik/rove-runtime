@@ -396,3 +396,8 @@ The checker can reread its JSON declaration. Keep the SDK, frame, journal, unit 
 
 [Try RNE1 / 试用 RNE1](RN1-EPOCH.md) · A single source can use explicit reader progress and start a new clock in the next epoch. Check the last visible batch against its age in that epoch. Before promotion, verify native Windows and decide how RGD1 pause or reconnect would report the last confirmed reader tick. Multiple independent writers, clock translation and joint rollback detection remain open.<br>
 单一来源可接收读端明确反馈，并在下一代重新起钟。回读按该代当时最后可见的批次判定年龄。推广前需核原生 Windows，并明确 RGD1 暂停或重连时如何报告读端最后确认的时刻。多写端、跨钟换算及共同回退检测仍待研究。
+
+## After 4170a3f · Reader-scoped history / 限定读者的历史
+
+[Offline entry / 离线入口](READER-WINDOW.md) · A verified external reader window can supply an optional in-memory RN1 index of historical references. Preserve its original units, selected clock and evidence times alongside the index. Before packaging, verify native Windows and define any portable retention of the independent window selection. Never derive missing evidence from a later cut.<br>
+限定读者的已核验窗口可以另建内存中的 RN1 历史引用索引。原单位、所选时钟和证据时刻与索引分别保留。打包前需在原生 Windows 实测，并明确如何跨环境保管独立窗口选择。不得用后来的窗口填补当时缺失的证据。

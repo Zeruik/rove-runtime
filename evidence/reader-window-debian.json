@@ -1,0 +1,390 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "compiler": "14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Iinclude",
+    "-Isrc/experimental"
+  ],
+  "sources": {
+    "examples/reader-window.json": "105234fee9ba8fe6984c3799c028b37b19950b3ffdb790f683bcdafa16d3c0ca",
+    "tools/reader_window.py": "d3a50b0685ea9c721ee3a808345051e5fd17442c85ff83eba864b46241f58467",
+    "tools/rn1_epoch.py": "0114e3ca1523037be2491446fd2edfd1140331dcdef1e5d6ff00312eff1e0b8a",
+    "tools/rove_node.py": "691d7d2ac854f5ec8db63c629ef8ffd587a7cee1da8e91b4d8540179bab74ee2",
+    "src/experimental/rove/rn1_epoch.hpp": "d65f7b06c2bc752ecb8b611dc8b6421cc6df47df79ad4fe60960d52bc441b969",
+    "src/experimental/rove/rn1_order.hpp": "f3e20456e684953763044052c95709387496ff8c208134681efcf47c38e5a1d9",
+    "tests/reader_window.py": "fef0de7462cdcbe56bc85abf0fcee15e374b85c82750649a1e0324bb29673e02",
+    "tests/reader_window_native.cpp": "303eaf0139133c2b71416554abee4e4553838545fddfb4d6ad76960fec7e6d74",
+    "tests/reader_window_reference.py": "b2f65789c8915e73c5810365bf6bf9dab3b3efb1bab3f56d92748c5c074b48cd"
+  },
+  "tests": {
+    "direct_rn1": "invalid RN1 frame",
+    "direct_rne1": [
+      "rejected",
+      "frame"
+    ],
+    "ordinary_vs_adapter": {
+      "state": "history",
+      "reason": "exact_cut",
+      "window_B": 808,
+      "cli": {
+        "exit": 0,
+        "stdout_B": 1226,
+        "stdout_sha256": "91fa4e96eed0e1f60709a813939e6d34306d82eee27aad90846524b24243a2b8"
+      },
+      "sequences": [
+        1,
+        4
+      ],
+      "ages": [
+        "expired_then",
+        "eligible_then"
+      ],
+      "archive_B": 143,
+      "seal_B": 89,
+      "archive_sha256": "914324574c81caa6b44373ac6abc2a5c28d3219b852ad0e9a6b73fd1db1cbebf",
+      "seal_sha256": "660677e051268902769fe97b1da5873d1b2f2d7a03c1f4c1cefc79e08d21d5df",
+      "native_frame_B": 84
+    },
+    "no_window": {
+      "state": "unknown",
+      "reason": "missing_window",
+      "window_B": 0,
+      "cli": {
+        "exit": 3,
+        "stdout_B": 142,
+        "stdout_sha256": "0aa80b665d156d6f0da94608130ec43e204003b88d74c45d0209901fb0e99695"
+      }
+    },
+    "missing_at_ns": {
+      "state": "unknown",
+      "reason": "missing_selection",
+      "window_B": 808,
+      "cli": {
+        "exit": 3,
+        "stdout_B": 145,
+        "stdout_sha256": "1bf6406abb729b1524204da00fe15762271c184dba667c20347b669fae029988"
+      }
+    },
+    "missing_pin": {
+      "state": "unknown",
+      "reason": "missing_selection",
+      "window_B": 808,
+      "cli": {
+        "exit": 3,
+        "stdout_B": 145,
+        "stdout_sha256": "1bf6406abb729b1524204da00fe15762271c184dba667c20347b669fae029988"
+      }
+    },
+    "old_digest": {
+      "state": "rejected",
+      "reason": "window_digest",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 142,
+        "stdout_sha256": "ae3c2f890d2d920603bab5dcb45fd33c4249c7fe617eedd7ce090e35e544a612"
+      }
+    },
+    "other_cut": {
+      "state": "rejected",
+      "reason": "cutoff",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 135,
+        "stdout_sha256": "b6c473c1bc307e170604f88dbceb6ffd8d1cafd5e7427ddc33d89e76876038f9"
+      }
+    },
+    "reader": {
+      "state": "rejected",
+      "reason": "scope",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 134,
+        "stdout_sha256": "c48dfba10ed8e215f1bfb12f723d6de003860d296d036845ea990044f84c7032"
+      }
+    },
+    "other_group": {
+      "state": "rejected",
+      "reason": "scope",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 134,
+        "stdout_sha256": "c48dfba10ed8e215f1bfb12f723d6de003860d296d036845ea990044f84c7032"
+      }
+    },
+    "source": {
+      "state": "rejected",
+      "reason": "scope",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 134,
+        "stdout_sha256": "c48dfba10ed8e215f1bfb12f723d6de003860d296d036845ea990044f84c7032"
+      }
+    },
+    "session": {
+      "state": "rejected",
+      "reason": "scope",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 134,
+        "stdout_sha256": "c48dfba10ed8e215f1bfb12f723d6de003860d296d036845ea990044f84c7032"
+      }
+    },
+    "epoch": {
+      "state": "rejected",
+      "reason": "row_clock",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 138,
+        "stdout_sha256": "2a847852eb483cc76801d926273e4d04f56c89c7dab38fcbb73eeb526d966be8"
+      }
+    },
+    "old_clock": {
+      "state": "rejected",
+      "reason": "row_clock",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 138,
+        "stdout_sha256": "2a847852eb483cc76801d926273e4d04f56c89c7dab38fcbb73eeb526d966be8"
+      }
+    },
+    "ticks": {
+      "state": "rejected",
+      "reason": "row_clock",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 138,
+        "stdout_sha256": "2a847852eb483cc76801d926273e4d04f56c89c7dab38fcbb73eeb526d966be8"
+      }
+    },
+    "local": {
+      "state": "rejected",
+      "reason": "integer_range",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 142,
+        "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+      }
+    },
+    "empty": {
+      "state": "empty",
+      "reason": "no_supported_rows",
+      "window_B": 212,
+      "cli": {
+        "exit": 0,
+        "stdout_B": 414,
+        "stdout_sha256": "53bc00b62af778c8bd13380e01c4c985a881e73c7901212fffb66b79266c7843"
+      }
+    },
+    "delivery": {
+      "state": "rejected",
+      "reason": "clock_or_delivery",
+      "window_B": 812
+    },
+    "wrong_version": {
+      "state": "rejected",
+      "reason": "window_required",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 144,
+        "stdout_sha256": "2578bb6fe7de02f1be2d35af01485df319aa77bfa5ea0fc2c221f85a6860b8f8"
+      }
+    },
+    "inspection": {
+      "state": "rejected",
+      "reason": "window_required",
+      "window_B": 819,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 144,
+        "stdout_sha256": "2578bb6fe7de02f1be2d35af01485df319aa77bfa5ea0fc2c221f85a6860b8f8"
+      }
+    },
+    "extra_field": {
+      "state": "rejected",
+      "reason": "window_fields",
+      "window_B": 830
+    },
+    "wrong_unit": {
+      "state": "rejected",
+      "reason": "unit",
+      "window_B": 807
+    },
+    "too_many": {
+      "state": "rejected",
+      "reason": "row_limit",
+      "window_B": 19912
+    },
+    "truncated": {
+      "state": "rejected",
+      "reason": "invalid_json",
+      "window_B": 806
+    },
+    "no_lf": {
+      "state": "rejected",
+      "reason": "noncanonical",
+      "window_B": 807
+    },
+    "duplicate_key": {
+      "state": "rejected",
+      "reason": "noncanonical",
+      "window_B": 825
+    },
+    "wrong_type": {
+      "state": "rejected",
+      "reason": "window_required",
+      "window_B": 5
+    },
+    "too_large": {
+      "state": "rejected",
+      "reason": "size_or_type",
+      "window_B": 65537
+    },
+    "reversed": {
+      "state": "rejected",
+      "reason": "source_sequence",
+      "window_B": 808
+    },
+    "mixed_epoch": {
+      "state": "rejected",
+      "reason": "row_clock",
+      "window_B": 808
+    },
+    "duplicate_seq": {
+      "state": "rejected",
+      "reason": "source_sequence",
+      "window_B": 808
+    },
+    "equal_capture": {
+      "state": "rejected",
+      "reason": "unrepresentable_capture",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 152,
+        "stdout_sha256": "6776ad1fb7defceda4303f49ba77406e3d3b0cb5102196d3c587ec19e87a647e"
+      }
+    },
+    "before_capture": {
+      "state": "rejected",
+      "reason": "integer_range",
+      "window_B": 808
+    },
+    "wrong_number": {
+      "state": "rejected",
+      "reason": "integer_range",
+      "window_B": 811
+    },
+    "float": {
+      "state": "rejected",
+      "reason": "integer_range",
+      "window_B": 810
+    },
+    "low": {
+      "state": "rejected",
+      "reason": "integer_range",
+      "window_B": 807
+    },
+    "interval": {
+      "state": "rejected",
+      "reason": "stage_order",
+      "window_B": 808
+    },
+    "regress": {
+      "state": "rejected",
+      "reason": "stage_order",
+      "window_B": 807
+    },
+    "upper_regress": {
+      "state": "rejected",
+      "reason": "stage_order",
+      "window_B": 806
+    },
+    "missing_stage": {
+      "state": "rejected",
+      "reason": "interval",
+      "window_B": 793
+    },
+    "conflict": {
+      "state": "rejected",
+      "reason": "ready_unconfirmed",
+      "window_B": 808
+    },
+    "knowledge": {
+      "state": "rejected",
+      "reason": "knowledge_mismatch",
+      "window_B": 808
+    },
+    "mapping_one_ns_late": {
+      "state": "rejected",
+      "reason": "after_cutoff",
+      "window_B": 808,
+      "cli": {
+        "exit": 2,
+        "stdout_B": 141,
+        "stdout_sha256": "7aad2854dab24345216f7bb5fb67c0c61e3296580e94836c4c05a9757a4d551c"
+      }
+    },
+    "confirmation_one_ns_late": {
+      "state": "rejected",
+      "reason": "after_cutoff",
+      "window_B": 808
+    },
+    "ready_one_ns_late": {
+      "state": "rejected",
+      "reason": "ready_unconfirmed",
+      "window_B": 808
+    },
+    "extra_future": {
+      "state": "rejected",
+      "reason": "row_fields",
+      "window_B": 840
+    },
+    "missing_field": {
+      "state": "rejected",
+      "reason": "row_fields",
+      "window_B": 780
+    },
+    "different_scalar": {
+      "state": "history",
+      "reason": "exact_cut",
+      "window_B": 808,
+      "cli": {
+        "exit": 0,
+        "stdout_B": 1226,
+        "stdout_sha256": "dd7ee3e490846282ce6a8848badcc11ee595e462d5bc8bfebcae01aa171f9056"
+      },
+      "sequences": [
+        1,
+        4
+      ],
+      "ages": [
+        "expired_then",
+        "eligible_then"
+      ],
+      "archive_B": 143,
+      "seal_B": 89,
+      "archive_sha256": "914324574c81caa6b44373ac6abc2a5c28d3219b852ad0e9a6b73fd1db1cbebf",
+      "seal_sha256": "660677e051268902769fe97b1da5873d1b2f2d7a03c1f4c1cefc79e08d21d5df",
+      "native_frame_B": 84
+    }
+  }
+}
