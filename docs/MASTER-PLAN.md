@@ -411,3 +411,8 @@ The checker can reread its JSON declaration. Keep the SDK, frame, journal, unit 
 
 [Try the separate reader / 试用独立读端](RECORD-WINDOW.md) · The caller can now supply a preverified source query without changing the window or native RN1. Before wider use, verify how an independent producer retains and hands off the selection and its digest across two sessions. Do not reconstruct missing evidence on receipt. Keep the ordinary subscription path and prediction defaults unchanged.<br>
 调用方现可另给已核验的原查询，无需修改窗口或原生 RN1。扩大范围前需独立验证来源端跨两次会话保管和交接选择及摘要的过程。接收端不得补造缺失依据。普通订阅及预测默认设置不变。
+
+## After 80102e6 · Repeated reads / 重复读取
+
+[Fixed comparison / 固定对照](BINDING-CACHE.md) · Keep the bounded binding table opt-in. No fixed series used fewer total application bytes than the compact full selection. Before any broader use, verify that the producer and verifier retain independent selections across restart and can retire a session together. Measure the cost of that handoff under the same service. Do not extrapolate a crossover or weaken the evidence requirement.<br>
+有界登记表保持可选。固定的各组中，应用总字节均未低于紧凑全量对照。扩大范围前，须验证来源端与核验方重启后仍独立保管选择依据且能共同终止旧会话，在同等服务下计入该交接成本。不外推收益起点，不减弱依据要求。

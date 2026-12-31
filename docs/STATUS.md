@@ -407,3 +407,8 @@ Debian 13 上两版均拒绝上述倒退时序，即使摘要匹配也一样。�
 
 [Frozen inputs / 固定输入](../evidence/record-window-before.json) · [Results / 结果](../evidence/record-window-debian.json) · [Prior checks / 原回归](../evidence/record-window-regression.json). The ordinary caller and the optional record reader agreed on 22 offline cases. The same window at 15,000,001 ns failed a 15 ms bound and passed a 16 ms bound. The initial byte comparison of the prior 48 checks failed on two historical source hashes. All outcomes matched and the two hashes matched the 9bef40c source. The prior 25 cut checks reproduced byte for byte. No new release, ROS or Windows verification.<br>
 普通调用方与可选读端在 22 个离线用例中结论一致。同一份 15,000,001 纳秒窗口超过 15 毫秒上限，符合 16 毫秒上限。原 48 项检查首次整文件比对因历史报告中的两个源码摘要不同而失败。所有判定一致，实跑摘要与 9bef40c 源码一致。另 25 项边界检查逐字节复现。未发新版，未新增 ROS 或 Windows 验证。
+
+## After 80102e6 · Scoped metadata / 限定范围的元数据
+
+[Plan / 方案](BINDING-CACHE-PLAN.md) · [Guide / 教程](BINDING-CACHE.md) · [Ledger / 逐笔记录](../evidence/binding-cache-debian.json) · [Regression / 回归](../evidence/binding-regression.json). On Debian 13 x86-64, all 76 read results matched both ordinary controls. With 24 reads, text cost 50,602 B, compact full evidence 49,666 B and reuse 49,765 B. The fresh package test first failed on a missing build directory. The test now prepares it. Both pinned Room SDKs read the inner histories and the prior 22 and 25 checks reproduced byte for byte. No new release, Windows, ROS or timing claim.<br>
+在 Debian 13 x86-64 上，76 次读取与两种普通对照结果一致。24 次读取的文本、紧凑全量及复用分别为 50,602、49,666 和 49,765 B。首次干净目录包测试因缺少构建目录失败，现已由测试入口准备。两代锁定的 Room SDK 均能读回内层历史，原 22 项和 25 项检查逐字节复现。未发布新版，没有新增 Windows、ROS 或计时结论。

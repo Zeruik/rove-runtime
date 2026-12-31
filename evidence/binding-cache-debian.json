@@ -1,0 +1,1924 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "baseline_sha256": "cf3ec89ad8e78a3a7b6d136c723b1d5113f9146c03116220e407f04bc9ba7ce5",
+  "sources": {
+    "tools/binding_cache.py": "9844687460e401efa1da20fc93321d0221bddac3b1b199c0f8c0b28fc07b13a4",
+    "tests/binding_reuse.py": "1528b1e61610bdbaa4528e3bd76ff9622c5a74f35a31b5b787a7407e7b5bd63f",
+    "tests/record_window.py": "6f3cd9009cbcf458abaaf1452ca744e9c082c9d6cb094be5f44fe54c6ea9aad7",
+    "tests/room_bash_trial.py": "06d85ca38ade3091a72baa5d880c39d2882c04212b8737f0a1bc89e1cbf57639",
+    "tests/rn1_order.py": "bac732359626ad192d4e1e047ea9cd0bd3556143a9047e1c970554197eae7a49",
+    "tests/first_batch.py": "3fb84091f9774e5dcb6e7112ef97b524d9781f642171ca8f79195729e28575c9"
+  },
+  "event_columns": [
+    "step",
+    "op",
+    "diagnosis",
+    "request_B",
+    "response_B",
+    "active",
+    "retained_token_B",
+    "state_if_read",
+    "reason_if_read",
+    "result_sha256_if_read"
+  ],
+  "runs": {
+    "rounds1": {
+      "counts": {
+        "reads": 3,
+        "hits": 3,
+        "repeat_hits": 0,
+        "rejected_hits": 0,
+        "misses": 0,
+        "bound": 3,
+        "expired": 0,
+        "revoked": 3,
+        "refused_controls": 0
+      },
+      "states": {
+        "history": 2,
+        "empty": 1
+      },
+      "peak_slots": 3,
+      "peak_token_B": 258,
+      "sent_B": 3142,
+      "received_B": 3832,
+      "cache": {
+        "read_request_B": 2338,
+        "read_response_B": 3766,
+        "request_header_B": 510,
+        "read_token_B": 0,
+        "window_B": 1828,
+        "response_header_B": 42,
+        "report_B": 3258,
+        "archive_B": 286,
+        "seal_B": 180,
+        "bind_request_B": 753,
+        "revoke_request_B": 51,
+        "control_reply_B": 66,
+        "total_B": 6974,
+        "result_sha256": "2a0f58c5641e168b94eae4d6491dbaf127ea6dee1905a40986eea3a47b410549",
+        "frames_sha256": "1990419fa5ff3657ea34bd70cc6e255e74685c025fb3d4055b60110f7415a8cd"
+      },
+      "delta_full_B": 654,
+      "delta_packed_B": 771,
+      "events": [
+        [
+          1,
+          "bind",
+          "bound",
+          251,
+          10,
+          1,
+          86
+        ],
+        [
+          2,
+          "bind",
+          "bound",
+          251,
+          10,
+          2,
+          172
+        ],
+        [
+          3,
+          "bind",
+          "bound",
+          251,
+          10,
+          3,
+          258
+        ],
+        [
+          4,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "9421cf2f27376efb7f4c9c1fad49b4d8b2fee9658ba9a7a3c1725089c6603a36"
+        ],
+        [
+          5,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "84f90e9ba0e798c5157868ac2374c073ffc32fcee209e67ebae0727da08669e3"
+        ],
+        [
+          6,
+          "read",
+          "hit",
+          382,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          7,
+          "revoke",
+          "revoked",
+          17,
+          12,
+          2,
+          172
+        ],
+        [
+          8,
+          "revoke",
+          "revoked",
+          17,
+          12,
+          1,
+          86
+        ],
+        [
+          9,
+          "revoke",
+          "revoked",
+          17,
+          12,
+          0,
+          0
+        ]
+      ]
+    },
+    "rounds2": {
+      "counts": {
+        "reads": 6,
+        "hits": 6,
+        "repeat_hits": 3,
+        "rejected_hits": 0,
+        "misses": 0,
+        "bound": 3,
+        "expired": 0,
+        "revoked": 3,
+        "refused_controls": 0
+      },
+      "states": {
+        "history": 4,
+        "empty": 2
+      },
+      "peak_slots": 3,
+      "peak_token_B": 258,
+      "sent_B": 5483,
+      "received_B": 7598,
+      "cache": {
+        "read_request_B": 4676,
+        "read_response_B": 7532,
+        "request_header_B": 1020,
+        "read_token_B": 0,
+        "window_B": 3656,
+        "response_header_B": 84,
+        "report_B": 6516,
+        "archive_B": 572,
+        "seal_B": 360,
+        "bind_request_B": 753,
+        "revoke_request_B": 54,
+        "control_reply_B": 66,
+        "total_B": 13081,
+        "result_sha256": "d90dc22d8e8303b4ae05b438f6b7a314b41817c4a8bf72d635b3b9dd752126ca",
+        "frames_sha256": "57595b76d097748f64d8fe4747975d5c15ac629631d7e219259bc03b0f631c23"
+      },
+      "delta_full_B": 441,
+      "delta_packed_B": 675,
+      "events": [
+        [
+          1,
+          "bind",
+          "bound",
+          251,
+          10,
+          1,
+          86
+        ],
+        [
+          2,
+          "bind",
+          "bound",
+          251,
+          10,
+          2,
+          172
+        ],
+        [
+          3,
+          "bind",
+          "bound",
+          251,
+          10,
+          3,
+          258
+        ],
+        [
+          4,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "9421cf2f27376efb7f4c9c1fad49b4d8b2fee9658ba9a7a3c1725089c6603a36"
+        ],
+        [
+          5,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "84f90e9ba0e798c5157868ac2374c073ffc32fcee209e67ebae0727da08669e3"
+        ],
+        [
+          6,
+          "read",
+          "hit",
+          382,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          7,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "082ba7e8cf104087223cb27a6f8b8ffd1144df0d5fee96291b715222942ac219"
+        ],
+        [
+          8,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "7e59d8b7067c22cc7838d749c9b51871c6ce0b987e85d8e2e791fbe32666a674"
+        ],
+        [
+          9,
+          "read",
+          "hit",
+          382,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          10,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          2,
+          172
+        ],
+        [
+          11,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          1,
+          86
+        ],
+        [
+          12,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          0,
+          0
+        ]
+      ]
+    },
+    "rounds4": {
+      "counts": {
+        "reads": 12,
+        "hits": 12,
+        "repeat_hits": 9,
+        "rejected_hits": 0,
+        "misses": 0,
+        "bound": 3,
+        "expired": 0,
+        "revoked": 3,
+        "refused_controls": 0
+      },
+      "states": {
+        "history": 8,
+        "empty": 4
+      },
+      "peak_slots": 3,
+      "peak_token_B": 258,
+      "sent_B": 10171,
+      "received_B": 15138,
+      "cache": {
+        "read_request_B": 9364,
+        "read_response_B": 15072,
+        "request_header_B": 2052,
+        "read_token_B": 0,
+        "window_B": 7312,
+        "response_header_B": 168,
+        "report_B": 13036,
+        "archive_B": 1144,
+        "seal_B": 724,
+        "bind_request_B": 753,
+        "revoke_request_B": 54,
+        "control_reply_B": 66,
+        "total_B": 25309,
+        "result_sha256": "8ea98cf9d27d53121cf4de7c0811c0d50ed95d20f56c97ad5734e6f51c83e88b",
+        "frames_sha256": "df4f52b86a7a464bb9f2ba6850ac77feb7cbe8372840a9294f875fa3ae124f8a"
+      },
+      "delta_full_B": 15,
+      "delta_packed_B": 483,
+      "events": [
+        [
+          1,
+          "bind",
+          "bound",
+          251,
+          10,
+          1,
+          86
+        ],
+        [
+          2,
+          "bind",
+          "bound",
+          251,
+          10,
+          2,
+          172
+        ],
+        [
+          3,
+          "bind",
+          "bound",
+          251,
+          10,
+          3,
+          258
+        ],
+        [
+          4,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "9421cf2f27376efb7f4c9c1fad49b4d8b2fee9658ba9a7a3c1725089c6603a36"
+        ],
+        [
+          5,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "84f90e9ba0e798c5157868ac2374c073ffc32fcee209e67ebae0727da08669e3"
+        ],
+        [
+          6,
+          "read",
+          "hit",
+          382,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          7,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "082ba7e8cf104087223cb27a6f8b8ffd1144df0d5fee96291b715222942ac219"
+        ],
+        [
+          8,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "7e59d8b7067c22cc7838d749c9b51871c6ce0b987e85d8e2e791fbe32666a674"
+        ],
+        [
+          9,
+          "read",
+          "hit",
+          382,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          10,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "c41f983c01363fc1321e640a6b806cd31f4791a86b3c5be7bb01633cd343a68f"
+        ],
+        [
+          11,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "42011edd278c447dd222c88c0147a48c3832dc1bf51e76f7b81f298559ecb212"
+        ],
+        [
+          12,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          13,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "978b3bc36159508ce74a92c4af427c9491ae455d0ea59e634623aa01273bf08d"
+        ],
+        [
+          14,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "8ff0c342592eb7c4d3dd90fc4891d23a270a7f72b792253fb4bd9717903b1868"
+        ],
+        [
+          15,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          16,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          2,
+          172
+        ],
+        [
+          17,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          1,
+          86
+        ],
+        [
+          18,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          0,
+          0
+        ]
+      ]
+    },
+    "rounds8": {
+      "counts": {
+        "reads": 24,
+        "hits": 24,
+        "repeat_hits": 21,
+        "rejected_hits": 0,
+        "misses": 0,
+        "bound": 3,
+        "expired": 0,
+        "revoked": 3,
+        "refused_controls": 0
+      },
+      "states": {
+        "history": 16,
+        "empty": 8
+      },
+      "peak_slots": 3,
+      "peak_token_B": 258,
+      "sent_B": 19547,
+      "received_B": 30218,
+      "cache": {
+        "read_request_B": 18740,
+        "read_response_B": 30152,
+        "request_header_B": 4116,
+        "read_token_B": 0,
+        "window_B": 14624,
+        "response_header_B": 336,
+        "report_B": 26076,
+        "archive_B": 2288,
+        "seal_B": 1452,
+        "bind_request_B": 753,
+        "revoke_request_B": 54,
+        "control_reply_B": 66,
+        "total_B": 49765,
+        "result_sha256": "5e8c13b0592a0501c6ea4b1a60152ccc480d55ba8076483bc43e4498cd410f90",
+        "frames_sha256": "afca92f0c1da321c125ba1684d3a68a93f776891c5924a117612c5831765398f"
+      },
+      "delta_full_B": -837,
+      "delta_packed_B": 99,
+      "events": [
+        [
+          1,
+          "bind",
+          "bound",
+          251,
+          10,
+          1,
+          86
+        ],
+        [
+          2,
+          "bind",
+          "bound",
+          251,
+          10,
+          2,
+          172
+        ],
+        [
+          3,
+          "bind",
+          "bound",
+          251,
+          10,
+          3,
+          258
+        ],
+        [
+          4,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "9421cf2f27376efb7f4c9c1fad49b4d8b2fee9658ba9a7a3c1725089c6603a36"
+        ],
+        [
+          5,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "84f90e9ba0e798c5157868ac2374c073ffc32fcee209e67ebae0727da08669e3"
+        ],
+        [
+          6,
+          "read",
+          "hit",
+          382,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          7,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "082ba7e8cf104087223cb27a6f8b8ffd1144df0d5fee96291b715222942ac219"
+        ],
+        [
+          8,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "7e59d8b7067c22cc7838d749c9b51871c6ce0b987e85d8e2e791fbe32666a674"
+        ],
+        [
+          9,
+          "read",
+          "hit",
+          382,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          10,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "c41f983c01363fc1321e640a6b806cd31f4791a86b3c5be7bb01633cd343a68f"
+        ],
+        [
+          11,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "42011edd278c447dd222c88c0147a48c3832dc1bf51e76f7b81f298559ecb212"
+        ],
+        [
+          12,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          13,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "978b3bc36159508ce74a92c4af427c9491ae455d0ea59e634623aa01273bf08d"
+        ],
+        [
+          14,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "8ff0c342592eb7c4d3dd90fc4891d23a270a7f72b792253fb4bd9717903b1868"
+        ],
+        [
+          15,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          16,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "97e34a5953a4bad9cbdf390e1785b9d213b2748aa0cca807b6b1aa8cf57b6baa"
+        ],
+        [
+          17,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "4712932def7aacf1643b0e561909e31920646d4b3371d592fa7f8551e1ae3b32"
+        ],
+        [
+          18,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          19,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "78fe9d56e1fe426ea6bce40861fdc5de8435cb71805a730f56095b6101a2f949"
+        ],
+        [
+          20,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "fcf04f15e405fc7ef39cd68489819640c3f943aa886afe74189333f3c3143987"
+        ],
+        [
+          21,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          22,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "71c828e331195ba760ecb6e6b20ec852b547ed0d6223df236230ddb0ef087136"
+        ],
+        [
+          23,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "940d1320021a6d4e93e198d766023c963df3af493b664c7cf0d28cb5b4c8e26a"
+        ],
+        [
+          24,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          25,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "5d667b22f31f5b7780df716813a79febd74a09e4a7f0f2a5e332301398642e1f"
+        ],
+        [
+          26,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "af3fc758ff0a36d9b97552f546f8c0a8111f390acf5d80438f2b76a97490f95f"
+        ],
+        [
+          27,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          28,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          2,
+          172
+        ],
+        [
+          29,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          1,
+          86
+        ],
+        [
+          30,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          0,
+          0
+        ]
+      ]
+    },
+    "churn4": {
+      "counts": {
+        "reads": 12,
+        "hits": 12,
+        "repeat_hits": 0,
+        "rejected_hits": 0,
+        "misses": 0,
+        "bound": 12,
+        "expired": 0,
+        "revoked": 12,
+        "refused_controls": 0
+      },
+      "states": {
+        "history": 8,
+        "empty": 4
+      },
+      "peak_slots": 3,
+      "peak_token_B": 258,
+      "sent_B": 12604,
+      "received_B": 15340,
+      "cache": {
+        "read_request_B": 9370,
+        "read_response_B": 15076,
+        "request_header_B": 2058,
+        "read_token_B": 0,
+        "window_B": 7312,
+        "response_header_B": 168,
+        "report_B": 13038,
+        "archive_B": 1144,
+        "seal_B": 726,
+        "bind_request_B": 3021,
+        "revoke_request_B": 213,
+        "control_reply_B": 264,
+        "total_B": 27944,
+        "result_sha256": "af50b410991b136130aa0bbe16a1f57c6395bf669ca638f78fced19f6a94e8c8",
+        "frames_sha256": "b9e684a4afd35b01bc07b1b1121d8df5c3ce319b9a55ec4c2cf3808aa1e66117"
+      },
+      "delta_full_B": 2643,
+      "delta_packed_B": 3111,
+      "events": [
+        [
+          1,
+          "bind",
+          "bound",
+          251,
+          10,
+          1,
+          86
+        ],
+        [
+          2,
+          "bind",
+          "bound",
+          251,
+          10,
+          2,
+          172
+        ],
+        [
+          3,
+          "bind",
+          "bound",
+          251,
+          10,
+          3,
+          258
+        ],
+        [
+          4,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "9421cf2f27376efb7f4c9c1fad49b4d8b2fee9658ba9a7a3c1725089c6603a36"
+        ],
+        [
+          5,
+          "read",
+          "hit",
+          978,
+          1605,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "84f90e9ba0e798c5157868ac2374c073ffc32fcee209e67ebae0727da08669e3"
+        ],
+        [
+          6,
+          "read",
+          "hit",
+          382,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          7,
+          "revoke",
+          "revoked",
+          17,
+          12,
+          2,
+          172
+        ],
+        [
+          8,
+          "revoke",
+          "revoked",
+          17,
+          12,
+          1,
+          86
+        ],
+        [
+          9,
+          "revoke",
+          "revoked",
+          17,
+          12,
+          0,
+          0
+        ],
+        [
+          10,
+          "bind",
+          "bound",
+          252,
+          10,
+          1,
+          86
+        ],
+        [
+          11,
+          "bind",
+          "bound",
+          252,
+          10,
+          2,
+          172
+        ],
+        [
+          12,
+          "bind",
+          "bound",
+          252,
+          10,
+          3,
+          258
+        ],
+        [
+          13,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "978b3bc36159508ce74a92c4af427c9491ae455d0ea59e634623aa01273bf08d"
+        ],
+        [
+          14,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "8ff0c342592eb7c4d3dd90fc4891d23a270a7f72b792253fb4bd9717903b1868"
+        ],
+        [
+          15,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          16,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          2,
+          172
+        ],
+        [
+          17,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          1,
+          86
+        ],
+        [
+          18,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          0,
+          0
+        ],
+        [
+          19,
+          "bind",
+          "bound",
+          252,
+          10,
+          1,
+          86
+        ],
+        [
+          20,
+          "bind",
+          "bound",
+          252,
+          10,
+          2,
+          172
+        ],
+        [
+          21,
+          "bind",
+          "bound",
+          252,
+          10,
+          3,
+          258
+        ],
+        [
+          22,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "71c828e331195ba760ecb6e6b20ec852b547ed0d6223df236230ddb0ef087136"
+        ],
+        [
+          23,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "940d1320021a6d4e93e198d766023c963df3af493b664c7cf0d28cb5b4c8e26a"
+        ],
+        [
+          24,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          25,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          2,
+          172
+        ],
+        [
+          26,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          1,
+          86
+        ],
+        [
+          27,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          0,
+          0
+        ],
+        [
+          28,
+          "bind",
+          "bound",
+          252,
+          10,
+          1,
+          86
+        ],
+        [
+          29,
+          "bind",
+          "bound",
+          252,
+          10,
+          2,
+          172
+        ],
+        [
+          30,
+          "bind",
+          "bound",
+          252,
+          10,
+          3,
+          258
+        ],
+        [
+          31,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "7d2b81e36a77c60ee1c503a938930daa940c840a313726cfae09c795d0719c9f"
+        ],
+        [
+          32,
+          "read",
+          "hit",
+          980,
+          1607,
+          3,
+          258,
+          "history",
+          "exact_cut",
+          "7c8aef17fcce59e520d5888e0edcc0651a070fc3c1f01b284aef976adc764169"
+        ],
+        [
+          33,
+          "read",
+          "hit",
+          384,
+          556,
+          3,
+          258,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          34,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          2,
+          172
+        ],
+        [
+          35,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          1,
+          86
+        ],
+        [
+          36,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          0,
+          0
+        ]
+      ]
+    },
+    "interruptions": {
+      "counts": {
+        "reads": 19,
+        "hits": 8,
+        "repeat_hits": 5,
+        "rejected_hits": 3,
+        "misses": 11,
+        "bound": 3,
+        "expired": 1,
+        "revoked": 2,
+        "refused_controls": 5
+      },
+      "states": {
+        "unknown": 11,
+        "history": 4,
+        "rejected": 3,
+        "empty": 1
+      },
+      "peak_slots": 1,
+      "peak_token_B": 86,
+      "sent_B": 18605,
+      "received_B": 9425,
+      "cache": {
+        "read_request_B": 16786,
+        "read_response_B": 9294,
+        "request_header_B": 3207,
+        "read_token_B": 0,
+        "window_B": 13579,
+        "response_header_B": 284,
+        "report_B": 8075,
+        "archive_B": 572,
+        "seal_B": 363,
+        "bind_request_B": 1765,
+        "revoke_request_B": 54,
+        "control_reply_B": 131,
+        "total_B": 28030,
+        "result_sha256": "799cfe1cf66868ff711bbe6c53b834805d9438b7eef554976adbbc25441f1dd7",
+        "frames_sha256": "ec6acff83cf42b1ab29a511a2e745327a448f81636bd978b3eb432c1573c7f25"
+      },
+      "delta_full_B": 1595,
+      "delta_packed_B": 1907,
+      "events": [
+        [
+          1,
+          "read",
+          "unbound",
+          978,
+          167,
+          0,
+          0,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          2,
+          "bind",
+          "bound",
+          249,
+          10,
+          1,
+          86
+        ],
+        [
+          3,
+          "read",
+          "hit",
+          978,
+          1605,
+          1,
+          86,
+          "history",
+          "exact_cut",
+          "9d3895f046f1a8420b24ba3df2a0ae2d2c6c86336e8431b7fa71b667609705ec"
+        ],
+        [
+          4,
+          "bind",
+          "occupied",
+          251,
+          13,
+          1,
+          86
+        ],
+        [
+          5,
+          "read",
+          "generation",
+          978,
+          170,
+          1,
+          86,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          6,
+          "read",
+          "missing",
+          916,
+          167,
+          1,
+          86,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          7,
+          "read",
+          "hit",
+          978,
+          155,
+          1,
+          86,
+          "rejected",
+          "binding_digest",
+          "e8bf85ed6b8a291a2561a20907e5c8a067b6e2116c76c354b12ef9592d0ae026"
+        ],
+        [
+          8,
+          "read",
+          "hit",
+          978,
+          156,
+          1,
+          86,
+          "rejected",
+          "record_mismatch",
+          "1a7538716a6605b970ccde296d423e0eb622c13fa92a7c0731372f7722bb0f63"
+        ],
+        [
+          9,
+          "read",
+          "hit",
+          978,
+          154,
+          1,
+          86,
+          "rejected",
+          "window_digest",
+          "cbcff4e885215ba93a555177ae2ef039f4f788a966ec67f7ad84b81739317f14"
+        ],
+        [
+          10,
+          "read",
+          "scope",
+          980,
+          165,
+          1,
+          86,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          11,
+          "read",
+          "scope",
+          980,
+          165,
+          1,
+          86,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          12,
+          "read",
+          "hit",
+          980,
+          1607,
+          1,
+          86,
+          "history",
+          "exact_cut",
+          "973f9bf11b0d66f0588c2078e34f55ce632fdbafc6534307a51b0c2773940b64"
+        ],
+        [
+          13,
+          "read",
+          "expired",
+          980,
+          167,
+          0,
+          0,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          14,
+          "bind",
+          "generation",
+          252,
+          15,
+          0,
+          0
+        ],
+        [
+          15,
+          "bind",
+          "bound",
+          252,
+          10,
+          1,
+          86
+        ],
+        [
+          16,
+          "read",
+          "hit",
+          384,
+          556,
+          1,
+          86,
+          "empty",
+          "no_supported_rows",
+          "6a6ccde58c2f813155b6912807f6c72a4ce6fbc0e19f68ef059af1cf20dbcc60"
+        ],
+        [
+          17,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          0,
+          0
+        ],
+        [
+          18,
+          "read",
+          "revoked",
+          384,
+          167,
+          0,
+          0,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          19,
+          "bind",
+          "generation",
+          252,
+          15,
+          0,
+          0
+        ],
+        [
+          20,
+          "bind",
+          "bound",
+          257,
+          10,
+          1,
+          86
+        ],
+        [
+          21,
+          "revoke",
+          "generation",
+          18,
+          15,
+          1,
+          86
+        ],
+        [
+          22,
+          "read",
+          "generation",
+          384,
+          170,
+          1,
+          86,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          23,
+          "read",
+          "scope",
+          980,
+          165,
+          1,
+          86,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          24,
+          "read",
+          "hit",
+          990,
+          1612,
+          1,
+          86,
+          "history",
+          "exact_cut",
+          "f3b4658bcaa61011b5dd20bf0bd2f1f8ebbcc57a753d1a307ff5dc76657695d0"
+        ],
+        [
+          25,
+          "bind",
+          "binding_digest",
+          252,
+          19,
+          1,
+          86
+        ],
+        [
+          26,
+          "read",
+          "unbound",
+          980,
+          167,
+          1,
+          86,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          27,
+          "read",
+          "session",
+          990,
+          167,
+          1,
+          86,
+          "unknown",
+          "missing_record_evidence",
+          "efc16261dc182c36e7ddcba0ed84c0d9b2d7ce086f02aa7b7c1532a6be011877"
+        ],
+        [
+          28,
+          "read",
+          "hit",
+          990,
+          1612,
+          1,
+          86,
+          "history",
+          "exact_cut",
+          "d0e82280d024a326d9c2dda3c06bfdb603b6a97f2e8c2c7c63b5a1a91ef397dc"
+        ],
+        [
+          29,
+          "revoke",
+          "revoked",
+          18,
+          12,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "unmetered_checks": {
+    "no_restore": [
+      "unbound",
+      "unknown"
+    ],
+    "old_session": [
+      "session",
+      "unknown"
+    ],
+    "out_of_capacity": [
+      "key",
+      "unknown"
+    ],
+    "boolean_slot": [
+      "key",
+      "unknown"
+    ],
+    "missing_id": [
+      "missing",
+      "unknown"
+    ],
+    "float_cut": [
+      "scope",
+      "unknown"
+    ],
+    "different_reader": [
+      "scope",
+      "unknown"
+    ],
+    "separate_grant": [
+      "hit",
+      "history"
+    ],
+    "equal_deadline": [
+      "expired",
+      "unknown"
+    ],
+    "rewind": [
+      "step",
+      "unknown"
+    ],
+    "late_registration_refused": [
+      "generation",
+      "unknown"
+    ],
+    "both_replaced": [
+      "hit",
+      "history"
+    ]
+  },
+  "kits": {
+    "1.0.0-preview.1": {
+      "zip_sha256": "b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a",
+      "components": 16,
+      "reads": {
+        "item-a": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 14000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 14000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "item-b": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 15000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 15000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "item-d": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 15000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 15000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ]
+      }
+    },
+    "1.0.0-preview.2": {
+      "zip_sha256": "7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237",
+      "components": 24,
+      "reads": {
+        "item-a": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 14000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 14000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "item-b": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 15000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 15000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ],
+        "item-d": [
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 1,
+            "capture": 6000000,
+            "visible": 15000000,
+            "value": 1,
+            "unit": "batch"
+          },
+          {
+            "schema": "RN1",
+            "source": "lab",
+            "event": "history",
+            "kind": 3,
+            "seq": 2,
+            "capture": 8000000,
+            "visible": 15000000,
+            "value": 4,
+            "unit": "batch"
+          }
+        ]
+      }
+    }
+  }
+}

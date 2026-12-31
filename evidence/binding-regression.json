@@ -1,0 +1,83 @@
+{
+  "base": "80102e6b1f108f2cf620bf3149d1b1c11b515875",
+  "freeze_commit": "ad954359dd9168f85c7bf15613e291666571b967",
+  "platform": "Debian 13 x86_64",
+  "baseline_sha256": "cf3ec89ad8e78a3a7b6d136c723b1d5113f9146c03116220e407f04bc9ba7ce5",
+  "cache_sha256": "228ce9bb642dfd9681b5b0cf35820b9d07d0feec0dfdf812642597dd5158990a",
+  "reads": 76,
+  "controls": 58,
+  "read_states": {
+    "history": 42,
+    "empty": 20,
+    "unknown": 11,
+    "rejected": 3
+  },
+  "ledger": {
+    "rounds1": {
+      "read_results_matched": 3,
+      "controls": 6,
+      "request_delta_vs_packed_B": 687,
+      "response_delta_vs_packed_B": 84
+    },
+    "rounds2": {
+      "read_results_matched": 6,
+      "controls": 6,
+      "request_delta_vs_packed_B": 573,
+      "response_delta_vs_packed_B": 102
+    },
+    "rounds4": {
+      "read_results_matched": 12,
+      "controls": 6,
+      "request_delta_vs_packed_B": 345,
+      "response_delta_vs_packed_B": 138
+    },
+    "rounds8": {
+      "read_results_matched": 24,
+      "controls": 6,
+      "request_delta_vs_packed_B": -111,
+      "response_delta_vs_packed_B": 210
+    },
+    "churn4": {
+      "read_results_matched": 12,
+      "controls": 24,
+      "request_delta_vs_packed_B": 2775,
+      "response_delta_vs_packed_B": 336
+    },
+    "interruptions": {
+      "read_results_matched": 19,
+      "controls": 10,
+      "request_delta_vs_packed_B": 1618,
+      "response_delta_vs_packed_B": 289
+    }
+  },
+  "prior": {
+    "record-window": {
+      "archived": "evidence/record-window-debian.json",
+      "cases": 22,
+      "exit_code": 0,
+      "stderr_B": 0,
+      "stdout_B": 16073,
+      "stdout_sha256": "6311af2b1d980ad72e498f3fabe6bd94af2c554189a6a4f875a8ab1b9ccdae0d",
+      "identical": true
+    },
+    "reader-cut": {
+      "archived": "evidence/reader-cut-debian.json",
+      "cases": 25,
+      "exit_code": 0,
+      "stderr_B": 0,
+      "stdout_B": 21020,
+      "stdout_sha256": "320b14712fd6ed1aca94b860366c090f89c9410eb3863fc2e30c0afb9b87ddda",
+      "identical": true
+    }
+  },
+  "first_clean_kit_check": {
+    "exit_code": 1,
+    "error": "FileNotFoundError",
+    "missing": "build/",
+    "kit_opened": false,
+    "earlier_test_sha256": "58bfebb35cc0cd299fc5a37f012e47f59b330398c5378afdce919ce3fdc54cb1",
+    "earlier_prepared_directory_output_sha256": "8772ab9a6279390936dfa0316243c805c3be8e925227f212ac5cba4d3724fb44",
+    "fresh_directory_after_fix_exit_code": 0,
+    "only_changed_report_field": "sources.tests/binding_reuse.py"
+  }
+}

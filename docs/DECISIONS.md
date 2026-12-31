@@ -382,3 +382,8 @@ For [whole-millisecond source histories](READER-WINDOW.md), reject any cut beyon
 
 Use [RQB1](RECORD-WINDOW.md) only with a trusted source selection and independently held record ID and token digest. Check the whole-ms query against the exact ns cut before indexing or accepting emptiness. Keep the existing projection-only entry separate. A joint replacement of token and digest remains undetectable. A valid empty result still supplies no cause or proof of downstream processing.<br>
 仅在有可信来源选择、独立保管的记录编号和选择串摘要时使用 RQB1。生成索引或接受空窗之前，对照原整毫秒查询与精确纳秒截止点。原有窗口入口保持独立。选择串与摘要共同被换仍无法识别。合法空窗不能说明原因或证明下游处理。
+
+## After 80102e6 · Share only exact selections / 仅复用精确匹配的选择串
+
+[Bound the session / 限定会话](BINDING-CACHE.md) · A lookup can supply one RQB1 token, never the verifier’s independent ID or digest. Expiry and revocation retain the generation floor. An unavailable grant yields unknown. Conflicting evidence after a hit is refused. The optional source module holds no projection, result or retry queue. Keep normal reads and prediction defaults unchanged.<br>
+查找只提供一份 RQB1 选择串，不能替核验方提供独立编号或摘要。到期和撤销后仍保留代际上界。登记不可用则未知，命中后依据冲突则拒绝。可选源码模块不保管窗口、结果或重试队列。普通读取和预测默认设置不变。

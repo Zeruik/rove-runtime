@@ -92,3 +92,8 @@ For full checks use an existing C++17 `g++`. The second command also reads both 
 python3 -I -B -S tests/record_window.py
 python3 -I -B -S tests/record_window.py --kits KIT_DIR
 ```
+
+## Read it again / 再读同一份窗口
+
+[Optional scoped reuse / 可选的限定范围复用](BINDING-CACHE.md) keeps only the selection and its scope for a bounded session. Each read still needs independent evidence. Even at eight reads per window this cost 99 B more than a lossless compact full selection in the fixed offline comparison. Ordinary reads remain the default.<br>
+可在限定会话内只保留选择串和范围。每次读取仍需独立依据。在固定离线对照中，即便每窗读取八次，复用仍比逐次发送完整紧凑选择依据多 99 B。普通读取保持默认。
