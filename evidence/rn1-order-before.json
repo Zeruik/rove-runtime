@@ -1,0 +1,64 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "gxx": "14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Iinclude"
+  ],
+  "cases_sha256": "bc8c702b27ade69f6bf4b18800614d5e71f952a05bd843b4646e3cd2d07df436",
+  "kits": [
+    {
+      "version": "1.0.0-preview.1",
+      "sha256": "b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a",
+      "sbom_files": 16,
+      "original": [
+        "RN1 lab 3 1 100 105 41",
+        "RN1 lab 1 1 100 108 20000",
+        "RN1 lab 3 2 101 106 42"
+      ],
+      "prefix_visible": [
+        105,
+        108
+      ],
+      "subscribed_values": [
+        41
+      ],
+      "observe": {
+        "rejected": "closed or clock regression, start a new session"
+      },
+      "sealed_history": {
+        "rejected": "closed or clock regression, start a new session"
+      }
+    },
+    {
+      "version": "1.0.0-preview.2",
+      "sha256": "7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237",
+      "sbom_files": 24,
+      "original": [
+        "RN1 lab 3 1 100 105 41",
+        "RN1 lab 1 1 100 108 20000",
+        "RN1 lab 3 2 101 106 42"
+      ],
+      "prefix_visible": [
+        105,
+        108
+      ],
+      "subscribed_values": [
+        41
+      ],
+      "observe": {
+        "rejected": "closed or clock regression, start a new session"
+      },
+      "sealed_history": {
+        "rejected": "closed or clock regression, start a new session"
+      }
+    }
+  ]
+}
