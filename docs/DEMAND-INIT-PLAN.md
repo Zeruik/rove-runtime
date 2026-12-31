@@ -1,0 +1,26 @@
+# History initialization pilot / 历史槽位初始化试验
+
+**Freeze before comparing layouts / 对照前固定** · Source [4ec77c2](https://github.com/Zeruik/rove-runtime/tree/4ec77c2140dcd6c567d2e45782f6907ee293abee) · [Service contract / 服务约束](DEMAND-TRIAL.md) · [Diagnostic / 分阶段诊断](../tests/demand_hotspots.cpp) · [Raw profile / 原始剖析](../evidence/demand-hotspots-debian.jsonl)
+
+## Why test this / 选题依据
+
+The original GCC 14.2 optimized trace clears all four 160-byte record slots per session, including idle, for both invalidation policies. The diagnostic interleaves 16 banks, warms 128 sessions and observes 16,384 more per cell. The constructor accounts for 22.36% and 52.36% of the timed stages on idle (lazy, prefix), 7.22% and 5.20% on full-pair. Exclude the empty, scalar-index and record-copy controls from these sums. Counters calibrated on direct scalar new, array new and pthread mutex lock report zero calls in the monitored loops. The harness's separate preallocated timing vector is outside the original loop. The diagnostic has its own schedule, materialization and clock costs. Its noisy controls do not explain a difference between policies.<br>
+GCC 14.2 在原始优化负载中对两种策略都预清四个 160 字节槽位，空闲也一样。诊断分 16 个独立存储交错计时，每格预热 128 个会话，再测 16,384 个。去掉空计时、标量索引和整记录复制对照后，构造在空闲时分别占普通与前缀各阶段计时之和的 22.36% 和 52.36%，逐窗双读时占 7.22% 和 5.20%。校准过的直接单对象、数组分配和互斥锁调用计数均为零。原试验的计时数组在循环外分配。分阶段方式改变了顺序、输出落地与时钟成本，对照本身波动较大，不能据此解释两种策略的差距。
+
+## One change / 唯一改动
+
+Test an isolated build copy of `derived_result.hpp`. Change only `std::array<Record,4> archive{};` to `std::array<Record,4> archive;`. Both versions retain four slots and return owned copies. The candidate leaves unused fields unspecified. Only a complete assignment before advancing size may expose a record. Require trivial records and test reused storage, bounds, failed attempts, retention, revocation, exact expiry, versions and all typed fields. No raw representation is serialized or trusted. Keep the checked-in header, public API, normal subscription and prediction defaults unchanged.<br>
+只在独立构建副本中去掉历史数组初始化的空花括号。两个版本都保留四个槽位并按值交付。候选中未写槽位的字段未初始化，必须先完整赋值再推进可读边界。要求记录类型平凡，核对存储重用、边界、失败尝试、保留、撤权、到期、版本和所有类型化字段。不得按内存原样序列化或信任未写字节。仓库头文件、公开接口、普通订阅与预测默认值不改。
+
+## Same service / 同等服务
+
+Keep the pinned C++ workload and its five profiles. Commit the same number of records, perform the same integer calculations, hit the same shared versions and enforce the same grants. Require exact input, checksum, dependency checks by policy, history at expiry, stale refusals and timing fields. Each cell has 65,536 measured sessions after 128 warm-ups. Each session ingests five Inputs. With w requested windows and r readers, count w×r requested records, w live grant probes, w historical expiry reads and max(0,w−1) prior history returns. Count retained writes separately. Report typed object volumes, never equate them to memory-bus traffic or network bytes. No message transport in this test.<br>
+沿用固定 C++ 负载和五种情景。记录提交数、整数计算、共享版本命中和授权义务保持相同。逐项核对输入、校验和、各策略的依赖检查、到期历史、旧版拒绝和计时字段。每格预热 128 会话、实测 65,536 个会话。每会话输入五条。设请求窗口数为 w、读者数为 r，按应用边界计 w×r 条请求结果、w 条授权检查返回、w 条到期历史及 max(0,w−1) 条旧版本历史。另计留存写入。类型体积不等于物理内存流量或网络字节，本例没有消息传输。
+
+## Schedule and stop rule / 顺序与停止条件
+
+Native Linux x86-64, one process at a time, one thread pinned to the first CPU allowed to the process, no frequency changes. Compile each layout once with the same GCC, C++17, -O2, -Wall -Wextra -Wpedantic -Werror. Run the original loader and timers without the diagnostic instrumentation. Same 4 MiB timing buffer, warm-up, loop, per-request clocks and sort exclusion. All cells use new processes. Eight rounds of five profiles × four configurations = 160 records. A = lazy clear, B = lazy write-first, C = prefix clear, D = prefix write-first. Use ABDC, BCAD, CDBA, DACB in order twice. Visit idle, sparse, sparse-pair, full, full-pair in the first four rounds and reverse that profile order for the last four. Never discard a slow result. Preserve output and stop on a required check failure, unexpected stderr, nonzero exit or 30 s cell timeout. No replacement runs.<br>
+原生 Linux x86-64，每次一个新进程，单线程固定到允许列表的第一个 CPU，不改频率。两种布局各用相同 GCC 参数编译一次。正式对照移除诊断插桩，保留原负载、4 MiB 计时缓冲、预热、整循环和逐次时钟，排序不计时。八轮，每轮五情景、四配置，总计 160 个进程。A、B 为普通缓存预清和首写，C、D 为前缀缓存预清和首写。按上列四种顺序各轮转两次。前四轮按表中情景顺序，后四轮反向。保留慢值，核验错误、意外标准错误输出、非零退出或单格超过 30 秒，留证停止，不替换。
+
+Report each policy/profile separately. Pair candidate and control within a round. Use median paired percentage change (negative means lower), min/max and strictly lower counts. No significance or general speed claim. To qualify even for a follow-up default review, require all service checks and regressions plus **each** of the ten cells meeting both wall and CPU median change ≤ −5% and at least seven of eight strictly lower for each. Require non-increasing median paired p50/p95/p99 for active cells and process peak for all cells. Idle latency stays null. Zero CPU or duration that prevents a ratio blocks acceptance. Also report prefix against lazy under each identical layout. A failure keeps only the opt-in experiment. This is a demanding screening rule, not a release gate or a ROS comparison.<br>
+按策略和情景分别报告同轮配对的百分比变化中位数、最小值、最大值和严格下降次数，负值代表数值降低。不宣称统计显著或通用提速。即使要进入后续默认策略讨论，也须先通过全部服务核对与回归，并要求十格**每一格**的整循环与 CPU 时间中位变化均不高于 −5%，两项分别至少八次中七次严格下降。有请求的格子 p50、p95、p99 以及所有格子的进程峰值，配对变化中位数均不得升高。空闲时延保持空值。出现妨碍比值计算的零值则不能通过。另在同一布局下比较前缀与普通路径。任何失败都只保留独立试验。这是筛选标准，不是发行门槛或 ROS 对照。
