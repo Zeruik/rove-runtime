@@ -401,3 +401,8 @@ The checker can reread its JSON declaration. Keep the SDK, frame, journal, unit 
 
 [Offline entry / 离线入口](READER-WINDOW.md) · A verified external reader window can supply an optional in-memory RN1 index of historical references. Preserve its original units, selected clock and evidence times alongside the index. Before packaging, verify native Windows and define any portable retention of the independent window selection. Never derive missing evidence from a later cut.<br>
 限定读者的已核验窗口可以另建内存中的 RN1 历史引用索引。原单位、所选时钟和证据时刻与索引分别保留。打包前需在原生 Windows 实测，并明确如何跨环境保管独立窗口选择。不得用后来的窗口填补当时缺失的证据。
+
+## After 5aeea0e · Relative time across formats / 跨格式相对时间
+
+[Contract / 契约](READER-CUT-PLAN.md) · The opt-in reader now checks the last possible cut from a whole-ms source. Keep other clock profiles separate. Before a wider exchange, decide how a caller can supply an independently retained source selection time for earlier, record-specific bounds. Never fill it from a rounded cutoff. Native Windows and upstream provenance remain unverified here.<br>
+可选读端已检查整毫秒来源能覆盖的最后截止点。其他时钟格式保持独立。扩大交换范围前需明确如何独立保留并提供原查询时刻，以检查单份记录可能更早的上限。不能从取整后的截止点反推。此处仍未验证原生 Windows 或上游来源真实性。

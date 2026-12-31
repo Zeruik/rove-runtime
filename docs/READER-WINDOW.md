@@ -46,6 +46,59 @@ Changing only `--at-ns` to `14000001` returns `rejected / cutoff`. To ask about 
 The CLI returns `rove.reader-references/1`. `current=false`, `downstream_delivery_ns=null` and `retry=false` hold throughout. No processing or delivery to another application is inferred. Invalid command syntax exits 2 with usage help. Discard interrupted output.<br>
 命令行输出上述报告。当前值始终为否，下游交付未知，不自动重试，也不推断其他程序已处理。参数语法错误时显示用法并退出 2。输出中断须丢弃该次输出。
 
+## Which cuts can the source cover? / 来源能覆盖哪些截止点？
+
+The `kinet.reader-window/1` profile uses relative simulation time within a selected clock epoch. A source selects history at a whole millisecond. A reader can ask about an earlier, exact nanosecond. Never round the reader’s request to a millisecond.<br>
+本接口在选定的时钟代际内使用相对仿真时间。来源按整毫秒选取历史，读者可以查询此前某个精确的纳秒。不能把读者的查询时刻取整到毫秒。
+
+| Quantity / 时间量 | Inclusive maximum / 上限含等号 | Use / 用途 |
+|---|---:|---|
+| Safe integer M / 安全整数 M | `9007199254740991` | Local ticks or late facts in the source history. / 来源历史中的本地刻度或迟到事实。 |
+| Whole source ms / 来源整毫秒 | `9007199254` | Largest whole millisecond convertible to safe ns. / 换成纳秒后仍可精确表示的最大整毫秒。 |
+| Window cut H / 窗口截止点 H | `9007199254000000` ns | Last possible cut for this profile. / 该格式可达的最晚截止点。 |
+| Plain RN1 or RNE1 / 原生 RN1 或 RNE1 | `9223372036854775807` ns | Separate native clock range. / 独立的原生时钟范围。 |
+
+The producer must verify `end_ms × 1000000 ≤ at_ns ≤ selection.at × 1000000 ≤ H`. The projection omits `selection.at`. Rove can check the end and the global ceiling, but only the trusted producer can establish that its particular query covered this cut. Preserve its evidence separately.<br>
+上游须核实上述完整关系。窗口没有原查询的 `selection.at`。Rove 可以检查区间末端与全局上限，具体查询是否覆盖该截止点仍需可信上游核实，核验依据应另存。
+
+- **H−1 and H / H−1 与 H** · Both cuts are legal when supported. In the example below the first reference ages from 7,999,999 to 8,000,000 ns. It expires exactly at H. Both original rows remain in history.<br>
+  在依据充分时，这两个截止点都合法。下例首条引用的年龄从 7,999,999 变为 8,000,000 纳秒，恰在 H 过期。历史始终保留两条原行。
+- **H+1 through M / H+1 至 M** · Even a verified empty window must return `rejected / archive_cutoff`. No source query in whole milliseconds can cover those final 740,991 ns.<br>
+  即便是摘要匹配的空窗，也须按归档范围拒绝。没有可表示的整毫秒查询能覆盖末尾这 740,991 纳秒。
+- **Beyond M / 超过 M** · The JSON reader returns `rejected / integer_range` for M+1 and M+2. Unsupported CLI syntax exits 2. Keep the original input. Never clamp, round, wrap, change the unit, import Unix nanoseconds or silently start another epoch.<br>
+  JSON 读端按整数范围拒绝 M+1 与 M+2。命令行语法不受支持则退出 2。保留原件，不截断、不舍入、不回绕、不换单位、不导入绝对 Unix 纳秒，也不自动换代。
+
+### Try one nanosecond / 动手试一纳秒
+
+Use the same checkout and Python as above. The input builder and its separately fixed test digests are for Rove’s own synthetic examples. Each trial has its own local identity.<br>
+使用上文同一份源码与 Python。以下生成器与另存的固定摘要只用于 Rove 自建合成样例。每次选择分配独立的本地身份。
+
+```sh
+python3 -I -B -S - <<'PY'
+import json, sys
+from pathlib import Path
+sys.path.insert(0, str(Path("tests").resolve()))
+from reader_cut import H, REQUEST, high_example, ref
+from tools.reader_window import receive
+tests = json.loads(Path("evidence/reader-cut-debian.json").read_bytes())["windows"]["decisions"]
+for i, (name, at) in enumerate([("H-1", H-1), ("H", H), ("H+1", H+1)], 1):
+    data = ref.encoded(dict(high_example(), at_ns=at))
+    args = dict(REQUEST, origin=(10, 2, i), at_ns=at, pin=tests[name]["input_sha256"])
+    report = receive(data, **args).report
+    ages = [r["reference_age"] for r in report["rows"]] if report["state"] == "history" else None
+    print(name, report["state"], report["reason"], ages)
+PY
+```
+
+```text
+H-1 history exact_cut ['eligible_then', 'eligible_then']
+H history exact_cut ['expired_then', 'eligible_then']
+H+1 rejected archive_cutoff None
+```
+
+The last line shows `None` because a rejected report has no rows field or index. Check `state` before using any rows. In particular, `empty` cannot tell you whether evidence arrived late, was withdrawn or was missing. Even a verified digest cannot recover that distinction.<br>
+最后一行打印 `None`，因为拒绝报告没有行字段或索引。使用任何行之前先读 `state`。合法空窗也无法区分迟知、撤回或缺少证据，核对摘要同样无法还原原因。
+
 ## What RN1 stores / RN1 存什么
 
 Use `from tools.reader_window import receive` in a trusted checkout. Pass the window bytes and the keyword arguments `scope=("paper","box","review","light")`, `clock=("paper-us","us",6)`, `origin=(9,2,1)`, `at_ns=14000000` and `pin` set to the independently retained window digest. Read `.report`. Only `history` also returns `.index`, an in-memory [RNE1 recording](RN1-EPOCH.md). The CLI writes no archive.<br>
@@ -70,3 +123,21 @@ On native Debian 13 x86-64 with Python 3.12.16 and g++ 14.2.0, explicit checks o
 
 The public check uses only Rove source and synthetic examples. No external program, full exchange or private archive ships here. Windows, WSL, other clocks in live systems and ROS were not tested in this exercise. Ordinary subscriptions and SDKs are unchanged. Stop using the optional reader to return to the existing path. Prediction stays off.<br>
 公开复验只使用 Rove 源码及自建合成样例，不附外部程序、完整交换资料或私有档案。本轮未验证 Windows、WSL、在线系统时钟或 ROS。原订阅及 SDK 保持不变，停用可选读端即可回到原路径。预测默认关闭。
+
+### Upper-bound regression / 上界回归
+
+[Fixed criteria / 固定判据](READER-CUT-PLAN.md) · [Before / 原误收](../evidence/reader-cut-before.json) · [After / 修正后](../evidence/reader-cut-debian.json) · [Local test / 本地测试](../tests/reader_cut.py)
+
+The first command needs only the current sources, Python and an existing C++17 `g++`. For the second, replace `KIT_DIR` with the directory containing both unchanged Room SDK preview ZIPs from [the installation guide](START.md). The test checks [the two file digests](../tools/room_trial.py) and the internal manifests before importing the original Python readers in separate processes. Neither command downloads anything.<br>
+第一条只需当前源码、Python 与已有的 C++17 编译器 `g++`。第二条把 `KIT_DIR` 换成[安装指南](START.zh-CN.md)中两代 Room SDK 预览版原 ZIP 所在目录。脚本先核对两份文件摘要与包内清单，再在独立进程导入各自的 Python 读端。两条命令均不下载文件。
+
+```sh
+python3 -I -B -S tests/reader_cut.py
+python3 -I -B -S tests/reader_cut.py --kits KIT_DIR
+```
+
+To reproduce the original six wrong acceptances, put only the new `tests/reader_cut.py` and `docs/READER-CUT-PLAN.md` at the same paths in a separate clean [5aeea0e checkout](https://github.com/Zeruik/rove-runtime/tree/5aeea0ef4e097a3db0724ecd34b203e73c839729). Run `python3 -I -B -S tests/reader_cut.py --before` there. That option requires the two original reader hashes. The ordinary comparison now checks whether any whole millisecond could cover the cut using integer quotient and remainder. The adapter checks H directly.<br>
+如需复现原来的六次误收，在单独的干净起点源码副本中仅按原路径加入上述两个新文件，然后在该副本根目录执行 `--before` 命令。该模式要求两种原读法的源码摘要均匹配。修正后的普通对照用整除和余数检查是否存在可覆盖该时刻的整毫秒，适配器直接检查 H。
+
+On Debian 13 x86-64, the revised paths agreed on 25 public probes. Three returned history, two were valid empty windows, one lacked a selected cut and 19 were refused. For H the input was 1,019 bytes, the CLI report 1,437 bytes and the separate in-memory RN1 archive and seal 177 and 97 bytes. Both Room previews read the RN1 references. Neither kit implements this window decoder. Identical inner histories can refer to different clock epochs. Retain the external selection and local origin separately. No performance or ROS comparison was made.<br>
+原生 Debian 13 x86-64 上，两条修正路径对 25 个公开用例判断一致。3 个返回历史，2 个合法空窗，1 个缺预期截止点，19 个拒绝。H 例的输入为 1,019 字节，命令行报告 1,437 字节，另有 177 字节内存档案和 97 字节封存。两代 Room 预览包均可回读 RN1 引用，均未包含这个窗口解码器。同样的内层档案可能对应不同时钟代际，需另存外部选择与本地身份。本次没有性能或 ROS 对比。

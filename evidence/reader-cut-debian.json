@@ -1,0 +1,667 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "before": false,
+  "sources": {
+    "tools/reader_window.py": "1fb0e76a6cd5a127b7bc46fedd711e2a51ebfa086e4023fad5bdeeadbcfcd7df",
+    "tests/reader_window_reference.py": "74211a6c916396f355d6c57e03f35129642037a48e0fac21578e5757acae41ec",
+    "docs/READER-CUT-PLAN.md": "29d7d713a200981e31e8f8432ae03ac42341db47b090d467a1473680b365e7e1",
+    "examples/reader-window.json": "105234fee9ba8fe6984c3799c028b37b19950b3ffdb790f683bcdafa16d3c0ca",
+    "tests/reader_cut.py": "717b0e44acd80487e4eb71eccbd5f0cb99a63de7a4327c8ba0dea18f3f8abc1d",
+    "tests/reader_window.py": "fef0de7462cdcbe56bc85abf0fcee15e374b85c82750649a1e0324bb29673e02",
+    "tests/reader_window_native.cpp": "303eaf0139133c2b71416554abee4e4553838545fddfb4d6ad76960fec7e6d74",
+    "tools/rn1_epoch.py": "0114e3ca1523037be2491446fd2edfd1140331dcdef1e5d6ff00312eff1e0b8a",
+    "tools/rove_node.py": "691d7d2ac854f5ec8db63c629ef8ffd587a7cee1da8e91b4d8540179bab74ee2",
+    "src/experimental/rove/rn1_epoch.hpp": "d65f7b06c2bc752ecb8b611dc8b6421cc6df47df79ad4fe60960d52bc441b969",
+    "src/experimental/rove/rn1_order.hpp": "f3e20456e684953763044052c95709387496ff8c208134681efcf47c38e5a1d9",
+    "tests/first_batch.py": "3fb84091f9774e5dcb6e7112ef97b524d9781f642171ca8f79195729e28575c9",
+    "tests/rn1_order.py": "bac732359626ad192d4e1e047ea9cd0bd3556143a9047e1c970554197eae7a49",
+    "tests/room_bash_trial.py": "06d85ca38ade3091a72baa5d880c39d2882c04212b8737f0a1bc89e1cbf57639",
+    "tools/room_trial.py": "17cae4702a33204c3b913b35e6e5782ffbf3116f1c3dc63e1ef0bd68a03bea8e"
+  },
+  "windows": {
+    "decisions": {
+      "H-1": {
+        "expected": "history",
+        "ordinary": "history",
+        "input_sha256": "ec275c9460ec0a7b5ffba74e644b737b0daa64ec1df8065df1360611ff3bfa60",
+        "state": "history",
+        "reason": "exact_cut",
+        "window_B": 1019,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 1438,
+          "stdout_sha256": "2d08dc818a7522c1f1838345d1577e05cde9fb3189e9734762be17e167da5b3e"
+        },
+        "sequences": [
+          1,
+          4
+        ],
+        "ages": [
+          "eligible_then",
+          "eligible_then"
+        ],
+        "archive_B": 177,
+        "seal_B": 97,
+        "archive_sha256": "5ee66874fbf244b404fd49831338296516e4571c0a7268d500ba1894c8bbe86e",
+        "seal_sha256": "d912a0dcc82036f7c52c9dee18fb4868366d1636d3bc6730fcd17c6beeec9d2a",
+        "native_frame_B": 118
+      },
+      "empty_H-1": {
+        "expected": "empty",
+        "ordinary": "empty",
+        "input_sha256": "73c0da357b591fd96b09a5a92aadee4a688163d2b430dae38b7eaec2692ef076",
+        "state": "empty",
+        "reason": "no_supported_rows",
+        "window_B": 238,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 440,
+          "stdout_sha256": "51eb571968c79cfa063693a76f139a841a5018eb193f34471155915823dea5de"
+        }
+      },
+      "H": {
+        "expected": "history",
+        "ordinary": "history",
+        "input_sha256": "4a8b132531a9fa6c18cdd0589dbd55c8af0369ef4526abd27cfcbd66eb023503",
+        "state": "history",
+        "reason": "exact_cut",
+        "window_B": 1019,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 1437,
+          "stdout_sha256": "5f21123d7f47ea9b9a882008c47986ca3ae60e7d03202647315120033d232f3a"
+        },
+        "sequences": [
+          1,
+          4
+        ],
+        "ages": [
+          "expired_then",
+          "eligible_then"
+        ],
+        "archive_B": 177,
+        "seal_B": 97,
+        "archive_sha256": "b3a11a315cb59b418de55a6a4df8e150b8647b77edb1cd214371d8fcb0de856b",
+        "seal_sha256": "98e7c08c07a35a213eed02522fd1d7baed940785f7042bb6ba0f119c67da8f16",
+        "native_frame_B": 118
+      },
+      "empty_H": {
+        "expected": "empty",
+        "ordinary": "empty",
+        "input_sha256": "f5080f4a74cc34f36393b884e97b91fdc7c1e28b7e39dbefef7de8b6cdcde073",
+        "state": "empty",
+        "reason": "no_supported_rows",
+        "window_B": 238,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 440,
+          "stdout_sha256": "a310cad5d927e0e72ebcf28f5d631643f8b45a7d9e8f3da688ae5d723134d6ea"
+        }
+      },
+      "H+1": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "4ea3c06ae85423aa5245e5db498c109d3aba9761faa102a994e092167617c0c5",
+        "state": "rejected",
+        "reason": "archive_cutoff",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 143,
+          "stdout_sha256": "94d7e1fafc058eeb6b4a4b3c6ad4c901e284341891321b8cd51cf0b617774939"
+        }
+      },
+      "empty_H+1": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "32dc31e7a950bf0f42854487391a78bd6c3db0b768fd5eea77947248fef60a8e",
+        "state": "rejected",
+        "reason": "archive_cutoff",
+        "window_B": 238,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 143,
+          "stdout_sha256": "94d7e1fafc058eeb6b4a4b3c6ad4c901e284341891321b8cd51cf0b617774939"
+        }
+      },
+      "M-1": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "27e5c7041e9580f3abb05d0a7dafc63cffcb45191c1b72aaebb8385cd47da1a3",
+        "state": "rejected",
+        "reason": "archive_cutoff",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 143,
+          "stdout_sha256": "94d7e1fafc058eeb6b4a4b3c6ad4c901e284341891321b8cd51cf0b617774939"
+        }
+      },
+      "empty_M-1": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "67c97732e845a091c467273b7ee8fc58f1295d3999c09778be146f072f89bc56",
+        "state": "rejected",
+        "reason": "archive_cutoff",
+        "window_B": 238,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 143,
+          "stdout_sha256": "94d7e1fafc058eeb6b4a4b3c6ad4c901e284341891321b8cd51cf0b617774939"
+        }
+      },
+      "M": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "eeb3260c6d95a01c707c63b14501acf4d6001cad37e8e936704412e26c588a68",
+        "state": "rejected",
+        "reason": "archive_cutoff",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 143,
+          "stdout_sha256": "94d7e1fafc058eeb6b4a4b3c6ad4c901e284341891321b8cd51cf0b617774939"
+        }
+      },
+      "empty_M": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "2e87195e1801eba3863e3160d14ee62168a8ca43de13427c44c9a4eb67bae443",
+        "state": "rejected",
+        "reason": "archive_cutoff",
+        "window_B": 238,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 143,
+          "stdout_sha256": "94d7e1fafc058eeb6b4a4b3c6ad4c901e284341891321b8cd51cf0b617774939"
+        }
+      },
+      "M+1": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "c3cbcd4096b2087a017b489fae9926b7a73df36d8b04d05b585ddff271aaef34",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "empty_M+1": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "6118fd85e70c60746c9aeec242a311ce0a11b51f86f6c8e430b6d9334a9c3380",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 238,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "M+2": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "20cd48eba3e28c109939491eac2d952e3e554e987a82b198e4fe2da72dc8799b",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "empty_M+2": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "f0ceb6f0bb691eba360183e0390a736659c0b29bcac84d8c17da56be6fd15254",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 238,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "capture_at_H": {
+        "expected": "history",
+        "ordinary": "history",
+        "input_sha256": "473fe35dc25744e3abb18dd36ec01d9ff789a96c18bc91d02f4532ab24ac7eed",
+        "state": "history",
+        "reason": "exact_cut",
+        "window_B": 628,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 988,
+          "stdout_sha256": "4466fe720d360e0538f5494bff9c1464198af014f692a404b0ef6d0466545287"
+        },
+        "sequences": [
+          1
+        ],
+        "ages": [
+          "eligible_then"
+        ],
+        "archive_B": 129,
+        "seal_B": 98,
+        "archive_sha256": "6c2d631655ac28fc0da0baa25acd1ca126d05c07a355586047d704d432033610",
+        "seal_sha256": "5a3e994c3c9660203e672c43f0b9aec0a2a80df9bd204970f57eed8d9a796ba7",
+        "native_frame_B": 60
+      },
+      "missing_expected_cut": {
+        "expected": "unknown",
+        "ordinary": "unknown",
+        "input_sha256": "4a8b132531a9fa6c18cdd0589dbd55c8af0369ef4526abd27cfcbd66eb023503",
+        "state": "unknown",
+        "reason": "missing_selection",
+        "window_B": 1019,
+        "cli": {
+          "exit": 3,
+          "stdout_B": 145,
+          "stdout_sha256": "1bf6406abb729b1524204da00fe15762271c184dba667c20347b669fae029988"
+        }
+      },
+      "other_cut": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "4a8b132531a9fa6c18cdd0589dbd55c8af0369ef4526abd27cfcbd66eb023503",
+        "state": "rejected",
+        "reason": "cutoff",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 135,
+          "stdout_sha256": "b6c473c1bc307e170604f88dbceb6ffd8d1cafd5e7427ddc33d89e76876038f9"
+        }
+      },
+      "quoted_cut": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "bd0170968beebbebd966059e69b4976e1f57f8f00ea84cc9162b84b6a6c7f20f",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1021,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "wrong_clock": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "389c276d42e58273a1132309df28810cb798e80b50908a3a127e48b51955af4c",
+        "state": "rejected",
+        "reason": "clock_or_delivery",
+        "window_B": 1020,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 146,
+          "stdout_sha256": "8f3cff8277178f87356f2c96b240406001bc0f029bdbd7d0275d489bbb8f7424"
+        }
+      },
+      "too_many_ms": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "05719b461721f24398e52c6feebdf3a3e4f2049c1369c8d27f8fdfe56014ac94",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "late_mapping": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "c31819f2aca78ccfe69fe12c7ca9f130f6454a0913047f476254721ddb485cef",
+        "state": "rejected",
+        "reason": "after_cutoff",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 141,
+          "stdout_sha256": "7aad2854dab24345216f7bb5fb67c0c61e3296580e94836c4c05a9757a4d551c"
+        }
+      },
+      "last_safe_fact": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "6aeeee386723029249534cc150bea714d6557160e1c90a6780cc0384b642192c",
+        "state": "rejected",
+        "reason": "after_cutoff",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 141,
+          "stdout_sha256": "7aad2854dab24345216f7bb5fb67c0c61e3296580e94836c4c05a9757a4d551c"
+        }
+      },
+      "unsafe_fact": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "47b11ac563cc224e5e6fb640db3833d24d063f9e0eaae1ec6d88457c8193d2df",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "unsafe_visible": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "1a28fec2d67abcab6e66fff17812e3477e3064cb517ded50a4505701c348e93e",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "unsafe_interval": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "8ba0f0ed79a28e6733f3b94706b2de28a63f90ddfa393ffe516b765214e17680",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      }
+    },
+    "mismatches": []
+  },
+  "native": {
+    "9007199254740991": {
+      "cpp_exit": 0,
+      "feed": "measurement",
+      "close": "sealed"
+    },
+    "9007199254740992": {
+      "cpp_exit": 0,
+      "feed": "measurement",
+      "close": "sealed"
+    },
+    "9223372036854775807": {
+      "cpp_exit": 0,
+      "feed": "measurement",
+      "close": "sealed"
+    },
+    "9223372036854775808": {
+      "cpp_exit": 2,
+      "feed": "rejected",
+      "close": "unknown"
+    }
+  },
+  "compiler": "14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Iinclude",
+    "-Isrc/experimental"
+  ],
+  "kits": {
+    "1.0.0-preview.1": {
+      "zip_sha256": "b23eda10a6108e917846e5d5b4b0082ee97d9f883b23d15068465ab31920337a",
+      "components": 16,
+      "reads": {
+        "H-1": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199246000000,
+              "visible": 9007199253999999,
+              "value": 1,
+              "unit": "batch"
+            },
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 2,
+              "capture": 9007199248000000,
+              "visible": 9007199253999999,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "H": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199246000000,
+              "visible": 9007199254000000,
+              "value": 1,
+              "unit": "batch"
+            },
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 2,
+              "capture": 9007199248000000,
+              "visible": 9007199254000000,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "capture_at_H": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199254000000,
+              "visible": 9007199254000000,
+              "value": 1,
+              "unit": "batch"
+            }
+          ]
+        },
+        "native_9007199254740991": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199254740991,
+              "visible": 9007199254740991,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "native_9007199254740992": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199254740992,
+              "visible": 9007199254740992,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "native_9223372036854775807": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9223372036854775807,
+              "visible": 9223372036854775807,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "native_9223372036854775808": {
+          "rejected": "bad kind, sequence or clock"
+        }
+      }
+    },
+    "1.0.0-preview.2": {
+      "zip_sha256": "7d6caf9050decc10f4261d69e0f73ecd82372f3483b9d5f84a7a0e4a529b6237",
+      "components": 24,
+      "reads": {
+        "H-1": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199246000000,
+              "visible": 9007199253999999,
+              "value": 1,
+              "unit": "batch"
+            },
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 2,
+              "capture": 9007199248000000,
+              "visible": 9007199253999999,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "H": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199246000000,
+              "visible": 9007199254000000,
+              "value": 1,
+              "unit": "batch"
+            },
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 2,
+              "capture": 9007199248000000,
+              "visible": 9007199254000000,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "capture_at_H": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199254000000,
+              "visible": 9007199254000000,
+              "value": 1,
+              "unit": "batch"
+            }
+          ]
+        },
+        "native_9007199254740991": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199254740991,
+              "visible": 9007199254740991,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "native_9007199254740992": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9007199254740992,
+              "visible": 9007199254740992,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "native_9223372036854775807": {
+          "rows": [
+            {
+              "schema": "RN1",
+              "source": "lab",
+              "event": "history",
+              "kind": 3,
+              "seq": 1,
+              "capture": 9223372036854775807,
+              "visible": 9223372036854775807,
+              "value": 4,
+              "unit": "batch"
+            }
+          ]
+        },
+        "native_9223372036854775808": {
+          "rejected": "bad kind, sequence or clock"
+        }
+      }
+    }
+  }
+}

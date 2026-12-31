@@ -397,3 +397,8 @@ Debian 13 上两版均拒绝上述倒退时序，即使摘要匹配也一样。�
 
 [Offline check / 离线复验](../evidence/reader-window-debian.json) · On Debian 13 x86-64, ordinary RN1 with explicit caller checks and the optional reader preserved the same two original rows. At 14 ms, the 8 ms reference had expired and the 6 ms reference qualified historically. A one-nanosecond late mapping in a claimed eligible row was refused. Changing a scalar left the local seal unchanged. The 808-byte example yielded a 1,226-byte CLI report and a separate 143-byte history with an 89-byte seal. No new SDK or platform claim.<br>
 原生 Debian 上的普通显式检查与可选读端均保留自建样例的两条原行。14 毫秒时，年龄 8 毫秒的引用过期，6 毫秒的引用在当时合格。声称合格但映射晚 1 纳秒的输入被拒绝。仅改原值时本地封存不变。808 字节输入得到 1,226 字节报告，另有 143 字节内存档案和 89 字节封存。未扩大发行包或平台支持范围。
+
+## After 5aeea0e · One ns past the source range / 超出来源范围一纳秒
+
+[Before / 反例](../evidence/reader-cut-before.json) · [Debian results / 实证](../evidence/reader-cut-debian.json) · [Guide / 指南](READER-WINDOW.md). Both readers previously admitted six impossible cuts across populated and empty windows. Only those six CLI outcomes changed among 25 fixed probes. The prior 48 checks retained their recorded outcomes. Both pinned Room SDK Python readers accepted native RN1 history through 2⁶³−1 ns and refused 2⁶³. These are offline source checks on Debian 13 x86-64. No new SDK, Windows, ROS or performance result.<br>
+两种读法此前对有行与空窗共误收六例。在 25 个固定用例中仅这六个命令行结果改变。原 48 项检查结果与留档一致。两代锁定的 Room SDK Python 读端均接受 2⁶³−1 纳秒的原生 RN1 历史，拒绝 2⁶³。仅限 Debian 13 x86-64 离线源码复验，没有新 SDK、Windows、ROS 或性能结论。

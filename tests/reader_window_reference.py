@@ -47,6 +47,9 @@ def ordinary(raw, scope, clock, origin, cutoff, pin):
     require(encoded(w) == raw and type(w) is dict and sorted(w) == TOP)
     require(w["schema"] == "kinet.reader-window/1" and w["clock"] == "sim-ns")
     require(w["downstream_delivery_ns"] is None and pos(w["at_ns"]) == pos(cutoff))
+    # Can any representable whole-ms selection cover this ns cutoff?
+    whole, remainder = divmod(cutoff, 1000000)
+    require(whole + int(remainder != 0) <= 9007199254)
     require(all(type(x) is tuple for x in (scope, clock, origin)))
     require(len(origin) == 3 and len(clock) == 3)
     for local in origin:

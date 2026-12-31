@@ -15,6 +15,8 @@ from tools import rove_node as rn
 
 LIMIT = 65536
 MAX = (1 << 53) - 1
+# The enclosing source query uses whole ms. Its projected cut may be finer.
+MAX_ARCHIVE_CUT_NS = (MAX // rn.MS) * rn.MS
 WINDOW = "kinet.reader-window/1"
 REPORT = "rove.reader-references/1"
 UNITS = {"light": "lx", "mass": "g", "surface": "mCel"}
@@ -79,6 +81,7 @@ def _selection(w, scope, clock, origin, at):
     _check((w["group"], w["session"], w["reader"], w["source"]) == scope, "scope")
     _check(scope[3] in UNITS and w["unit"] == UNITS[scope[3]], "unit")
     _check(_num(w["at_ns"]) == _num(at), "cutoff")
+    _check(at <= MAX_ARCHIVE_CUT_NS, "archive_cutoff")
     _num(w["end_ms"], _num(w["start_ms"]), at // rn.MS)
 
 

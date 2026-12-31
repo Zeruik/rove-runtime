@@ -372,3 +372,8 @@ RN1 字节保持原样，仅显式选用的两端交换 RNE1 身份和对应读�
 
 Keep the external historical projection intact. An [RN1 reference](READER-WINDOW.md) carries only the source row number as a batch ID, visible at the exact selected cut. Changing the source value can leave that index identical. Require the separately held window digest. Preserve legitimate empty results, missing evidence and contradictory inputs as distinct outcomes. No implicit downgrade, replay or prediction.<br>
 保留完整的外部历史投影。RN1 批次号只引用原行号，引用在选定时刻才可见。原值改变后索引仍可能一样，所以需要独立保留窗口摘要。空窗、缺证据、冲突输入分别处理。不自动降级、重放或预测。
+
+## After 5aeea0e · Keep the two clock limits separate / 分清两种时钟上限
+
+For [whole-millisecond source histories](READER-WINDOW.md), reject any cut beyond 9,007,199,254,000,000 relative ns before accepting rows or an empty result. Retain sub-ms precision below that ceiling. The original query time is absent from the projection and remains a producer check. RN1 and RNE1 keep their wider native range. Neither an empty window nor an inner batch digest identifies its original history.<br>
+整毫秒来源的窗口超过 9,007,199,254,000,000 相对纳秒时，无论有行还是空窗都拒绝。上限内保留亚毫秒精度。原查询时刻不在窗口中，仍需上游核验。RN1、RNE1 保持原有较宽范围。空窗和内层批次摘要均不足以识别原历史。

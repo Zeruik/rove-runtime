@@ -1,0 +1,430 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "before": true,
+  "sources": {
+    "tools/reader_window.py": "d3a50b0685ea9c721ee3a808345051e5fd17442c85ff83eba864b46241f58467",
+    "tests/reader_window_reference.py": "b2f65789c8915e73c5810365bf6bf9dab3b3efb1bab3f56d92748c5c074b48cd",
+    "docs/READER-CUT-PLAN.md": "29d7d713a200981e31e8f8432ae03ac42341db47b090d467a1473680b365e7e1",
+    "examples/reader-window.json": "105234fee9ba8fe6984c3799c028b37b19950b3ffdb790f683bcdafa16d3c0ca",
+    "tests/reader_cut.py": "717b0e44acd80487e4eb71eccbd5f0cb99a63de7a4327c8ba0dea18f3f8abc1d",
+    "tests/reader_window.py": "fef0de7462cdcbe56bc85abf0fcee15e374b85c82750649a1e0324bb29673e02",
+    "tests/reader_window_native.cpp": "303eaf0139133c2b71416554abee4e4553838545fddfb4d6ad76960fec7e6d74",
+    "tools/rn1_epoch.py": "0114e3ca1523037be2491446fd2edfd1140331dcdef1e5d6ff00312eff1e0b8a",
+    "tools/rove_node.py": "691d7d2ac854f5ec8db63c629ef8ffd587a7cee1da8e91b4d8540179bab74ee2",
+    "src/experimental/rove/rn1_epoch.hpp": "d65f7b06c2bc752ecb8b611dc8b6421cc6df47df79ad4fe60960d52bc441b969",
+    "src/experimental/rove/rn1_order.hpp": "f3e20456e684953763044052c95709387496ff8c208134681efcf47c38e5a1d9",
+    "tests/first_batch.py": "3fb84091f9774e5dcb6e7112ef97b524d9781f642171ca8f79195729e28575c9",
+    "tests/rn1_order.py": "bac732359626ad192d4e1e047ea9cd0bd3556143a9047e1c970554197eae7a49",
+    "tests/room_bash_trial.py": "06d85ca38ade3091a72baa5d880c39d2882c04212b8737f0a1bc89e1cbf57639",
+    "tools/room_trial.py": "17cae4702a33204c3b913b35e6e5782ffbf3116f1c3dc63e1ef0bd68a03bea8e"
+  },
+  "windows": {
+    "decisions": {
+      "H-1": {
+        "expected": "history",
+        "ordinary": "history",
+        "input_sha256": "ec275c9460ec0a7b5ffba74e644b737b0daa64ec1df8065df1360611ff3bfa60",
+        "state": "history",
+        "reason": "exact_cut",
+        "window_B": 1019,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 1438,
+          "stdout_sha256": "2d08dc818a7522c1f1838345d1577e05cde9fb3189e9734762be17e167da5b3e"
+        },
+        "sequences": [
+          1,
+          4
+        ],
+        "ages": [
+          "eligible_then",
+          "eligible_then"
+        ],
+        "archive_B": 177,
+        "seal_B": 97,
+        "archive_sha256": "5ee66874fbf244b404fd49831338296516e4571c0a7268d500ba1894c8bbe86e",
+        "seal_sha256": "d912a0dcc82036f7c52c9dee18fb4868366d1636d3bc6730fcd17c6beeec9d2a"
+      },
+      "empty_H-1": {
+        "expected": "empty",
+        "ordinary": "empty",
+        "input_sha256": "73c0da357b591fd96b09a5a92aadee4a688163d2b430dae38b7eaec2692ef076",
+        "state": "empty",
+        "reason": "no_supported_rows",
+        "window_B": 238,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 440,
+          "stdout_sha256": "51eb571968c79cfa063693a76f139a841a5018eb193f34471155915823dea5de"
+        }
+      },
+      "H": {
+        "expected": "history",
+        "ordinary": "history",
+        "input_sha256": "4a8b132531a9fa6c18cdd0589dbd55c8af0369ef4526abd27cfcbd66eb023503",
+        "state": "history",
+        "reason": "exact_cut",
+        "window_B": 1019,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 1437,
+          "stdout_sha256": "5f21123d7f47ea9b9a882008c47986ca3ae60e7d03202647315120033d232f3a"
+        },
+        "sequences": [
+          1,
+          4
+        ],
+        "ages": [
+          "expired_then",
+          "eligible_then"
+        ],
+        "archive_B": 177,
+        "seal_B": 97,
+        "archive_sha256": "b3a11a315cb59b418de55a6a4df8e150b8647b77edb1cd214371d8fcb0de856b",
+        "seal_sha256": "98e7c08c07a35a213eed02522fd1d7baed940785f7042bb6ba0f119c67da8f16"
+      },
+      "empty_H": {
+        "expected": "empty",
+        "ordinary": "empty",
+        "input_sha256": "f5080f4a74cc34f36393b884e97b91fdc7c1e28b7e39dbefef7de8b6cdcde073",
+        "state": "empty",
+        "reason": "no_supported_rows",
+        "window_B": 238,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 440,
+          "stdout_sha256": "a310cad5d927e0e72ebcf28f5d631643f8b45a7d9e8f3da688ae5d723134d6ea"
+        }
+      },
+      "H+1": {
+        "expected": "rejected",
+        "ordinary": "history",
+        "input_sha256": "4ea3c06ae85423aa5245e5db498c109d3aba9761faa102a994e092167617c0c5",
+        "state": "history",
+        "reason": "exact_cut",
+        "window_B": 1019,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 1437,
+          "stdout_sha256": "12910869043d8b3610df79cf6f9a2c1142cb2346f44b4c6e5fcc90f12eaa3401"
+        },
+        "sequences": [
+          1,
+          4
+        ],
+        "ages": [
+          "expired_then",
+          "eligible_then"
+        ],
+        "archive_B": 177,
+        "seal_B": 97,
+        "archive_sha256": "b81388513280e5c8441b61dcaf576c4e75cd354afd4c258e5b95c1a0bd7c5c6e",
+        "seal_sha256": "9a8d405a73612cf2aa530d30c0ac1280dd6b82b844352e96a9f6bf3b09d9ff9f"
+      },
+      "empty_H+1": {
+        "expected": "rejected",
+        "ordinary": "empty",
+        "input_sha256": "32dc31e7a950bf0f42854487391a78bd6c3db0b768fd5eea77947248fef60a8e",
+        "state": "empty",
+        "reason": "no_supported_rows",
+        "window_B": 238,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 440,
+          "stdout_sha256": "27785faea822718ed78d311be36c1b62e48630785d31e241846d4d6e84833207"
+        }
+      },
+      "M-1": {
+        "expected": "rejected",
+        "ordinary": "history",
+        "input_sha256": "27e5c7041e9580f3abb05d0a7dafc63cffcb45191c1b72aaebb8385cd47da1a3",
+        "state": "history",
+        "reason": "exact_cut",
+        "window_B": 1019,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 1437,
+          "stdout_sha256": "94b89f0b85b4d800ec70ba79c3158f744bc5dbafd85ad3710cf59579731b849f"
+        },
+        "sequences": [
+          1,
+          4
+        ],
+        "ages": [
+          "expired_then",
+          "eligible_then"
+        ],
+        "archive_B": 177,
+        "seal_B": 97,
+        "archive_sha256": "d6da33c06d900faa21126a9df1ae098bd8a8ab45194e6a8be4bae593de0033d3",
+        "seal_sha256": "f5180b1cdb9119ee55a4de07ce4bdf78ca7613bd0d7ea571d27dc392566ac19e"
+      },
+      "empty_M-1": {
+        "expected": "rejected",
+        "ordinary": "empty",
+        "input_sha256": "67c97732e845a091c467273b7ee8fc58f1295d3999c09778be146f072f89bc56",
+        "state": "empty",
+        "reason": "no_supported_rows",
+        "window_B": 238,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 440,
+          "stdout_sha256": "ef55f1bfb2cf27e608dded21633958c02d19c08597fc9167cacec50a0c59a980"
+        }
+      },
+      "M": {
+        "expected": "rejected",
+        "ordinary": "history",
+        "input_sha256": "eeb3260c6d95a01c707c63b14501acf4d6001cad37e8e936704412e26c588a68",
+        "state": "history",
+        "reason": "exact_cut",
+        "window_B": 1019,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 1437,
+          "stdout_sha256": "209dd21f8fcd400d4db73efb11f215b6f00549a1dd67c4d6e7970cc3f47f8dd2"
+        },
+        "sequences": [
+          1,
+          4
+        ],
+        "ages": [
+          "expired_then",
+          "eligible_then"
+        ],
+        "archive_B": 177,
+        "seal_B": 97,
+        "archive_sha256": "94052fba8f0f694f212100d2bb54a634ff74346c9db7480c0afe4945ede149b8",
+        "seal_sha256": "71d748c08ec5a4519d6fcf6d60dd597eff4899a45ae68a238ef73f86ec437005"
+      },
+      "empty_M": {
+        "expected": "rejected",
+        "ordinary": "empty",
+        "input_sha256": "2e87195e1801eba3863e3160d14ee62168a8ca43de13427c44c9a4eb67bae443",
+        "state": "empty",
+        "reason": "no_supported_rows",
+        "window_B": 238,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 440,
+          "stdout_sha256": "1b949cc43dd8d6a02bf8f30874a9dfd069c492c053c4794c0617a0f93b3a66af"
+        }
+      },
+      "M+1": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "c3cbcd4096b2087a017b489fae9926b7a73df36d8b04d05b585ddff271aaef34",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "empty_M+1": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "6118fd85e70c60746c9aeec242a311ce0a11b51f86f6c8e430b6d9334a9c3380",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 238,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "M+2": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "20cd48eba3e28c109939491eac2d952e3e554e987a82b198e4fe2da72dc8799b",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "empty_M+2": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "f0ceb6f0bb691eba360183e0390a736659c0b29bcac84d8c17da56be6fd15254",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 238,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "capture_at_H": {
+        "expected": "history",
+        "ordinary": "history",
+        "input_sha256": "473fe35dc25744e3abb18dd36ec01d9ff789a96c18bc91d02f4532ab24ac7eed",
+        "state": "history",
+        "reason": "exact_cut",
+        "window_B": 628,
+        "cli": {
+          "exit": 0,
+          "stdout_B": 988,
+          "stdout_sha256": "4466fe720d360e0538f5494bff9c1464198af014f692a404b0ef6d0466545287"
+        },
+        "sequences": [
+          1
+        ],
+        "ages": [
+          "eligible_then"
+        ],
+        "archive_B": 129,
+        "seal_B": 98,
+        "archive_sha256": "6c2d631655ac28fc0da0baa25acd1ca126d05c07a355586047d704d432033610",
+        "seal_sha256": "5a3e994c3c9660203e672c43f0b9aec0a2a80df9bd204970f57eed8d9a796ba7"
+      },
+      "missing_expected_cut": {
+        "expected": "unknown",
+        "ordinary": "unknown",
+        "input_sha256": "4a8b132531a9fa6c18cdd0589dbd55c8af0369ef4526abd27cfcbd66eb023503",
+        "state": "unknown",
+        "reason": "missing_selection",
+        "window_B": 1019,
+        "cli": {
+          "exit": 3,
+          "stdout_B": 145,
+          "stdout_sha256": "1bf6406abb729b1524204da00fe15762271c184dba667c20347b669fae029988"
+        }
+      },
+      "other_cut": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "4a8b132531a9fa6c18cdd0589dbd55c8af0369ef4526abd27cfcbd66eb023503",
+        "state": "rejected",
+        "reason": "cutoff",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 135,
+          "stdout_sha256": "b6c473c1bc307e170604f88dbceb6ffd8d1cafd5e7427ddc33d89e76876038f9"
+        }
+      },
+      "quoted_cut": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "bd0170968beebbebd966059e69b4976e1f57f8f00ea84cc9162b84b6a6c7f20f",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1021,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "wrong_clock": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "389c276d42e58273a1132309df28810cb798e80b50908a3a127e48b51955af4c",
+        "state": "rejected",
+        "reason": "clock_or_delivery",
+        "window_B": 1020,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 146,
+          "stdout_sha256": "8f3cff8277178f87356f2c96b240406001bc0f029bdbd7d0275d489bbb8f7424"
+        }
+      },
+      "too_many_ms": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "05719b461721f24398e52c6feebdf3a3e4f2049c1369c8d27f8fdfe56014ac94",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "late_mapping": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "c31819f2aca78ccfe69fe12c7ca9f130f6454a0913047f476254721ddb485cef",
+        "state": "rejected",
+        "reason": "after_cutoff",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 141,
+          "stdout_sha256": "7aad2854dab24345216f7bb5fb67c0c61e3296580e94836c4c05a9757a4d551c"
+        }
+      },
+      "last_safe_fact": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "6aeeee386723029249534cc150bea714d6557160e1c90a6780cc0384b642192c",
+        "state": "rejected",
+        "reason": "after_cutoff",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 141,
+          "stdout_sha256": "7aad2854dab24345216f7bb5fb67c0c61e3296580e94836c4c05a9757a4d551c"
+        }
+      },
+      "unsafe_fact": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "47b11ac563cc224e5e6fb640db3833d24d063f9e0eaae1ec6d88457c8193d2df",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "unsafe_visible": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "1a28fec2d67abcab6e66fff17812e3477e3064cb517ded50a4505701c348e93e",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      },
+      "unsafe_interval": {
+        "expected": "rejected",
+        "ordinary": "rejected",
+        "input_sha256": "8ba0f0ed79a28e6733f3b94706b2de28a63f90ddfa393ffe516b765214e17680",
+        "state": "rejected",
+        "reason": "integer_range",
+        "window_B": 1019,
+        "cli": {
+          "exit": 2,
+          "stdout_B": 142,
+          "stdout_sha256": "79b625cbc97e2b60a0b906116b34f29339580d6206d39cf7a19c5bd7ebbae3f8"
+        }
+      }
+    },
+    "mismatches": [
+      "H+1",
+      "empty_H+1",
+      "M-1",
+      "empty_M-1",
+      "M",
+      "empty_M"
+    ]
+  }
+}
