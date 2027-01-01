@@ -1,0 +1,112 @@
+name: Offline package acceptance for daf9295
+on:
+  push:
+    branches: ['ci/portable-daf9295']
+permissions: {}
+jobs:
+  portable:
+    if: github.actor_id == '126167075' && github.repository_id == '1513782751' && github.repository == 'Zeruik/rove-runtime' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      SOURCE: daf9295a34dddb637f63e789172c85b131a6123f
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check pinned public development source without credentials
+        run: |
+          set -euo pipefail
+          git init -q .
+          git config --local core.autocrlf false
+          git fetch -q --depth=1 --no-tags https://github.com/Zeruik/rove-runtime.git "$SOURCE"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = f5007013ebf89b5a30ae2e4714880ff9ea9e9803
+          for fmt in '%an <%ae>' '%cn <%ce>'; do
+            test "$(git log -1 --format="$fmt")" = "TechABJ <${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com>"
+          done
+          if [[ "$RUNNER_OS" == Windows ]]; then py=python; else py=python3; fi
+          echo "PY=$py" >> "$GITHUB_ENV"
+          "$py" -I -B tools/verify.py
+          "$py" -I -B -S tools/audit.py
+      - name: Build native tools and run from a clean install prefix
+        run: |
+          set -euo pipefail
+          cmake -S . -B build/ci -DCMAKE_BUILD_TYPE=Release -DROVE_BUILD_SETUP=ON
+          cmake --build build/ci --config Release --parallel 2
+          cmake --install build/ci --config Release --prefix build/sdk
+          test "$(build/sdk/bin/rove-runtime version | tr -d '\r')" = 0.1.0-alpha.6
+          build/sdk/bin/rove-ppc check
+          mkdir build/smoke
+          cd build/smoke
+          ext=''
+          if [[ "$RUNNER_OS" == Windows ]]; then ext=.exe; fi
+          "$PY" -I -B ../../tests/lesson.py "../sdk/bin/rove-runtime$ext" "../sdk/bin/lesson$ext" "../sdk/bin/imu_csv$ext"
+      - name: Package and verify portable install and removal
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            "$PY" -I -B tools/pack.py windows --exe build/ci/Release/rove-runtime.exe
+          else
+            "$PY" -I -B tools/pack.py linux --exe build/ci/rove-runtime
+          fi
+          "$PY" -I -B tests/portable.py --archive dist/rove-runtime-0.1.0-alpha.6-*
+      - name: Check previous public package and replay through upgrade and rollback
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            file=rove-runtime-0.1.0-alpha.5-windows-x86_64.zip
+            expected=5de1090088c0437c2e1a2fb9b90d090ad60975ef0650a56badcc44394683b1c1
+          else
+            file=rove-runtime-0.1.0-alpha.5-linux-x86_64.tar.gz
+            expected=13991e0e8bc2241d7ded0550a5b3772e7abf1a82dfc34eea46995a36c35e6b94
+          fi
+          curl --proto '=https' --proto-redir '=https' -fsSL --max-time 60 "https://github.com/Zeruik/rove-runtime/releases/download/v0.1.0-alpha.5/$file" -o "build/$file"
+          echo "$expected  build/$file" | sha256sum --check
+          "$PY" -I -B - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, tarfile, zipfile
+          base = pathlib.Path('build').resolve()
+          ext = '.exe' if os.name == 'nt' else ''
+          old, new = '0.1.0-alpha.5', '0.1.0-alpha.6'
+          def extract(path, version):
+              dest = base / version
+              dest.mkdir()
+              if ext:
+                  with zipfile.ZipFile(path) as z:
+                      z.extractall(dest)
+              else:
+                  with tarfile.open(path) as t:
+                      t.extractall(dest, filter='data')
+              folder, = dest.iterdir()
+              assert folder.name.startswith('rove-runtime-' + version + '-')
+              return folder
+          a = extract(next(base.glob('rove-runtime-' + old + '-*')), old)
+          b = extract(next(pathlib.Path('dist').glob('rove-runtime-' + new + '-*')), new)
+          root = base / '升级 rollback'
+          record = base / 'original.rvr'
+          manager = b / 'bin' / ('rove-manage' + ext)
+          def run(*args):
+              return subprocess.check_output(args, cwd=base, timeout=45)
+          for op, source, version in [('install',a,old), ('update',b,new), ('rollback',None,old)]:
+              status = json.loads(run(manager, op, '--root',root,*(['--source',source] if source else [])))
+              assert status['current'] == version, status
+              exe = root / 'versions' / version / 'bin' / ('rove-runtime'+ext)
+              assert run(exe,'version').decode().strip() == version
+              if op == 'install':
+                  run(exe,'demo','--scene','greenhouse','--record',record,'--json')
+                  original = record.read_bytes()
+              assert json.loads(run(exe,'replay','--input',record,'--json').splitlines()[-1])['delivered'] == 180
+              assert original == record.read_bytes()
+              print(op, version, 180, hashlib.sha256(original).hexdigest(),flush=True)
+          run(manager,'uninstall','--root',root)
+          assert not root.exists() and original == record.read_bytes()
+          print('uninstalled, unchanged archive',len(original))
+          PY
+      - name: Native CTest suite
+        if: always() && !cancelled()
+        run: ctest --test-dir build/ci -C Release --no-tests=error --output-on-failure
