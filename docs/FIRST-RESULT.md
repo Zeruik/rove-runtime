@@ -73,3 +73,44 @@ A future integration must bind the source session, membership epoch, reader gran
 后续整合须将来源会话、成员代次、读者授权、能力修订和结果依赖绑定到同一时间域。在提交前和使用时各核对一次。时间映射未知时不作当前使用。历史与普通观测按各自权限独立可读。
 
 [Separate Windows demand trial / 独立的 Windows 按需计算试验](DEMAND-RESULTS.md)
+
+## Same value, different producer revision / 数值相同，能力版本已变
+
+[Run the second example / 第二个示例](../examples/bound_read.cpp) · C++17 · MIT
+
+From the repository root, use a C++17 compiler with GCC-compatible options. The example uses fixed local data. It does not load a driver or start a service.<br>
+在仓库根目录使用兼容 GCC 选项的 C++17 编译器。示例只处理固定本地数据，不加载驱动或启动服务。
+
+Linux (Bash) / Linux 终端
+
+```bash
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude -Isrc/experimental examples/bound_read.cpp -o bound_read
+./bound_read
+```
+
+Windows (PowerShell, MinGW-w64) / Windows 终端（需 MinGW-w64）
+
+```powershell
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude -Isrc/experimental examples/bound_read.cpp -o bound_read.exe
+if ($LASTEXITCODE -eq 0) { .\bound_read.exe }
+```
+
+Expected output / 预期输出
+
+```text
+budget=63 refused calculations=0
+budget=64 mean_mC=21500 current
+replacement cached=21500 old_binding=reject new_binding_only=unknown
+new_inputs mean_mC=21500 previous_attempt=reject current=2
+deadline current=reject history=1 calculations=2
+```
+
+1. **Budget / 预算** — The offer needs 64 KiB after the foreground reserve. A 63 KiB request stops before computation. The numbers are declarations, not measured RAM.<br>
+   扣除前台预留后，该能力需要 64 KiB。63 KiB 的请求在计算前停止。这里用的是声明值，未测实际内存。
+2. **Binding / 绑定** — Save the directory selection when computing. Replacing the offer invalidates its revision. A cached mean can still match the inputs. A new selection alone gives no evidence about who computed it, so this example reports `unknown` without retrying.<br>
+   计算时保存目录选择。替换能力声明后，旧修订号失效。缓存均值仍可能符合输入。仅凭新选择无法确认旧结果的计算来源，示例返回 `unknown`，不自动重试。
+3. **Result / 结果** — A new observation with the same value and an explicit request produce result 2. A claim carrying result 1's attempt fails. At the request deadline, current use fails while the reviewer can inspect result 1 as history.<br>
+   新观测即使数值相同，也会在显式请求后产生结果 2。给它填入结果 1 的尝试编号会被拒绝。达到请求期限后不能当作当前值使用，审阅者仍可按历史身份查看结果 1。
+
+The example keeps the selection in memory beside the result. This check applies only to this trusted, sequential example. It does not authenticate providers, change the cache or store a binding in the offline archive. The Linux label describes a fictional offer. Ordinary subscription and prediction settings are unchanged.<br>
+示例在内存中把能力选择与结果一同保留。检查仅适用于这个可信顺序示例。它不认证提供方，不修改缓存，也不向离线档案写入绑定。Linux 标签仅描述虚构的能力提供方。普通订阅和预测设置保持不变。

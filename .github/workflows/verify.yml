@@ -1,5 +1,7 @@
 name: Native and ROS simulation
 on:
+  push:
+    branches: ['ci/bound-read-9d0239f']
   workflow_dispatch:
     inputs:
       room_app_only:
@@ -45,6 +47,39 @@ on:
         default: "1000"
 permissions: {}
 jobs:
+  history:
+    if: github.event_name == 'push' && github.actor_id == '126167075' && github.repository_id == '1513782751' && github.repository == 'Zeruik/rove-runtime' && github.ref == 'refs/heads/ci/bound-read-9d0239f' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - name: Verify the public source, previous SDKs and standalone history lesson
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git config --local core.autocrlf false
+          git fetch -q --no-tags --depth=1 https://github.com/Zeruik/rove-runtime.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$RUNNER_OS" == Windows ]]; then py=python; else py=python3; fi
+          # Development metadata check. The release audit stays separate and unchanged.
+          privacy_email="${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          for who in author committer; do
+            if [[ "$who" == author ]]; then fmt='%an <%ae>'; else fmt='%cn <%ce>'; fi
+            identity="$(git log -1 --format="$fmt")"
+            [[ "$identity" == "TechABJ <$privacy_email>" || "$identity" == "TechABJ <zeruik@qq.com>" ]]
+          done
+          "$py" --version
+          g++ --version
+          "$py" -I -B -S tools/verify.py
+          "$py" -I -B -S tools/audit.py
+          "$py" -I -B -S tools/result_history_acceptance.py
+          git diff --exit-code HEAD --
   windows:
     if: github.repository == 'Zeruik/rove-runtime' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: windows-2025
