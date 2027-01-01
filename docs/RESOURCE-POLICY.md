@@ -4,6 +4,33 @@
 
 Base 7e42574. This optional C++17 experiment consumes caller-supplied synthetic snapshots. It returns advice only. No background thread, telemetry probe, power setting, allocation, task, device, network or prediction. No new dependencies. Leave ROVE_RESOURCE_LAB off (default) or revert this source checkpoint. No persisted state or migration.
 
+## Draft decision · When to prepare a result / 决策草案 · 何时提前计算
+
+**Start on demand.** A reader often asks for a report total. If a new edition has the same total, the earlier answer still describes the earlier edition. Use ordinary on-demand evaluation as the sole correctness reference. A request for history may name that edition explicitly. A cached answer never becomes a new observation.
+
+**从按需计算开始。** 读者经常查询报表合计。报表换版后，即使总数相同，旧答案仍属于旧版。正确性只以普通按需计算为准。查历史时可以明确指定旧版，缓存结果不能充当新观测。
+
+**Available today.** [RDN1](RFC-004.md) budgets notification bytes. [Result reuse](DERIVED-RESULT.md) and the resource advice above are separate experiments. A display hint grants no computing budget. The following decision rules propose how to connect them. They add no runtime setting.
+
+**现有边界。** [RDN1](RFC-004.md) 限制通知字节数。[结果复用](DERIVED-RESULT.md) 与本页的资源建议是独立实验。显示提示不授予计算预算。以下为衔接规则草案，未新增运行时开关。
+
+1. **May we prepare?** Keep speculation off by default. Only consider disposable, side-effect-free work. Use history visible before the decision. Decline if demand evidence, supply, source, freshness or a credible cost ceiling is unknown. Protect foreground capacity and reserve the upper cost bound from the remainder. A good past hit rate cannot guarantee the next request.<br>
+   **能否提前计算？** 默认关闭推测。只考虑可丢弃、无副作用的计算。只用决策前已可见的历史。需求依据、供电、来源、时效或可信成本上限不明时不提前计算。先保护前台容量，再从余量中按上限预留。历史命中率不能保证下一次需求。
+2. **What was spent?** Charge each completed increment once. On withdrawal or cancellation, stop at a defined boundary and release only the unused reservation. Keep uncertain charges unresolved. Never infer completion from a debit or automatically retry an unknown operation.<br>
+   **实际花了多少？** 每个已完成增量只扣一次。授权撤回或取消时在约定边界停止，只释放未用预留。支出不明时保留未知。扣账不能证明任务完成，未知操作不自动重试。
+3. **May we serve it?** On a real request, recheck reader permission, generation, operation, contract revision, input identity and content, result origin and exclusive expiry. Discard a mismatch. Compute on demand from eligible inputs or report unavailable. Without a request, deliver nothing.<br>
+   **能否交付？** 实际请求到达后，重新核对读取权限、代际、操作、契约版本、输入身份与内容、结果来源及有效期。到期即失效。不匹配就丢弃，用合格输入按需计算，否则明确不可用。没有请求就不交付。
+
+### How to decide whether it helps / 怎样判断是否值得
+
+Preparing a single-use answer can move work before a request. A miss adds work. A future resource node should show supply, estimated runtime and thermal headroom with units, source, sample time, expiry and uncertainty. Keep goals separate. For latency, compare request-to-visible P95/P99 under an energy cap. For energy, compare measured joules for the whole workload under the same latency target. Operation counts cannot establish watts or battery life.
+
+提前准备一次性答案能把工作移到请求前，猜错则增加工作。未来的资源节点应展示供电、预计续航和热余量，并注明单位、来源、采样时刻、有效期和不确定性。低延迟目标在能耗上限内比较请求到可见的 P95/P99。节能目标在相同延迟要求下比较整段负载的实测焦耳数。操作次数推不出瓦数或续航。
+
+Compare on-demand execution, a versioned shared cache and optional preparation on the same held-out requests, including multiple readers and periods without demand. Match outputs, freshness, coverage and retention. Include idle time, checks, memory, discarded work and fallback. Report misses and refusals separately. Leave preparation off without measured benefit for the chosen goal.
+
+用同一批留出请求比较按需计算、带版本的共享缓存和可选预计算，覆盖多读者与无需求时段。结果、鲜度、覆盖率和保留义务须一致。计入空闲期、校验、内存、丢弃和回退，分列未命中与拒绝。所选目标没有实测收益就保持关闭。
+
 ## Reproduce / 复验
 
 From the repository root on Windows or Linux under WSL, run one of the following. Each successful binary emits 53 event rows, a summary and 18 batch measurements. Source inputs are in fixture(), including omissions and explicit units.
