@@ -70,6 +70,13 @@ A simulated room has two readings, 21 °C and 22 °C. A display and a reviewer b
 These are simulated times. Windows and [native Debian 13 / 原生 Debian 13](evidence/first-result-debian.jsonl) produced the same eight lines. The earlier WSL mount failure remains unresolved. Ordinary delivery stays the default. This checks output only. Transport speed was not measured.<br>
 以上均为仿真时间。Windows 和独立原生 Debian 13 的八行输出一致。此前 WSL 挂载失败仍未解决。默认仍走普通交付路径。本次核验输出，未比较传输速度。
 
+### Does a saved result still apply? / 保存的结果现在还能用吗？
+
+[Try the one-file C++17 example / 单文件 C++17 示例](examples/result_history/README.md) · [Source / 源码](examples/result_history/rove_history.cpp) · [Checked output / 实测输出](evidence/result-history.json)
+
+Two text revisions both yield five words. Run `demo` to see which one is current, why withdrawal matters after a restart, and when a result becomes history. An independently kept minimum generation can reject an older file. If all evidence rolls back together, the reader cannot detect it.<br>
+两次文本统计都是五个词。运行 `demo --zh`，查看哪一次仍然有效、撤销如何影响重启后的读取，以及到期后为何只能回读历史。另存的代际下限可以拦住旧档。若所有依据一同回退，读端仍无法识别。
+
 ## 3 · Transport basics for ROS learners / ROS 初学者的传输基础
 
 Ordinary publish and subscribe is the common starting point. It remains usable on its own, without result matching or prediction. The terms below describe Rove’s native interfaces.<br>

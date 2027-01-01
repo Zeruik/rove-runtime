@@ -412,3 +412,8 @@ Debian 13 上两版均拒绝上述倒退时序，即使摘要匹配也一样。�
 
 [Plan / 方案](BINDING-CACHE-PLAN.md) · [Guide / 教程](BINDING-CACHE.md) · [Ledger / 逐笔记录](../evidence/binding-cache-debian.json) · [Regression / 回归](../evidence/binding-regression.json). On Debian 13 x86-64, all 76 read results matched both ordinary controls. With 24 reads, text cost 50,602 B, compact full evidence 49,666 B and reuse 49,765 B. The fresh package test first failed on a missing build directory. The test now prepares it. Both pinned Room SDKs read the inner histories and the prior 22 and 25 checks reproduced byte for byte. No new release, Windows, ROS or timing claim.<br>
 在 Debian 13 x86-64 上，76 次读取与两种普通对照结果一致。24 次读取的文本、紧凑全量及复用分别为 50,602、49,666 和 49,765 B。首次干净目录包测试因缺少构建目录失败，现已由测试入口准备。两代锁定的 Room SDK 均能读回内层历史，原 22 项和 25 项检查逐字节复现。未发布新版，没有新增 Windows、ROS 或计时结论。
+
+## RTI1 · Offline source lesson / 离线源码示例
+
+[Guide / 指南](../examples/result_history/README.md) · [Debian output / Debian 输出](../evidence/result-history.json). The C++17 reader reproduced 154 earlier replies across 27 groups. Partial evidence caused three false revalidations in the first prototype. Review caught four more when the epoch or calculation version was missing. All seven have regression checks. View 3 and its matching declaration were refused with minimum 4, but passed if the minimum also rolled back to 3. A full view takes 388 B plus a 20 B logical head and optional 8 B minimum. No runtime or ROS change.<br>
+新入口保持原 27 组共 154 条响应。原型曾在缺少部分依据时出现三次误收。复核又发现四例，涉及缺少选择代或计算版本。七例均已修复并加入回归。第 3 代正文和声明在下限 4 时被拒绝，下限也退到 3 时则误收。满表 388 字节，另计 20 字节声明和可选 8 字节下限。不改变运行时或 ROS 接口。

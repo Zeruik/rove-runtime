@@ -416,3 +416,8 @@ The checker can reread its JSON declaration. Keep the SDK, frame, journal, unit 
 
 [Fixed comparison / 固定对照](BINDING-CACHE.md) · Keep the bounded binding table opt-in. No fixed series used fewer total application bytes than the compact full selection. Before any broader use, verify that the producer and verifier retain independent selections across restart and can retire a session together. Measure the cost of that handoff under the same service. Do not extrapolate a crossover or weaken the evidence requirement.<br>
 有界登记表保持可选。固定的各组中，应用总字节均未低于紧凑全量对照。扩大范围前，须验证来源端与核验方重启后仍独立保管选择依据且能共同终止旧会话，在同等服务下计入该交接成本。不外推收益起点，不减弱依据要求。
+
+## RTI1 · Result history / 结果历史
+
+[Try the source / 运行源码](../examples/result_history/README.md). Keep the lab opt-in. Rebuild and check the standalone source with `python3 -I -B -S tools/result_history_bundle.py --check`. The next gate is an independently maintained freshness source, separate from the supplied archive. Keep the joint rollback counterexample and existing SDKs unchanged.<br>
+保持显式选用。上述命令在新目录编译并核对源码包。下一门槛是独立于待审档案的最新性依据，保留共同回退反例及已有开发包。

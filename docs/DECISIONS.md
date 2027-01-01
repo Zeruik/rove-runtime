@@ -387,3 +387,8 @@ Use [RQB1](RECORD-WINDOW.md) only with a trusted source selection and independen
 
 [Bound the session / 限定会话](BINDING-CACHE.md) · A lookup can supply one RQB1 token, never the verifier’s independent ID or digest. Expiry and revocation retain the generation floor. An unavailable grant yields unknown. Conflicting evidence after a hit is refused. The optional source module holds no projection, result or retry queue. Keep normal reads and prediction defaults unchanged.<br>
 查找只提供一份 RQB1 选择串，不能替核验方提供独立编号或摘要。到期和撤销后仍保留代际上界。登记不可用则未知，命中后依据冲突则拒绝。可选源码模块不保管窗口、结果或重试队列。普通读取和预测默认设置不变。
+
+## RTI1 · Recheck before reuse / 复用前重新核验
+
+[Source lesson / 源码示例](../examples/result_history/README.md). Keep current use distinct from explicit historical reads. Preserve the original 120-byte RTS1 row. A three-entry view keeps withdrawn IDs. An optional independently retained minimum generation rejects older declarations after restart. A lower bound does not identify the latest generation. Never derive it from the table being checked.<br>
+当前资格和历史读取分开。单条仍为 120 字节，三槽表保留撤销编号。重启后可另给独立代际下限，拒绝更早的声明。下限无法证明什么是最新状态，不能从待审表本身取得。

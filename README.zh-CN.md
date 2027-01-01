@@ -23,6 +23,8 @@
 
 [逐窗双读尾延迟诊断](docs/DEMAND-TAIL.md) · 后续小规模对照中，同一程序的波动足以盖过原先几纳秒的变化，原因仍未确定。保留早前全部负结果。
 
+[结果历史 · 单文件 C++17 示例](examples/result_history/README.md)演示两个同为五个词的结果，哪个仍然有效，哪个只能作为历史回读。另存的代际下限能拦住旧表，但无法识别所有依据一起回退。
+
 **选择版本** · [运行时 alpha.5](https://github.com/Zeruik/rove-runtime/releases/tag/v0.1.0-alpha.5) 是已发布的预览。Room SDK 是独立源码包。主分支 alpha.6 仍暂停发布。[兼容矩阵](docs/COMPATIBILITY.md)列出已验证的 ROS 接口。组合、能力、派生结果、契约和资源策略实验默认关闭。
 
 <details>

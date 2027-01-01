@@ -1,0 +1,121 @@
+{
+  "platform": "Debian 13.7 x86-64",
+  "compiler": "g++ 14.2.0",
+  "python": "3.12.16",
+  "package_sha256": "a1a2693f55e5e022c7e1a266291d876b845ca86ad47f26a89f69a30bf1132660",
+  "package_bytes": 52050,
+  "result": {
+    "version": "Rove Result History 1.0.0-preview.1 | RTS1 RTI1 | TechABJ",
+    "source_sha256": "3c45b9f7de9295f111ba7a5390ca5d98fab83771029aba4e9ba1c25d21b49ef5",
+    "frame_bytes": [
+      148,
+      268,
+      388,
+      388
+    ],
+    "checks": {
+      "same-count-old": "view=3 minimum=3 load=loaded id=72.1 now=12 current=stale history=available 5 words (produced=4, original_end=30)",
+      "same-count-new": "view=3 minimum=3 load=loaded id=72.2 now=12 current=revalidated 5 words (produced=8, original_end=30)",
+      "joint-rollback-with-independent-floor": "view=3 minimum=4 load=below-floor id=72.2 now=12 current=unknown history=unknown",
+      "joint-rollback-including-floor-undetected": "view=3 minimum=3 load=loaded id=72.2 now=12 current=revalidated 5 words (produced=8, original_end=30) history=available 5 words (produced=8, original_end=30)",
+      "missing-floor": "view=3 minimum=0 load=no-floor id=72.2 now=12 current=unknown",
+      "newer-floor": "view=4 minimum=5 load=below-floor id=73.1 now=12 current=unknown",
+      "revoked": "view=4 minimum=4 load=loaded id=72.2 now=12 current=revoked history=revoked",
+      "no-revival": "view=4 minimum=4 load=loaded id=72.1 now=12 current=stale history=available 5 words (produced=4, original_end=30)",
+      "other-session": "view=4 minimum=4 load=loaded id=73.1 now=23 current=revalidated 18 bytes (produced=10, original_end=24)",
+      "exclusive-end": "view=4 minimum=4 load=loaded id=73.1 now=24 current=expired history=available 18 bytes (produced=10, original_end=24)",
+      "unavailable-before-capture": "view=4 minimum=4 load=loaded id=73.1 now=10 current=unknown",
+      "empty": "view=4 minimum=4 load=missing id=73.1 now=12 current=unknown",
+      "wrong-generation": "view=4 minimum=4 load=identity id=73.1 now=12 current=unknown",
+      "short": "view=4 minimum=4 load=length id=73.1 now=12 current=unknown",
+      "damage": "view=4 minimum=4 load=damage id=73.1 now=12 current=unknown",
+      "unsupported": "view=4 minimum=4 load=format id=73.1 now=12 current=unknown",
+      "missing-source-retains-tick": "unknown",
+      "missing-epoch-retains-tick": "unknown",
+      "missing-source-retains-expiry": "expired",
+      "missing-source-retains-revision": "stale",
+      "epoch-missing-shorter": "expired",
+      "algorithm-missing-shorter": "expired",
+      "epoch-missing-newer": "stale",
+      "algorithm-missing-newer": "stale",
+      "foreign-clock": "unrelated evidence ignored",
+      "foreign-session": "unrelated evidence ignored",
+      "unidentified-selection": "unrelated evidence ignored",
+      "unknown-mask-high": "unrelated evidence ignored",
+      "resurrection": "rejected, retained slots unreadable",
+      "shrink": "rejected, retained slots unreadable",
+      "rewrite": "rejected, retained slots unreadable",
+      "fork": "rejected, retained slots unreadable",
+      "duplicate-id": "rejected, no retained slots",
+      "order": "rejected, no retained slots",
+      "unavailable-newer-view": "unknown until explicit restore, then revoked"
+    },
+    "rollback_limit": "common rollback of all inputs is undetectable"
+  },
+  "prior": {
+    "unchanged_responses": 154,
+    "case_groups": 27,
+    "partial_evidence_before_false_revalidations": 3,
+    "partial_evidence_after_false_revalidations": 0,
+    "older_cases_matching_stdout_and_exit": 43,
+    "usage_diagnostics_added_on_stderr": [
+      "overlong-control",
+      "negative-key",
+      "bad-predicate",
+      "oversized-pin",
+      "incomplete-line",
+      "unsupported-fixture"
+    ]
+  },
+  "scope": "Fixed offline synthetic data on Debian. No Windows, ROS, durable witness or performance claims. Runtime alpha.6 remains held.",
+  "partial_declaration": [
+    {
+      "case": "epoch-missing-shorter",
+      "expected": "expired",
+      "before": "revalidated",
+      "after": "expired"
+    },
+    {
+      "case": "algorithm-missing-shorter",
+      "expected": "expired",
+      "before": "revalidated",
+      "after": "expired"
+    },
+    {
+      "case": "epoch-missing-newer",
+      "expected": "stale",
+      "before": "revalidated",
+      "after": "stale"
+    },
+    {
+      "case": "algorithm-missing-newer",
+      "expected": "stale",
+      "before": "revalidated",
+      "after": "stale"
+    },
+    {
+      "case": "foreign-clock",
+      "expected": "revalidated",
+      "before": "revalidated",
+      "after": "revalidated"
+    },
+    {
+      "case": "foreign-session",
+      "expected": "revalidated",
+      "before": "revalidated",
+      "after": "revalidated"
+    },
+    {
+      "case": "unidentified-selection",
+      "expected": "revalidated",
+      "before": "revalidated",
+      "after": "revalidated"
+    },
+    {
+      "case": "unknown-mask-high",
+      "expected": "revalidated",
+      "before": "revalidated",
+      "after": "revalidated"
+    }
+  ]
+}
