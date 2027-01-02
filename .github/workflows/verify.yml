@@ -1,7 +1,7 @@
 name: Native and ROS simulation
 on:
   push:
-    branches: ['ci/bound-read-9d0239f']
+    branches: ['ci/bound-read-9d0239f', 'ci/first-batch-daf9295']
   workflow_dispatch:
     inputs:
       room_app_only:
@@ -48,7 +48,7 @@ on:
 permissions: {}
 jobs:
   history:
-    if: github.event_name == 'push' && github.actor_id == '126167075' && github.repository_id == '1513782751' && github.repository == 'Zeruik/rove-runtime' && github.ref == 'refs/heads/ci/bound-read-9d0239f' && github.event.repository.private == false
+    if: github.event_name == 'push' && github.actor_id == '126167075' && github.repository_id == '1513782751' && github.repository == 'Zeruik/rove-runtime' && (github.ref == 'refs/heads/ci/bound-read-9d0239f' || github.ref == 'refs/heads/ci/first-batch-daf9295') && github.event.repository.private == false
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -57,7 +57,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 6
     steps:
-      - name: Verify the public source, previous SDKs and standalone history lesson
+      - name: Verify public source, previous SDKs and selected lesson
         shell: bash
         run: |
           set -euo pipefail
@@ -78,7 +78,16 @@ jobs:
           g++ --version
           "$py" -I -B -S tools/verify.py
           "$py" -I -B -S tools/audit.py
-          "$py" -I -B -S tools/result_history_acceptance.py
+          if [[ "$GITHUB_REF" == refs/heads/ci/first-batch-daf9295 ]]; then
+            test "$RUNNER_ARCH" = X64
+            if [[ "$RUNNER_OS" == Windows ]]; then
+              py -3 -I -B -S tests/first_batch.py --rebuild-pinned
+            else
+              python3 -I -B -S tests/first_batch.py --rebuild-pinned
+            fi
+          else
+            "$py" -I -B -S tools/result_history_acceptance.py
+          fi
           git diff --exit-code HEAD --
   windows:
     if: github.repository == 'Zeruik/rove-runtime' && github.ref == 'refs/heads/main' && github.event.repository.private == false

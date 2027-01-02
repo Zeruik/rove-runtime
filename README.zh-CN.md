@@ -17,7 +17,7 @@
 
 如果已经下载了 Room SDK，可用 C++ 发布合成温湿度，用 Python 订阅六轮、查看 12 条记录，再试一次旧档回读。两条路径均需 Python 3.10+ 和 C++17 g++。
 
-[原生第一课](docs/FIRST-RESULT.md)从需求、能力和结果有效期讲起。[Debian 实操](docs/ROOM-TRIAL-MATRIX.md#debian)用两代发布包演示切换与回退。请留意两条第 4 组样本，恰好达到有效期就标为迟到。[缓存对照](docs/DEMAND-RESULTS.md)保留了前缀实现的耗时反例。
+[第一课](docs/FIRST-BATCH.md)用软件批次演示过期与历史回读。[第二课](docs/FIRST-RESULT.md)从需求、能力和结果有效期讲起。[Debian 实操](docs/ROOM-TRIAL-MATRIX.md#debian)用两代发布包演示切换与回退。请留意两条第 4 组样本，恰好达到有效期就标为迟到。[缓存对照](docs/DEMAND-RESULTS.md)保留了前缀实现的耗时反例。
 
 [历史槽位初始化与本机复验](docs/DEMAND-INIT.md) · Debian 上两种缓存的逐窗双读请求 p99 均连续八轮变差。候选只在独立构建副本中测试，不改默认路径。
 

@@ -11,11 +11,11 @@
 Rove delivers and records observations in local robotics simulations. Its experimental C++ interfaces let you check a result against the reader’s needs, the available capabilities and the versions of its inputs.<br>
 Rove 为本地机器人仿真提供观测交付和记录。实验性 C++ 接口进一步结合读者需求、可用能力和输入版本，判断一份结果是否仍然适用。
 
-**Coming from ROS? / 从 ROS 开始了解 Rove？** [Try a software batch in one command / 一条命令试读软件批次](docs/FIRST-BATCH.md)<br>
+**Coming from ROS? / 从 ROS 开始了解 Rove？** [Lesson 1 · Read a software batch / 第一课 · 试读软件批次](docs/FIRST-BATCH.md)<br>
 The same batch arrives 8 ms after capture. Change one reader requirement and see why it can be too old for one reader and usable for another. The recording stays identical. This lesson runs from the repository source.<br>
 同一条批次消息在采集后 8 毫秒到达。只改读者的一项需求，看看为什么一位读者认为已过期，另一位仍可使用。原始记录完全相同。请从仓库源码运行本课。
 
-[Native lesson / 原生第一课](docs/FIRST-RESULT.md) · [Starter kit / 入门包](docs/START.md) · [Chinese guide / 中文指南](docs/START.zh-CN.md) · [Versions / 版本矩阵](docs/ROOM-TRIAL-MATRIX.md)
+[Lesson 2 · Native results / 第二课 · 原生结果](docs/FIRST-RESULT.md) · [Starter kit / 入门包](docs/START.md) · [Chinese guide / 中文指南](docs/START.zh-CN.md) · [Versions / 版本矩阵](docs/ROOM-TRIAL-MATRIX.md)
 
 ## 1 · Rove's native concepts / Rove 原生概念
 
@@ -30,8 +30,8 @@ The native teaching example below adds capability, result and contract checks to
 
 1. **Observation · preview / 观测 · 已发布预览** · Keep the original value, source, sequence and capture time. A new sequence means a new observation even if the value repeats. History records the past. A computed value stays separate from the source observation.<br>
    保留原值、来源、序号和采集时间。即使数值相同，新序号也代表新观测。历史只记录过去。计算结果与原始观测分开保存。
-2. **Demand · preview and lab / 需求 · 预览与实验** · A display can specify the field, freshness window and byte budget through [RDN1 notifications / RDN1 通知](docs/RFC-004.md). Separately, the lesson declares which result each reader needs, when access ends and whether history is allowed.<br>
-   显示端可通过 RDN1 指定字段、时效和字节预算。第一课另行声明每位读者要什么结果、何时到期，以及能否查看历史。
+2. **Demand · preview and lab / 需求 · 预览与实验** · A display can specify the field, freshness window and byte budget through [RDN1 notifications / RDN1 通知](docs/RFC-004.md). Separately, lesson 2 declares which result each reader needs, when access ends and whether history is allowed.<br>
+   显示端可通过 RDN1 指定字段、时效和字节预算。第二课另行声明每位读者要什么结果、何时到期，以及能否查看历史。
 3. **Capability and resources · lab / 能力与资源 · 实验** · The [directory / 能力目录](docs/CAPABILITY.md) checks the interface version, units, permission, deadline and capacity left after a foreground reserve. A 63 KiB budget fails. A separate 64 KiB request qualifies. These are declared limits.<br>
    能力目录核对接口版本、单位、授权、期限，以及预留前台资源后剩余的容量。63 KiB 的预算不足，另一次明确允许 64 KiB 的请求才符合条件。这是模拟声明的限额。
 4. **Task and result · lab / 任务与结果 · 实验** · A task is a request to compute something. An attempt may end without a result. A [committed result / 已提交结果](docs/DERIVED-RESULT.md) records its input versions and expiry. Readers can reuse the calculation while retaining separate permissions. The [contract check / 契约核验](docs/MEAN-CONTRACT.md) rejects a wrong mean and returns unknown if the capability binding is missing.<br>
@@ -52,7 +52,7 @@ The native teaching example below adds capability, result and contract checks to
 
 [Engineering roadmap / 工程路线](docs/MASTER-PLAN.md) · [Design decisions / 设计决策](docs/DECISIONS.md)
 
-## 2 · Native first lesson: one result, two readers / 原生第一课：一个结果，两位读者
+## 2 · Lesson 2 · One result, two readers / 第二课 · 一个结果，两位读者
 
 A simulated room has two readings, 21 °C and 22 °C. A display and a reviewer both want the mean. The display has a short access window. The reviewer can also inspect history.<br>
 仿真房间里有两条读数，21 °C 和 22 °C。显示端和复核端都想知道均值。显示端只获得短期授权，复核端还可以查看历史。
@@ -65,7 +65,7 @@ A simulated room has two readings, 21 °C and 22 °C. A display and a reviewer b
 **On request / 按需求核验** · The [source experiment / 源码实验](examples/first_result.cpp) keeps the same inputs. It calculates 21.5 °C once. At 6 ms, the display’s permission expires while the reviewer can still use that mean. At 7 ms, the next 22 °C reading has a new sequence number. The old mean now describes the previous pair. The reviewer can inspect it only as history.<br>
 源码实验保留相同输入，只计算一次均值 21.5 °C。第 6 毫秒，显示端授权到期，复核端仍能使用该均值。第 7 毫秒，新的 22 °C 读数带来了新序号。旧均值描述的是上一组输入，复核端只能按历史查看。
 
-[Run the C++ lesson / 运行 C++ 第一课](docs/FIRST-RESULT.md) · [Actual output / 实际输出](evidence/first-result.jsonl)
+[Run lesson 2 in C++ / 运行 C++ 第二课](docs/FIRST-RESULT.md) · [Actual output / 实际输出](evidence/first-result.jsonl)
 
 These are simulated times. Windows and [native Debian 13 / 原生 Debian 13](evidence/first-result-debian.jsonl) produced the same eight lines. The earlier WSL mount failure remains unresolved. Ordinary delivery stays the default. This checks output only. Transport speed was not measured.<br>
 以上均为仿真时间。Windows 和独立原生 Debian 13 的八行输出一致。此前 WSL 挂载失败仍未解决。默认仍走普通交付路径。本次核验输出，未比较传输速度。

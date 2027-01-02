@@ -215,8 +215,17 @@ if __name__ == "__main__":
         work = ROOT / "build"
         work.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="batch-check-", dir=work) as tmp:
-            result = trial(Path(sys.argv[1]).resolve(), Path(tmp))
+            assets = Path(sys.argv[1]).resolve()
+            if sys.argv[1] == "--rebuild-pinned":
+                from tools import room_kit, room_suite
+                assets = Path(tmp) / "pinned"
+                assets.mkdir()
+                for kit in (room_kit, room_suite):
+                    data = kit.build()
+                    need(sha256(data).hexdigest() == PINS[kit.VERSION], "rebuilt SDK differs")
+                    (assets / kit.NAME).write_bytes(data)
+            result = trial(assets, Path(tmp))
         need(not Path(tmp).exists(), "temporary directory")
         print(json.dumps(result, indent=2))
     else:
-        sys.exit("Supply one directory containing both original Room ZIPs")
+        sys.exit("Supply --rebuild-pinned or a directory containing both original Room ZIPs")
