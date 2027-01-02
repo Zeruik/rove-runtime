@@ -16,11 +16,14 @@ Use the [Rove source tree](https://github.com/Zeruik/rove-runtime). On GitHub ch
 python3 -I -B -S examples/first_batch.py
 ```
 
-**Windows PowerShell · suggested command, untested here / 建议命令，本轮未实测**
+**Windows PowerShell · tested on Windows 2025 x64 / 已在 Windows 2025 x64 实测**
 
 ```powershell
 py -3 -I -B -S examples/first_batch.py
 ```
+
+The [independent two-platform CI run](https://github.com/Zeruik/rove-runtime/actions/runs/53267106348) at [89d37a8](https://github.com/Zeruik/rove-runtime/commit/89d37a8c64f4a8b6938815a4978d7572cb3c8826) executed both age settings and the two pinned Room SDK readers on Windows 2025 AMD64 (Python 3.15.3 selected by `py -3`, MinGW g++ 15.2.0) and Ubuntu 24.04 x86-64 (Python 3.12.3, g++ 13.3.0). Both reported identical lesson output hashes and identical 172-byte history, including both round trips, preview.1 → preview.2 → preview.1 and preview.2 → preview.1 → preview.2. This verifies the local synthetic lesson, not ROS, hardware, latency or a new runtime release.<br>
+[独立双平台 CI](https://github.com/Zeruik/rove-runtime/actions/runs/53267106348) 在固定提交 [89d37a8](https://github.com/Zeruik/rove-runtime/commit/89d37a8c64f4a8b6938815a4978d7572cb3c8826) 上实际检查 Windows 2025 AMD64（`py -3` 选用 Python 3.15.3，MinGW g++ 15.2.0）和 Ubuntu 24.04 x86-64（Python 3.12.3，g++ 13.3.0），两种时效设置与两代 Room SDK 的输出摘要一致，172 字节记录双向回读和回退均通过。仅验证本地合成教学，不代表 ROS、硬件、时延或新版运行时发行。
 
 The command compiles just the [batch source](../examples/first_batch.cpp), runs it over a local pipe, verifies a temporary RN1 recording and removes its temporary folder under `build`. No downloads, ROS installation, background service or hardware. Times below belong to a simulation.<br>
 命令只编译[批次来源](../examples/first_batch.cpp)，经本地管道读取数据，核验一份临时 RN1 记录，并清理 `build` 下本次生成的临时目录。无需下载依赖、安装 ROS、启动后台服务或连接设备。下文使用仿真时间。
